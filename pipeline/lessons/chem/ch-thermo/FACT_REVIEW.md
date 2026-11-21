@@ -47,3 +47,36 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026. Book fixes: 757fe00 on main (u1 … u5; check_book.py --render OK). Lesson rebuilds with --revoice
+(--reuse for screen-only follow-ups); each --check OK, cuecheck 0 late cues on all 26, sheet clean, play-through OK.
+Details in pipeline/SLOP.md.
+
+- u1-L1: clean. Book u1 bank Q6 steam (1 MPa/300 °C, 0.2 MPa/150 °C) verified against IF97, kept.
+- u1-L2: clean.
+- u1-L3: second turbine bookfig showed an orphan shaft. Fixed a375e87 (whole figure). Book 1.3 question now "An ideal gas".
+- u1-L4: second bookfig showed heat arrows without vessels. Fixed 3533814 (whole figure).
+- u2-L1: clean (W −1992.3 from the unrounded T₂: kept). Book water β, κ, v_f, v_g, h_fg verified.
+- u2-L2: sources note. Fixed afa3685. Book 2.4 PR iterate 0.8618; methane constants and CO₂ Psat (about 42 bar at 280 K) verified.
+- u3-L1: clean.
+- u3-L2: Carnot T–S bookfig split through the rectangle. Fixed bc4d50a (both scenes whole). Recap picture 30 %: left.
+- u3-L3: clean (steam values match IF97).
+- u3-L4: clean (steam values match IF97).
+- u3-L5: Qin 7.18 → 7.19 kW (voice and screen); next card "Helmholtz and Gibbs free energies". Fixed 7c5ab48. Book 3.9 7.19, 3.5 gap 30 and 50 K; CO ~4.6 and Pauling R ln 1.5 verified.
+- u4-L1: trap overstated (ΔA = ΔG needs PV unchanged); ΔA label under its bar. Fixed bddd619. Book 4.1 trap and Fig 4.1.1 fixed; fuel cell −285.8 / −237.1 verified.
+- u4-L2: clean.
+- u4-L3: 10-bar data mixed two editions; now IF97 (762.7, 2014.4, 2777.1, h 2575.7, error 201.4). Fixed 225e411. Book 4.5 fixed throughout.
+- u4-L4: next card "Chemical potential and phase equilibrium" (voice too); trap cue. Fixed 9ad4a5a. Book helium inversion ~40 K kept.
+- u5-L1: sources note. Fixed 45ae876.
+- u5-L2: Tr^1.6 1.2965, Tr^4.2 1.9770 (screen); sources note. Fixed 7ad0ba2. Book 5.4 fixed; two "few universities" lines reworded.
+- u5-L3: sources note. Fixed 6e255d1.
+- u5-L4: sources note. Fixed 807eb8d. Ethanol–water azeotrope (89 mol %, 78 °C) verified.
+- u6-L1: sources note. Fixed 029caeb. Its two bookfig scenes are the figure's two whole panels: kept.
+- u6-L2: sources note. Fixed f923380. Antoine constants verified.
+- u6-L3: sources note. Fixed 2f2f1a4. Henry constants CO₂ 1670 bar, O₂ 4.4 × 10⁴ bar verified.
+- u7-L1: sources note. Fixed 2d1065f.
+- u7-L2: sources note. Fixed 7c03c84. NH₃ data and Cp constants verified.
+- u7-L3: sources note. Fixed f4d954b. WGS K ≈ 1 near 1100 K verified.
+- u7-L4: last card "Revise from the start" (voice too); sources note. Fixed 3c1d768. CaCO₃ data verified.

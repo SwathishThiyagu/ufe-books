@@ -1962,3 +1962,53 @@ writer must replace it with the next lesson's first chapter (the same slip as ea
 states a comparison ("more than θc") must be checked against the drawn geometry, not the caption. (3) Mixed rounding
 (1.963 × 10⁻³ m² gives 29 445 N, the exact area 29 452 N) flips the last digit; quote kN from the unrounded product.
 (4) A model answer that adds one more reason than the notes give is where overstatements hide.
+
+## Chemical Engineering Thermodynamics fact review (Nov 2026)
+
+Audited 21 Nov 2026: all 26 lessons on the branches lesson/ch-thermo-u1-L1 … u7-L4, every scene's narration and on-screen
+text against the library books books/chem/ch-thermo/ch-thermo-u1..u7.html on main, and each lesson's sheet. Recomputed in
+python every worked example, model answer, trap, picture number and recap number, steam and refrigerant values against
+IAPWS-IF97 / IAPWS-95 (iapws) and CoolProp: turbine 1139.2 kW, nozzle 752.1 m/s, adiabatic air 395.85 K,
+vdW CO₂ 22.41 bar and 0.4996 L/mol, Pitzer and PR n-butane (0.8576), heat effects 3073.1 kJ, Kirchhoff −110.49 kJ,
+Carnot and fridge COPs, steam at 3 MPa/400 °C, 50 kPa, 4 MPa/400 °C, 10 kPa and 10 bar, Rankine 35.3 % / 30.0 %, lost
+work 103.4 kJ/kg, R-134a COP 3.97 (Carnot 5.08), Linde y 0.0741, Ω and S/k_B, ΔA and ΔG of boiling water (−3.05 kJ),
+vdW CO₂ ΔU 327.6 J/mol and ΔS 19.47, water Cp − Cv 0.909 and pumped-water ΔT 0.182 K for 1 → 100 bar, CO₂ Cp − Cv 11.35 (accurate 14.6 at
+300 K and 22.4 bar), Clapeyron 42.8 kPa and −135 bar/K, fugacity 0.794 and 0.925, Margules, van Laar 1.417 / 0.986,
+G^E 678 J/mol, ΔG_mix −1001, benzene–toluene bubble/dew 105.97 / 90.09 kPa and 92.0 °C, Henry 1670 bar CO₂ and
+4.4 × 10⁴ bar O₂, Rachford-Rice β 0.368, SLE 0.482 and eutectic 311.7 K, binodal 0.145 / spinodal 0.276, NH₃ ln K 13.272,
+3.60, −2.30 (ΔCp), WGS 50.0 % / 66.7 %, ξ 0.229 / 0.603 / 0.0477; constants of CO₂, methane, propane, n-butane, Antoine
+benzene/toluene, CO residual entropy (~4.6), Pauling ice R ln 1.5, CaCO₃ ΔH° 178 kJ/mol and 1 bar near 1170 K, ethanol–
+water azeotrope 89 mol % at 78 °C, helium inversion ~40 K: correct except the lines below. Every "Don't write" is wrong
+and every "Write" right; the ribbon's "N worked examples" equals the distinct worked examples everywhere; no college or
+city names in books or lessons. Book fixes 757fe00 on main (check_book.py --render OK on u1 … u5, Python playwright
+1.63.0): u1 1.3 question "An ideal gas is compressed"; u2 2.4 PR iterate 0.8618; u3 3.5 counterflow gap 30 and 50 K, 3.9
+Qin 7.19 kW (three places); u4 4.1 trap condition (PV unchanged), Fig 4.1.1 ΔA label moved clear of its bar, 4.5 10-bar
+data on IF97 throughout (table, figure, examples, traps, questions: hf 762.7, hfg 2014.4, hg 2777.1, h 2575.7, x = 0.80
+h 2374.2); u5 5.4 Tr^1.6 1.2965, 0.3255 and Tr^4.2 1.9770, two "only a few universities" lines reworded. Known items kept:
+u4 NH₃ ΔHf −45.9 / ΔGf −16.4 (NIST) beside u7's −46.11 / −16.45 (Smith, Van Ness and Abbott), both standard. Fixed lessons
+rebuilt with --revoice (only changed lines voiced; --reuse after screen-only follow-ups), each --check OK, cuecheck
+0 late cues on all 26, sheet 0 page errors, 0 cue failures, 0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ch-thermo-u3-L5 | hookArt, calc, recap | Qin = 0.05 × 143.7 = 7.185 said and shown as 7.18 kW; it is 7.19 (COP still 3.97); voice and screen (same in the book 3.9) | must fix: fixed 7c5ab48
+ch-thermo-u4-L3 | bookfig, notebook, calc, trap2, recap, pa, figs | 10-bar data mixed two table editions (hf 762.8, hfg 2015.3, hg 2778.1) with example 2's IF97 hg 2777.1; all now IF97: hf 762.7, hfg 2014.4, hg 2777.1, h 2575.7, trap 3262.1, Q3 error 201.4 (voice and screen; same in the book 4.5) | should fix: fixed 225e411
+ch-thermo-u4-L1 | trap2 | "ΔA = ΔG only for an ideal gas at constant T" overstated: the condition is Δ(PV) = 0, of which the ideal gas at constant T is one case; voice, screen and picture label (same in the book 4.1) | should fix: fixed bddd619
+ch-thermo-u3-L2 | bookfig (4, 5) | Carnot T–S figure split through the rectangle (top half, bottom half); both scenes now show the whole figure (scene 4 adds the cold side with the adiabatic drop, scene 5 builds the cold side on the whole) | should fix: fixed bc4d50a
+ch-thermo-u1-L3, u1-L4 | bookfig (13; 5) | second half of a split figure showed a shaft hanging from nothing (u1-L3) and heat arrows without their vessels (u1-L4); the second scene now shows the whole figure, the first half drawn at its first step | should fix: fixed a375e87, 3533814
+ch-thermo-u3-L5, u4-L4 | outro | next card named a unit ("Thermodynamic property relations", "Solution thermodynamics") instead of the next lesson's first chapter; now "Helmholtz and Gibbs free energies" and "Chemical potential and phase equilibrium" (u4-L4 voice too) | should fix: fixed 7c5ab48, 9ad4a5a
+ch-thermo-u7-L4 | outro | last card "Revision: revise the whole subject"; now "Revise from the start: Systems, variables, intensive and extensive properties", voice "back to the start" | should fix: fixed 3c1d768
+ch-thermo-u2-L2, u5-L1 … L4, u6-L1 … L3, u7-L1 … L4 | figs (sources) | sources gave topic notes in place of titles ("J. M. Smith (VLE)", "J. M. Smith (temperature and pressure effects …)"); now author and title lines from each book's Sources | should fix: fixed afa3685, 45ae876, 7ad0ba2, 6e255d1, 807eb8d, 029caeb, f923380, 2f2f1a4, 2d1065f, 7c03c84, f4d954b, 3c1d768
+ch-thermo-u5-L2 | calc (WE4) | Tr^1.6 shown 1.2967 and Tr^4.2 1.9772; at Tr = 1.1762 they are 1.2965 and 1.9770 (B⁰, B¹ unchanged); screen only (same in the book 5.4) | cosmetic: fixed 7ad0ba2
+ch-thermo-u4-L1 | bookfig (4) | Fig 4.1.1 copy: the negative ΔA bar covered its label; label moved left (same in the book) | cosmetic: fixed bddd619
+ch-thermo-u4-L4 | trap2 | cue w on word 6 of its sentence (cuecheck); now on "C P minus" | cosmetic: fixed 9ad4a5a
+ch-thermo-u2-L1 | calc | adiabatic W = 20.785 × (300 − 395.85) shown −1992.3; the shown factors give −1992.2 (−1992.3 from the unrounded T₂; same in the book) | cosmetic: no change
+ch-thermo-u3-L2 | recap | sheet notes recap card 2's picture fills 30 % of its space | cosmetic: later
+
+Count: 1 must fix and 7 should-fix (one of them in 12 lessons) fixed in 19 lessons, 3 cosmetic fixed, 2 cosmetic left;
+about 40 book lines fixed in 5 books. Clean: u1-L1, u1-L2, u2-L1, u3-L1, u3-L3, u3-L4, u4-L2 (7). Patterns: (1) a book
+that quotes one saturated state from two table editions (762.8 / 2015.3 / 2778.1 beside 2777.1) passes every arithmetic
+check and only shows up against IF97; check each state against one table. (2) "Only for X" conditions are where
+overstatements hide: state the real condition (Δ(PV) = 0) and give X as the example. (3) Splitting one figure across two
+bookfig views leaves parts hanging (shafts, arrows) wherever a drawing crosses the cut; give the second scene the whole
+figure. (4) Next cards drift to unit names; read them against the next lesson's first chapter.
