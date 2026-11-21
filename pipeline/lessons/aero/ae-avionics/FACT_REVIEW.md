@@ -45,3 +45,39 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026. All 26 lessons recomputed in python; rows and patterns are in pipeline/SLOP.md under "Avionics and
+Aircraft Systems fact review (Nov 2026)". Every fixed lesson: --check OK, cuecheck 0 late cues, sheet 0 page errors,
+0 cue failures, 0 text outside the safe area, play-through OK. Books fixed on main in 23ab664; all six pass
+check_book --render.
+
+- u1-L1: figure subscripts a line low. Fixed d812855.
+- u1-L2: figure subscripts a line low. Fixed bfb4c5d.
+- u1-L3: roll-loop figure (Fig 1.6.1 copy): δₐ subscript dropped, "inner loop: roll" on the servo arrow. Fixed b0aae8f.
+- u1-L4: figure subscripts; next card cut at the colon. Fixed 257614a.
+- u2-L1: WE2 givens did not say the pressures are absolute. Fixed b488aa5.
+- u2-L2, u2-L3, u2-L4, u2-L5: clean. No change.
+- u3-L1: clean. No change.
+- u3-L2: heat-path figure: +10 K on the case-limit line, subscripts low. Fixed c66c3ce.
+- u3-L3: figure subscripts; "pitot" missing from the dictionary (--check failed). Fixed 52a15e4.
+- u3-L4: must fix, current limiter called "heavy, fast fuse" (now slow-blow, revoiced); WE1 givens lacked the 2 % limit.
+  Fixed d237c0f.
+- u3-L5: hook's "five times" compared with nothing (revoiced); figure subscripts. Fixed f90ca01.
+- u4-L1, u4-L2, u4-L3, u4-L5: sources cut Civil Avionics Systems to Ian Moir; worked examples restarted in part 2.
+  Fixed 7885f71, 618ca88, 9eafd57, fc91dec. All numbers were right.
+- u4-L4: the same, plus next card cut at the colon. Fixed 5be3147.
+- u5-L1: must fix, WE2 named two cities and printed 953 nm (952.5) and 953 ÷ 450 (revoiced); sources gave a chapter note
+  for the book title; worked-example numbering (notebook "Worked example 4", revoiced). Fixed e33366f.
+- u5-L2, u5-L3, u5-L4: sources title; worked-example numbering; u5-L3 and u5-L4 figure subscripts. Fixed 1427aec,
+  80c3608, 4e9fd98.
+- u5-L5: sources title; worked-example numbering (revoiced); figure subscripts. Q2's 1921 Hz checked and correct
+  (1920.6). Fixed 96d0b15.
+- u6-L1: sources left out Malcolm Jukes; next card cut at the colon. Fixed fba309a.
+- u6-L2: clean; next card "Revise from the start". No change.
+
+Not fixed: none. Known book items: all verified and fixed in 23ab664 (u1 subscripts and label; u2 leads, engine brand,
+Chennai, detector makers, 35 000 ft, √4222.0; u3 6087 W, leads, grounding story, +10 K label, breaker times, 2 % limit,
+TRU 28 V DC, slow-blow; u5 952.5, leads; u6 191,947, 174,504, 1,004 ft), plus city names found in u5 (gyro question) and
+u6 (Chennai Central, Chennai arrival, Coimbatore) and the u5 and u6 "few universities" leads.

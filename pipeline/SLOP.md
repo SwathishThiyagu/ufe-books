@@ -2012,3 +2012,64 @@ check and only shows up against IF97; check each state against one table. (2) "O
 overstatements hide: state the real condition (Δ(PV) = 0) and give X as the example. (3) Splitting one figure across two
 bookfig views leaves parts hanging (shafts, arrows) wherever a drawing crosses the cut; give the second scene the whole
 figure. (4) Next cards drift to unit names; read them against the next lesson's first chapter.
+
+## Avionics and Aircraft Systems fact review (Nov 2026)
+
+All 26 lessons (ae-avionics-u1-L1 … u6-L2) read from their final .js against the library books, every calc stage, model
+answer, exam trap, picture number and recap number recomputed in python. Checked values include: u1 roll law
+3 × 4 − 0.8 × 2 = 10.4°, turn rate 9.81 × tan 25° ÷ 120 = 0.0381 rad/s = 2.18°/s, FADEC N1 92.7 / 97.0 / 101.1 % held at
+100.0 %, three cable guides 3317 N; u2 accumulator pV = 4000 psi·L, 2.667 L stored, 1.333 L usable, 41.7 bar in 12.0 L,
+exciter 8.0 J, vapour cycle COP 4.0 with 15 kW rejected, oxygen hold 2.55 m³ / 15.3 kg, iced stall 394 362 ÷ 93.406 =
+4222.0 → 64.98 m/s = 126.3 kt; u3 TRU 5600 ÷ 0.92 = 6087 W and 17.57 A, heat path +18 / +36 / +10 K, regulator duty
+30.4 % → 1.50 A, feeder 3.53 % and 39.6 W, breaker 6000 ÷ (I² − 400) 5.0 s at 40 A and 1.0 s at 80 A against wire
+30.8 s and 5.2 s, load sharing 180 / 120 A at 27.78 V, fuel probe +17.7 pF per half, B787 1000 kVA against 180 kVA and
+the 100 kW copper-loss ratio (235 ÷ 115)² = 4.18; u4 full bridge 20 mV at 100 kPa, EGT 600 + 40 = 640 °C, ADC code
+1412, gain resistor 251.3 Ω, base resistor 510 Ω / 8.4 mA, Pt100 at 120 °C 146.2 Ω; u5 great circle 15.86°, 1764 km =
+952.5 nm, 127 min, DME ground range 149.7 km, gyro precession 3.42 °/h, GNSS 5.000 km and 1.00 µs, blend 1040 m, radar
+150 km / 150 m / 2.88 kHz, Doppler 2 × 102.89 ÷ 0.10714 = 1920.6 → 1921 Hz; u6 descent 10,058 ÷ 0.0524 = 191,947 m =
+103.6 NM, glide-path height 306.1 m = 1,004 ft, satellite battery 1,080 Wh and radiator 1.32 m². Every exam trap's
+"Don't write" is false and its stated wrong result is what the slip gives. Every ribbon count matches its calc and
+worked-example scenes, every next card names the next lesson's first chapter (u6-L2: "Revise from the start"), no
+lesson names a college, city (after the u5-L1 fix), publisher, airline or incident, or narrates a "few universities"
+line. Fixed lessons rebuilt with --reuse (screen only) or --revoice (u3-L4, u3-L5, u5-L1, u5-L5: only the changed
+lines), each --check OK, cuecheck 0 late cues, sheet 0 page errors, 0 cue failures, 0 text outside the safe area,
+play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ae-avionics-u3-L4 | notebook (6) | voice, list and picture called the current limiter a "heavy, fast fuse"; it is slow-blow (carries short overloads, melts on a sustained fault), as the book's glossary and exam bank say | must fix: fixed d237c0f
+ae-avionics-u5-L1 | calc (WE2) | givens named two cities; 1764 km printed "952.5 ≈ 953 nm", time step 953 ÷ 450 and answer 953 nm, voice "nine hundred fifty-three"; now point A / point B and 952.5 nm throughout (same in the book) | must fix: fixed e33366f
+ae-avionics-u3-L4 | calc (WE1) | the answer judges 3.53 % against a 2 % limit the givens never state; givens now end "drop limit 2 %" | should fix: fixed d237c0f
+ae-avionics-u2-L1 | calc (WE2) | board uses p₁V₁ = p₂V₂ with absolute p on 1000 / 3000 / 1500 psi but the givens never say so; now "pressures absolute", as the book states | should fix: fixed b488aa5
+ae-avionics-u3-L5 | hookArt | "That takes more than five times the main generating power" compares with nothing; now "Its main generators give more than five times an older jet's" (book: 1000 kVA against the A320's 180 kVA) | should fix: fixed f90ca01
+ae-avionics-u4-L1 … u4-L5, u5-L1 … u5-L5, u6-L1 | figs (sources) | u4 credited Civil Avionics Systems to Ian Moir alone, u5 gave "E. H. J. Pallett (ILS and inertial navigation chapters.)" instead of the book title, u6-L1 left out Malcolm Jukes; now the book's source list | should fix: fixed 7885f71, 618ca88, 9eafd57, 5be3147, fc91dec, e33366f, 1427aec, 80c3608, 4e9fd98, 96d0b15, fba309a
+ae-avionics-u1-L3 | bookfig (11) | Fig 1.6.1 copy: δₐ subscript dropped onto the "12 − 1.6" line; "inner loop: roll" sat on the servo-to-aircraft arrow; label now inside the inner box (same in the book, where it sat on the feedback line) | should fix: fixed b0aae8f
+ae-avionics-u3-L2 | bookfig (14) | heat-path figure: "+10 K" label on the case-limit dashed line, R_th and R_jc subscripts a line low (same in the book) | should fix: fixed c66c3ce
+ae-avionics-u1-L1, u1-L2, u1-L4, u3-L3, u3-L5, u5-L3, u5-L4, u5-L5 | bookfig / pictures | baseline-shift="sub" at 11 px drops a subscript about a full line in Chromium; now baseline-shift="-3" at 10 px (formula boards at 70 % were fine and are unchanged) | cosmetic: fixed d812855, bfb4c5d, 257614a, 52a15e4, f90ca01, 80c3608, 4e9fd98, 96d0b15
+ae-avionics-u4-L1 … u4-L5, u5-L1 … u5-L5 | calc, notebook titles | worked examples restarted at "Worked example" in part 2 under a ribbon that counts them all; now numbered through the lesson (u5-L1 and u5-L5 notebook voice "Worked example four", revoiced) | cosmetic: fixed (the u4/u5 commits above)
+ae-avionics-u1-L4, u4-L4, u6-L1 | outro | next card cut the chapter title at the colon; now the whole title | cosmetic: fixed 257614a, 5be3147, fba309a
+ae-avionics-u3-L3 | figs (25) | "pitot" spoken outside P() was not in the dictionary, so --check failed; added to the lesson's .pron.json (voice unchanged) | cosmetic: fixed 52a15e4
+ae-avionics-u5-L5 | pa (Q2) | reviewer suspected 1921 Hz should be 1920; exact 2 × 102.889 ÷ 0.107143 = 1920.6, so 1921 stands | no change
+
+Book fixes (23ab664): u1 Figs 1.6.1 and 1.8.1 subscripts on the line (all sub tspans in u1, u3, u5); 1.6.1 "inner loop:
+roll" inside the inner box. u2 "only a few universities" leads of 2.4 and 2.5 reworded; CFM56-5B dropped from 2.5 (A320
+family kept); Chennai in 2.7 → "a hot-climate airport"; detector makers (Fenwal, Kidde, Lindberg, Systron-Donner) dropped
+from 2.9 and the glossary; 35,000 → 35 000 ft (2.8, twice); √4221.8 → √(394 362 ÷ 93.406) = √4222.0 in 2.11. u3 6090 →
+6087 W (twice); "some syllabi … only briefly" leads of 3.2 and 3.3 dropped; the B787 2013 grounding story replaced by
+the containment facts (3.3 and twice in the exam bank); 3.10 current limiter slow-blow, not fast-acting; "a few percent"
+now names the 2 % limit the worked example uses; 3.10 analyze answer cites the figure's 5.0 s at 40 A and 1.0 s at 80 A
+instead of an unplotted 1.9 s at 60 A; 3.12 Check yourself: B787 TRUs give 28 V DC (ATRUs make ±270 V); thermal figure
++10 K label off the case-limit line. u5 5.1 WE2 point A / point B, 952.5 nm in the conversion, time and answer; gyro
+question "at latitude 13° N"; 5.7 "only a few universities" sentence dropped. u6 191,926 → 191,947 m; 174,478 →
+174,504 m; 291.2 + 15 = 306.2 m = 1,005 ft → 291.1 + 15 = 306.1 m = 1,004 ft; Chennai Central → "a railway station",
+arrival into Chennai → "a busy airport", a farm near Coimbatore → "a farm"; two "only a few universities" leads reworded.
+u4 needed nothing. All six books pass check_book --render.
+
+Count: 2 must fix and 6 should-fix fixed in 20 lessons (3 rows cover 11 lessons' sources), 4 cosmetic fixed, 1 suspected
+error confirmed correct; about 40 book lines fixed in 5 books. Clean on facts and pictures: u2-L2, u2-L3, u2-L4, u2-L5,
+u3-L1, u6-L2 (6), and every number in u1, u4 and u6 was already right in the lessons. Patterns: (1) baseline-shift="sub"
+on small SVG text renders a full line low in Chromium; use a numeric shift (−3) or the engine's sub() helper. (2) A
+glossary and a chapter can disagree on a device's character (slow-blow against fast-acting); read definitions across the
+book, not only within a chapter. (3) Book-only data (pressures absolute, a 2 % limit) slips out of lesson givens when
+the board is shortened. (4) Writers reach for real city names in navigation examples; generic points carry the same
+numbers.
