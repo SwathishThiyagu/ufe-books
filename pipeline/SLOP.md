@@ -1654,3 +1654,50 @@ u2 Friis credit (fixed in u2-L1 and u2-L4; u2-L2 and u2-L3 right); ribbon2 equal
 generator sources note (fixed in u2-L1, u2-L4, u3-L3, u5-L2, u6-L2; right in the other 8); every bookfig matches its book
 figure and every picture's numbers check. Clean on facts: all 13. Patterns: the figs-note generator again credits a
 book for a topic of another lesson of the same unit (Friis in u2-L1, detection in u6-L2) or drops co-authors and titles.
+
+## Mass Transfer Operations fact review (Nov 2026)
+
+Audited 21 Nov 2026: all 22 lessons on the branches lesson/ch-mass-u1-L1 … u7-L3, every scene's narration and on-screen
+text against the library books books/chem/ch-mass/ch-mass-u1..u7.html on main, and each lesson's lesson_sheet.py sheet
+(all 22: 0 page errors, 0 cue failures, 0 text outside the safe area). Recomputed in python every worked example, model
+answer, trap, picture number and recap number: Fick fluxes and Fo = 0.379, Stefan tube and naphthalene (vapour pressure
+11 Pa, D 6.1e-6 m²/s), ethanol–water D 1.24e-9, film / penetration / renewal k_L, Hatta 14.1, CO₂ H 1650 atm, Y–X
+operating lines, L_min, Kremser, N_OG 4.74 by log mean and by 1/A, HTU 0.30 m, adiabatic temperature rise, flash
+V/F 0.50, Rayleigh 15.6 mol and 0.556, McCabe-Thiele and Ponchon-Savarit (Δ_D 89.1, Δ_B −26.6), lever rule 147.3 kg,
+cross- and counter-current extraction, Shanks E^N, Langmuir 40.0 / 1.50 and Freundlich fits, ΔG*/kT, psychrometric Y,
+v_H, c_s, H, mixing, Merkel KaV/L 1.23 by Simpson, drying times 6.67 + 5.49 h, through-circulation 3.3 h, rotary dryer
+9388 kg/h, D 1.3 m: correct except the lines below. Every "Don't write" is wrong and every "Write" right; ribbon2 equals
+the calc scenes everywhere (u3-L4, u5-L1, u5-L2, u6-L1 number examples per part); every next card names the next
+lesson's first chapter and u7-L3 reads "Revise from the start"; no college or city names in books or lessons; mole
+ratios and mole fractions kept apart; log means right. Book fixes ea2038b on main (check_book.py --render OK on u1 … u7,
+Python playwright 1.63.0): u1 ln 0.3927 = −0.9347; u2 D/(πt) in m²/s², Fig 2.9.1 caption (A falls to a quarter in a
+tenth of the film, near zero by a third); u3 ex 3.7 acetone (the figure's axes), "richer in acetone", arithmetic mean
+0.01133; u4 Fig 4.2.1 and 4.6.1 panel lines spaced, Fig 4.3.1 dashed line at x₂ = 0.20; u5 E/M = 0.6697; u6 Freundlich
+q at 10 mg/L from the fitted log line (46.3; the rounded 22.7 × 10^0.311 gives 46.5), ΔG*/kT 79.8; u7 dew point 12.8 °C,
+Fig 7.3.1 slope −c_s/λ, ex 7.5 and Fig 7.5.1 gaps 33.5 and 48.2 and E 0.0109 kg/s, Fig 7.6.1 X* on the drying curve,
+7.7 third example numbered 3; four "only a few universities" lines reworded (u1, u3, u5 ×2). Known items kept: Fig 7.8.1
+ln 8.3 (the temperature ratio 32.4/3.9 from the figure's own numbers; 8.5 is the humidity ratio; both give 2.1),
+7.9 Q₃ 2878 kJ/h (15.3 × 4.18 × 45; 2879 only with the unrounded 15.306). Fixed lessons rebuilt with --revoice (only
+changed lines voiced; "kilopascals" added to u1-L2, u4-L1 and u7-L1 .pron.json), each --check OK, cuecheck 0 late cues,
+sheet 0 page errors, 0 cue failures, 0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ch-mass-u7-L1 | bookfig, notebook, calc, trap2, figs (4–8, 16, 28) | dew point at p_A = 1.48 kPa said and shown as 12.7 °C; it is 12.8 (12.82); voice and screen (same in the book) | must fix: fixed 58454cd
+ch-mass-u4-L1 | pq (Q2) | "Pure vapor pressures, one hundred and fifty kilopascals" is heard as 150 kPa; now "of one hundred kilopascals and fifty kilopascals" | should fix: fixed ef6d975
+ch-mass-u3-L3 | bookfig, calc (11, 13, 14) | worked example labelled SO₂ on screen while the notes' figure says acetone; now acetone (the book's example text was SO₂: fixed to acetone) | should fix: fixed 8660813
+ch-mass-u5-L1 | bookfig (5) | Fig 5.1.1 copy "E/M = RM/RE = 0.669" with 147.3 kg; 0.669 × 220 = 147.2, the ratio is 0.6697 (same in the book) | should fix: fixed 5544543
+ch-mass-u6-L2 | bookfig, figs (17, 29) | ΔG*/kT at S = 1.5 shown as 79.9; with the example's kT at 298.15 K it is 79.8 (same in the book) | should fix: fixed 07b42bc
+ch-mass-u1-L1, L2, L3, u3-L1 … L4 | figs (sources) | sources list the edition and chapter note instead of the title ("Robert E. Treybal (3rd: Diffusion and …chapters.)"); now the titles with the edition | should fix: fixed b644425, 78c123c, 6af13fe, 1e072ae, e8eff4c, 8660813, 8799b5b
+ch-mass-u4-L1 | bookfig (15) | Fig 4.3.1 copy: dashed x₂ line at 0.22, not 0.20 (same in the book) | cosmetic: fixed ef6d975
+ch-mass-u4-L2 | bookfig (17, 18) | Fig 4.6.1 copy: panel subscripts H_ΔD and h_D touch the next line; lines spaced (same in the book) | cosmetic: fixed 4aa1fb4
+ch-mass-u6-L1 | bookfig (9) | Fig 6.2.1 copy labels Freundlich 22.7C^0.311 beside 46.3 (the rounded constants give 46.5); book now derives 46.3 from the fitted log line | cosmetic: no change
+ch-mass-u3-L3 | bookfig (11) | Fig 3.7.1 copy: panel N_OG and H_OG lines crowd each other | cosmetic: later
+ch-mass-u1-L3 | trap2 | "about 10 % low" is the local error at y_A = 0.1; the book's film example gives 6 % | cosmetic: no change
+ch-mass-u2-L1 | bookfig (10) | sheet notes the figure fills 41 % of the stage | cosmetic: later
+
+Count: 1 must fix and 5 should-fix (one of them in 7 lessons) fixed in 13 lessons, 2 cosmetic fixed, 4 cosmetic left;
+about 30 book lines fixed in 7 books. Clean on facts: u1-L1 … L3, u2-L1 … L3, u3-L1, u3-L2, u3-L4, u4-L3, u5-L2, u5-L3,
+u6-L1, u6-L3, u7-L2, u7-L3 (16). Patterns: as in earlier reviews, bookfig copies carry the book's figure errors
+verbatim (every figure item here was a book error first), and the generator's sources note took the text after the
+title when a book's source line carried an edition note.

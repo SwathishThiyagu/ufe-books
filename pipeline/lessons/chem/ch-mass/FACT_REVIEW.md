@@ -47,3 +47,30 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026. Book fixes: ea2038b on main (all seven books, check_book.py --render OK). Lesson rebuilds with
+--revoice; each --check OK, cuecheck 0 late cues, sheet clean, play-through OK. Details in pipeline/SLOP.md.
+
+- u1-L1: sources note had no titles. Fixed b644425. Book u1: ln 0.3927 = −0.9347; Bosanquet "few universities" reworded.
+- u1-L2: sources note. Fixed 78c123c ("kilopascals" added to .pron.json).
+- u1-L3: sources note. Fixed 6af13fe. Trap "10 % low" is local (book example 6 %): not changed.
+- u2-L1: clean (figure fills 41 % of the stage: left). Book u2: D/(πt) in m²/s².
+- u2-L2: clean.
+- u2-L3: clean. Book Fig 2.9.1 caption fixed.
+- u3-L1: sources note. Fixed 1e072ae. Book u3 "few universities" lead reworded.
+- u3-L2: sources note. Fixed e8eff4c. Book "richer in acetone".
+- u3-L3: SO₂ on screen vs acetone in the figure; sources note. Fixed 8660813. Book ex 3.7 now acetone; trap 0.01133. Fig 3.7.1 panel crowding: not fixed.
+- u3-L4: sources note. Fixed 8799b5b. Per-part example numbering: not changed.
+- u4-L1: Q2 heard as 150 kPa; Rayleigh dashed line at 0.22. Fixed ef6d975. Book Fig 4.2.1, 4.3.1 fixed.
+- u4-L2: Ponchon-Savarit panel crowding. Fixed 4aa1fb4. Book Fig 4.6.1 fixed.
+- u4-L3: clean.
+- u5-L1: E/M 0.669 → 0.6697. Fixed 5544543. Book Fig 5.1.1 and text fixed; two "few universities" lines reworded.
+- u5-L2: clean. u5-L3: clean.
+- u6-L1: Freundlich label rounding: not changed (book now shows 46.3 from the fitted log line).
+- u6-L2: ΔG*/kT 79.9 → 79.8. Fixed 07b42bc. Book Fig 6.6.1 and text fixed.
+- u6-L3: clean.
+- u7-L1: dew point 12.7 → 12.8 °C (voice and screen). Fixed 58454cd. Book fixed; Fig 7.3.1 slope −c_s/λ.
+- u7-L2: clean. Book ex 7.5 / Fig 7.5.1 33.5, 48.2, E 0.0109; Fig 7.6.1 X* on the drying curve (the lesson already had it).
+- u7-L3: clean. Book 7.7 third example numbered 3; Fig 7.8.1 ln 8.3 and 7.9 2878 verified, kept.
