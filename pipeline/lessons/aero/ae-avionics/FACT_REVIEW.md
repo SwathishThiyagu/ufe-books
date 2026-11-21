@@ -12,7 +12,7 @@ For every lesson, read the final .js and look at its sheet once:
 1. Recompute in python every worked example (every calc stage), every model answer, both exam traps (the "Don't write"
    must be false under every common convention, and the stated wrong result must be what the mistake really gives),
    every number drawn in a picture, the recap numbers. Units, signs and conventions must be the same on every board,
-   picture and answer. Check AC against DC bus voltages, knots against m/s and NM against km, and that no aircraft maker, airline or model name is on screen or in the voice.
+   picture and answer. Check AC against DC bus voltages, knots against m/s and NM against km. Aircraft types the syllabus names (A320, B787) may stay; no airline names, no incident stories.
 2. Every exam question (pq) shows all the givens its answer uses; the answer uses only those and what the lesson showed.
 3. Every claim is in the book or follows from it; no overstated facts (keep the book's conditions and assumptions).
 4. Pictures agree with the narration and their own numbers; every curve is drawn from computed points. No college names,
