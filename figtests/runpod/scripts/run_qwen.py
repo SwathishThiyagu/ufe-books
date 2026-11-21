@@ -28,9 +28,9 @@ emb = {}
 with torch.no_grad():
     for s in subs:
         e, m = pte.encode_prompt(prompt=full(s), device="cuda")
-        emb[s["id"]] = (e.cpu(), m.cpu())
+        emb[s["id"]] = (e.cpu(), None if m is None else m.cpu())
     ne, nm = pte.encode_prompt(prompt=P["negative"], device="cuda")
-    neg = (ne.cpu(), nm.cpu())
+    neg = (ne.cpu(), None if nm is None else nm.cpu())
 log["te_total_s"] = round(time.time() - t0, 1)
 del pte; gc.collect(); torch.cuda.empty_cache()
 
@@ -46,8 +46,9 @@ print("loaded", log, flush=True)
 
 def kw(sid, seed):
     e, m = emb[sid]
-    return dict(prompt_embeds=e.cuda(), prompt_embeds_mask=m.cuda(), negative_prompt_embeds=neg[0].cuda(),
-                negative_prompt_embeds_mask=neg[1].cuda(), true_cfg_scale=CFG, num_inference_steps=STEPS,
+    g = lambda x: None if x is None else x.cuda()
+    return dict(prompt_embeds=e.cuda(), prompt_embeds_mask=g(m), negative_prompt_embeds=neg[0].cuda(),
+                negative_prompt_embeds_mask=g(neg[1]), true_cfg_scale=CFG, num_inference_steps=STEPS,
                 generator=torch.Generator("cuda").manual_seed(seed))
 
 for mode in ("text", "ref"):
