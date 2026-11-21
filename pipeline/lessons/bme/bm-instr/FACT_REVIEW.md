@@ -46,3 +46,32 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026. Book fixes: 5d05c4b on main (all six books, check_book.py --render OK). Lesson rebuilds with
+--revoice; each --check OK, cuecheck 0 late cues, sheet clean, play-through OK. Details in pipeline/SLOP.md.
+
+- u1-L1, L2, L3, L4: clean. Book u1: 1.1 four escaped links printed raw "<a href" text, made real links; 1.9 You-need
+  "Chapter 6 / 4 / 2" now topic names; 1.6 repeated "resting and action potentials" fixed.
+- u2-L1: clean (K1 1.08 and oscillometric 0.5/0.8 verified). u2-L2, L3: clean. u2-L4: clean; title "apnea" vs chips
+  "APNOEA" and fetal/foetal mix: not changed. Book u2: 2.3, 2.5 (×2) and 2.8 chapter numbers now topic names.
+- u3-L1: clean. u3-L2: clean (hook pO₂ 90 not in the book: cosmetic, not changed; Coulter volume and 2–20/36 fL
+  verified). u3-L3: clean. u3-L4: clean (I-125 efficiencies labelled illustrative, kept). Book u3: 3.5 "Read Chapter
+  3.1" reworded; second "Worked example 2" renumbered 3 in 3.5, 3.6 and 3.7.
+- u4-L1: clean (GOx Km 20–40 verified). u4-L2: clean (Si₃N₄ 45–56 and troponin numbers verified). u4-L3: next card
+  showed the unit title; now Cardiac pacemakers and defibrillators. Fixed e33200e. Book u4: 4.4 three escaped links made
+  real; 4.3 0.6761 → 4.75; 4.4 ideal vs real Si₃N₄ slope; 4.7 second example numbered 3.
+- u5-L1: clean (mercury-zinc life verified). u5-L2: clean (33–44 mg/L verified). u5-L3: next card showed the unit
+  title; now Audiometers: basic and pure-tone. Fixed 1fee122 (80 nF verified). Book u5: 5.3 "inhalators"; 5.4 inhaler =
+  syllabus inhalator; 5.8 lower-case cross-reference.
+- u6-L1: hook "thinner than a pencil" (not in the book, untrue for a gastroscope) now "thin flexible". Fixed c256070
+  (TDH-39 7 dB verified). Book u6: 6.1 axis −10 to 120 dB HL.
+- u6-L2: clean (20 cm cone and 6 cm beam verified).
+- u6-L3: ribbon said four worked examples, lesson shows three; now three. Fixed ef2306f (CDSCO class B oximeter
+  verified). Book u6: 6.6 tongue depressor is transient orifice use, not non-invasive.
+- u6-L4: "corroborative only" in Indian courts now "the result alone is not evidence" (2010 ruling); last card "Revise
+  from the start". Fixed c17da79. Book u6: 6.7 V = IR needs no inversion (question, step, answer, trap); 6.7
+  "corroborative only" ×3 rewritten to the 2010 ruling.
+- All units: sources whole and every bookfig a whole figure on every sheet; no "few universities" sentence or city name
+  in any book or lesson; every other ribbon count and next card correct.

@@ -1861,3 +1861,56 @@ Count: 1 must fix and 7 should-fix fixed in 12 lessons, 4 cosmetic fixed, 1 cosm
 6 books. Clean on facts: u1-L1, u1-L2, u1-L4, u1-L5, u2-L2, u2-L3, u3-L1, u3-L2, u4-L2, u5-L2, u5-L3, u5-L5, u6-L2, u6-L4
 (14). Patterns: bookfig copies again carried the book's figure errors; the generator's source notes reused one
 subject-wide source line in lessons whose topics it does not cover.
+
+## Biomedical Instrumentation fact review (Nov 2026)
+
+Audited 21 Nov 2026: all 22 lessons on the branches lesson/bm-instr-u1-L1 … u6-L4, every scene's narration and on-screen
+text against the library books books/bme/bm-instr/bm-instr-u1..u6.html on main, and each lesson's lesson_sheet.py sheet
+(all 22: 0 page errors, 0 cue failures, 0 text outside the safe area; sources whole; every bookfig a whole figure).
+Recomputed in python every worked example, model answer, trap, picture number and recap number: Nernst E_K −89.0 and
+Goldman −67.3 mV, electrode divider 99.01 %, quarter bridge 2.5 mV, CMRR and ADC steps, ECG strip 83.3 bpm, NCV 50 m/s,
+Holter 97.2 MB/day, √N averaging, gait and pedobarograph, Korotkoff MAP 97.3, Stewart-Hamilton 4.90 and 5.04 L/min
+(K1 1.08), PCG and FHR timing, Doppler 390 Hz, BTPS 1.0805, pneumotachometer, SpO₂ = 110 − 25R, body box FRC 3.0 L,
+Beer-Lambert ε 1500, flame dilution 125 mmol/L, Henderson-Hasselbalch 7.32, Coulter counts and zone volume 6 × 10⁻⁷ mL,
+ALT 88 U/L, Rf, protein fractions, RCF 1788.8 / 7155.2 × g, GM dead time, Km/Vmax, LOD 3σ/S, ISFET 59.16 and 61.55 mV,
+mg/dL ÷ 18, MARD 8.1 %, Wallace Tm, FRET 0.79 / 0.056, Debye 0.785 nm, defibrillator 400 J / 333 J, pacemaker 10.6 years,
+Mosteller BSA 1.6833, PBW 70.6 kg, ventilator C 33.3 and R 21.3, humidity 26.4 and 19.5 g/h, λ 11.06 m, ultrasound
+2250 J, TENS 0.16 µC/cm², lithotripter 16 J and ellipse 0.2 ms, cryo 468.7 J / 2.36 g, RF ablation 70.7 V, dB HL to
+20 and 44.8 mPa, fibre bundle 7.07 mm², 4.2 mAs and 0.57 % X-ray efficiency, shock currents, leakage 8 and 62 µA,
+device ranks 2.43, GSR 150 → 120 kΩ and 25 % conductance rise, Goldmann 20.4 mmHg, SE −2.38 D: correct except the
+lines below. Every "Don't write" is wrong and every "Write" right. Known items checked against standard sources and kept:
+impedance pneumography ~1 Ω/L, oscillometric 0.5/0.8 (book says "for example… each maker"), K1 1.08, I-125 GM ~1 % and
+NaI 70–80 % (labelled illustrative), Coulter 2–20 and 36 fL thresholds, GOx Km 20–40 mmol/L, Si₃N₄ 45–56 mV/pH,
+troponin numbers (labelled illustrative), 80 nF / 15–25 kV electrohydraulic lithotripter, mercury-zinc cells 1.35 V and
+about 2–3 years, AARC 33–44 mg/L at 34–41 °C, TDH-39 RETSPL 7 dB SPL at 1 kHz, focus-to-skin ≥ 20 cm above 60 kVp and
+≤ 6 cm beam, CDSCO class B pulse oximeter, the 2010 Supreme Court ruling (Selvi v. State of Karnataka) as the question
+bank states it. No "few universities" sentence or city name in any book or lesson. Book fixes 5d05c4b on main
+(check_book.py --render OK on u1 … u6, Python playwright 1.63.0): u1 1.1 four escaped links that printed
+"<a href='#…'>" as text made real links, 1.9 "Chapter 6 / 4 / 2" now topic names, 1.6 "resting and action potentials
+for resting and action potentials"; u2 2.3, 2.5 (×2), 2.8 chapter numbers now topic names; u3 3.5 "Read Chapter 3.1",
+second "Worked example 2" renumbered 3 in 3.5, 3.6, 3.7; u4 4.4 three escaped links made real, 4.3 0.6761 so
+10^0.6761 = 4.75, 4.4 ideal 59.16 vs real Si₃N₄ 45–56 mV/pH, 4.7 second example renumbered 3; u5 5.3 cross-reference
+"inhalators", 5.4 inhaler tied to the syllabus word inhalator, 5.8 cross-reference no longer a lower-case sentence start;
+u6 6.1 axis text −10 to 120 dB HL as drawn, 6.6 check-yourself tongue depressor transient orifice use (was
+"non-invasive"), 6.7 constant-current V = IR needs no inversion (question, step, answer and trap rewritten), 6.7
+"corroborative only" (×3) now the 2010 ruling: the result alone is not evidence. Fixed lessons rebuilt with --revoice
+(only changed lines voiced; u4-L3 built beside the unit pronunciation.json for "kilohms"), each --check OK, cuecheck
+0 late cues, sheet 0 page errors, 0 cue failures, 0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+bm-instr-u4-L3 | outro (23) | next card and voice name the unit title "Therapeutic equipment"; now the next lesson's first chapter, Cardiac pacemakers and defibrillators | must fix: fixed e33200e
+bm-instr-u5-L3 | outro (29) | next card "UP NEXT / Next topic / Diagnostic Devices and Electrical Safety" (the unit title); now "Next lesson: Audiometers: basic and pure-tone" | must fix: fixed 1fee122
+bm-instr-u6-L3 | agenda (2) | ribbon and voice say four worked examples; the lesson has three worked-example scenes (the book's two device examples are merged into one) | must fix: fixed ef2306f
+bm-instr-u6-L4 | notebook, recap (6, 16) | "in Indian courts, a result is only corroborative" (book's wording, wrong against the 2010 ruling the book's own question bank cites); now "the result alone is not evidence" | must fix: fixed c17da79
+bm-instr-u6-L4 | outro (24) | last card "Revise with your free notes"; now "Revise from the start" | should fix: fixed c17da79
+bm-instr-u6-L1 | hookArt (1) | "a tube thinner than a pencil looks inside your stomach": not in the book, and a standard gastroscope (9–10 mm) is wider than a pencil; now "a thin flexible tube" | should fix: fixed c256070
+bm-instr-u2-L4 | title, chips | title "apnea" beside chips "APNOEA"; fetal / foetal mixed across unit 2 | cosmetic: no change
+bm-instr-u3-L2 | hookArt (1) | hook screen shows pO₂ 90, a value the book does not give | cosmetic: no change
+bm-instr-u5-L3, u6-L3 | bookfig, recap (16; 4, 11, 16) | sheet notes figures filling 37–43 % of the stage and two recap pictures under 35 % | cosmetic: later
+
+Count: 4 must fix and 2 should-fix fixed in 5 lessons, 3 cosmetic left; about 27 book lines fixed in 6 books, including
+7 escaped links that printed raw HTML in u1 and u4. Clean on facts: u1-L1 … L4, u2-L1 … L4, u3-L1 … L4, u4-L1, u4-L2,
+u5-L1, u5-L2, u6-L2 (17). Patterns: book2lesson's next card still takes the unit title at a unit boundary in two of
+five places; the escaped links came from a link-rewrite pass over text already holding <wbr> breaks, and
+check_book.py does not catch "&lt;a href" in body text.
