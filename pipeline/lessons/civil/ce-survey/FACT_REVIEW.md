@@ -46,3 +46,48 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026 against the books on main and engine v4.6; every number recomputed in python. Book fixes: 6b6b4bb
+on main (u1 … u7, check_book.py --render OK on all seven). Lesson fixes are new commits on each `lesson/<id>` branch;
+each rebuilt lesson passed --check, cuecheck (0 late cues) and lesson_sheet --frames --play (0 page errors, 0 cue
+failures, 0 text outside the safe area, play-through OK).
+
+- u1-L1, u1-L2, u1-L3: clean. Book: u1 1.4 "origin at Kalianpur" → "origin in central India" (fixed, 6b6b4bb).
+- u2-L1, u2-L2: clean.
+- u2-L3: clean (the lesson already shows 766/0.2594). Book 2.5 "766/0.259 = 2953" → 766/0.2594 (fixed, 6b6b4bb).
+- u3-L1, u3-L2: clean.
+- u3-L3: clean. Book 3.5 Analyze question made standalone; Fig 3.5.1 B label moved above the staff, clear of the
+  legend; 3.5 "Only a few syllabi …" and 3.7 "Only a few universities …" reworded (fixed, 6b6b4bb).
+- u4-L1: clean. Book 4.1 "built round four lines" → five (fixed, 6b6b4bb).
+- u4-L2: Q3 answer said a few seconds of angle error change DP a lot; 10″ moves it about 0.03 %, the real point is
+  about 12 times the sensitivity of the 64° case (fixed, voice and screen, 0543131). Book 4.3 Analyze answer the same
+  (fixed); 4.3 and 4.7 "Few syllabi …" lines reworded; Fig 4.4.1 "s = 1.250 m" moved inside the panel (fixed,
+  6b6b4bb). Cosmetic, not fixed: five-figure tangents give D 165.47 against 165.44 (the givens state the tangents).
+- u4-L3: clean (cosmetic, not fixed: triangle coordinates about 1 cm from full precision).
+- u4-L4: clean.
+- u5-L1: worked example 4 pseudorange shown as 24,265,111 m; unrounded sum 24,265,111.6 (r 23,965,319.1 + 299,792.5)
+  (fixed, screen only, 1351c9d); sources note cut to first authors (fixed, full authors and titles, 1351c9d). Book 5.2
+  example and the question-bank answer and check (fixed, 6b6b4bb).
+- u5-L2: sources note cut and credited setting out, not taught there (fixed, fe92c83). Book: σ_range / σ_position
+  written with underscores → subscripts (fixed, 6b6b4bb).
+- u5-L3: ribbon and voice said five worked examples, the lesson works four (fixed, 7f254dc); next card named the second
+  remote-sensing lesson instead of "Electromagnetic radiation and the spectrum" (fixed, voice and card, 7f254dc). Book:
+  Fig 5.6.1 β label moved off BP; Fig 5.7.1 labels kept inside the viewBox and S drawn at 16 m = 4 × W1W2 (fixed,
+  6b6b4bb).
+- u6-L1: clean (the fire peak "3–5 µm window" stands once the book marks the CO₂ dent). Book: both windows tables and
+  the 3–5 µm line now note CO₂ near 4.3 µm (fixed, 6b6b4bb).
+- u6-L2: sources note cut and credited image interpretation, not taught there (fixed, b64dd28). Book 6.5 "Only a few
+  universities teach MTF and SNR" reworded (fixed, 6b6b4bb).
+- u6-L3: sources note cut (fixed, 8e9ff38). Book 6.6 "1:20 000" → "1:20,000" to match 1:50,000 (fixed, 6b6b4bb).
+- u7-L1: sources note cut (fixed, b7aa69e). Book 7.1 Harvard → "university graphics laboratories" (fixed, 6b6b4bb).
+- u7-L2: clean (cosmetic, not fixed: figure copies group 4 800 / 1:50 000 with spaces, calc pages with commas). Book
+  WE2 "4 000 000 ÷ 16 016 = 250" → 249.75, about 250 (fixed, 6b6b4bb).
+- u7-L3: worked example named a city, "a point near Chennai" → "a point in south India" (fixed, screen only, 20d5237);
+  sources note cut (fixed, 20d5237). Book 7.5 zone formula −180° + 6(n − 1), Chennai removed twice; 7.6 "sitting" →
+  "siting", "Only a few universities teach this depth" reworded (fixed, 6b6b4bb).
+
+Ribbon counts equal the calc scenes in every lesson but u5-L3 (fixed); every next card names the next lesson's first
+chapter but u5-L3 (fixed); u7-L3 keeps "That's a wrap · Course complete". Bookfig scenes show whole figures. Log:
+pipeline/SLOP.md, "Surveying and Geomatics fact review (Nov 2026)".

@@ -1766,3 +1766,50 @@ Clean on facts: u1-L1, u1-L3, u2-L1, u4-L1, u4-L2, u4-L3, u5-L1, u5-L3, u6-L1, u
 the next card took the unit title instead of the next lesson's first chapter at unit ends (u2-L3, u5-L4) and the last
 lesson missed "Revise from the start"; worked examples leaned on givens that only the book's earlier chapter states
 (stirrups, cover, grades).
+
+## Surveying and Geomatics fact review (Nov 2026)
+
+Fact review of the 22 Surveying and Geomatics lessons (u1-L1 … u7-L3, engine v4.6) against the library books on main.
+Every worked example, model answer, trap, drawn number and recap was recomputed in python: chain and tape
+corrections, scales and shrunk sheets, bearings and local attraction, latitudes and departures, Bowditch, coordinate
+area, HI and rise-and-fall booking, two-peg test, curvature 0.0673d², reciprocal levelling, contour interpolation and
+capacity, theodolite collimation tests, single- and double-plane trig levelling, stadia (K 100, C 0.400: D 122.85,
+V 17.70), triangle solution, weighted means and least squares, simple and vertical curves, total station and EDM,
+GNSS pseudorange, DOP, CEP and 2DRMS, LiDAR range and spacing, drone GSD, setting out, sounding and shaft transfer,
+Wien's law, photon energy, Rayleigh 1/λ⁴, path-radiance correction, NDVI, pushbroom pixel and IFOV, quantisation,
+mixed pixels, photo scale and area scale, linear stretch, error matrix and kappa 0.725, buffers and pipe lengths,
+raster and vector storage, RMS of residuals, UTM zone and grid length 999.584 m, weighted overlay, slope 13.5° and
+aspect 213.7°: correct except the lines below. Every "Don't write" is wrong under the usual conventions and every
+stated wrong result is what the mistake gives. ribbon2 equals the calc scenes everywhere except u5-L3; every next card
+names the next lesson's first chapter except u5-L3, and u7-L3 keeps "That's a wrap · Course complete". Bookfig scenes
+show whole figures. No lesson narrates or draws a university; one showed a city (u7-L3, Chennai). Book fixes 6b6b4bb on
+main (check_book.py --render OK on u1 … u7): u1 Kalianpur → central India; u2 2.5 766/0.2594; u3 3.5 Analyze question
+standalone, Fig 3.5.1 B label above the staff, two "few syllabi / few universities" lines; u4 4.1 five lines, 4.3 and
+4.7 "few syllabi" lines, 4.3 Analyze sensitivity, Fig 4.4.1 s label inside the panel; u5 pseudorange 24 265 111.6 m
+(23 965 319.1 + 299 792.5), σ subscripts, Fig 5.6.1 β label off BP, Fig 5.7.1 labels inside the viewBox and S drawn
+to scale (16 m = 4 × W1W2); u6 CO₂ near 4.3 µm marked in both windows tables and the 3–5 µm line, MTF line reworded,
+1:20,000 grouping in 6.6; u7 Harvard removed, siting, zone formula −180°, 249.75, Chennai removed (twice), "few
+universities" line. Fixed lessons rebuilt with --revoice (u4-L2, u5-L3) or --reuse (screen-only changes), each --check
+OK, cuecheck 0 late cues, sheet 0 page errors, 0 cue failures, 0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ce-survey-u5-L3 | agenda, figs (2, 25) | ribbon2 and voice say five worked examples; the lesson works four (the column-P example is only a bookfig); now four | must fix: fixed 7f254dc
+ce-survey-u5-L3 | outro | next card and voice name "Spectral reflectance of vegetation, soil and water" (the second remote-sensing lesson); the next lesson opens with "Electromagnetic radiation and the spectrum" | must fix: fixed 7f254dc
+ce-survey-u7-L3 | calc (worked example) | question names a city ("a point near Chennai"); now "a point in south India" (same in the book, twice: fixed) | must fix: fixed 20d5237
+ce-survey-u4-L2 | pa (Q3) | "a few seconds of angle error change the distance a lot": 10″ changes DP by about 0.03 %; at 10° the sensitivity is |cot 170°| = 5.67/rad against 0.49 at 64°, about 12 times; voice and screen (same in the book) | should fix: fixed 0543131
+ce-survey-u5-L1 | calc (worked example 4) | pseudorange 23,965,319 + 299,792 = 24,265,111 m: the unrounded sum is 24,265,111.6 (r 23,965,319.1, c δt 299,792.5); screen only (same in the book) | should fix: fixed 1351c9d
+ce-survey-u5-L1, u5-L2, u6-L2, u6-L3, u7-L1, u7-L3 | figs (sources) | sources note cut to first author plus a topic phrase ("Thomas M. Lillesand (visual interpretation …)"); u5-L2 and u6-L2 credited topics not taught there; now full authors and titles | should fix: fixed 1351c9d, fe92c83, b64dd28, 8e9ff38, b7aa69e, 20d5237
+ce-survey-u6-L1 | calc, pa (worked example 2, Q3) | fire peak 3.62 µm "in the 3–5 µm window" while the notes put CO₂ at 4.3 µm; the book's table now marks the CO₂ dent, so the lesson line stands | cosmetic: no change
+ce-survey-u4-L2 | calc (single plane) | five-figure tangents give D 165.47 and RL 138.308; full precision 165.44 and 138.302 (the givens state the tangents) | cosmetic: no change
+ce-survey-u4-L3 | calc (triangle) | coordinates about 1 cm off full precision (B 5484.05 / 3125.19) from five-figure sines | cosmetic: no change
+ce-survey-u6-L1 | calc | photon energy 2.25 eV (exact hc/λ 2.256); Rayleigh ratio ≈ 5.8 (5.855) | cosmetic: no change
+ce-survey-u6-L3 | bookfig (10) | sheet: the "65 → 127.5, stored 128" label runs past its background box (Fig 6.7.1 copy) | cosmetic: no change
+ce-survey-u7-L2 | bookfig (3, 11) | figure copies group 4 800 m² and 1:50 000 with spaces while the calc pages use commas | cosmetic: no change
+
+Count: 3 must fix and 3 should-fix (one of them in 6 lessons) fixed in 8 lessons, 6 cosmetic left; 33 book lines fixed in
+7 books (8 known items, 7 "few syllabi / few universities" lines, 3 city or university names, 4 figure layouts).
+Clean on facts: u1-L1 … L3, u2-L1 … L3, u3-L1 … L3, u4-L1, u4-L3, u4-L4, u6-L1, u7-L2 (14). Patterns: the generator's
+sources note keeps only the first author and a topic phrase, and per-lesson topic phrases drift to the wrong lesson;
+a writer who drops a worked example to fit the word budget leaves the ribbon count; a "few universities" line in a
+book is a fact claim the lessons must never repeat.
