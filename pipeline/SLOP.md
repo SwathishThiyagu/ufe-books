@@ -1701,3 +1701,68 @@ about 30 book lines fixed in 7 books. Clean on facts: u1-L1 … L3, u2-L1 … L3
 u6-L1, u6-L3, u7-L2, u7-L3 (16). Patterns: as in earlier reviews, bookfig copies carry the book's figure errors
 verbatim (every figure item here was a book error first), and the generator's sources note took the text after the
 title when a book's source line carried an edition note.
+
+## Design of Reinforced Concrete Structures fact review (Nov 2026)
+
+Audited 21 Nov 2026: the 20 lessons on the branches lesson/ce-rcc-u1-L1 … L3, u2-L1 … L3, u3-L1 … L3, u4-L1 … L3,
+u5-L1 … L4 and u6-L1 … L4, every scene's narration and on-screen text against the library books
+books/civil/ce-rcc/ce-rcc-u1 … u6.html on main, each lesson's final .js and its sheet once. Recomputed in python every
+worked example, model answer, trap, picture number and recap number: u1 Ec 25 000, fcr 3.5, Mcr 27.2 kN m, 0.87fy/Es +
+0.002 = 0.0038 (Fe500 0.00418), creep 0.000924 / Ece 9615, WSM m 13.33, k 0.289, j 0.904, Ast 494 / 515, σcbc 6.80,
+σst 221, MR 37.8 kN m; fck 25.4 → M25, target 31.6 / 29.95, Qk 3.39, seven combinations (114 largest, −9 reversal),
+0.446fck, 0.87fy, C 217.8 kN, xu 105.2 / 160.3, Mu 88.4, ULM 226 kN m (safety 2.5), Mu,lim 160.6 / 0.138. u2 xu,max
+0.53 / 0.48 / 0.46, Ast 941, Mu 111.0, Mu,lim 300.6 / 271.1, over-reinforced fs 392.4 → 365.8; doubly 215.57 + 34.43,
+fsc 352.1, Asc 217.3, Ast 1707.6, Mu 332.5; T-beam bf 2186, xu 38.07 → Ast 2074.6, web case 462.1; SP 16 pt 0.618 →
+926, doubly 0.174 / 1.366 %; Icr, Mcr, fs 0.58fy × 1048/1257 = 200.7 (885 → 169.5), kt 1.07 / 1.25, crack widths.
+u3 σ1, τv 1.09, τc 0.61, Vus 79.35, sv 300 / 200 zones to 0.91 m, Mt 52.94, Me1 202.94, Ve, Ld 645 / 806, anchorage,
+cut-off 52.0 + 54.4 = 106.4 kN, laps, bar schedule 64.6 / 11.6 kg. u4 one-way 13.65 kN m, two-way αx/αy (Tables 26 and
+27), balcony 11.25 kN/m → 9.90 kN m, continuous ±12.96 / 11.18, stair 32.47 kN m, slope factor 1.1345, flat slab
+M0 351.3, 57.1 / 19.0 / 24.6 / 16.4, punching 0.946 / 0.333 (1.32 without the drop), yield lines 25.23 / 17.84 kN/m².
+u5 le, slenderness, emin, May 25.92, Puz 1579.5, k 0.309, tied 2075.3 kN, helix 1.05, interaction (Pu emin 28.4), biaxial
+αn 1.646 / 1.506, sums 1.31 / 0.87, footings (pad 2.7 × 2.5, moment 400.3, combined 380.25 / 270), wall Ka 1/3, Pa 60.75,
+stem 107.2 kN m / 1394 mm², tanks. u6 stresses −2.5 / 12.5, losses 49.3 + 78.9 + 58.5 = 186.8 (m 6.166), 8 strands,
+963.8 kN, 214.6 mm, friction 1098.9 kN, draw-in 13.89 m, load balancing 7.2 / 2.55 kN/m, transfer and service stresses
+(e 137 to 235 mm), fpb 1618.2, Mu 212.8 kN m, end block 25 ≤ 32, Fbst 170 / 200 kN, concordant cable (primary +50 kN m),
+λ and PPR. Every "Don't write" is wrong and every "Write" right; ribbon2 equals the calc scenes in all 20 lessons; every
+sources line is whole; every bookfig shows a whole figure; no college or city names, no unit or lesson numbers in any
+lesson, and no lesson narrates or draws "few universities". Fixed lessons rebuilt with --revoice (changed lines voiced
+again, the rest kept); each --check OK, cuecheck 0 late cues, sheet 0 page errors, 0 cue failures, 0 text outside the
+safe area, play-through OK. Book fixes on main in e7565f2 (check_book --render OK for u1 to u6), listed in the table
+as "book".
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ce-rcc-u2-L3 | outro (next card) | names the next unit's title "Shear, torsion and bond", not the next lesson's first chapter; now "Behaviour of RC beams in shear", voice "the behavior of beams in shear" | must fix: fixed 734a791
+ce-rcc-u5-L4 | outro (next card) | names the unit title "Introduction to Prestressed Concrete"; now the first chapter "Basic principles and advantages of prestressing", line re-voiced | must fix: fixed 6be0194
+ce-rcc-u6-L4 | outro (next card) | last lesson's card reads "Course complete"; now "Revise from the start", voice "now revise it from the start" | must fix: fixed ba151b3
+ce-rcc-u2-L3 | bookfig, calc 6, calc 7, trap, pa 1 | fs = 0.58 × 415 × 1048/1257 = 200.7 (shown 200.8) and × 885/1257 = 169.5 (shown 169.6); calc 7 now shows Ast req 885 that answer 3 uses; book 2.6 too | should fix: fixed 734a791, book
+ce-rcc-u1-L2 | calc 7 and 8 (ULM example) | steel "0.0074 > 0.0021: under-reinforced" takes Fe415's yield at fy/Es; HYSD reaches fy at fy/Es + 0.002 = 0.0041 (the lesson before teaches this); book 1.3 too | should fix: fixed 5ea7f06, book
+ce-rcc-u3-L1 | trap (stirrups) | Write card "ceiling on τv = 1.19" for the τv = 1.09 of the example | should fix: fixed 731e142
+ce-rcc-u3-L1 | bookfig (stirrup zones) | sixth 200 mm stirrup drawn at 1.05 m, past the 1.0 m change; the 300 mm zone now starts at 1.15 m; book Fig 3.2.1 the same | should fix: fixed 731e142, book
+ce-rcc-u3-L3 | pq/calc 7 and 8 (cut-off) | shear check uses 2-legged 8 mm stirrups @ 300 (54.4 kN) the question never gave; question now gives them, stage "concrete 52.0 + stirrups 54.4 = 106.4 kN" | should fix: fixed 2ac8773
+ce-rcc-u5-L2 | calc 8 and 9 (biaxial) | capacities 136.7 / 183.5 kN·m depend on d′ but the question gave no cover or ties; now "40 mm cover, 8 mm ties" (strain compatibility 136.1 / 182.9, within chart reading) | should fix: fixed 4b45661
+ce-rcc-u5-L4 | calc 7 and 8 (wall) | stem steel 16 @ 140 needs grade, cover and the vertical back face, none given; question now gives M20, Fe415, vertical back face, cover 50 mm, hint d = 300 − 50 − 8; book 5.7 question gets M20, Fe415, cover 50 mm | should fix: fixed 6be0194, book
+ce-rcc-u6-L4 | calc 8 (concordant check) | "P e = −50 kN·m … sagging" mixes signs; now "tendon 50 above: primary P e = +50 kN·m (sagging)"; book 6.8 step 7 too | should fix: fixed ba151b3, book
+ce-rcc-u2-L2 | calc 13 (flanged) | "Ast = 749,600 / 361.05 = 2074.6": the force is 749,050 N (xu 38.07 unrounded); book 2.4 too | should fix: fixed 4e0fce7, book
+ce-rcc-u2-L2 | pq 2 | "Use Table F" while fsc = 353 N/mm² appeared only in the answer; the question now gives fsc = 353 at d′/d = 0.10 | should fix: fixed 4e0fce7
+ce-rcc-u3-L2 | outro (next card) | "Lap splices and curtailment" cut short; now the whole title "Lap splices and curtailment of bars" | cosmetic: fixed 2b71cbc
+ce-rcc-u2-L2 | calc (SP 16) | 0.618 × 300 × 500/100 shown 926 (927 by hand; 926 from the unrounded pt 0.6175) | cosmetic: no change
+ce-rcc-u2-L2 | calc (doubly) | fsc Asc taken without deducting the displaced concrete (the book's convention) | cosmetic: no change
+ce-rcc-u5-L1 | calc (reduction factor) | Pb 349.4 from the book's compression-bar force 188.1 kN; strain compatibility gives 348.1; k 0.309 either way | cosmetic: no change
+ce-rcc-u5-L2 | pa 2 | 0.465 + 0.354 shown 0.819 (0.818 unrounded) | cosmetic: no change
+ce-rcc-u4-L1, u6-L1, u6-L2 | figs (sources) | lines end ".)" | cosmetic: no change
+book u1 | 1.3 ex2, Fig 1.7.1 caption, 1.7 lead | "0.542 × 20 × 300 = 3254" (3252; 0.5424 gives 3254); yield strain 0.0021 → fy/Es + 0.002 = 0.0041; caption "yield strain of 0.0038" → the strain at which Fe415 reaches 0.87fy; "Only a few universities derive…" reworded | should fix: fixed e7565f2
+book u2 | 2.4, 2.5, 2.6, two leads | 749 600 → 749 050; check xu 126.0 (was 126.3), Mu 152.1 (was 152.6, also the answer); fs 200.7 / 169.5; two "only a few" sentences reworded. The 2.6 figure's source line renders whole in the book and the lesson (checked at full size): no change | should fix: fixed e7565f2
+book u3 | Fig 3.2.1, two leads | sixth close stirrup at 1.05 m; two "few syllabi" sentences reworded | should fix: fixed e7565f2
+book u4 | Fig 4.3.1, 4.2, 4.4 trap, 4.5 step 9, two leads | balcony w 12.0 → 11.25 kN/m (figure and caption; 9.90 kN·m needs 11.25); "My(+) 146, raised to the minimum 144" → "just above"; slope-factor trap 13 % → 11.8 %; τv without the drop 1.33 → 1.32; two "few syllabi" sentences reworded | should fix: fixed e7565f2
+book u5 | 5.1, 5.2, 5.3, 5.7, 5.8, two leads | Puz 1579.6 → 1579.5 (k 379.5/1230.1); 2075.4 → 2075.3 kN; Pu emin "= 0.0" → 28.4 kN·m; wall question gets M20, Fe415, cover 50 mm; tank "1.5 m below the top" → "above the base"; two "few syllabi" sentences reworded. 5.3 WE2 exponents 1.646 / 1.506 are already superscripts in book and lesson: no change | should fix: fixed e7565f2
+book u6 | 6.2, 6.6, 6.8, one lead | m 6.17 → 6.166 in the loss products (49.3, 78.9 come from it); service bottom 3.12 → 3.13; primary moment −50 "sagging" → −P e = +50 kN·m sagging; "Only a few universities teach the systems" reworded | should fix: fixed e7565f2
+
+Count: 3 must fix (next cards) fixed in 3 lessons; 10 should-fix fixed in 8 lessons; 1 cosmetic fixed, 5 cosmetic left;
+book fixes in all six books (e7565f2), with the 11 "only a few universities / syllabi" sentences reworded and no city
+names found in any book or lesson. Writer-known items checked: all of the brief's u1 to u6 items confirmed and fixed,
+except u2's 2.6 figure source line (whole in book and lesson) and u5's 5.3 WE2 exponents (already superscripts).
+Clean on facts: u1-L1, u1-L3, u2-L1, u4-L1, u4-L2, u4-L3, u5-L1, u5-L3, u6-L1, u6-L2, u6-L3 (11 of 20). Patterns:
+the next card took the unit title instead of the next lesson's first chapter at unit ends (u2-L3, u5-L4) and the last
+lesson missed "Revise from the start"; worked examples leaned on givens that only the book's earlier chapter states
+(stirrups, cover, grades).

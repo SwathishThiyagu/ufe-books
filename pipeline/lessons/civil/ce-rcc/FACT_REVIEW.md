@@ -46,3 +46,36 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Reviewed 21 Nov 2026; details in pipeline/SLOP.md, "Design of Reinforced Concrete Structures fact review (Nov 2026)".
+Every fixed lesson rebuilt with --revoice; --check OK, cuecheck 0 late cues, sheet clean, play-through OK.
+
+- u1-L1: clean. No commit.
+- u1-L2: ULM example compared the steel strain with 0.0021 (fy/Es); now fy/Es + 0.002 = 0.0041. Fixed, 5ea7f06.
+- u1-L3: clean. No commit.
+- u2-L1: clean. No commit.
+- u2-L2: flanged Ast numerator 749,600 → 749,050; Q2 now gives fsc = 353 at d′/d = 0.10. Fixed, 4e0fce7. Not fixed (cosmetic): 926 vs 927 from unrounded pt; fsc Asc without the concrete deduction (book convention).
+- u2-L3: fs 200.8 / 169.6 → 200.7 / 169.5 everywhere (line re-voiced); next card → Behaviour of RC beams in shear. Fixed, 734a791.
+- u3-L1: trap ceiling τv 1.19 → 1.09; stirrup-zone figure's sixth close stirrup past 1.0 m, 300 mm zone now from 1.15 m. Fixed, 731e142.
+- u3-L2: next card title completed, "Lap splices and curtailment of bars". Fixed, 2b71cbc.
+- u3-L3: cut-off question now gives the 8 mm stirrups @ 300 its shear check uses. Fixed, 2ac8773.
+- u4-L1: clean (sources line ends ".)", left). No commit.
+- u4-L2: clean. No commit.
+- u4-L3: clean. No commit.
+- u5-L1: clean (Pb 349.4 vs 348.1 by strain compatibility, k unchanged, left). No commit.
+- u5-L2: biaxial question now gives 40 mm cover and 8 mm ties. Fixed, 4b45661. Not fixed (cosmetic): 0.819 vs 0.818.
+- u5-L3: clean. No commit.
+- u5-L4: wall question now gives M20, Fe415, vertical back face, cover 50 mm; next card → Basic principles and advantages of prestressing (re-voiced). Fixed, 6be0194.
+- u6-L1: clean. No commit.
+- u6-L2: clean. No commit.
+- u6-L3: clean. No commit.
+- u6-L4: primary moment +50 kN·m sagging (was −50 "sagging"); last card "Revise from the start" (re-voiced). Fixed, ba151b3.
+
+Book fixes, e7565f2 (check_book --render OK, u1 to u6): u1 0.5424 / 3254, ULM strain 0.0041, Fig 1.7.1 caption;
+u2 749 050, 2.5 check xu 126.0 and Mu 152.1, 2.6 fs 200.7 / 169.5; u3 Fig 3.2.1 stirrups; u4 Fig 4.3.1 w 11.25,
+4.2 My(+) wording, 4.4 trap 11.8 %, 4.5 τv 1.32; u5 Puz 1579.5, 2075.3 kN, Pu emin 28.4 kN·m, wall givens, tank
+"above the base"; u6 m 6.166, 3.13, primary +50 sagging; 11 "only a few universities / syllabi" sentences reworded.
+No city names in any book or lesson. Not changed: u2 Fig 2.6.1 source line (renders whole), u5 5.3 WE2 exponents
+(already superscripts).
