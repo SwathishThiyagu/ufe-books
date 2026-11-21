@@ -1914,3 +1914,51 @@ Count: 4 must fix and 2 should-fix fixed in 5 lessons, 3 cosmetic left; about 27
 u5-L1, u5-L2, u6-L2 (17). Patterns: book2lesson's next card still takes the unit title at a unit boundary in two of
 five places; the escaped links came from a link-rewrite pass over text already holding <wbr> breaks, and
 check_book.py does not catch "&lt;a href" in body text.
+
+## Sensors and Transducers fact review (Nov 2026)
+
+Audited 21 Nov 2026: all 24 lessons on the branches lesson/ei-sensor-u1-L1 … u6-L5, every scene's narration and
+on-screen text against the library books books/eie/ei-sensor/ei-sensor-u1..u6.html on main, and every bookfig scene
+rendered at its last frame (text-over-text and cut-figure scan, then the flagged frames looked at full size). Recomputed
+in python every worked example, model answer, trap, picture number and recap number: loading 24.99 / 23.81 mV, static
+and dynamic characteristics, potentiometer loading, strain-gauge bridges 3.0 mV and 4.07 mV, shaft power 15.7 kW, RTD
+and thermistor dividers, hot-wire E² = 4 + 2√u (15.9 m/s), thermocouple cold junction, reluctance 62.83 / 52.36 mH,
+LVDT 0.250 V and −0.288 V, synchro 1.74 V, eddy-current line, proximity 0.9 S / 1.1 S, capacitive ±11.1 / −9.1 %,
+microphone 11.0675 → 11.0786 pF, ventilator 7.70 / 11.81 pF, quartz 23 pC and −0.23 V, Hall 7.6 mV and 1.19 mV, fibre
+NA 0.384, θa 22.6°, θc 75.2°, 6.99 dB, PMT G = 4¹⁰, photodiode and absorbance 0.301, gas and humidity sensors (65 %RH,
+dew point 16.7 °C), MEMS bridge 30 / 120 mV, 4.427 → 4.660 pF, KOH 214.3 / 360.7 min and 1714 µm, ADC 0.806 Pa per
+LSB, 1492 counts → 123 mmHg, fusion 30.69 °C σ 0.186, SAW 100 kHz, glucose 10.6 mC, ISFET 55.4 mV/pH, zirconia
+65.6 mV, in-amp 54.0 dB and fc 15.9 Hz (hum 0.303), DAS 2.44 mV / 250 µs / 500 Hz and 1850 S/s, 4–20 mA 700 Ω,
+Pt100 3.9 / 0.13 °C, 78.75 °C, cylinder 1060 / 890.6 N, DC motor 75 %, solenoid 48 / 3.0 W, stepper 25 mm/s and
+syringe 15.9 pulses/s, electrostatic 39.8 µN and g₀/3, piezo stack 5.0 µm, Wheatstone 300 Ω, Maxwell 1 H, Hay Q 15.9,
+0.996 H, 393 Ω, Schering 500 pF and tan δ 0.0101, filter −16.07 dB, CMRR 66.02 dB, DVM ±7 mV, DSO 1000 samples, CRT
+0.2 mm/V and 1250 Hz: correct except the lines below. Every "Don't write" is wrong and every "Write" right; every pq
+shows its givens; ribbon2 equals the calc scenes in all 24. Book fixes 161c30a on main (check_book.py --render OK on
+u1, u3, u4, u5, u6, Python playwright 1.63.0): u1 city name dropped from the primary-standards line; u3 Fig 3.5.1 target
+label moved clear of the brass label, axis title lifted off the legend; u4 Fig 4.6.1 wall label (the drawn ray is the
+cone edge, so it meets the wall at θc, not "more than θc", and the label overlapped the cladding label); u4 4.9 "only a
+few universities" line reworded; u4 4.10 "cooling and a stable supply reduce these problems" split (cooling cuts dark
+pulses, the stable supply keeps the gain steady); u5 5.9 trap "p<sub>reference</sub>" (read and copied as "preference")
+now "the reference pressure, p₁"; u6 6.4 29.4 kN → 29.5 kN (150 bar × 1963.5 mm² = 29 452 N) in figure, text, table,
+example and answer; u6 Fig 6.6.1 phases A, B, A′, B′ as the text says (was A, B, C, D). Fixed lessons rebuilt with
+--revoice (only changed lines voiced), each --check OK, cuecheck 0 late cues, sheet 0 page errors, 0 cue failures,
+0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ei-sensor-u4-L3 | bookfig (11) | Fig 4.6.1: the drawn ray is the 22.6° cone-edge ray (14.8° inside), so it meets the wall at exactly θc = 75.2°; label said "(more than θc)" and the voice "past the critical angle"; the book label also ran into "cladding n₂ = 1.45" (same in the book) | must fix: fixed 67fdbc3
+ei-sensor-u6-L2 | bookfig (11) | Fig 6.4.1 "29.4 kN": 150 bar × 1963.5 mm² = 29 452 N = 29.5 kN (same in the book ×6) | must fix: fixed 54c21ab
+ei-sensor-u6-L3 | bookfig (11) | Fig 6.6.1 poles and sequence A, B, C, D; the notes' text says A, B, A′, B′ (A′ = A-bar) (same in the book) | must fix: fixed af7439f
+ei-sensor-u4-L5 | pa (Q3) | "A stable supply and cooling also cut dark pulses": a stable supply keeps the gain steady, it does not cut dark counts; the book's "cooling and a stable supply reduce these problems" read the same way | must fix: fixed 9b6d4c4
+ei-sensor-u2-L3, u3-L3, u4-L5 | outro | next card and voice named the next unit's title ("Inductive and capacitive transducers", "Piezoelectric, Hall effect and optical sensors", "Chemical, Smart and Micro Sensors" with "UP NEXT / Next topic"); now the next lesson's first chapter | must fix: fixed 256498e, 3755262, 9b6d4c4
+ei-sensor-u6-L5 | outro | last card "Revise" / "revise every chapter"; now "Revise from the start" on card and voice | must fix: fixed 8877909
+ei-sensor-u3-L1 … u6-L5 (18) | figs | sources were cut topic phrases ("Doebelin (magnetic and optical sensors)", "Randy Frank (buses and calibration)"); now the books' titles: Doebelin (Measurement Systems: Application and Design), Pallás-Areny and Webster (Sensors and Signal Conditioning), Patranabis (Sensors and Transducers), Eggins (Chemical Sensors and Biosensors), Frank (Understanding Smart Sensors), Nakra and Chaudhry (Instrumentation, Measurement and Analysis) | should fix: fixed (each lesson's commit)
+ei-sensor-u3-L2 | bookfig (16) | Fig 3.5.1 "target 7.3 mm: not sure" sat on the brass label, and the axis title on the legend (same in the book); label moved right of the stainless bar | should fix: fixed 9455828
+ei-sensor-u6-L4 | notebook (11) | "Wheatstone … from one ohm up to megohms": the upper range is not in the notes; now "down to about one ohm" | minor: fixed 9fa13b5
+
+24 lessons, 10 lesson findings (4 must-fix facts, 4 wrong next cards, 1 overlap, 1 overstatement) plus the sources line in 18
+lessons; 8 book fixes. Patterns: (1) book2lesson's next card takes the next unit's title for a unit's last lesson; the
+writer must replace it with the next lesson's first chapter (the same slip as earlier subjects). (2) A figure label that
+states a comparison ("more than θc") must be checked against the drawn geometry, not the caption. (3) Mixed rounding
+(1.963 × 10⁻³ m² gives 29 445 N, the exact area 29 452 N) flips the last digit; quote kN from the unrounded product.
+(4) A model answer that adds one more reason than the notes give is where overstatements hide.
