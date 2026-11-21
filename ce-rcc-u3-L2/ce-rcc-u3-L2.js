@@ -214,7 +214,7 @@ const SC=[
 {s:OUT,k:'outro',term:'Outro',
  say:`So remember: closed hoops for torsion, ${P('Mt')} added to ${P('Mu')}, and full development length for every bar. Next time, lap splices and curtailment of bars. See you there!`,
  cues:{f:'So remember',w1:'closed hoops',w2:'added to',w3:'and full',n:'Next time',s:'See you'},
- words:[['CLOSED HOOPS!','BLU','w1'],[`${sMe1} = ${sMu} + ${sMt}!`,'ORG','w2'],[`${sLd} FOR EVERY BAR!`,'GRN','w3']],next:["NEXT TIME", "Lap splices and curtailment", "then detailing of reinforcement", "rccLap"],end:'See you there!'}
+ words:[['CLOSED HOOPS!','BLU','w1'],[`${sMe1} = ${sMu} + ${sMt}!`,'ORG','w2'],[`${sLd} FOR EVERY BAR!`,'GRN','w3']],next:["NEXT TIME", "Lap splices and curtailment of bars", "then detailing of reinforcement", "rccLap"],end:'See you there!'}
 ];
 /* the second scene of a two-part worked example shows the same rows */
 SC.forEach((sc,i)=>{if(sc.steps==='__SAME__')sc.steps=SC[i-1].steps});
