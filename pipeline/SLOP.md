@@ -1813,3 +1813,51 @@ Clean on facts: u1-L1 … L3, u2-L1 … L3, u3-L1 … L3, u4-L1, u4-L3, u4-L4, u
 sources note keeps only the first author and a topic phrase, and per-lesson topic phrases drift to the wrong lesson;
 a writer who drops a worked example to fit the word budget leaves the ribbon count; a "few universities" line in a
 book is a fact claim the lessons must never repeat.
+
+## Aircraft Structures fact review (Nov 2026)
+
+All 26 lessons (ae-struct-u1-L1 … u6-L5) read from their final .js against the library books, every calc stage, model
+answer, exam trap, picture number and recap number recomputed in python. Checked values include: u1 V-n gust n = 2.8375
+(2.84) and 2.8375/2.5 = 1.135, straight stall line 1.58 at VS1; CFRP E/ρ 130/1.6 = 81.25 → 81.3; u2 unit-load truss
+0.479/0.25 mm, moment distribution 32.35/25.29 kN·m; u3 octahedral 135.28 MPa and max-principal 250/106.16 = 2.35;
+u4 T-section ȳ = 28.684, I = 1,800,044 mm⁴, −47.8/+118.9 MPa; u5 Z-section peak +5.36 N/mm at s = 13.3, −16.07,
+−48.21; two-cell 33q₁ = 37q₂ → q₂ = 0.8919q₁, 124,595q₁ = 20 × 10⁶ → 160.5/143.2 N/mm; boom areas 566.7/550 mm²;
+u6 angle σel 70.6, Needham 155.3, Gerard 135.2 MPa; channel 166.1/101.7/179.4 MPa, 29.6 kN; FT channel Px 155.4,
+Py 24.3, Pt 22.9, coupled 21.7 kN; Johnson 134.0 MPa/22.1 kN; ply Q11 140.91, Q̄ at 45° 44.25/34.25/36.23/32.71 GPa,
+Ex 13.2; [0/90]s D11 1297.4, D22 275.2; two-ply B11 −1022.2 N, εx 1.22 × 10⁻³, κx 1.27 × 10⁻² mm⁻¹; vibration
+ωn 20 rad/s, ζ 0.2, 12.5 mm, Rayleigh 32.2 vs 30.9 rad/s, VD 309 m/s; shear buckling ks 5.794, τcr 38.51, λ 1.263,
+28.5 vs 34.4 MPa; square plate 59.2 kN/m. Long-plate k 4.0/0.425/5.42/6.97 and ks = 5.35 + 4(b/a)² agree with
+Timoshenko & Gere. Lessons already showed the right value for the known book errors (u1-L4 1.135 and over-predicts,
+u3-L4 2.35, u5-L3 0.8919 and 124,595, u6-L1 Q3 wording). Every ribbon count matches its calc scenes, every next card
+names the next lesson's first chapter, no lesson names a college, city or unit number. Fixed lessons rebuilt with
+--reuse (screen only) or --revoice (u6-L5, the outro line only), each --check OK, cuecheck 0 late cues, sheet 0 page
+errors, 0 cue failures, 0 text outside the safe area, play-through OK.
+
+lesson | scene | what's wrong | severity
+--- | --- | --- | ---
+ae-struct-u6-L5 | outro (25) | last lesson's next card "Next topic: Tension field webs" and voice "Next, the tension field"; now "Revise from the start: Structural components of aircraft and their functions" | must fix: fixed 6260bd5
+ae-struct-u2-L1 | pa (Q3) | board line U = P²L³ ÷ (96EI) is a simply supported central-load result the question does not give; now U = ∫M² dx ÷ (2EI) ∝ 1 ÷ I | should fix: fixed b715e68
+ae-struct-u4-L3 | pa (Q3) | board said both Ixy terms "change sign with x and y"; the corrections are the main term −Mx Ixy x ÷ D plus the change in D (same in the book) | should fix: fixed 095aa5f
+ae-struct-u3-L3, u3-L4, u6-L1, u6-L3, u6-L5 | figs (sources) | sources credit books for topics they do not cover (Timoshenko & Gere for failure theories, Bruhn for plate bending), u6-L5 had "loading.)"; now matching the book's source list | should fix: fixed 479496c, 891a49a, b9e04ca, 8556534, 6260bd5
+ae-struct-u1-L3 | bookfig, recap (4, 16) | CFRP E/ρ shown 81.2; 130/1.6 = 81.25 → 81.3 (same in the book) | should fix: fixed 16ba3d1
+ae-struct-u2-L4 | bookfig (12) | Fig 2.8.1 copy: carry-over note "½ × (−4.71) to A" sits in the BC column; moved under BA (same in the book) | should fix: fixed 5240633
+ae-struct-u5-L1 | bookfig | Fig 5.2.1 copy labels the flange peak +5.02 (the value at s = 10); the peak is +5.36 at s = 13.3 (same in the book) | should fix: fixed d4c69ae
+ae-struct-u6-L3 | calc (14–17) | part 2's examples were titled "Worked example" and "Worked example 2" again under a "four worked examples" ribbon; now 3 and 4 | cosmetic: fixed 8556534
+ae-struct-u5-L4 | figs | "web flow 60, 93.75 and 166.7 N/mm, below S/h": the tip value equals S/h; now "below S/h until the tip" | cosmetic: fixed 2d5c588
+ae-struct-u6-L1 | outro | next card cut the chapter title at the colon; now "Buckling of thin plates: governing equation" | cosmetic: fixed b9e04ca
+ae-struct-u4-L1 | bookfig | "-47.8 MPa" with a hyphen for minus (same in the book) | cosmetic: fixed b491a00
+ae-struct-u4-L3 | pa (Q3) voice | "its extra terms change sign with x" is true of the main term only; left as spoken | cosmetic: no change
+
+Book fixes (b400751): u1 J. J. Azar; stall-line trap over-predicts (1.58 at VS1); 2.8375 ÷ 2.5 = 1.135; CFRP 81.3;
+two "few universities" leads reworded. u2 dimensionless unit load in 2.3; Fig 2.8.1 note under BA. u3 2.36 → 2.35
+(figure and steps). u4 exact ȳ 28.684 in the I sum; 4.5 answer names the main Ixy term and the D change; two "few
+universities" leads reworded; −47.8. u5 q₂ = 0.8919q₁, 124,595q₁; Fig 5.6.1 "half" of each skin panel (corner and
+mid-stringer); Fig 5.2.1 peak +5.36 at s = 13.3. u6 6.1 Q3 answer (restraint holds κy at zero, removing the
+anticlastic ν²Dκx); Gerard two-corner formula σcs/σcy = 3.2[(t²/A)(E/σcy)^(1/3)]^0.75 as quoted by Bruhn. The u2 "empty
+Answer:" lines were not found: both 2.3 and 2.8 WE2 answers are filled in the book and the lessons. No city names in
+any book. All six books pass check_book --render.
+
+Count: 1 must fix and 7 should-fix fixed in 12 lessons, 4 cosmetic fixed, 1 cosmetic left; about 25 book lines fixed in
+6 books. Clean on facts: u1-L1, u1-L2, u1-L4, u1-L5, u2-L2, u2-L3, u3-L1, u3-L2, u4-L2, u5-L2, u5-L3, u5-L5, u6-L2, u6-L4
+(14). Patterns: bookfig copies again carried the book's figure errors; the generator's source notes reused one
+subject-wide source line in lessons whose topics it does not cover.

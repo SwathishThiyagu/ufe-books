@@ -46,3 +46,28 @@ No thumbnails of any kind.
 Hand back in under 20 lines by messaging the thread that asked (thread id
 cmsg_01VwvcZRx1mMD7zJQeF8gbhCSEDpjn61f27m6aCSWHGR7t): per lesson, the findings and fixed / not fixed, the new commits,
 every book fix. Do not write to /mnt/project-files or the person's computer, and do not message the person.
+
+## Findings
+
+Book fixes on main: b400751 (all six books; check_book --render OK). Details and the recomputed values are in
+pipeline/SLOP.md, "Aircraft Structures fact review (Nov 2026)".
+
+- u1-L1, u1-L2, u1-L4, u1-L5: clean (u1-L4 already shows 1.135 and "over-predicts"). No change.
+- u1-L3: CFRP E/ρ 81.2 → 81.3 in figure and recap. Fixed 16ba3d1.
+- u2-L1: Q3 board used the unshown U = P²L³/(96EI); now U = ∫M² dx/(2EI) ∝ 1/I. Fixed b715e68.
+- u2-L2, u2-L3: clean. No change. (The "empty Answer:" lines of 2.3 and 2.8 WE2 were not found in the book or lessons.)
+- u2-L4: Fig 2.8.1 carry-over note in the BC column, moved under BA. Fixed 5240633.
+- u3-L1, u3-L2: clean. No change.
+- u3-L3: sources credited Timoshenko & Gere with failure theories. Fixed 479496c.
+- u3-L4: 2.35 already right; sources swapped to Suresh (fatigue). Fixed 891a49a.
+- u4-L1: "-47.8 MPa" hyphen for minus (cosmetic). Fixed b491a00.
+- u4-L2: clean. No change.
+- u4-L3: Q3 board overstated both Ixy terms; now the main term and the D change. Fixed 095aa5f. Voice line left (cosmetic).
+- u5-L1: Fig 5.2.1 copy peak label +5.02 → +5.36. Fixed d4c69ae.
+- u5-L2, u5-L3, u5-L5: clean (u5-L3 already shows 0.8919q₁ and 124,595q₁). No change.
+- u5-L4: notes card "below S/h" → "below S/h until the tip" (cosmetic). Fixed 2d5c588.
+- u6-L1: sources credited Bruhn for plate bending; next card title cut at the colon. Fixed b9e04ca.
+- u6-L2, u6-L4: clean. No change.
+- u6-L3: part 2 examples re-titled 3 and 4 to match "four worked examples"; Timoshenko & Gere added to sources. Fixed 8556534.
+- u6-L5: last lesson's next card and outro pointed to "Tension field webs"; now "Revise from the start" (outro revoiced);
+  Bruhn source title whole. Fixed 6260bd5.
