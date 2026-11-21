@@ -52,3 +52,7 @@ Every packet of the eight subjects now has `where` entries for the exam course w
 ## Thumbnails
 
 Not made for these subjects (owner has not chosen the department look). Each subject folder gets an empty `thumbnail\`; the upload sheet says "pending: department look not chosen"; the hook for each lesson goes into thumbs.json so the thumbnail step can run later.
+
+## Thumbnails rule (21 Nov 2026)
+
+Owner: build no thumbnail other than t16 from now on (no t11, t14, t15). The t16 looks for these departments are approved; one t16 thread per subject after its lessons are built.

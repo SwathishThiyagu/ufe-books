@@ -45,3 +45,5 @@ Inputs, all in the repo SwathishThiyagu/ufe-books on main (clone it with push ac
 10. Split figures (bookfig "(top)"/"(bottom)" halves) share defs ids: rename the marker/gradient ids in the second half
     (add a "b" suffix) and check the arrowheads on the sheet.
 11. No thumbnails in this thread (the t16 step is a separate thread per subject).
+
+Thumbnails (owner rule, 21 Nov 2026): build no thumbnail other than t16, and never t11, t14 or t15. The t16 is made later in its own thread, so make no thumbnail in this one.
