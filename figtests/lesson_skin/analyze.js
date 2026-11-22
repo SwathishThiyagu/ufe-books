@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
   const [html, out] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 3 });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + path.resolve(html) + '?render'); await p.waitForTimeout(1200);
   // wrap every picture function so its output sits in a tagged group with an invisible box rect, and record its string
@@ -35,7 +35,9 @@ const fs = require('fs'), path = require('path');
       if (key === 'fig') { cont = cv.querySelector('svg'); boxEl = cont; view = (SC[i].view || SC[i].fig.vb) }
       else { cont = cv.querySelector(`g[data-skin="${key}"]`); boxEl = cont.querySelector('rect[data-skinbox]') }
       if (!cont) return { err: 'no container' };
-      const br = boxEl.getBoundingClientRect(); const cvr = cv.getBoundingClientRect();
+      let br = boxEl.getBoundingClientRect(); const cvr = cv.getBoundingClientRect();
+      if (key === 'fig') { const m = cv.getScreenCTM(), X = cont.x.baseVal.value, Y = cont.y.baseVal.value, Wd = cont.width.baseVal.value, Ht = cont.height.baseVal.value;
+        br = { left: m.a * X + m.e, top: m.d * Y + m.f, width: m.a * Wd, height: m.d * Ht } }   // the figure's viewport, not its content box
       const toPage = (x, y) => [(x - cvr.left) * 1600 / cvr.width, (y - cvr.top) * 900 / cvr.height];
       const TAGS = 'line,path,rect,circle,ellipse,polygon,polyline,text';
       const els = [...cont.querySelectorAll(TAGS)].filter(e => !e.closest('defs,marker') && !e.hasAttribute('data-skinbox'));
@@ -93,7 +95,7 @@ const fs = require('fs'), path = require('path');
       const base = {}; bars.forEach(o => { const k = Math.round((o.bb[1] + o.bb[3]) / 3); base[k] = (base[k] || 0) + 1 });
       const barChart = Object.values(base).some(v => v >= 2) && info.some(o => o.tag === 'line' && o.role === 'struct' && Math.abs(o.ends[0][1] - o.ends[1][1]) < 1 && bars.length && Math.abs(o.ends[0][1] - (bars[0].bb[1] + bars[0].bb[3])) < 6);
       const chart = barChart || numT >= 5;
-      return { page: [...toPage(br.left, br.top), br.width * 1600 / cvr.width, br.height * 900 / cvr.height], view, box, info,
+      return { page: [...toPage(br.left, br.top), br.width * 1600 / cvr.width, br.height * 900 / cvr.height], client: [br.left, br.top, br.width, br.height], cvr: [cvr.left, cvr.top, cvr.width, cvr.height], view, box, info,
         texts: texts.map(t => t.text), chart, numT, barChart,
         src: key === 'fig' ? { items: SC[i].fig.items.map(it => it[1]) } : { str: window.__cap[i + ':' + key].str } };
     }, cd);
@@ -111,7 +113,7 @@ const fs = require('fs'), path = require('path');
     const id = `s${String(cd.i).padStart(2, '0')}_${cd.key}`;
     const st = r.info.filter(o => o.role === 'struct'), times = [...new Set(st.map(o => o.t))].sort((a, b) => a - b);
     // ---- plates: only structure visible (all at end state), page white, clip to the container ----
-    const clip = { x: r.page[0], y: r.page[1], width: r.page[2], height: r.page[3] };
+    const clip = { x: r.client[0], y: r.client[1], width: r.client[2], height: r.client[3] };
     const showOnly = async (sel, bg) => p.evaluate(({ key, sel, bg }) => {
       const now = document.querySelector('#layer .scene.now'), cv = now.querySelector('svg.cv');
       const cont = key === 'fig' ? cv.querySelector('svg') : cv.querySelector(`g[data-skin="${key}"]`);
@@ -133,7 +135,7 @@ const fs = require('fs'), path = require('path');
     await showOnly(r.info.filter(o => !['struct', 'gone'].includes(o.role)).map(o => o.n), '#ffffff'); await shot(id + '_overlay.png');
     await showOnly(r.info.map(o => o.n), '#ffffff'); await shot(id + '_orig.png');
     await p.evaluate(() => { document.getElementById('skinst').textContent = '' });
-    res.push({ ...cd, id, chart: r.chart, mapOK, ambiguous, page: r.page, view: r.view, box: r.box, pieces, texts: r.texts,
+    res.push({ ...cd, id, cvr: r.cvr, client: r.client, chart: r.chart, mapOK, ambiguous, page: r.page, view: r.view, box: r.box, pieces, texts: r.texts,
       roles: Object.fromEntries(['struct', 'text', 'leader', 'arrow', 'callout', 'tint', 'gas', 'glow', 'dash', 'gone'].map(k => [k, r.info.filter(o => o.role === k).length])),
       elements: r.info.map(o => ({ n: o.n, item: o.item, sub: o.sub, nth: o.nth, tag: o.tag, role: o.role, why: o.why, t: o.t, outer: o.outer, bb: o.bb, ends: o.ends, stroke: o.stroke, fill: o.fill, sw: o.sw })) });
     console.log(id, r.chart ? 'CHART' : '', JSON.stringify(res[res.length - 1].roles), 'pieces', pieces.length);

@@ -4,6 +4,14 @@
    Layer 2 = the original drawing on top, with only its structure elements hidden: text, leader lines, arrows, callouts,
    tints, gas dots, glows and dashes keep their own animations and cues. All motion is CSS on the scene timeline (--d). */
 const SKIN = __SKIN__;
+/* images become blob: URLs in the browser, so the drawing strings stay short and never contain base64 by-chance spellings of
+   "NaN" or "undefined" (the build's render check rejects those); outside a browser (the build's node check) a placeholder is used */
+(function () {
+  const ok = typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL && typeof atob === 'function';
+  const conv = u => { if (!ok) return '#skin'; try { const b = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i);
+    return URL.createObjectURL(new Blob([a], { type: 'image/webp' })) } catch (e) { return '#skin' } };
+  for (const k in SKIN) { SKIN[k].pieces.forEach(p => { p.img = conv(p.img) }); SKIN[k].sil = conv(SKIN[k].sil) }
+})();
 const SKIN_css = `<style>@keyframes skinSweep{from{transform:translateX(0)}to{transform:translateX(var(--sw))}}.skinSweep{animation:skinSweep 2.2s var(--d,0s) both ease-in-out}</style>`;
 function SKIN_svg(S, n) {
   const [x, y, w, h] = S.box;
