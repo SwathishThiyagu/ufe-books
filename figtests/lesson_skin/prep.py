@@ -38,6 +38,9 @@ def parts_of(sc):
     return found[:6]
 
 
+GROW = 6
+
+
 def main(work, style):
     A = json.load(open(os.path.join(work, 'an', 'analysis.json')))
     os.makedirs(os.path.join(work, 'in'), exist_ok=True)
@@ -56,7 +59,7 @@ def main(work, style):
         # silhouette: the structure, closed and hole-filled (a cylinder's bore is inside the part), grown a little
         # silhouette: the structure grown a little; small enclosed gaps (inside a valve, between rings) are filled, but a large
         # enclosed space such as a cylinder bore stays open, so gas tints and dots keep sitting in empty space as in the original
-        grown = ndi.binary_dilation(alpha, iterations=6)
+        grown = ndi.binary_dilation(alpha, iterations=GROW)
         holes = ndi.binary_fill_holes(grown) & ~grown
         lab, n = ndi.label(holes); small = np.zeros_like(holes)
         if n:
@@ -88,4 +91,5 @@ def main(work, style):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if '--grow' in a: GROW = int(a[a.index('--grow') + 1])
     main(a[0], a[a.index('--style') + 1] if '--style' in a else 'engine')

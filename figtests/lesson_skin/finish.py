@@ -70,9 +70,10 @@ for sid, sc in SC.items():
         ocr_left = len(r.get('ocr1', r.get('ocr0', [])))
         clip = r.get('clip_mean_same_variant')
         change = float(np.abs(np.asarray(out, np.int16) - np.asarray(plate, np.int16)).mean(2)[sil].mean())   # how much the restyle actually changed
-        ok = rec >= .80 and bad == 0 and ocr_left == 0 and (clip is None or clip >= .70) and change >= 15
+        ocr_ran = 'ocr0' in r
+        ok = ocr_ran and rec >= .80 and bad == 0 and ocr_left == 0 and (clip is None or clip >= .70) and change >= 15
         cand = dict(variant=v, recall=round(float(rec), 3), precision=round(float(prec), 3), iou=round(float(iou), 3), leader_ends=n_end, leader_bad=bad,
-                    ocr_found=len(r.get('ocr0', [])), ocr_left=ocr_left, clip=clip, gpu_s=r['secs'], ok=ok, change=round(change, 1), out=out, denoise=r.get('denoise'), cn=r.get('cn'))
+                    ocr_found=len(r.get('ocr0', [])), ocr_left=ocr_left, clip=clip, gpu_s=r['secs'], ok=ok, ocr_ran=ocr_ran, change=round(change, 1), out=out, denoise=r.get('denoise'), cn=r.get('cn'))
         if best is None or (cand['ok'], cand['change'] if cand['ok'] else cand['recall']) > (best['ok'], best['change'] if best['ok'] else best['recall']): best = cand
     if not best:
         row.update(result='kept', why='no output'); report.append(row); continue
@@ -82,6 +83,7 @@ for sid, sc in SC.items():
         if best['recall'] < .8: why.append(f"recall {best['recall']} < 0.80")
         if best['leader_bad']: why.append(f"{best['leader_bad']} leader ends off the part")
         if best['ocr_left']: why.append(f"{best['ocr_left']} OCR text left")
+        if not best.get('ocr_ran', True): why.append('OCR not run on this output')
         if best['clip'] is not None and best['clip'] < .7: why.append(f"style {best['clip']}")
         if best['change'] < 15: why.append(f"no visible restyle (mean change {best['change']})")
         row.update(result='kept', why='; '.join(why)); report.append(row); continue
