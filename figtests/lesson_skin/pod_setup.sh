@@ -14,7 +14,7 @@ pip install -q --no-deps simple-lama-inpainting >> $W/pip.log 2>&1
 export HF_XET_HIGH_PERFORMANCE=1
 ( hf download stabilityai/stable-diffusion-xl-base-1.0 sd_xl_base_1.0.safetensors --local-dir /workspace/hfdl > $W/dl1.log 2>&1; log dl sdxl ) &
 ( hf download xinsir/controlnet-union-sdxl-1.0 diffusion_pytorch_model_promax.safetensors --local-dir /workspace/hfdl > $W/dl2.log 2>&1; log dl cn ) &
-( hf download openai/clip-vit-base-patch32 --local-dir /workspace/hfdl/clip > $W/dl3.log 2>&1; log dl clip ) &
+( hf download openai/clip-vit-base-patch32 --include "*.json" "*.txt" "*.safetensors" --local-dir /workspace/hfdl/clip > $W/dl3.log 2>&1; log dl clip ) &
 [ -d /workspace/runpod-slim/ComfyUI ] || { mkdir -p /workspace/runpod-slim && git clone -q --depth 1 https://github.com/comfyanonymous/ComfyUI.git /workspace/runpod-slim/ComfyUI; }
 cd /workspace/runpod-slim/ComfyUI
 grep -viE '^(torch|torchvision|torchaudio)([<>=!~ ]|$)' requirements.txt > /tmp/req_notorch.txt
@@ -27,7 +27,7 @@ ln -sf /workspace/hfdl/diffusion_pytorch_model_promax.safetensors models/control
 nohup python main.py --listen 127.0.0.1 --port 18188 > $W/comfy.log 2>&1 &
 until curl -s 127.0.0.1:18188/system_stats > /dev/null; do sleep 2; done
 log comfy up
-cd $W && HF_HUB_OFFLINE=0 python -c "import os;os.environ['HF_HOME']='/workspace/hfcache'" && \
+cd $W && \
   sed -i "s#'openai/clip-vit-base-patch32'#'/workspace/hfdl/clip'#g" pod_gen.py && python -I pod_gen.py $W > $W/gen.out 2>&1
 log gen end rc=$?
 cd /workspace && python -c "
