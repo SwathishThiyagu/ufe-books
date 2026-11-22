@@ -54,10 +54,16 @@ def main(work, style):
         alpha = np.array(Image.open(d + '_alpha.png'))[..., 3] > 40
         H, W = alpha.shape
         # silhouette: the structure, closed and hole-filled (a cylinder's bore is inside the part), grown a little
-        k = max(9, int(min(H, W) * .035) | 1)
-        clo = cv2.morphologyEx(alpha.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-        sil = ndi.binary_fill_holes(clo) | ndi.binary_dilation(alpha, iterations=8)
-        sil = ndi.binary_dilation(sil, iterations=4)
+        # silhouette: the structure grown a little; small enclosed gaps (inside a valve, between rings) are filled, but a large
+        # enclosed space such as a cylinder bore stays open, so gas tints and dots keep sitting in empty space as in the original
+        grown = ndi.binary_dilation(alpha, iterations=6)
+        holes = ndi.binary_fill_holes(grown) & ~grown
+        lab, n = ndi.label(holes); small = np.zeros_like(holes)
+        if n:
+            sizes = ndi.sum(holes, lab, range(1, n + 1))
+            for q, sz in enumerate(sizes, 1):
+                if sz < .004 * H * W: small |= lab == q
+        sil = grown | small
         # piece partition: every silhouette pixel belongs to the nearest structure pixel's piece; earlier pieces win ties
         P = [np.array(Image.open(f"{d}_piece{p['k']}.png"))[..., 3] > 40 for p in sc['pieces']]
         dist = np.stack([ndi.distance_transform_edt(~m) if m.any() else np.full(alpha.shape, 1e9) for m in P])

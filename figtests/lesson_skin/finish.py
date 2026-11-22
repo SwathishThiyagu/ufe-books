@@ -14,7 +14,10 @@ from PIL import Image, ImageFilter
 
 WORK, RES, EXD, NAME = sys.argv[1:5]
 A = json.load(open(f'{WORK}/an/analysis.json')); J = {j['id']: j for j in json.load(open(f'{WORK}/jobs.json'))['jobs']}
-R = json.load(open(f'{RES}/results.json')); runs = {r['tag']: r for r in R['runs']}
+runs = {}
+for fn in ('results.json', 'results2.json'):
+    if os.path.exists(f'{RES}/{fn}'): runs.update({r['tag']: r for r in json.load(open(f'{RES}/{fn}'))['runs']})
+VARS = sorted({t.rsplit('_', 1)[1] for t in runs})
 SC = {s['id']: s for s in A['scenes']}
 os.makedirs(f'{WORK}/fin', exist_ok=True)
 
@@ -42,7 +45,7 @@ for sid, sc in SC.items():
     ox, oy, nw, nh = j['fit']
     pe = edges(plate) & ndi.binary_dilation(alpha, iterations=2)
     best = None
-    for v in ('a', 'b'):
+    for v in VARS:
         r = runs.get(f'{sid}_{v}')
         if not r or r['status'] != 'success': continue
         p = f'{RES}/out/{sid}_{v}_clean.png'; p = p if os.path.exists(p) else f'{RES}/out/{sid}_{v}.png'
@@ -66,10 +69,11 @@ for sid, sc in SC.items():
                     if not (sil[y0:y1, x0:x1].any() and diff[y0:y1, x0:x1].any()): bad += 1
         ocr_left = len(r.get('ocr1', r.get('ocr0', [])))
         clip = r.get('clip_mean_same_variant')
-        ok = rec >= .80 and bad == 0 and ocr_left == 0 and (clip is None or clip >= .70)
+        change = float(np.abs(np.asarray(out, np.int16) - np.asarray(plate, np.int16)).mean(2)[sil].mean())   # how much the restyle actually changed
+        ok = rec >= .80 and bad == 0 and ocr_left == 0 and (clip is None or clip >= .70) and change >= 15
         cand = dict(variant=v, recall=round(float(rec), 3), precision=round(float(prec), 3), iou=round(float(iou), 3), leader_ends=n_end, leader_bad=bad,
-                    ocr_found=len(r.get('ocr0', [])), ocr_left=ocr_left, clip=clip, gpu_s=r['secs'], ok=ok, out=out)
-        if best is None or (cand['ok'], cand['recall']) > (best['ok'], best['recall']): best = cand
+                    ocr_found=len(r.get('ocr0', [])), ocr_left=ocr_left, clip=clip, gpu_s=r['secs'], ok=ok, change=round(change, 1), out=out, denoise=r.get('denoise'), cn=r.get('cn'))
+        if best is None or (cand['ok'], cand['change'] if cand['ok'] else cand['recall']) > (best['ok'], best['change'] if best['ok'] else best['recall']): best = cand
     if not best:
         row.update(result='kept', why='no output'); report.append(row); continue
     row.update({k: v for k, v in best.items() if k != 'out'})
@@ -79,6 +83,7 @@ for sid, sc in SC.items():
         if best['leader_bad']: why.append(f"{best['leader_bad']} leader ends off the part")
         if best['ocr_left']: why.append(f"{best['ocr_left']} OCR text left")
         if best['clip'] is not None and best['clip'] < .7: why.append(f"style {best['clip']}")
+        if best['change'] < 15: why.append(f"no visible restyle (mean change {best['change']})")
         row.update(result='kept', why='; '.join(why)); report.append(row); continue
     # ---- skin pieces: display at 1.5x page px, soft silhouette edge, one RGBA WebP per piece ----
     out = best['out']; dw, dh = int(sc['page'][2] * 1.5), int(sc['page'][3] * 1.5)
