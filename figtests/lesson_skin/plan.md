@@ -275,3 +275,50 @@ All three are new files.
 | P20 | The budget is eaten by retries. | Two tries per method per scene, hard; a live $ log per job from ComfyUI history seconds × the pod rate. |
 
 Any scene that fails a check keeps its original drawing (or its phase-1 still, if that passed), with the reason in `report.md`.
+
+---
+
+# Phase 2, revision B (user's update, 22 Nov 17:52–17:55 IST): this replaces the lane picks above
+
+**Input is always the ORIGINAL lesson** `me-ic-u1-L2_four-stroke-two-stroke-si-and-ci.html`. No `_v2`/`_v3` anywhere: the v2 control frames and copies were deleted, and the other lessons (governor, jets, turbo) are out of scope. **Budget for the whole bake-off: $8, hard. Stop and report before going over.**
+
+## A. Every four-stroke and two-stroke figure scene, in ALL methods, same narration and cue timing
+
+Scenes: **s03** (two-stroke near BDC, bookfig), **s04** (crankcase pump, bookfig), **s05** (four strokes, four cells, notebook vis), **s19** (answer 1, two-stroke, pa vis), **s23** (answer 3, two-stroke, pa vis).
+
+| method | what |
+|---|---|
+| 1a | restyled still → Pixal3D / TRELLIS.2 mesh → perspective render, slow orbit that settles on the original view |
+| 1b | a perspective 3D-look image of the same figure (ControlNet from the original lines) → image-to-video, one clip per cue segment; start-state and end-state images (FLF2V) where the scene changes state on a cue |
+| 2 | restyled flat still (same view as the original) → Wan 2.2 I2V / FLF2V, one clip per cue segment, start/end state images on the cues. No control video |
+| 3a | split the original figure's SVG into its own parts → motion recipe (piston, rod, crank, centre, radius, rod length measured from the drawing) → move those original shapes with the slider-crank law. CSS on the scene timeline, no AI |
+| 3b | the same motion as control video (lineart, depth) → Wan VACE, first frame = the restyled still |
+
+- Four-stroke figure: also move the valves (open/close at the angles the lesson states).
+- **Recipe (method 3):** Playwright splits the figure (each shape's id, bbox, fill). A local VLM proposes which elements are piston, rod, crank, fixed body, from the figure's own labels and leader ends. Code measures the geometry and checks it: the rod must reach from pin to crankpin; the piston must stay inside the bore over a full turn. If the figure can't be split or the recipe fails: the scene keeps restyled still + reveals + ambient motion, logged as "needs a hand-built rig".
+- **Report honestly:** port opening angles as drawn against the angles the narration states; how many mechanism figures animate automatically from originals, with the failure reasons.
+- **Timing:** clips play over exactly the cue-to-cue seconds; models never set timing.
+- **Labels:** the original's labels, leaders and glows on top wherever the view matches the original; on perspective views only on the settled front view.
+- **Checks** as before. A method that fails a check is still shown in the comparison, marked FAILED with the reason.
+
+## B. All other figure scenes: method by type
+
+- Whole objects → 3D orbit. (None in this lesson.)
+- Flows (gas, spray, flame, coolant) → masked image-to-video: **s12** (SI against CI: gas dots, spark, flame, spray), **s16 wv/rv** (CI trap: gas, injector spray).
+- Everything else → restyled still + reveals + ambient motion. Charts (s09, s11) are never restyled.
+
+## Deliver
+
+1. For each section-A scene, ONE comparison video with the narration audio, panels side by side: original | 1a | 1b | 2 | 3a | 3b.
+2. The lesson built three times (`_m1`, `_m2`, `_m3`), each using one method for the section-A scenes and section B for the rest. `lesson_sheet` must end clean for each. (`_m1` takes 1a or 1b per scene, `_m3` takes 3b or 3a per scene: whichever passes its checks, 3a/1a first on a tie; the choice is logged.)
+3. `report.md`: per method and scene: pass/fail, what went wrong, GPU seconds, $ per scene, MB added, and a ranking.
+
+## Design decisions for revision B
+
+- **One pose function serves everything.** The recipe gives, for a crank angle θ, an affine matrix per moving element in the figure's own frame. From it come: the CSS keyframes of 3a (every 5°), the control frames of 3b, and the start/end state plates of methods 1b and 2 (the original shapes moved to the angle at each cue, then restyled with the same seed).
+- **Crank clock (3a/3b):** constant speed. Period P is fitted so the first port event lands on its cue word and the second on its word one turn later: P = Δt / (1 + Δθ/360), kept if 3 s ≤ P ≤ 5 s, else P = 4 s with the first event on its word.
+- **As drawn against as narrated (s03/s04):** crank centre (290, 382), r = 32, rod l = 169, crown at BDC 205. The drawn exhaust edge (y 150) opens at about 40° after TDC (140° before BDC) and the transfer edge (y 165) at about 70° after TDC (110° before BDC); the narration says 60° and 45° before BDC. The inlet port sits on the crankcase wall where the drawn piston never covers it. These go in the report as measured.
+- **s05 (four cells):** no crank is drawn. Stroke is measured from the cells themselves (pistons drawn at TDC in two cells and BDC in the other two); each cell plays its own stroke on its cue and ends in the drawn state; the open valve lifts at the start of its stroke (lesson: inlet open on intake, exhaust open on exhaust, both closed otherwise). Rod length is not drawn: l = 3.5 r is assumed and flagged.
+- **s19/s23:** one cylinder, one piston position, no crank: the stroke cannot be measured. The recipe infers it from the port edges (the crown must cover the highest port at TDC) and is flagged "inferred", or fails to "needs a hand-built rig".
+- **Sprites:** AI clips go in as grid sprites cropped to the figure, 8–12 fps; MB is reported per method. The +6 MB rule is a check: a method over it is marked FAILED (size) in the comparison.
+- **Captures:** every panel of the comparison videos is captured from a built lesson page with `__frame(t)`, so timing, labels and cues are the real ones.
