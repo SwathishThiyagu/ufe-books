@@ -210,11 +210,36 @@ def measure(E, prop, root=None):
     return out
 
 
+def hybrid(E, vlm):
+    """the VLM names the piston, rod and crank circle; the geometry code supplies walls, rings, valves. Returns (proposal, notes):
+    every role the VLM got wrong against the drawing is noted and replaced by the geometric one."""
+    geo = propose(E); by = {e['n']: e for e in E['elements']}; notes = []; cyls = []; used = set()
+    gp = {c['piston']: c for c in geo['cylinders']}
+    for k, v in enumerate(vlm.get('cylinders') or []):
+        pid = v.get('piston')
+        if pid not in gp:
+            what = f"{by[pid]['tag']} \"{by[pid].get('text') or ''}\"".strip() if pid in by else 'an id that is not in the figure'
+            notes.append({'cyl': k, 'role': 'piston', 'vlm': pid, 'ok': False, 'why': f'the VLM named shape {pid} ({what}); no piston fits between two bore walls there'}); continue
+        if pid in used: continue
+        used.add(pid); c = dict(gp[pid]); notes.append({'cyl': k, 'role': 'piston', 'vlm': pid, 'ok': True})
+        for role in ('rod', 'crank_circle'):
+            if role == 'crank_circle' and c.get(role) is None and v.get(role) is None: continue
+            okr = v.get(role) == c.get(role); notes.append({'cyl': k, 'role': role, 'vlm': v.get(role), 'geometry': c.get(role), 'ok': okr})
+        if v.get('stroke') != c.get('stroke'): notes.append({'cyl': k, 'role': 'stroke', 'vlm': v.get('stroke'), 'geometry': c.get('stroke'), 'ok': False})
+        cyls.append(c)
+    missed = [c for c in geo['cylinders'] if c['piston'] not in used]
+    for c in missed: notes.append({'cyl': None, 'role': 'piston', 'vlm': None, 'geometry': c['piston'], 'ok': False, 'why': 'a cylinder the VLM did not list'}); cyls.append(c)
+    return {'source': (vlm.get('source') or 'VLM') + ' + geometry', 'cylinders': cyls}, notes
+
+
 if __name__ == '__main__':
     root, sid = sys.argv[1], sys.argv[2]
     E = load(root, sid)
-    prop = json.load(open(sys.argv[sys.argv.index('--proposal') + 1])) if '--proposal' in sys.argv else propose(E)
+    notes = None
+    if '--hybrid' in sys.argv: prop, notes = hybrid(E, json.load(open(sys.argv[sys.argv.index('--hybrid') + 1])))
+    else: prop = json.load(open(sys.argv[sys.argv.index('--proposal') + 1])) if '--proposal' in sys.argv else propose(E)
     R = measure(E, prop, root)
+    if notes is not None: R['vlm_notes'] = notes
     json.dump(R, open(f'{root}/{sid}/recipe.json', 'w'), indent=1)
     json.dump(prop, open(f'{root}/{sid}/proposal_{"vlm" if "--proposal" in sys.argv else "geo"}.json', 'w'), indent=1)
     print(sid, R['status'], '|', len(R['cylinders']), 'cyl |', R.get('mode'), '|', '; '.join(R['reasons'] + R['flags'])[:300])

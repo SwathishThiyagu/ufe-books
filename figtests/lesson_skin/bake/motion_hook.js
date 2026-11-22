@@ -14,11 +14,13 @@ const MOTION = __MOTION__;
   const IM = MOTION.__img || {};
   for (const k in MOTION) { if (k === '__img') continue; const S = MOTION[k]; (S.pieces || []).forEach(p => { p.img = conv(IM[p.img]) }); (S.layers || []).forEach(l => { l.img = conv(IM[l.img]) }) }
 })();
-const ML_css = `<style>@keyframes mlOn{from{visibility:visible}to{visibility:hidden}}@keyframes mlStay{from{visibility:visible}to{visibility:visible}}@keyframes mlX{to{transform:translateX(var(--tx))}}@keyframes mlY{to{transform:translateY(var(--ty))}}@keyframes mlFade{from{opacity:0}to{opacity:1}}</style>`;
+const ML_css = `<style>@keyframes mlOn{from{visibility:visible}to{visibility:hidden}}@keyframes mlStay{from{visibility:visible}to{visibility:visible}}@keyframes mlX{to{transform:translateX(var(--tx))}}@keyframes mlY{to{transform:translateY(var(--ty))}}@keyframes mlFade{from{opacity:0}to{opacity:1}}@keyframes mlAmb{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}</style>`;
 function ML_svg(S) {
   const r3 = v => Math.round(v * 1000) / 1000;
   let s = ML_css + (S.css ? `<style>${S.css}</style>` : '');
-  (S.pieces || []).forEach(p => { const [x, y, w, h] = S.box; s += g('fade', p.t, `<image href="${p.img}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`) });
+  (S.pieces || []).forEach(p => { const [x, y, w, h] = S.box; let im = `<image href="${p.img}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none"/>`;
+    if (S.amb && !STATIC) im = `<g style="animation:mlAmb 5s ease-in-out ${r3(p.t + 1.2)}s infinite">${im}</g>`;      // ambient only: a slow light breath, no mechanics
+    s += g('fade', p.t, im) });
   (S.layers || []).forEach(L => {
     const [x, y, w, h] = L.box || S.box, open = L.t1 == null, len = open ? 0 : r3(L.t1 - L.t0);
     if (STATIC && !open) return;
