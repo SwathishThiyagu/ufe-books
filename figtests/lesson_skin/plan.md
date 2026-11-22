@@ -117,3 +117,161 @@ A scene that fails any check keeps its original drawing, and the reason goes in 
 - **On branch `figtest/lesson_skin`:**
   - `lesson_skin.py`, runnable for any lesson: `python3 lesson_skin.py <lesson.html> --style engine|bio|circuit|anatomy`;
   - the ComfyUI workflow JSONs, the pod script, `plan.md` and the report.
+
+---
+
+# Phase 2: motion bake-off (rethought before building)
+
+Phase 2 starts only when phase 1 works. "Works" means three things: the bold stills pass leaves at least one upgraded scene of u1-L2 passing every check; `_v5.html` builds with `--reuse`; and `lesson_sheet --frames --play` ends clean. If no still passes, phase 2 does not start and none of the $5 is spent, because every lane needs a restyled still to begin from.
+
+## What I found before designing
+
+- **The v2 rig is a different drawing from the original bookfig.** v2's `twoStroke` is its own geometry (TS: r 60, l 252, origin 170/149, scale 1.12), drawn from the slider-crank law. Phase 1's restyle of the original bookfig cannot be the first frame of a rig-driven clip, because the parts would sit in different places.
+  → **Lane B restyles the rig itself.** Rig frame 0 has its text, labels, glows, dial and gas hidden. That frame goes through the phase-1 still pipeline, and the result is the first and last frame for VACE.
+- **v2 has its own narration**, different from the original's mp3 and words.json. Its labels are drawn for the rig geometry. A clip timed to v2's crank phase therefore only fits v2's audio.
+  → **Lane B is built on the v2 source** as a new page, `..._v6.html`: v2 plus the stills hook plus the sprite. `_v5.html` stays the original plus the stills. Nothing is overwritten.
+- **The rig is already cue-locked.** `tsClock` derives the period P (3.0–4.6 s, about 3.9 s here) and the phase from the cues "uncovers the exhaust" and "Next, the transfer". The exhaust port opens on its word, and the second scene carries the phase on, so the cut between scenes is seamless.
+  → **The sprite reuses the rig's own `--P` and `--D`.** No new timing is computed for lane B, so the ports open on the cue words by construction.
+- **The rig's gas is meaning-coloured overlay** (fresh charge blue, burnt orange, exhaust grey; scale and opacity keyframes).
+  → **The video model animates only the metal.** Gas, lamps, arrows and labels stay live code drawn over the sprite, so the colours stay locked. This is the same split as phase 1's structure and overlay.
+
+## Figures chosen (all from Internal Combustion Engines)
+
+| lane | lesson · scene | why |
+|---|---|---|
+| A whole object | u2-L4 #10 "The centrifugal governor: the flyballs" | a real 3D object (spindle, arms, two balls, sleeve). The turbo layout (u4-L3 #3) and the dynamometer (u5-L2 #9) are flat schematics with an engine box and boxes; in 3D they would be pancakes. |
+| A cutaway | u1-L2 #3 two-stroke bookfig (phase-1 still) | expected to fail: a section plane has no back. |
+| B mechanism | u1-L2 v2 #3 and #4 `twoStroke` (cyl and case focus) | the rig gives the exact crank angle every frame. |
+| C flow | u2-L4 #7 "Five jets in the bowl, half a millisecond in" | spray jets grow from the nozzle to the wall on the cue "at 0.5 ms": a state change, so FLF2V. |
+| C fallback | u4-L3 #16 "Three scavenging layouts" (loop cylinder) | a looping gas flow (I2V with first = last). |
+
+The pages built are therefore:
+
+- u1-L2 `_v5` (original + stills + lane A cutaway, if it passes);
+- u1-L2 `_v6` (v2 + lane B);
+- u2-L4 `_v5` (stills + lanes A and C).
+
+All three are new files.
+
+## Timing contract (all lanes)
+
+1. `lesson_extract` gives `words.json`. A scene's cues give its segment boundaries: [scene start, cue 1, cue 2, …, scene end].
+2. **Segment clip.** A segment of S seconds plays one clip over exactly S seconds:
+   - frames generated F = 4n+1 at the model's native fps (Wan 16, LTX 24);
+   - the clip is played over S seconds through a sprite with `steps(F′)`, where F′ is the number of sprite frames kept;
+   - if S > 1.5 × (F−1)/fps, RIFE interpolates the clip first (Practical-RIFE, MIT), so playback never stretches more than 1.5×.
+   - The models never set the timing.
+3. **Loop clip** (lane B, and lane C's fallback):
+   - one period plays with `animation-iteration-count: infinite`, duration = the period, delay = the phase;
+   - the last frame is dropped, because it equals frame 0.
+   - One sprite then serves any number of segments, which is the main saving in MB.
+4. **Sprite sheets:**
+   - a grid with cols = floor(8000 / w) and rows = ceil(F′ / cols), so no image exceeds 8000 px on either side;
+   - WebP, q 72–80, cropped to the moving part's bounding box (not the whole figure), at 1× page size;
+   - two nested `<g>`s: the outer one runs `translateY` with `steps(rows)` over the duration; the inner one runs `translateX` with `steps(cols)` over duration/rows, repeated `rows` times;
+   - a `clipPath` cuts out one cell.
+   - These are ordinary CSS animations on `--d`, so the player's `currentTime` scrub, `lesson_sheet --frames` and `STATIC` all work unchanged. In `STATIC` the still shows.
+5. **Holds:** the still shows until its segment starts, and the sprite holds its last frame after (`fill-mode: both`). Labels stay overlay and keep their original cues.
+
+## Lane designs (improvements over the brief)
+
+**A, 3D.**
+
+- Pixal3D first. It is pixel-aligned, so its input view is known and the settled frame needs no pose search. TRELLIS.2 is canonical-space, so it needs a pose search: render a yaw/pitch/roll/scale grid against the plate silhouette, keep the best edge IoU, then refine.
+- Mesh → transparent PNG frames with pyrender (EGL) on the pod. nvdiffrast is not used because it is non-commercial.
+- **Camera path:** start 25° off in yaw, ease-out to the plate view over min(3 s, time before the first label cue − 0.3 s), then hold. If less than 1.5 s is available before the first label, there is no orbit and the scene keeps its still.
+- Labels fade in only after the settle: the hook delays any label whose cue falls before the settle to the settle time + 0.2 s. This is logged.
+- **Check:** settled-frame edge IoU ≥ 0.80 against the plate, and the leader ends land on the mesh.
+- **Added check:** thickness ratio (mesh depth / width) ≥ 0.15. Below that it is a cardboard cut-out, and that fails.
+
+**B, rig → VACE.**
+
+- **Control video:** one crank turn rendered from the v2 page with Playwright, every 1/16 s, at the rig's own keyframes:
+  - text, labels, leaders, lamps, dial and gas hidden by role (the `analyze.js` sorter);
+  - lineart = the rig's strokes, thickened;
+  - pseudo-depth from layer order (casting far, crank, rod, piston near), because a 2D rig has no real depth. Union control uses lineart first and depth as a weak second.
+- **VACE 14B:** reference image = the restyled rig frame 0; first and last frames given with mask 0, everything between mask 1; F = 4n+1 nearest to P × 16 (P ≈ 3.9 s → 61 or 65); 480 × 704 portrait (both divisible by 16) for the cylinder crop.
+- **Baseline:** Wan 2.2 I2V A14B from the same still with the prompt "the crank turns one revolution", and no control.
+- **Checks:**
+  - **piston crown:** each frame, track the crown with NCC template matching of the frame-0 crown patch in the piston column; compare with `TS.cy − tsPin(θ) − a`, mapped to page px; |Δ| ≤ 3 px in at least 95 % of frames.
+  - **seam:** the first and last frames have SSIM ≥ 0.97 and edge IoU ≥ 0.9.
+  - **drift:** outside the moving parts' rig mask, the mean |Δ| from frame 0 is < 6. Anything outside is composited back from the still anyway.
+
+**C, masked flow.**
+
+- **Fluid mask:** the union of the jets' rendered areas at the end state (the analyzer's tint/gas roles), dilated 8 px and feathered 6 px.
+- The start-state still (jets hidden) and the end-state still (jets shown) both come from the phase-1 pieces, so they share one restyle. FLF2V runs between them.
+- Each output frame is the still outside the mask plus the generated frame inside it.
+- **Checks:**
+  - motion inside the mask is real: mean Farnebäck flow ≥ 0.5 px/frame;
+  - the end frame matches the end still: ΔE ≤ 10 in the mask;
+  - the jet tip reaches the wall circle at the cue time ±2 frames.
+
+**LTX-2.3** (B and C, if they fit): IC-LoRA Union Control ref0.5 with the same control video (canny + depth). Its native fps is 24, so its frame count follows LTX's 8n+1 rule, not Wan's 4n+1.
+
+**MiniMax H3 video:** test only, run last and only if budget is left. Its licence excludes some territories and needs a paid Comfy licence for local commercial output, and the earlier H3 test already ruled it out for this series. It can never be the recommended method.
+
+## Licences checked today
+
+| model | licence | use here |
+|---|---|---|
+| Wan 2.1 VACE 14B, Wan 2.2 I2V A14B, Wan FLF2V | Apache-2.0 | OK |
+| TRELLIS.2-4B | MIT; ComfyUI's native port dropped nvdiffrast/nvdiffrec (NVIDIA non-commercial) | OK |
+| Pixal3D | MIT on the repo, but EU-gated, a NOTICE of third-party terms, and DINOv3 conditioning (Meta's own DINOv3 licence) | check NOTICE and DINOv3 terms on the pod before use; log them in the report |
+| LTX-2.3 + IC-LoRAs | LTX-2 Community Licence: free for commercial use under US$10 M annual revenue; Gemma 3 text encoder under Gemma terms | OK under the threshold |
+| MiniMax H3 | H3 Community Licence, territory clause, paid local commercial licence | test only |
+| Lightning / lightx2v step-distill LoRAs (optional speed-up) | to check on the pod | only if Apache/MIT |
+| RIFE (Practical-RIFE) | MIT | OK |
+
+## Pod and budget
+
+- **GPU:** one A40 48 GB (about $0.44–0.59/hr). Wan 14B fp8, VACE and Pixal3D all fit in 48 GB; 24 GB would force offloading and double the time.
+- **Container disk:** 160 GB, no volume. Weights:
+
+  | weights | size |
+  |---|---|
+  | VACE 14B fp8 | about 17 |
+  | Wan 2.2 I2V high + low fp8 | about 28 |
+  | umt5 fp8 | 7 |
+  | Wan VAE | — |
+  | Pixal3D + TRELLIS.2 + DINOv3 | about 20 |
+  | SDXL + Union | 10 |
+  | LTX-2.3 fp8 + Gemma | about 40 |
+  | **total** | **about 125 GB** |
+
+- **Order:**
+  1. phase-1 bold stills
+  2. lane C
+  3. lane B
+  4. lane A
+  5. LTX
+  6. H3
+- Each lane's zip is pulled as soon as it is done, so a crash loses at most one lane.
+- **Estimate:** setup 25 min, phase 1 20 min, C 25, B 35, A 25, LTX 25. About 2.6 h, or **$1.2–1.6**. Stop at $5 total for phase 2 whatever is left.
+
+## Predicted failures (phase 2) and the fix built in
+
+| # | prediction | fix built in |
+|---|---|---|
+| P1 | Restyling the original bookfig and animating with the rig puts parts in two places. | Lane B restyles rig frame 0 (found above). |
+| P2 | Sprite MB blows the +6 MB cap: 65 frames × 1440 px × 2 scenes is about 8 MB. | Crop to the moving bbox, 1× page size, one loop sprite reused across segments, q 72. Projected lane B about 1.2 MB, lane C about 0.8 MB, lane A about 1.5 MB. The build fails over the cap and drops the largest sprite first (that scene keeps its still). |
+| P3 | VACE ignores first = last and the loop pops at the seam. | SSIM seam check; if it fails, an 8-frame crossfade of the tail into the head. If that still fails, the scene keeps its still. |
+| P4 | VACE follows the lineart but redraws the piston with the wrong thickness, or as a "different" piston. | The crown check is on the tracked crown, not on appearance; the reference image is the restyled still; control strength 1.0 first, then 0.8. |
+| P5 | The plain I2V baseline invents motion: the whole engine wobbles, the camera pans, the piston moves out of phase. | Expected; it is the control case. It is reported, never kept unless it passes the same crown check (it won't). |
+| P6 | Gas overlay (live code) and the restyled bore disagree by a few px. | The crown check passing implies the bore and piston match the rig within 3 px; the gas uses the rig geometry. |
+| P7 | 3D from a schematic gives a pancake or a hollow shell, and the governor balls fuse with the arms. | Thickness ratio check; Pixal3D's pixel alignment keeps the front right; the orbit is only 25°, so the back is never seen. |
+| P8 | The cutaway's section face is filled in, or the back becomes the casting's outside. | Expected fail, kept as the reported case. The settled IoU may pass while the orbit looks wrong, so the orbit frames get an eye check with a written verdict. |
+| P9 | TRELLIS.2's best pose never reaches IoU 0.80 because its canonical shape differs in proportions. | Pose plus anisotropic-scale search; if still below 0.80, fail and keep the still. Pixal3D is the one expected to pass. |
+| P10 | Labels whose cue falls inside the orbit appear late and break "labels on cue". | The orbit is shortened to end before the first label cue (min 1.5 s, else no orbit). |
+| P11 | Wan changes the restyled colours over 5 s (hue drift, darkening). | Outside the mask it is composited (C) or the rig mask is used (B); a ΔE ≤ 10 check per frame inside; the colour-lock step from phase 1 is applied per frame. |
+| P12 | FLF2V "morphs" the jets (cross-fade) instead of growing them. | Jet-tip-reach check against the cue; prompt "the spray jets shoot outward from the nozzle"; second try with I2V from the start still plus last-frame guidance. |
+| P13 | `steps()` on grid sprites flickers on seek (off-by-one row change). | Integer frame math: duration/rows exact to the ms, and a test that the frames at k × dt show cell k (checked by sampling pixels with Playwright). |
+| P14 | The 4n+1 frame rule and segment lengths: a 0.6 s segment gives only about 10 frames. | Segments under 1 s merge into the next; loop sprites ignore segment lengths. |
+| P15 | Model text on parts (as in the stills). | rapidocr on frames 0, mid and last; LaMa on all frames over the same boxes, or fail. |
+| P16 | The disk fills or the downloads stall with 125 GB of weights. | 160 GB disk, `hf download` with xet; each lane's weights are downloaded just before it, and the previous lane's weights are deleted. |
+| P17 | Rendering meshes needs EGL and fails headless. | pyrender with `PYOPENGL_PLATFORM=egl`; fallback: a 60-line torch z-buffer rasteriser for vertex-coloured meshes (no extra deps). |
+| P18 | The workspace has no package network, so trimesh, pyrender and RIFE cannot run locally. | All of those run on the pod; the workspace does only Playwright, ffmpeg, OpenCV and the checks. |
+| P19 | The side-by-side MP4 drifts from the audio. | Both halves are rendered with `__frame(t)` at exactly 1/30 s steps; audio is cut from the lesson mp3 at T[i] … T[i+1]; ffmpeg `-shortest`. |
+| P20 | The budget is eaten by retries. | Two tries per method per scene, hard; a live $ log per job from ComfyUI history seconds × the pod rate. |
+
+Any scene that fails a check keeps its original drawing (or its phase-1 still, if that passed), with the reason in `report.md`.
