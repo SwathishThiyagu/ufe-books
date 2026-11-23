@@ -41,9 +41,10 @@ def P_same(e, kind): return (f'Turn the old {kind} in <Picture 1> into a sharp p
 def P_photo(e): return (f'Re-shoot the cut-away engine in <Picture 1> as a clean photorealistic studio photograph: {ENGR[e]}. Keep the same engine, the same parts, the same cut-away openings and the same camera angle. '
                         'The cut faces are bare polished metal instead of red paint. Remove everything else: the stand, the cloth, the cable, the table, the room, and every letter, badge and name on the castings. '
                         f'{MAT} {VOID} {GUARD}')
+NOVALVE = {'2S': ' This is a two-stroke engine, so it has no valves at all: the space above the piston is an empty, smooth combustion chamber, and the only thing in the cylinder head is the one spark plug in the centre.', '4S': ''}
 def P_fuse(e): return (f'Turn the diagram in <Picture 1> into a photorealistic studio photograph of a real machine: {ENG[e]}. '
                        'Keep the exact layout of the diagram in <Picture 1>: the same straight-on front view, every part in the same position, at the same size and proportions, nothing added and nothing removed. '
-                       f'Give it the materials, the surface finish and the real-engine detail of the engine in <Picture 2>: cooling fins on the outside of the cylinder, bolts, casting texture. {MAT} {VOID} {GUARD}')
+                       f'Give it the materials, the surface finish and the real-engine detail of the engine in <Picture 2>: cooling fins on the outside of the cylinder, bolts, casting texture.{NOVALVE[e]} {MAT} {VOID} {GUARD}')
 P_blue = ('Redraw the engine in <Picture 1> as a glowing technical blueprint: every part and every edge is traced as a thin, luminous pale-cyan line, like a wireframe hologram made of light, '
           'with no solid surfaces and no metal, on the same plain deep navy-blue backdrop. Keep the exact layout: the same view, every part in the same position, at the same size and proportions, nothing added and nothing removed. ' + GUARD)
 P_forge = ('Photorealistic macro shot, locked-off camera. The glowing pale-cyan blueprint line drawing of an engine in the first frame turns into the real machine of the last frame: starting at the crank and spreading outward part by part, '
@@ -67,11 +68,19 @@ def canvas(src, name, crop=None, fit=(1560, 1010)):
 def edges(im, lo=50, hi=150): return cv2.Canny(cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (3, 3), 0), lo, hi)
 
 
-def glow(e, k=1.0):
+def bg_of(name):
+    """the backdrop colour of an H3 keyframe (median of its border), so the code-drawn frames sit on the same navy"""
+    f = first_key(name)
+    if not f: return NAVY
+    im = cv2.imread(f); return np.median(np.concatenate([im[:40].reshape(-1, 3), im[:, :40].reshape(-1, 3), im[:, -40:].reshape(-1, 3)]), 0).astype(np.float32)
+
+
+def glow(e, k=1.0, bg=None):
     """line mask (0/255) -> lines of pale-cyan light on the navy void"""
+    bg = NAVY if bg is None else bg
     s = max(1.0, e.shape[1] / 960); e = cv2.dilate(e, np.ones((2, 2), np.uint8)).astype(np.float32) / 255
     a = np.clip(e + cv2.GaussianBlur(e, (0, 0), 2.5 * s) * 1.6 + cv2.GaussianBlur(e, (0, 0), 10 * s) * 1.8, 0, 1)[..., None] * k
-    out = NAVY * (1 - a) + CYAN * a; core = e[..., None] * .55 * k
+    out = bg * (1 - a) + CYAN * a; core = e[..., None] * .55 * k
     return np.clip(out * (1 - core) + 255.0 * core, 0, 255).astype(np.uint8)
 
 
@@ -94,18 +103,18 @@ def first_key(name):
 def code_parts():
     """everything the code draws itself: blueprint of the lesson plate, edge-blueprints of the metal keyframes, the draw clips"""
     for e in ('2S', '4S'):
-        p = cv2.imread(f'{W}/pkg/{e}_plate.png'); cv2.imwrite(f'{KEY}/{e}_KB_s0.png', glow(edges(p)))
+        bg = bg_of(f'{e}_K'); p = cv2.imread(f'{W}/pkg/{e}_plate.png'); cv2.imwrite(f'{KEY}/{e}_KB_s0.png', glow(edges(p), bg=bg))
         out = f'{W}/out/clips/{e}_draw.mp4'
         if not os.path.exists(out):
             d = f'/tmp/draw/{e}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d); c = cv2.VideoCapture(f'{W}/pkg/{e}_asm_ctl.mp4'); k = 0; fs = []
             while True:
                 ok, f = c.read()
                 if not ok: break
-                f = cv2.resize(f, (CW * 2, CH * 2), interpolation=cv2.INTER_CUBIC); cv2.imwrite(f'{d}/{k:04d}.png', cv2.resize(glow(edges(f)), (CW, CH), interpolation=cv2.INTER_AREA)); fs.append(f'{d}/{k:04d}.png'); k += 1
+                f = cv2.resize(f, (CW * 2, CH * 2), interpolation=cv2.INTER_CUBIC); cv2.imwrite(f'{d}/{k:04d}.png', cv2.resize(glow(edges(f), bg=bg), (CW, CH), interpolation=cv2.INTER_AREA)); fs.append(f'{d}/{k:04d}.png'); k += 1
             to_mp4(fs, out, fps=24, crf=14)
     for e in ('2S', '4S', 'I6'):
         m = first_key(f'{e}_M')
-        if m: cv2.imwrite(f'{KEY}/{e}_Bc_s0.png', glow(edges(cv2.imread(m), 40, 110)))
+        if m: cv2.imwrite(f'{KEY}/{e}_Bc_s0.png', glow(edges(cv2.imread(m), 40, 110), bg=bg_of(f'{e}_M')))
 
 
 def rkey():
@@ -126,6 +135,7 @@ def rkey():
         ok, secs, files = run(g_key2(prompt, pics, CW * 2, CH * 2, seed, 'h3/' + tag), tag, 'h3_image_edit_ref', f'{W}/out/workflow_api_h3_image_edit_ref.json')
         if ok and files: shutil.move(files[0], out)
     code_parts()
+    if '--nogate' in A: return
     from rapidocr_onnxruntime import RapidOCR
     ocr = RapidOCR(); rep = {}; tiles = []
     for f in sorted(glob.glob(f'{KEY}/*_[MKB]*_s*.png')):
@@ -147,7 +157,7 @@ def rvid():
         J += [(f'{e}_k_forge', 'fl', P_forge, f'{e}_KB', f'{e}_K', None), (f'{e}_k_run', 'ref', P_run3(e), f'{e}_K', None, f'{e}_run'),
               (f'{e}_asm', 'fl', P_asmv(e), None, f'{e}_M', None), (f'{e}_forge', 'fl', P_forge, f'{e}_B', f'{e}_M', None),
               (f'{e}_run', 'fl', P_runv(e, 'the camera pushes in very slowly'), f'{e}_M', None, None)]
-    J += [('I6_asm', 'fl', P_asmv('I6'), None, 'I6_M', None), ('I6_forge', 'fl', P_forge, 'I6_B', 'I6_M', None), ('I6_run', 'fl', P_runv('I6', 'the camera pushes in very slowly'), 'I6_M', None, None)]
+    J += [('I6_asm', 'fl', P_asmv('I6'), None, 'I6_M', None), ('I6_forge', 'fl', P_forge, 'I6_Bc', 'I6_M', None), ('I6_run', 'fl', P_runv('I6', 'the camera pushes in very slowly'), 'I6_M', None, None)]
     for name, path, prompt, a, b, ctl in J:
         if sel and not any(x in name for x in sel): continue
         tag = name + suf; out = f'{W}/out/clips/{tag}.mp4'
