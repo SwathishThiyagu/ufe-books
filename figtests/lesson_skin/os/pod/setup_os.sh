@@ -7,7 +7,8 @@ NAME=me-ic-u1-L2_four-stroke-two-stroke-si-and-ci
 log start
 curl -sfL $B/pod/agent.py -o agent.py; mkdir -p tools; curl -sfL $B/pod/shot.py -o tools/shot.py
 curl -sfL "$B/input/$NAME.html" -o "job/${NAME}_os.html"; log "lesson copy $(md5sum job/${NAME}_os.html | cut -c1-32) $(stat -c %s job/${NAME}_os.html)"
-pip install -q uv >> $W/pip.log 2>&1
+pip install -q uv "huggingface_hub[hf_xet]" playwright pillow >> $W/pip.log 2>&1
+( python3 -m playwright install --with-deps chromium >> $W/pip.log 2>&1; python3 tools/shot.py job/*_os.html 3 > $W/shot_test.txt 2>&1; log "shot test $(tail -c 300 $W/shot_test.txt)" ) &
 # model: the official FP8 build if it exists (half the memory, more room for context), else BF16
 python - > $W/model.txt 2>> $W/pip.log <<'PY'
 from huggingface_hub import list_repo_files
