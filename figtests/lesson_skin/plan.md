@@ -322,3 +322,62 @@ Scenes: **s03** (two-stroke near BDC, bookfig), **s04** (crankcase pump, bookfig
 - **s19/s23:** one cylinder, one piston position, no crank: the stroke cannot be measured. The recipe infers it from the port edges (the crown must cover the highest port at TDC) and is flagged "inferred", or fails to "needs a hand-built rig".
 - **Sprites:** AI clips go in as grid sprites cropped to the figure, 8–12 fps; MB is reported per method. The +6 MB rule is a check: a method over it is marked FAILED (size) in the comparison.
 - **Captures:** every panel of the comparison videos is captured from a built lesson page with `__frame(t)`, so timing, labels and cues are the real ones.
+
+---
+
+# Phase 3: MiniMax H3 cinematic test (user's ask, 23 Nov 11:24–11:37 IST)
+
+**Ask:** use MiniMax H3; the clips can be made separately and added to the HTML; prompt to the level of the engine-assembly scene in the reference trailer; build pre-emptive steps into the workflow; try all 3 methods in H3. Any region, any GPU. Cap for this run: $2 (inside the $8 bake-off budget).
+
+## The level to reach (what the reference scene does, 48–54 s)
+
+- **Setting:** dark, gritty workshop; hard shafts of cold window light on the floor; haze.
+- **Colour:** near-monochrome steel-grey; one warm accent (the bores glow red-orange as they fire).
+- **Materials:** bare cast aluminium and machined steel, fine casting detail, crisp highlights, deep blacks.
+- **Camera:** low and close, shallow focus, quick push-ins; each beat lasts under a second.
+- **Motion:** parts fly in with motion blur and seat in mechanical order (driveline, crank and pistons, front cover and pulleys, head, exhaust manifold).
+
+The trailer is the quality bar only. None of its frames, cars or logos go into a model; the prompts are original and name no brand.
+
+## What changed from phase 2
+
+- The clip is a **standalone video** placed in the lesson, not a layer that must sit under the figure's labels. So the white panel, the label alignment and the edge-IoU check no longer apply to it.
+- The picture is **photoreal**, so each engine is drawn once as a complete machine. The two-stroke of scenes 4 and 5 is one drawing shown as two views: the two are merged (every shape is the original). The four-stroke is cell 1 of scene 6; its crank, full rod, crankcase and head block are **added** (the drawing has none) and are flagged.
+- The recipe from phase 2 still gives the motion: a `run` control video (slider-crank law; valve lift for the four-stroke) and an `asm` control video (the original shapes fly in and seat in order, then one turn).
+
+## The three methods in H3
+
+| method | keyframe (H3 Image edit of the bold plate) | video (H3) |
+|---|---|---|
+| 1. 2D → perspective 3D → video | photoreal three-quarter view | first-frame clip (run); last-frame clip (assembly ends on the keyframe) |
+| 2. 2D image → image-to-video | photoreal flat front view (same view as the figure) | first-frame clip (run); first+last-frame clip (BDC → TDC) |
+| 3. SVG → animate | same flat keyframe as picture reference | reference-to-video with the recipe's control video as the motion reference (run and assembly) |
+| baseline | none | prompt only (assembly) |
+
+## Pre-emptive steps built into the workflow
+
+1. **Keyframe gate.** No video starts until its keyframe passes: the plate's outline is still there (flat view), OCR finds no words, and a contact sheet is checked by eye for people, hands, logos and missing parts. Two tries per keyframe.
+2. **Smoke test.** One short, small clip per node path (first frame, last frame, first+last, reference video) before the batch, so a wiring or shape error costs seconds.
+3. **Sizes.** Canvas 960×544 (multiples of 32). Every input image is pre-sized to the canvas, because the node stretches the first frame and centre-crops the last.
+4. **Frames.** 124 (17k+5) at 24 fps; reference videos are encoded at exactly 24 fps.
+5. **Prompt hygiene.** Every prompt ends with the same guard line: no people, no hands, no text, no letters, no numbers, no logos, no brand names.
+6. **Audio.** H3 writes sound with the picture; it is dropped. The lesson's narration is the only audio.
+7. **Meter.** GPU seconds per job from ComfyUI; stop at the cap.
+8. **Pull per stage.** Keyframes are downloaded before the videos start; clips after each batch.
+9. **Motion check.** Where the view is the figure's (methods 2 and 3), the piston is tracked against the recipe. Other clips are judged from frame strips, and the report says so.
+10. **Region.** The pod sits outside the four territories the H3 licence excludes.
+
+## Predicted failures
+
+| # | prediction | built-in answer |
+|---|---|---|
+| H1 | The keyframe edit redraws the engine (extra cylinders, a full car engine) instead of keeping this layout. | Outline check against the plate; instruction says "keep every part in the same place"; second try with the bold plate at higher contrast. |
+| H2 | The edit paints part names, numbers or a maker's badge on the castings. | OCR gate; guard line; LaMa is not used here (it would smear photoreal metal): a failing keyframe is redone. |
+| H3 | Image-to-video keeps the look but the piston drifts, stalls or the rod bends (as Wan did). | Expected for methods 1 and 2; measured against the recipe; not hidden. |
+| H4 | Reference-to-video treats the control video as loose inspiration, not as motion to follow. | Prompt states each reference's role; tracked against the recipe; a second try uses the non-turbo schedule (references hold better). |
+| H5 | The assembly clip morphs parts out of smoke instead of flying solid parts in. | Prompt asks for rigid parts and motion blur; the SVG-driven assembly (method 3) is the control case. |
+| H6 | Turbo steps soften motion and detail below the level asked for. | One clip is repeated without turbo to show the difference and its cost. |
+| H7 | A 33B model is slow on an A40. | Smoke tests give seconds per clip before the batch; switch to a faster GPU if a clip costs more there than on the fast one. |
+| H8 | 50 GB of system RAM is short for a 27 GB text encoder plus a 21 GB model. | Encode text first, then free it; the smaller text-encoder file is the fallback. |
+| H9 | The clips are dark; inside a white lesson panel they look like a black box. | They are placed as their own picture, full panel, with a short fade; this is a layout choice for the lesson and is shown in one sample page. |
+| H10 | A photoreal clip cannot carry the figure's labels. | It plays before the first label cue; the labelled figure (method 3a) follows. |
