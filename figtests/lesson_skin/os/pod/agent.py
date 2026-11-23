@@ -4,9 +4,11 @@ import os, sys, time, json, inspect
 from pydantic import SecretStr
 from openhands.sdk import LLM, Conversation
 
-PROMPT = "Its drawings are basic, make it better. Keep the narration, timings and on-screen text exactly the same. return updraged html"
+PROMPT = ("Its drawings are basic, make it better. Keep the narration, timings and on-screen text exactly the same. return updraged html"
+          "\n\nTo see the lesson, run: python3 /workspace/os/tools/shot.py <html file> [scene numbers] - it saves screenshots of the scenes as PNG files; "
+          "open them with the file viewer to look at them. Look at every scene before you start and again before you finish.")
 JOB = '/workspace/os/job'; OUT = '/workspace/os/out'
-MODEL = os.environ['MODEL']; MAXIT = int(os.environ.get('MAXIT', '150'))
+MODEL = os.environ['MODEL']; MAXIT = int(os.environ.get('MAXIT', '250'))
 
 
 def only(cls, **kw):
@@ -18,6 +20,9 @@ def only(cls, **kw):
 
 llm = LLM(**only(LLM, model='openai/' + MODEL, base_url='http://127.0.0.1:8000/v1', api_key=SecretStr('local'), usage_id='agent', service_id='agent',
                  temperature=0.6, top_p=0.95, top_k=20, max_output_tokens=32768, timeout=1800, num_retries=3, native_tool_calling=True))
+if os.environ.get('FORCE_VISION'):
+    LLM.vision_is_active = lambda self: True
+print('vision active:', llm.vision_is_active(), flush=True)
 agent = None
 try:
     from openhands.tools.preset.default import get_default_agent
