@@ -97,6 +97,8 @@ def g_key2(prompt, imgs, w, h, seed, prefix, steps=6):
 
 
 def first_key(name):
+    pk = json.load(open(f'{KEY}/pick.json')) if os.path.exists(f'{KEY}/pick.json') else {}
+    if name in pk: return f'{KEY}/{pk[name]}'
     f = sorted(glob.glob(f'{KEY}/{name}_s*.png')); return f[0] if f else None
 
 
@@ -172,7 +174,67 @@ def rvid():
     print('RCLIPS DONE', flush=True)
 
 
+# ---- the strokes: one realistic still and one clip per stroke (the textbook stroke panels, made real) ----
+ST = {'4S': ['intake', 'compression', 'power', 'exhaust'], '2S': ['up', 'down']}
+GAS = {('4S', 'intake'): 'Intake stroke: a fine, pale, swirling mist of fresh air and fuel streams in past the open inlet valve on the left and fills the space above the piston.',
+       ('4S', 'compression'): 'Compression stroke: both valves are shut and the space above the piston is filled with a dense, faintly glowing pale haze of squeezed air and fuel.',
+       ('4S', 'power'): 'Power stroke: both valves are shut and a real, bright, turbulent orange-and-yellow flame, lit at the top centre of the chamber, fills the space above the piston and lights the cylinder walls and the piston crown.',
+       ('4S', 'exhaust'): 'Exhaust stroke: dark grey burned gas with a few dying orange embers streams out of the cylinder past the open exhaust valve on the right.',
+       ('2S', 'up'): 'The piston is near the top of its upstroke: above it, the squeezed mixture has just been lit by the spark plug and a bright orange flame is starting; below it, a fine pale mist of fresh air and fuel fills the crankcase.',
+       ('2S', 'down'): 'The piston is near the bottom of its downstroke and has uncovered the ports in the cylinder wall: dark grey burned gas with a few orange embers rushes out through the exhaust port on the right, while a pale mist of fresh mixture flows up from the crankcase through the transfer passage on the left into the cylinder.'}
+MOVE = {('4S', 'intake'): 'The intake stroke: the inlet valve on the left opens, the piston slides smoothly down the bore from the top to the bottom, and a fine, pale, swirling mist of fresh air and fuel streams in past the open inlet valve and fills the growing space above the piston; then the inlet valve closes. The exhaust valve stays shut.',
+        ('4S', 'compression'): 'The compression stroke: both valves stay shut and the piston slides smoothly up the bore from the bottom to the top, squeezing the pale mist of fresh mixture above it into a smaller and smaller space until it is a dense, faintly glowing haze.',
+        ('4S', 'power'): 'The power stroke: both valves stay shut. At the very start a small white spark flashes at the top centre of the chamber and the squeezed mixture ignites: a real, bright, turbulent orange-and-yellow flame bursts through the combustion chamber, lights the cylinder walls and the piston crown, and drives the piston smoothly down the bore from the top to the bottom as the fire expands and dims to a dull red glow.',
+        ('4S', 'exhaust'): 'The exhaust stroke: the exhaust valve on the right opens and the piston slides smoothly up the bore from the bottom to the top, pushing dark grey burned gas with a few dying orange embers out past the open exhaust valve; then the exhaust valve closes. The inlet valve stays shut.',
+        ('2S', 'up'): 'The upstroke of a two-stroke engine: the piston slides smoothly up the bore from the bottom to the top. It covers the ports in the cylinder wall and squeezes the pale mist of fresh mixture above it into a dense haze; below it, a fine pale mist of fresh air and fuel is drawn into the crankcase. At the very end the spark plug fires with a small white flash and a bright orange flame begins above the piston.',
+        ('2S', 'down'): 'The downstroke of a two-stroke engine: a real, bright, turbulent orange-and-yellow flame above the piston drives it smoothly down the bore from the top to the bottom, dimming as it expands. Near the bottom the piston uncovers the ports: dark grey burned gas rushes out through the exhaust port on the right, and a pale mist of fresh mixture flows up from the crankcase through the transfer passage on the left into the cylinder.'}
+def P_still(e, st): return (f'Turn the diagram in <Picture 1> into a photorealistic studio photograph of a real machine: {ENG[e]}. '
+                            'Keep the exact layout of the diagram in <Picture 1>: the same straight-on front view, every part in the same position, at the same size and proportions, nothing added and nothing removed. '
+                            'It is the same engine as in <Picture 2>, with the same metal, the same cooling fins, bolts and casting texture, the same lighting and the same backdrop; only the positions of the moving parts follow <Picture 1>. '
+                            f'{GAS[e, st]} The gas, the mist, the flame and the smoke look real: volumetric, turbulent and lit from inside.{NOVALVE[e]} {MAT} {VOID} {GUARD}')
+def P_clip(e, st): return (f'Photorealistic macro shot, locked-off camera, of the sectioned engine from <Picture 1>. {MOVE[e, st]} The crank web turns half a turn and the connecting rod swings with it. Every casting stays perfectly still. '
+                           f'The gas, the mist, the flame and the smoke look real: volumetric, turbulent and lit from inside. {LOOKV} Sound: soft mechanical ticking and the rush of gas, no music, no speech. {GUARD}')
+
+
+def skey():
+    seed = opt('--seed', 11)
+    for e in ('4S', '2S'):
+        k = first_key(f'{e}_K')
+        if not k: continue
+        look = put_img(k, f'{e}_K_in.png', CW * 2, CH * 2)
+        for st in ST[e]:
+            name = f'{e}_S{st}'; tag = f'{name}_s{seed}'; out = f'{KEY}/{tag}.png'
+            if (sel and not any(x in name for x in sel)) or os.path.exists(out): continue
+            plate = put_img(f'{W}/pkg/{e}_{st}_plate.png', f'{e}_{st}_plate.png', CW * 2, CH * 2)
+            ok, secs, files = run(g_key2(P_still(e, st), [plate, look], CW * 2, CH * 2, seed, 'h3/' + tag), tag, 'h3_image_edit_stroke', f'{W}/out/workflow_api_h3_image_edit_stroke.json')
+            if ok and files: shutil.move(files[0], out)
+    tiles = []
+    for f in sorted(glob.glob(f'{KEY}/*_S*_s*.png')):
+        t = cv2.resize(cv2.imread(f), (640, 363)); cv2.putText(t, os.path.basename(f)[:-4], (8, 22), cv2.FONT_HERSHEY_SIMPLEX, .6, (0, 255, 255), 2); tiles.append(t)
+    if tiles:
+        while len(tiles) % 3: tiles.append(np.full_like(tiles[0], 30))
+        cv2.imwrite(f'{W}/out/skey_sheet.jpg', np.vstack([np.hstack(tiles[i:i + 3]) for i in range(0, len(tiles), 3)]), [cv2.IMWRITE_JPEG_QUALITY, 86])
+    print('SKEY DONE', flush=True)
+
+
+def svid():
+    seed = opt('--seed', 21); st_ = opt('--steps', 8); suf = opt('--suffix', '')
+    for e in ('4S', '2S'):
+        for st in ST[e]:
+            name = f'{e}_st_{st}'; tag = name + suf; out = f'{W}/out/clips/{tag}.mp4'
+            if (sel and not any(x in name for x in sel)) or os.path.exists(out) or os.path.exists(f'{W}/STOP'): continue
+            try:
+                g = g_ref(P_clip(e, st), kf(f'{e}_S{st}'), ctl_edges(f'{e}_{st}', 'canny'), CW, CH, N, st_, seed, 'h3/' + tag, True, 1.0, 1.0)
+            except Exception as ex:
+                log(tag=tag, kind='prep', ok=False, err=repr(ex)[:300]); continue
+            ok, secs, files = run(g, tag, 'h3_ref2va_cn_turbo', f'{W}/out/workflow_api_h3_ref2va_controlnet.json')
+            finish(ok, files, out)
+    print('SCLIPS DONE', flush=True)
+
+
 if cmd == 'rkey': rkey()
 elif cmd == 'rvid': rvid()
 elif cmd == 'code': code_parts()
+elif cmd == 'skey': skey()
+elif cmd == 'svid': svid()
 else: print(__doc__)
