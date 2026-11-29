@@ -1,15 +1,30 @@
 # mb-anat-u5: free-model run
 
 - Book: `books/mbbs/mb-anat/mb-anat-u5.html`
-- Status: error
-- Model calls so far: 29 (109,405 tokens in, 276,739 out), 5.7 minutes
+- Status: ok
+- Model calls so far: 35 (128,680 tokens in, 330,019 out), 10.2 minutes
+
+## Checker
+
+```
+mb-anat-u5.html: 8 chapters, 14382 words, 9 figures, 153 KB
+OK
+```
 
 ## For the reviewer
 
 - chapter 6: the figure cannot be drawn: note "strap muscles" runs off the right edge; shorten it
+- chapter 6: the figure could not be drawn; a plain box diagram stands in for it
 
 ## Reviewer notes (after any revision)
 
+- ch 1 [high] Section 3, figure caption: The caption says the middle part is shaded to show where the mandibular nerve and the middle meningeal artery 'leave the skull'. The mandibular nerve does leave through the foramen ovale, but the middle meningeal artery does the opposite: it enters the cranial cavity through the foramen spinosum from the infratemporal fossa. As written, students will learn the wrong direction of flow for the artery.
+- ch 1 [low] Section 4, age changes (repeated in quiz Q5): The adult mandibular angle is given as 'near 90–120°'. 90° is an extreme value; standard texts give the adult angle as about 120°, becoming more obtuse only in old age with tooth loss. The wide range blurs the birth-to-adult change the paragraph is teaching.
+- ch 1 [low] Section 1, list of facial bones: The plurals are wrong: 'two maxilla' and 'two inferior nasal concha'. A student may read each as a single bone, and the counts then look wrong against the total of 14.
+- ch 1 [low] Section 4, opening of the section: The section mixes skull osteology with the cervical vertebrae, but the lead says only that the skull and its foramina are covered (and that Unit 6 adds orbit, face and TMJ). A student will not know why seven cervical vertebrae appear in a skull chapter.
+- ch 1 [low] Section 4, ossification paragraph: 'the mandible around Meckel's cartilage' is compressed: Meckel's cartilage is not defined, and 'ossify ... around' suggests cartilage-model (endochondral) ossification, the opposite of the membranous ossification being taught.
+- ch 1 [low] Section 2, table row 'Lateralis': 'none at the point' in the Foramen column is unclear. The lateral view does show foramina (supraorbital, infraorbital, mental); the point being made is only that no foramen sits at the pterion itself.
+- ch 1 [low] Beyond box: It says forensic anthropologists use the pterion and asterion to estimate age and sex. These are mainly surgical/cranial-landmark points; standard forensic age and sex markers are the mandible, mental foramen position, mastoid size and suture closure.
 - ch 2 [low] Section 2, nerve supply: "Sensation is segmental" is misleading. The scalp's sensory nerves are named branches of the trigeminal divisions and the cervical plexus; only the cervical part is properly segmental (C2, C3). A student may try to draw a dermatome map for the whole scalp.
 - ch 2 [low] Section 2, last sentence: The midline clause is disconnected from the point it leads into. Nerves not crossing the midline does not explain why a cut leaves only a small numb patch; overlap of neighbouring territories does.
 - ch 2 [low] Section 2, control of bleeding: "Suturing under tension" is unclear and reads as advice to close the wound tightly, which risks skin necrosis and is not the aim. The aim is to appose the aponeurosis so the held-open vessels are compressed.
