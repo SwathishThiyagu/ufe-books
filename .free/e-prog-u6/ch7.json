@@ -1,0 +1,186 @@
+{
+ "lead": "Random access reads a chosen record without reading all records before it. C gives fseek to move the file position to a byte offset, and ftell to report the current byte offset. A binary file of fixed-size records can then be read in any order. This chapter also covers ferror, feof, clearerr and remove. Only a few universities teach this; most stop at sequential access.",
+ "prereq": "You need: file handles and open/read/write from <a href=\"#file-operations-open-read-write-append-close\">6.6</a>, plus sizeof and pointer basics from Unit 5.",
+ "sections": [
+  {
+   "h3": "File position and fseek",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The file position is the byte offset from the start of the file. fopen sets it to 0. Each read or write advances it by the number of bytes transferred. fseek(fp, offset, whence) moves it: fp is the FILE pointer, offset is a long byte count, and whence is SEEK_SET (start), SEEK_CUR (current) or SEEK_END (end). It returns 0 on success and nonzero on failure. ftell(fp) returns the current byte offset as a long, or -1L on error. rewind(fp) moves to byte 0 and clears the error indicator. Use binary mode for portable byte offsets; text mode may translate bytes."
+    },
+    {
+     "type": "formula",
+     "text": "offset = i × sizeof(record)",
+     "where": "offset is the byte position from the start; i is the record index starting at 0; sizeof(record) is the record size in bytes."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "fseek does not read data; it only moves the file position.",
+      "ftell reports the byte that the next read or write will use."
+     ]
+    }
+   ]
+  },
+  {
+   "h3": "Reading one record at random",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Assume a binary file of struct Record and a variable rec of that type. fseek moves the position only. The next fread starts at that byte, so earlier records are skipped without being read. This is fast for one record, but every record must have the same size; a text line has variable length."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Open with fopen(..., \"rb\").",
+      "Compute byte offset = i × sizeof(struct Record).",
+      "Call fseek(fp, offset, SEEK_SET); check it returns 0.",
+      "Call fread(&rec, sizeof(struct Record), 1, fp); check it returns 1.",
+      "Use rec. ftell(fp) now returns offset + sizeof(struct Record).",
+      "Close with fclose."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "To count records, fseek(fp, 0, SEEK_END); ftell gives the file size in bytes; divide by sizeof(struct Record). With SEEK_END, use a negative offset to read from the end: fseek(fp, -sizeof(int), SEEK_END) puts the position on the last int."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "If offset is past end, fread returns 0.",
+      "ftell after fseek and before fread returns offset."
+     ]
+    }
+   ]
+  },
+  {
+   "h3": "Error flags and remove",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "ferror(fp) returns nonzero if an error indicator is set for the stream, for example after a failed write. feof(fp) returns nonzero only after a read has tried to go past end of file; it does not predict the end. clearerr(fp) clears both indicators. Check fseek: nonzero means the move failed. Check ftell: -1L means an error. Check fread/fscanf/fputc return values; a short count or EOF means failure or end. remove(filename) deletes the named file; it returns 0 on success and nonzero on failure. Always check fclose too."
+    },
+    {
+     "type": "p",
+     "text": "End-of-file is a state, not a character. The loop while(!feof(fp)) { fread(...); process; } processes the last record twice because feof becomes true only on the next failed read. Use while(fread(...) == 1) instead."
+    },
+    {
+     "type": "p",
+     "text": "fprintf and fscanf use the same FILE pointer. fputc writes one character; it returns the character written or EOF. fscanf returns the number of items read."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "The pointer marks byte 8, where the third int (30) starts; after reading it, ftell returns 12.",
+  "spec": {
+   "type": "array",
+   "title": "Random access in a binary file",
+   "show_index": false,
+   "rows": [
+    {
+     "label": "offset (bytes)",
+     "cells": [
+      "0",
+      "4",
+      "8",
+      "12"
+     ]
+    },
+    {
+     "label": "int value",
+     "cells": [
+      "10",
+      "20",
+      "30",
+      "40"
+     ],
+     "marks": {
+      "2": "accent"
+     }
+    }
+   ],
+   "pointers": [
+    {
+     "row": 1,
+     "cell": 2,
+     "label": "read x"
+    }
+   ],
+   "aria": "A binary file has ints 10, 20, 30 and 40 at byte offsets 0, 4, 8 and 12; a pointer marks value 30 at offset 8."
+  }
+ },
+ "examples": [
+  {
+   "question": "A binary file stores four int values 10, 20, 30, 40, each in 4 bytes. The file is open in \"rb\" mode. The calls fseek(fp, 2*sizeof(int), SEEK_SET); and fread(&x, sizeof(int), 1, fp); both succeed. What is x, and what does ftell(fp) return after the read?",
+   "steps": [
+    "sizeof(int) = 4 bytes. Record index 2 starts at 2 × 4 = 8 bytes.",
+    "SEEK_SET sets the position to byte 8 from the start.",
+    "fread reads bytes 8–11, which hold 30. x = 30.",
+    "Reading 4 bytes moves the position to 8 + 4 = 12.",
+    "ftell(fp) returns 12."
+   ],
+   "answer": "x = 30 and ftell(fp) returns 12.",
+   "check": "values = [10, 20, 30, 40]\nsize = 4\nindex = 2\nstart = index * size\nx = values[index]\npos = start + size\nprint(x)\nprint(pos)",
+   "values": [
+    30,
+    12
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Passing a record number to fseek instead of a byte offset.",
+  "Using a positive offset with SEEK_END; it moves past the end.",
+  "Expecting text-mode ftell offsets to be portable; use binary mode.",
+  "Testing feof before a read; it is set only after a failed read.",
+  "Ignoring a nonzero fseek return and reading from the wrong place."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "What does fseek return on success?",
+   "marks": 2,
+   "a": "0."
+  },
+  {
+   "level": "remember",
+   "q": "What does ftell return on error?",
+   "marks": 2,
+   "a": "-1L."
+  },
+  {
+   "level": "understand",
+   "q": "Why call fseek before fread in random access?",
+   "marks": 4,
+   "a": "It moves the file position to the record's byte offset so fread starts there."
+  },
+  {
+   "level": "apply",
+   "q": "sizeof(struct Student) is 48 bytes. What offset reads record index 5 with SEEK_SET?",
+   "marks": 4,
+   "a": "5 × 48 = 240 bytes."
+  },
+  {
+   "level": "apply",
+   "q": "After fseek(fp, 12, SEEK_SET) and reading one 4-byte int, what does ftell return?",
+   "marks": 3,
+   "a": "12 + 4 = 16."
+  },
+  {
+   "level": "analyze",
+   "q": "Why can while(!feof(fp)){fread(...); process;} process the last record twice?",
+   "marks": 5,
+   "a": "feof is set only after a read attempts past end; the failed read still enters the body."
+  },
+  {
+   "level": "analyze",
+   "q": "A binary file has four ints, 4 bytes each. What does fseek(fp, -sizeof(int), SEEK_END); fread(&x,4,1,fp); read?",
+   "marks": 5,
+   "a": "Position is 16 − 4 = 12; x = 40."
+  }
+ ],
+ "beyond": "Not for the exam. Database indexes use the same idea: a key maps to a byte offset, so one record is fetched without a scan. Memory-mapped files and buffered I/O hide fseek and ftell behind page caches. Search for B-tree indexes, memory-mapped I/O and buffered file streams."
+}
