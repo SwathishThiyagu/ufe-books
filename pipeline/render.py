@@ -181,7 +181,7 @@ def unit_map(P, plan):
     for l in plan.get('links') or []:
         try:
             a, b = int(l[0]), int(l[1])
-        except (TypeError, ValueError, IndexError):
+        except (TypeError, ValueError, IndexError, KeyError):   # a model sometimes returns a stray dict here
             continue
         if 1 <= a <= len(subs) and 1 <= b <= len(subs) and a != b and a < b:
             edges.append({'from': str(a), 'to': str(b)})
