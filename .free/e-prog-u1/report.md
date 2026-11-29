@@ -1,0 +1,56 @@
+# e-prog-u1: free-model run
+
+- Book: `books/common/e-prog/e-prog-u1.html`
+- Status: ok
+- Model calls so far: 28 (101,661 tokens in, 191,813 out), 4.4 minutes
+
+## Checker
+
+```
+e-prog-u1.html: 7 chapters, 12896 words, 8 figures, 142 KB
+OK
+```
+
+## For the reviewer
+
+- nothing flagged
+
+## Reviewer notes (after any revision)
+
+- ch 1 [high] Section 2 (WHILE pseudocode example): The pseudocode ends with PRINT sum but the '[shown output]' block is empty. The reader is shown a program with no worked result, and there is no statement of how many values are read, so the example teaches nothing about tracing.
+- ch 1 [low] Section 3, opening line: 'Read the billing flowchart after section 1' points to the wrong place; the flowchart is the figure of Section 3, so a student turns back to Section 1 and finds nothing.
+- ch 1 [low] Section 2, opening paragraph: The sentence 'Pseudocode is structured English for the same steps. Some syllabi call it structured English.' repeats the same phrase twice in a row.
+- ch 1 [low] Section 2 and Quiz Q1 (definition of algorithm): Calling an algorithm 'a finite list of numbered steps' makes numbering part of the definition. Standard textbooks require finiteness, definiteness, input, output and effectiveness; numbering is only a presentation choice, and an answer that insists on numbering can lose marks.
+- ch 1 [low] Exam traps, last bullet: 'A decision diamond with ... more than two exits is ambiguous' is too strong. A diamond may legitimately have three or more labelled exits for a multi-way choice; the fault is unlabelled exits, not their number.
+- ch 1 [low] Quiz Q4: The quoted loop uses sum = sum + x but never shows sum = 0 before the loop, so a careful student sees a second bug (uninitialised sum) that the answer does not mention.
+- ch 2 [high] Section 1, 'Only the last two are compulsory': This says both main() and the subprogram section are compulsory, which is wrong: the subprogram section (your own functions) is entirely optional. The sentence even contradicts itself two lines later by saying a ten-line program may have just one #include line and main. In fact not even #include is compulsory; a program that calls no library function needs none.
+- ch 2 [high] Section 2, Exam trap 2 and Quiz Q6: A semicolon after #include is called a syntax error that the compiler reports. In practice GCC and Clang give a warning, 'extra tokens at end of #include directive', and MSVC gives warning C4067; the extra tokens are discarded and the program usually still compiles. Telling a student the file will not compile is wrong.
+- ch 2 [low] Quiz Q2: The question text has lost the header name: 'Why does a program that calls printf need #include ?' reads as if a directive is missing, not a header.
+- ch 2 [low] Section 1, 'examiners and compilers both expect it': Compilers do not expect the six-section order. The only compiler rule is that a name must be declared before it is used, so a #define or global declaration placed after main simply fails at the point of use.
+- ch 2 [low] Beyond: 'Newer standards keep pushing toward compiled interfaces and modules' is misleading for C. No published C standard has modules (C23 does not); modules are a C++20 feature. A student may repeat this in an exam.
+- ch 3 [high] Section 2, paragraph 3: The text says the linker finds library functions 'only if you include the right header'. Including a header is a compile-time matter for type checking. The linker resolves printf because gcc links the C library by default, whether or not <stdio.h> was included. Without the header a pre-C99 or default-mode gcc only warns about an implicit declaration, and the program still links and runs. This sentence teaches the wrong cause-and-effect.
+- ch 3 [high] Quiz Q2: The question rests on a false premise. A missing header does not make the linker report 'undefined reference to printf'. The C library is linked by default, so the symbol is found; the missing header only causes a compile-time implicit-declaration warning (an error in newer gcc modes). An undefined reference to printf appears only if the library is not linked at all, for example with gcc -nostdlib.
+- ch 3 [low] Section 1 bullet 2 and Exam traps 4: The header name is missing in two places: 'such as #include ,' and 'The header  declares printf'. The reader is told a header matters but never sees which one.
+- ch 3 [low] Worked example 1, step 8: For the code shown, deleting the semicolon after printf leaves 'printf("Hello\n")' followed by 'return 0;', so gcc reports 'expected \';\' before \'return\''. Step 8 quotes the message for a different case, 'before \'}\' token', which does not match this program.
+- ch 3 [low] Section 3, debugger example: 'If a sum loop gives 55 instead of 50' is confusing because 1+2+...+10 = 55 is the classic correct answer a student has just memorised. The reader may think the chapter got the right answer wrong.
+- ch 3 [low] Quiz Q4 answer: 'Use a debugger compiled with -g' reads as if the debugger itself is compiled with -g.
+- ch 4 [high] Lead, Section 1 and Quiz Q1: The chapter says C has five token groups (keywords, identifiers, constants, operators, punctuators) and the quiz answer repeats this. Standard C treats a string literal as its own token type, separate from constants, so the list drops one real group. The chapter itself talks about string constants in the escape-sequence paragraph, which makes the list inconsistent with its own text.
+- ch 4 [low] Section 1, character set list: The list of special characters leaves out the backslash, even though the same section then teaches \n, \t and \0. A student may not connect the escape character to the character set.
+- ch 4 [low] Section 1: "Whitespace means the space, the tab and the newline" is incomplete. C also treats carriage return, form feed and vertical tab as whitespace.
+- ch 4 [low] Section 1, cross-reference sentence: The sentence "Operators and their precedence are in see Unit 2, Operators, Expressions and Control Flow" has a duplicated word ("in see") and gives the reference as plain text instead of a chapter link.
+- ch 4 [low] Section 2, paragraph on long names: "Most compilers accept long names" is vague and leaves out the guarantee the standard actually gives, which is the point an examiner asks about.
+- ch 5 [high] Section 2, the list under 'Qualifiers change a basic type': short, long, signed and unsigned are not qualifiers. In C they are type specifiers (size and sign modifiers). The qualifiers are const, volatile and restrict. The chapter puts const in the same list as short and long, so a student asked 'name the type qualifiers in C' will answer short, long, signed, unsigned and lose marks.
+- ch 5 [low] Section 1, last sentence about aggregate types: 'Some syllabi call the last two groups aggregate types' is wrong. An aggregate type in C means a type built from objects stored next to each other in memory: array, struct and union. A pointer is a derived type but not an aggregate, and a function type is not one either.
+- ch 5 [low] Section 2, the line of example declarations: The text says 'Each line declares one variable', but the example puts all three declarations on one line separated by semicolons. The student reads a rule and sees the opposite.
+- ch 5 [low] Worked example 1, step 2: The code writes 87.5f but step 2 writes float marks = 87.5; with no explanation of the f. Without the suffix, 87.5 is a double literal that gets converted to float; with it, the literal is a float from the start.
+- ch 5 [low] Worked example 1, code and output: The code uses INT_MAX but the chapter never says what it is. A reader sees 2147483647 in the output with no link to the macro.
+- ch 6 [high] Section 1, third paragraph ("For example, %d prints -42, %f prints 2.50 ..."): It says %f prints 2.50 for the value 2.5. With plain %f the default precision is 6, so printf("%f", 2.5) actually prints 2.500000. A student will believe %f gives two decimal places by default, which is wrong and will cost marks in output-prediction questions.
+- ch 6 [low] Section 3, table 'Common format specifiers': The 'type' column lists int, float, double, char, string. For scanf these must be pointers (int*, float*, double*, char*, char array), so the table contradicts the pointer rule stated just above it and in Section 2.
+- ch 7 [high] Worked example 1, code block, step 1 and step 2: The question says the program declares int a = 7, b = 8 and prints (a + b) / 2 with %d, so the screen shows 7. But the code block shown is already the fixed version: float a = 7, b = 8; printf("%.1f\n", (a + b) / 2); That program prints 7.5, not 7, and step 2's trace ("Both 15 and 2 are int") does not match it. A student cannot follow the diagnosis from code that has already been fixed.
+- ch 7 [high] Worked example 1, step 3: "The format %d also forces integer printing, so even a correct float would be shown without decimals" is wrong. %d expects an int; giving it a double is undefined behaviour and typically prints a garbage value, not the number with the decimals cut off. Step 3 is also irrelevant to the real fault: in the faulty program (a + b) / 2 is already an int, so %d is the correct conversion there. The only fault is integer division.
+- ch 7 [high] Section 2, last bullet (link errors): "undefined reference to 'sqrt' appears at the link stage: the C was correct, but the maths library was not linked, or #include <math.h> is missing." A missing #include does not cause a link error. Without the header the compiler reports an implicit declaration of sqrt at compile time; the link still succeeds if -lm is given. The 'undefined reference' comes only from not linking the maths library.
+- ch 7 [high] Figure (Edit, compile, run, test): The caption says a wrong answer sends the program back to the editor "exactly like a syntax error", but the diagram has no return edge from Compile, Link or Run to 'Fix the bug'. Only the Test output node has a 'no' edge. As drawn, a syntax error, a link error or a crash leads nowhere, which contradicts both the caption and Section 2.
+- ch 7 [low] Section 1, syntax error bullet: "a misspelt keyword such as prntf" is a wrong example. prntf is not a keyword; it is a library function name, and its misuse is reported as an undeclared identifier at compile time and usually fails at link time with 'undefined reference to prntf'.
+- ch 7 [low] Quiz Q5(c): The answer calls 'using prntf instead of printf' a syntax error reported at compile time. With no declaration for prntf, gcc typically warns at compile time and the build actually fails at link time with 'undefined reference to prntf', so the classification contradicts Section 2's own separation of compile and link errors.
+- ch 7 [low] Section 1, logical error bullet: "Nothing crashes; the screen simply shows a wrong number" is too narrow: a logical error can also make the program loop forever with no output at all. Quiz Q5(b) already says "or it never stops", which conflicts with this line.
+- ch 7 [low] Worked example 1, dry run table: The row is labelled '(a + b) / 2.0, float', but 2.0 is a double constant, so the expression is a double, not a float. This matters because the chapter is teaching exactly these type rules.
