@@ -1,0 +1,209 @@
+{
+ "lead": "Automatic variables live on the stack and die when the block ends. Dynamic memory lives on the heap and lasts until you release it. Four library functions manage this: malloc reserves bytes, calloc reserves zeroed bytes, realloc changes a block's size, and free releases it. You reach the block only through a pointer. Heap memory is used for arrays whose size is known only at run time, for strings built piece by piece, and for data that must outlive a function call. Every allocation needs a NULL check and exactly one free.",
+ "prereq": "You need: <a href=\"#pointer-basics-address-of-and-dereference-operators\">5.1</a>, <a href=\"#void-pointers-and-the-sizeof-operator\">5.5</a> and the Unit 1 memory model.",
+ "sections": [
+  {
+   "h3": "Stack, heap, malloc and calloc",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The stack holds local variables. It grows and shrinks automatically. The heap is a separate pool managed by the C library. You ask for a block with malloc or calloc and receive its first byte address as a void pointer. The block has no variable name; only your pointer identifies it."
+    },
+    {
+     "type": "p",
+     "text": "<code>malloc(n)</code> takes a size in bytes, where n is a <code>size_t</code> value, and returns <code>void *</code>. It returns NULL if the request fails. The bytes are uninitialised; reading them before writing gives an unpredictable value. <code>calloc(count, size)</code> takes a number of items and the size of each item, reserves <code>count × size</code> bytes, and sets every byte to zero. For a zeroed integer array, calloc is convenient."
+    },
+    {
+     "type": "p",
+     "text": "Typical calls: <code>int *a = malloc(5 * sizeof(int));</code> reserves 5 ints, and <code>int *b = calloc(5, sizeof(int));</code> reserves 5 zeroed ints. <code>sizeof(int)</code> is usually 4 bytes, but use sizeof so the code works when the type changes. In C, the cast is not needed; in C++ it is. Check <code>if (a == NULL) { ... }</code> before the first store. <code>malloc(n)</code> counts bytes, not elements: <code>malloc(5)</code> is not five ints."
+    }
+   ]
+  },
+  {
+   "h3": "realloc and free",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "<code>realloc(p, newsize)</code> asks for <code>newsize</code> bytes for the block at p. p must come from malloc, calloc or realloc, or be NULL. The function may return the same address or a different one. If it moves the block, it copies the old contents up to the smaller of the old and new sizes. The old block is then gone. If the request fails, it returns NULL and leaves the old block unchanged."
+    },
+    {
+     "type": "p",
+     "text": "Never write <code>p = realloc(p, newsize)</code>. If realloc returns NULL, p becomes NULL and the old block is lost. Use a temporary: <code>int *t = realloc(p, newsize); if (t != NULL) p = t;</code> Then use p only after the check. On failure, free the old p later."
+    },
+    {
+     "type": "p",
+     "text": "<code>free(p)</code> releases the block. p must be an address returned by the allocator or NULL; <code>free(NULL)</code> does nothing. free does not change p. After <code>free(p)</code>, p still holds the old address, now invalid. Set <code>p = NULL</code> so a later test or free is safe. Free each block exactly once."
+    }
+   ]
+  },
+  {
+   "h3": "Dynamic arrays, strings and four bugs",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "To build an array of n ints, read n, allocate <code>int *a = malloc(n * sizeof *a);</code>, check NULL, fill <code>a[i]</code>, use it, then <code>free(a);</code>. <code>sizeof *a</code> is the size of one int and avoids repeating the type. For a string of n characters plus the null terminator, allocate n+1 chars, copy the characters, set <code>s[n] = '\\0'</code>, and free s when done."
+    },
+    {
+     "type": "p",
+     "text": "Four bugs dominate exams. A leak allocates a block and loses its pointer without free. A double free calls free twice on the same address. A use-after-free reads or writes through a pointer after free; the memory may already belong to another allocation. Reading uninitialised malloc memory uses bytes that were never written. calloc avoids the last one; setting the pointer to NULL after free helps avoid the second and third."
+    },
+    {
+     "type": "p",
+     "text": "Where used: a program that reads an unknown number of marks, a text editor building a line character by character, or a server holding a request until a worker finishes. All use the heap because the size or lifetime is not known at compile time. See <a href=\"#pointers-and-arrays-pointers-and-strings\">5.3</a> for the array and string rules that still apply to heap blocks."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "malloc reserves three ints; realloc grows the block to five and keeps 10, 20 and 30; free releases the block.",
+  "spec": {
+   "type": "array",
+   "title": "Heap block before and after realloc",
+   "show_index": true,
+   "index_from": 0,
+   "rows": [
+    {
+     "label": "malloc 3",
+     "cells": [
+      "10",
+      "20",
+      "30"
+     ],
+     "marks": {}
+    },
+    {
+     "label": "after",
+     "cells": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+     ],
+     "marks": {
+      "4": "live"
+     }
+    }
+   ],
+   "pointers": [
+    {
+     "row": 1,
+     "cell": 0,
+     "label": "p"
+    }
+   ],
+   "aria": "malloc reserves three ints; realloc grows the block to five ints and keeps the first three values; free releases it."
+  }
+ },
+ "examples": [
+  {
+   "question": "A program needs to hold marks. It allocates space for 3 ints with malloc, stores 10, 20 and 30, then grows the block to 5 ints with realloc using a temporary pointer. It stores 40 and 50 and prints all five marks. Assume sizeof(int) is 4 bytes and realloc succeeds. How many ints can the final pointer hold, what five values are printed, and how many bytes are requested at each allocation?",
+   "steps": [
+    "Old count is 3 ints. Bytes requested by malloc = 3 × 4 = 12 bytes. Check the returned pointer for NULL.",
+    "Store p[0] = 10, p[1] = 20, p[2] = 30.",
+    "New count is 5 ints. Bytes requested by realloc = 5 × 4 = 20 bytes. Call <code>int *t = realloc(p, 20);</code> and check t != NULL before assigning p = t.",
+    "With success, p now addresses a block of 5 ints. The old values 10, 20 and 30 are preserved. Store p[3] = 40 and p[4] = 50.",
+    "Print p[0] to p[4]: 10 20 30 40 50. Then <code>free(p); p = NULL;</code>."
+   ],
+   "answer": "After success p holds 5 ints; the requests are 12 bytes then 20 bytes; the marks are 10, 20, 30, 40, 50.",
+   "check": "old_count = 3\nnew_count = 5\nint_size = 4\nold_bytes = old_count * int_size\nnew_bytes = new_count * int_size\nvalues = [10, 20, 30]\nvalues.extend([40, 50])\nprint(new_count)\nprint(old_bytes)\nprint(new_bytes)\nfor v in values:\n    print(v)",
+   "values": [
+    5,
+    12,
+    20,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "code": {
+    "lang": "c",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *p = malloc(3 * sizeof(int));\n    if (p == NULL) {\n        printf(\"malloc failed\\n\");\n        return 1;\n    }\n    p[0] = 10;\n    p[1] = 20;\n    p[2] = 30;\n\n    int *t = realloc(p, 5 * sizeof(int));\n    if (t == NULL) {\n        printf(\"realloc failed\\n\");\n        free(p);\n        return 1;\n    }\n    p = t;\n    p[3] = 40;\n    p[4] = 50;\n\n    for (int i = 0; i < 5; i++) {\n        printf(\"%d\", p[i]);\n        if (i < 4) printf(\" \");\n    }\n    printf(\"\\n\");\n\n    free(p);\n    p = NULL;\n    return 0;\n}",
+    "stdin": ""
+   },
+   "dry_run": {
+    "head": [
+     "step",
+     "p[0]",
+     "p[1]",
+     "p[2]",
+     "p[3]",
+     "p[4]"
+    ],
+    "rows": [
+     [
+      "malloc 3",
+      "10",
+      "20",
+      "30",
+      "-",
+      "-"
+     ],
+     [
+      "after realloc",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+     ]
+    ]
+   },
+   "output": "10 20 30 40 50\n"
+  }
+ ],
+ "traps": [
+  "Writing <code>p = realloc(p, n)</code> and not checking NULL loses the only pointer to the old block; the block leaks.",
+  "<code>free(p)</code> does not set p to NULL; testing p after free or freeing it again is undefined, so write <code>p = NULL;</code>.",
+  "<code>malloc(5)</code> reserves 5 bytes, not 5 ints; multiply by <code>sizeof</code>.",
+  "free accepts only NULL or an address from malloc, calloc or realloc; freeing a stack variable or <code>p + 1</code> is an error.",
+  "calloc zeroes bytes; malloc leaves garbage. Do not read malloc memory before assigning a value."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "What does malloc return when it cannot allocate the requested bytes?",
+   "marks": 2,
+   "a": "NULL; the program must test for it before using the pointer."
+  },
+  {
+   "level": "understand",
+   "q": "Why should realloc's result be stored in a temporary pointer?",
+   "marks": 3,
+   "a": "If realloc returns NULL, direct assignment overwrites the old pointer with NULL and loses the original block; a temporary keeps the old block safe."
+  },
+  {
+   "level": "apply",
+   "q": "Assume sizeof(int) is 4. What does <code>calloc(10, sizeof(int))</code> reserve, and what are the initial values?",
+   "marks": 3,
+   "a": "It reserves 10 × 4 = 40 bytes; every byte is zero, so all 10 ints are zero."
+  },
+  {
+   "level": "apply",
+   "q": "<code>int *p = malloc(4 * sizeof *p);</code> How many ints can p hold, and how many bytes are reserved on a machine with 4-byte ints?",
+   "marks": 2,
+   "a": "p can hold 4 ints; 4 × 4 = 16 bytes are reserved."
+  },
+  {
+   "level": "analyze",
+   "q": "A function calls <code>free(p);</code> and later reads <code>p[0]</code>. Name the bug and say what C guarantees.",
+   "marks": 4,
+   "a": "It is a use-after-free. Behaviour is undefined; C does not guarantee the old data or safe access."
+  },
+  {
+   "level": "analyze",
+   "q": "A loop runs <code>p = malloc(100); p = NULL;</code> 1000 times and never calls free. What happens and how do you fix it?",
+   "marks": 4,
+   "a": "Each pass loses the previous block, leaking 100 bytes per pass. Free the block before overwriting p, or allocate once outside the loop."
+  },
+  {
+   "level": "understand",
+   "q": "Why is <code>free(NULL)</code> safe while calling <code>free(p)</code> twice on the same real address is not?",
+   "marks": 3,
+   "a": "free(NULL) does nothing by definition. The second free on a real address is undefined because the block is already released."
+  }
+ ],
+ "beyond": "Not for the exam. Real systems add allocators such as arenas and reference counting, and tools such as AddressSanitizer and Valgrind catch leaks and use-after-free. C++ replaces these calls with new and delete and with smart pointers; Rust moves the checks into the compiler. Search for 'heap fragmentation', 'malloc implementation' and 'AddressSanitizer' to go deeper."
+}
