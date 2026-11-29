@@ -1,8 +1,15 @@
 # mb-bioch-u10: free-model run
 
 - Book: `books/mbbs/mb-bioch/mb-bioch-u10.html`
-- Status: error
+- Status: ok
 - Model calls so far: 26 (96,550 tokens in, 204,327 out), 3.8 minutes
+
+## Checker
+
+```
+mb-bioch-u10.html: 9 chapters, 14360 words, 10 figures, 172 KB
+OK
+```
 
 ## For the reviewer
 
