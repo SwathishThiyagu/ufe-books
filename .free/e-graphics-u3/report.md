@@ -1,0 +1,44 @@
+# e-graphics-u3: free-model run
+
+- Book: `books/common/e-graphics/e-graphics-u3.html`
+- Status: ok
+- Model calls so far: 29 (104,984 tokens in, 426,493 out), 21.4 minutes
+
+## Checker
+
+```
+e-graphics-u3.html: 5 chapters, 10675 words, 6 figures, 106 KB
+OK
+```
+
+## For the reviewer
+
+- nothing flagged
+
+## Reviewer notes (after any revision)
+
+- ch 1 [high] Section 1 (first paragraph): The sentence 'A tilted solid is not right' contradicts the definition given one line earlier. 'Right' is a property of the solid (axis at 90° to its own base), not of how it is placed on the ground. The chapter itself uses 'tilt' for a resting position in Section 2, so a student will conclude that a right cone resting on a base corner stops being a right cone.
+- ch 1 [low] Section 3, summary table: The front-view column gives a single width (a for the prism and pyramid, d for the cylinder and cone) but the table never says the base is placed with an edge parallel to VP. With a diagonal parallel to VP, the same square pyramid shows a front view of base a√2, so the table's front views are only correct for one orientation.
+- ch 1 [low] Section 3, first bullet: 'A vertical centre line in each view to carry the axis' is wrong for the top view: the top view looks along the axis, so the axis appears as a point and needs two crossing centre lines, not one vertical line.
+- ch 1 [low] Section 3, fourth bullet: It says to join the apex to 'all four base corners'. That is true only for a square pyramid; a general pyramid has as many slant edges as the base has corners, and the bullet is written as a general rule.
+- ch 1 [low] Exam traps, third trap: The trap is labelled 'Third-angle habits', but its second half — a hidden edge lying exactly behind a visible edge stays solid — is a rule of good practice in first angle as well. As written it suggests that dashing every hidden edge is a third-angle habit.
+- ch 2 [high] Worked example 1, step 4 and the answer: Step 4 puts the top end of the axis 49.5 mm above p. But p is a bottom corner of the front view, that is, a point on the base circle 25 mm from the axis. After the 45° tilt the base centre is already 25 sin 45° = 17.68 mm above p, so the top of the axis is 17.68 + 49.5 = 67.2 mm above HP, not 49.5 mm. The answer repeats the wrong figure.
+- ch 2 [high] Section 3, mirror case paragraph: The paragraph never says that the stage-1 position changes. For an axis inclined to VP the first position must be axis perpendicular to VP, with the base parallel to VP: the front view then shows the true base shape with the axis as a point, and the top view shows the axis in true length along the depth direction, ready to be rotated. A student who follows Section 2's stage 1 (axis perpendicular to HP) has the axis as a point in the top view and cannot rotate it. Q5 has the same gap.
+- ch 2 [high] Section 3, base corner paragraph: It does not say how to orient the base in the simple position. If the chosen corner is not the extreme point of the base in the front view, part of the base line lies on the other side of the pivot and dips below XY when rotated, so the solid no longer rests on HP. 'The corner is a single point in both views' does not help, since every corner is a point.
+- ch 2 [low] Section 3, base corner paragraph: 'The two base edges meeting there rise at the tilt angle' is not true in space. A line in a plane inclined at 45° to HP rises at 45° only when it is the steepest line of that plane; the base edges through the corner rise at smaller angles. Only their front-view projections lie along the 45° base line.
+- ch 2 [low] Lead: 'every edge changes length in both views at once' is not true. With the axis parallel to VP, the axis and the generators parallel to it keep their true length in the front view, and the worked example itself depends on that 70 mm.
+- ch 3 [high] Worked example 1, steps 1–3 (the setup of the auxiliary plane): The construction contradicts the auxiliary plane it names. In the simple position used, the axis is perpendicular to VP, that is, horizontal. A horizontal axis can be parallel only to a vertical plane at 90° to VP; no plane at 40° to VP is parallel to it, so the auxiliary plane as placed cannot show the axis at true length or its true inclination. The steps also put XY₁ in the wrong view: an AVP is perpendicular to HP, so it appears as a line in the top view. XY₁ belongs in the top view, the auxiliary view is projected from the top view perpendicular to XY₁, and the heights laid off from XY₁ are taken from the front view. The example draws XY₁ through O in the front view and projects from the 50 mm circle.
+- ch 3 [high] Worked example 1, step 5 and answer: The claim that the axis 'makes 40° with XY₁' in the auxiliary view is wrong. A line parallel to the auxiliary plane appears parallel to XY₁ when that line is horizontal, and in general the angle a line's auxiliary view makes with XY₁ is its inclination to the reference plane (HP for an AVP). Here the axis is parallel to HP, so that inclination is 0°, and the auxiliary view must show the axis parallel to XY₁.
+- ch 3 [high] Quiz Q3: The answer 'Axis = 60 mm at 40° to the reference line' repeats the error. With the axis parallel to HP, the auxiliary view of the axis is parallel to XY₁, not at 40° to it.
+- ch 3 [high] Figure, node r2: The note 'axis 60 at 40°' states the same wrong result for the auxiliary view of a cone whose axis is parallel to HP.
+- ch 3 [high] Section 3, the sentence 'Check that the final top and front views agree on the same axis length and the same angle': Read literally this is false. For an axis inclined to VP, the front view shows the axis foreshortened (60 cos 40° = 45.96 mm) and at an apparent angle; only the view parallel to the axis carries true length. A student will take it to mean both views show 60 mm and 40°.
+- ch 3 [low] Quiz Q4 (also figure note l2): 'Change of position needs two tilted views' overstates the method. For one inclination only one view is tilted: the top view for an axis inclined to VP and parallel to HP, then the front view is projected from it using loci.
+- ch 4 [high] Section 3, second paragraph: The great circle parallel to VP does not give the vertical centre line of the top view. A plane parallel to VP is a plane of constant depth, so its great circle projects in the top view as a line parallel to XY (a horizontal line of length D at the depth of the centre), not as the line running away from XY.
+- ch 4 [high] Section 3, end of second paragraph: "Together they are the axis of the sphere" contradicts Section 1, which states that a sphere has no axis. The two great circles are not an axis; their planes meet in a line through the centre only because the centre lines are drawn through the centre.
+- ch 4 [high] Quiz Q5: The answer says neither circle touches XY. For D = 60 mm the radius is 30 mm, and the top-view centre is 30 mm below XY, so the top-view circle is tangent to XY (the sphere touches VP).
+- ch 4 [low] Section 2: The side view is drawn in the figure but no rule is given for placing its centre, so a student cannot construct it.
+- ch 5 [high] Quiz Q8: The answer says the same two views 'fit a cone on a cylinder and a cone on a hemisphere or on a sphere of the same diameter'. A hemisphere's front view is a semicircle, not a rectangle, so a cone on a hemisphere gives a triangle on a semicircle in the front view, as the chapter's own table in Section 3 states. The answer therefore contradicts the table and gives a false example.
+- ch 5 [high] Section 3, last paragraph (sphere as one of the parts): The sentence says 'the circle where it meets a cylinder or cone is a real edge, so that circle is drawn'. This contradicts the equal-diameter rule of Section 2 and Q8. When a cylinder of the same diameter stands on a sphere, the sphere's surface at its equator is vertical and the cylinder's surface is vertical too, so the two surfaces are tangent along that circle exactly as in the cylinder + hemisphere case: there is no edge and no line is drawn.
+- ch 5 [low] Section 3 table, row 'Prism + pyramid, same square base': The front view is called 'square with a triangle on it'. It is a square only in the special case where the prism's height equals the side of its base; in general it is a rectangle.
+- ch 5 [low] Section 3 table, row 'Stepped shaft, two cylinders': The top view is given as 'two concentric circles' with no line type. The smaller circle is solid only when the narrow cylinder is on top; when the wide cylinder is on top it is hidden under the overhang and must be dashed, as the 'hidden circles' rule in Section 2 requires.
+- ch 5 [low] Worked example 1, output field: The output is five bare numbers, 80, 40, 50, 30, 40, with no labels. A student cannot tell which is the answer, the diameter or a height, and the same values are already in the dry-run table.
