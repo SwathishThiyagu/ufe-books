@@ -1,18 +1,31 @@
 # e-english-u6: free-model run
 
 - Book: `books/common/e-english/e-english-u6.html`
-- Status: error
-- Model calls so far: 18 (62,275 tokens in, 138,572 out), 4.1 minutes
+- Status: ok
+- Model calls so far: 25 (87,110 tokens in, 189,670 out), 8.9 minutes
+
+## Checker
+
+```
+e-english-u6.html: 7 chapters, 13404 words, 8 figures, 143 KB
+OK
+```
 
 ## For the reviewer
 
-- nothing flagged
+- chapter 2: the figure cannot be drawn: tree is too wide (5 leaves); use fewer leaves or shorter labels
 
 ## Reviewer notes (after any revision)
 
 - ch 1 [high] Worked example 1, step 6 and answer: The stated word count is wrong. Splitting the draft on spaces gives 108 words, not 107 (13 + 10 + 13 + 12 + 12 + 13 + 10 + 9 + 16). The paragraph is still inside 100-120, but the counting step, which is the point of the exercise, teaches a wrong number.
 - ch 1 [low] Section 1 vs Worked example 1: Section 1 says a paragraph is 'three to six sentences, roughly 100 to 150 words', but the model paragraph is nine sentences for 108 words. A student comparing the rule with the model cannot tell which to follow.
 - ch 1 [low] Worked example 1, step 3: The model topic sentence 'The power cut began at 10:05 a.m., just as the exam link loaded' only reports an event; it does not name the controlling idea or promise an order, which is exactly what Section 1 and Quiz Q6 require of a topic sentence. Students copying this pattern will write weak topic sentences.
+- ch 2 [high] Worked example 1, step 6 and step 7: The summary ends 'the transaction is reversed within the settlement window'. The passage described in the same example says only that the transaction is reversed if a step fails. A settlement window is a new fact, and the chapter's own rule (Section 3) says a summary carries 'no new facts'. The word count of 56 and the figure '24 words under' are built on this sentence.
+- ch 2 [high] Quiz Q6, answer: The answer says 'Verbs are dropped', but the note form it gives keeps the finite verbs 'debits' and 'credits' ('bank debits payer account', 'payee bank credits account'). A student learns a rule that the model answer itself breaks.
+- ch 2 [high] Worked example 1, step 2 and step 6: The passage says the payer's bank 'debits the account and sends the request'. Step 2 says 'the payer's bank debits the account, then the payer sends the request', and the summary says 'the payer's bank debits the payer's account when the payer sends a payment request'. The actor who sends the request changes from the bank to the payer, so the summary misstates the source.
+- ch 2 [low] Worked example 1, step 4: Step 4 says to drop 'the shop example, the app's screen colours, and the second restatement of the reversal rule', but the 240-word passage as described in the example contains none of these. A student cannot find them in the passage given.
+- ch 2 [low] Section 2, last bullet: 'every heading needs a support' contradicts Worked example 2, which says a heading with no subpoints is legitimate when the passage itself gives no supporting detail.
+- ch 2 [low] Quiz Q1: The question asks for four devices that show hierarchy, but the answer includes the title. Section 1 says the title fixes the subject; it does not show level. The answer also mixes the elements (headings, subpoints) with the device (indentation).
 - ch 3 [low] Worked example 1, step 2: The model paraphrase adds 'instead of running off'. That fact does not appear in the two source sentences being paraphrased, so the model breaks the chapter's own rule that a paraphrase adds no new fact. A student copying this habit will put outside information into paraphrases.
 - ch 3 [low] Figure (block diagram): The diagram shows 'original → key points → paraphrase', but the text says a paraphrase works directly on the source and keeps most details; key-point extraction belongs to the precis path only. The figure teaches a wrong order of work.
 - ch 3 [low] Section 3: 'In a meeting, it may become the minutes' is misleading. Minutes record decisions, action points and attendance; they are not a one-third compression of what was said.
