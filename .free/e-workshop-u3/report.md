@@ -1,8 +1,15 @@
 # e-workshop-u3: free-model run
 
 - Book: `books/common/e-workshop/e-workshop-u3.html`
-- Status: error
-- Model calls so far: 12 (37,093 tokens in, 91,549 out), 4.0 minutes
+- Status: ok
+- Model calls so far: 19 (58,062 tokens in, 148,682 out), 9.2 minutes
+
+## Checker
+
+```
+e-workshop-u3.html: 4 chapters, 8099 words, 5 figures, 87 KB
+OK
+```
 
 ## For the reviewer
 
@@ -10,6 +17,8 @@
 
 ## Reviewer notes (after any revision)
 
+- ch 1 [high] Section 2, properties list: The definition of adhesiveness combines two standard properties: adhesiveness is the ability of sand to stick to the moulding box, while cohesiveness is the ability of sand grains to stick to each other. As written, students will learn a wrong definition and miss cohesiveness.
+- ch 1 [low] Figure: The tree note for 'Additives' is 'dust', which is not a sand property and is unclear. The text says additives such as coal dust improve surface finish, so the diagram note does not match the explanation.
 - ch 2 [high] Section 1, allowance list and formula; and Exam trap 3: Shake (rapping) allowance is described as a length that is added to the pattern ('a small length addition', and +s inside the formula). Standard textbooks define rapping allowance as a negative allowance: rapping the pattern before withdrawal enlarges the mould cavity, so the pattern is made slightly smaller to compensate. Adding it gives the allowance the wrong sign and contradicts the standard definition.
 - ch 2 [low] Section 2, step list: The steps say 'place the pattern half on the drag board' (a split pattern) but never say where the other half goes. The cope is placed and rammed with no cope half of the pattern, so a student following the steps would produce a mould with only half the cavity.
 - ch 2 [low] Figure (flowchart): The flowchart puts venting after pattern withdrawal (node 'Cut gate and vent'), and the aria text lists venting after withdrawal. The text itself vents the drag with a wire before turning it over and vents the cope right after ramming, that is, before the cope is lifted. The figure teaches the wrong sequence for venting.
