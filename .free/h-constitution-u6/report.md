@@ -1,8 +1,15 @@
 # h-constitution-u6: free-model run
 
 - Book: `books/common/h-constitution/h-constitution-u6.html`
-- Status: error
-- Model calls so far: 43 (148,077 tokens in, 300,898 out), 9.3 minutes
+- Status: ok
+- Model calls so far: 48 (168,037 tokens in, 332,658 out), 11.6 minutes
+
+## Checker
+
+```
+h-constitution-u6.html: 8 chapters, 14297 words, 9 figures, 154 KB
+OK
+```
 
 ## For the reviewer
 
