@@ -1,8 +1,15 @@
 # e-workshop-u4: free-model run
 
 - Book: `books/common/e-workshop/e-workshop-u4.html`
-- Status: error
-- Model calls so far: 15 (49,652 tokens in, 130,252 out), 4.2 minutes
+- Status: ok
+- Model calls so far: 18 (57,086 tokens in, 150,126 out), 6.1 minutes
+
+## Checker
+
+```
+e-workshop-u4.html: 5 chapters, 9216 words, 6 figures, 100 KB
+OK
+```
 
 ## For the reviewer
 
@@ -22,6 +29,8 @@
 - ch 3 [low] Section 2, paragraph 2: 'A deeper surface may need more than one pass' is loose wording. It is the depth of cut that may need more than one pass, not the surface itself, and 'deeper' is not defined.
 - ch 3 [low] Figure, node d: The node label 'Table feed 0.5 mm' omits the per-stroke unit, so a student may read it as a total table movement rather than the feed per stroke.
 - ch 3 [low] Quiz Q1: The answer lists five parts but leaves out the column and base, which are principal parts of a shaper, and counts the clapper box as a separate main part although it is part of the tool head. The question's fixed 'five' is arbitrary.
+- ch 4 [low] Section 1, paragraph 2: "The wheel must be harder than the work but not so hard that worn grits stay in place" mixes two different things. Hardness of the abrasive grain and hardness of the wheel (bond grade, defined later in Section 2 as A soft to Z hard) are different. A student can read this as 'choose a hard grade for hard work', which is the opposite of correct practice and clashes with the glazing point made in Q7.
+- ch 4 [low] Section 3, first sentence: "Surface grinding holds the work on a magnetic chuck" is stated as if it always applies. A magnetic chuck grips only ferrous work; non-ferrous and non-magnetic parts need a vice, clamps or a fixture.
 - ch 5 [low] Section 2 (also quiz Q2 answer): The text says a form milling cutter is correct for only one module and one tooth count. In real shop practice cutters come in numbered sets of about eight per module, and each cutter in the set is made for a range of tooth counts, so it is only approximately right inside that range. As written, a student may think a cutter exists for every single tooth number.
 - ch 5 [low] Section 1: 'Two gears mesh only if their modules are equal' is incomplete: the pressure angles must also be equal (and the teeth of standard proportions). A student could take module equality as the only condition.
 - ch 5 [low] Exam traps, first bullet: The chapter defines the tooth count as z everywhere, but this trap suddenly writes 40/N. Mixing symbols in the one place where students are being warned about a formula slip adds confusion.
