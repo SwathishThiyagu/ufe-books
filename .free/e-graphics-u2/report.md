@@ -1,0 +1,58 @@
+# e-graphics-u2: free-model run
+
+- Book: `books/common/e-graphics/e-graphics-u2.html`
+- Status: ok
+- Model calls so far: 37 (136,735 tokens in, 378,641 out), 9.7 minutes
+
+## Checker
+
+```
+e-graphics-u2.html: 8 chapters, 16369 words, 9 figures, 157 KB
+OK
+```
+
+## For the reviewer
+
+- chapter 2: the figure cannot be drawn: note "top view" runs off the right edge; shorten it
+- chapter 2: the figure could not be drawn; a plain box diagram stands in for it
+
+## Reviewer notes (after any revision)
+
+- ch 1 [high] Exam traps, first bullet (oblique rays): It says oblique rays give 'an axonometric or perspective drawing'. Axonometric projection is itself an orthographic (parallel, perpendicular-ray) projection onto a plane tilted to the principal faces; only the oblique projection uses inclined parallel rays, and perspective uses converging rays. As written, students learn the wrong classification of axonometric views.
+- ch 1 [low] Quiz Q2, answer: 'Every point of the face meets VP at the same perpendicular distance' is confusing: each point meets VP at its own foot; what is equal is the distance of all the points from VP.
+- ch 2 [high] Section 2, the two distance bullets under 'Draw the front view above XY': The two distances from XY are swapped. The front view is recorded on VP, so it keeps the height above HP: its distance from XY equals the height of the object above HP. The top view is recorded on HP, so it keeps the depth: its distance from XY equals the distance of the object in front of VP. As written, an object resting on HP (height 0) would still get a front view far above XY, which is impossible.
+- ch 2 [high] Section 3, the two distance bullets: Same swap in third angle. The front view is still a projection on VP and the top view a projection on HP, so the rule does not change with the angle; only the side of XY changes.
+- ch 2 [high] Worked example 1, steps 3, 4, 5, 6 and the answer: The example applies the swapped rule, so every distance from XY is taken from the wrong plane. The plate is 20 mm above HP and 15 mm in front of VP: the front view must sit 20 mm from XY (bottom edge) and the top view line 15 mm from XY.
+- ch 2 [high] Exam traps, second trap: The warning is correct, but the explanation reverses the correct rule, so a student who memorises it will swap the distances in every problem.
+- ch 2 [high] Quiz Q4: The question and its answer assume a rule that is false. The front view's distance from XY is not the distance from VP; it is the height above HP. The answer's own reasoning (distances perpendicular to XY on VP are vertical distances) contradicts its conclusion.
+- ch 2 [high] Quiz Q5: The two distances are swapped. The point is 25 mm above HP and 30 mm in front of VP, so the front view sits at the height and the top view at the depth.
+- ch 2 [high] Quiz Q6: Same swap: the plate is 25 mm above HP and 10 mm in front of VP, so in third angle the front view is 25 mm, not 10 mm, below XY, and the top view is 10 mm, not 25 mm, above XY.
+- ch 3 [low] Exam traps, bullet 5: The wording contradicts itself: the projector is perpendicular to XY, so 'measuring along the projector instead of perpendicular to XY' describes the correct action as if it were the mistake. A student can read this and start measuring along XY instead.
+- ch 3 [low] Section 2, last paragraph: 'Project across from the front view and up from the top view' is loose for a side view. The side view sits at the same height as the front view, and its distance from the side reference line equals the top view's distance from XY; the transfer is done with a 45° miter line or an arc, not simply 'up'.
+- ch 3 [low] Section 3, closing check: The check is given only for views on opposite sides of XY. When both views are on the same side (quadrants 2 and 4), the separation along the projector is the difference of the two distances, and the chapter does not say so.
+- ch 4 [high] Worked example 1, step 3: It calls 70 sin 45° = 49.50 mm the 'Depth of B in front of VP'. That is the increase in depth from A, not B's depth. B's depth from VP is 30 + 49.50 = 79.50 mm.
+- ch 4 [low] Section 2 and Worked example 1: The construction adds TL sin θ to the height of A and TL sin φ to the depth of A. This assumes B is above A and farther from VP. If B is below A or behind VP, the signs reverse. The given data does not state this orientation.
+- ch 4 [low] Section 3, checks: The sentence says 'If a view is longer than TL...' but drawing true length in a final view gives equality, not a longer view. The check should catch equality too.
+- ch 5 [high] Section 1, paragraph 1 (sentence about what rotation preserves): The sentence says rotation makes the line parallel to one reference plane 'without changing its length or its angle to that plane'. If the line becomes parallel to that plane, its angle to that plane becomes 0°, so the statement contradicts itself. The angle that is preserved is the angle to the other reference plane (rotating the top view about a keeps θ, the angle with HP; it changes the angle with VP).
+- ch 5 [high] Section 2, final paragraph (reverse construction): 'Draw the rotated view parallel to XY at the given angle' is contradictory: a view drawn at the true angle to XY is not parallel to XY. In the reverse construction the true-length view is drawn at the given angle to XY (for θ: a′b1′ = TL at θ to XY in the front view; for φ: ab2 = TL at φ to XY in the top view); the view that ends up parallel to XY is the other one, obtained after projecting to the locus.
+- ch 5 [low] Worked example 1, step 1: 'a 25 mm from XY' does not say on which side. The construction (and Section 3's 'project down') silently assumes first-angle projection, where the top view lies below XY.
+- ch 5 [low] Section 3, traces paragraph: 'Project down to the extended top view to get HT' is correct only in first-angle projection; in third angle the top view is above XY and the projection goes up. The chapter never fixes the convention.
+- ch 5 [low] Quiz Q5: The question says the student rotates the front view 'about A', but in the front view the fixed end is a′. Mixing the two names is exactly the confusion the chapter warns about.
+- ch 5 [low] Lead paragraph: 'Surveyors, pipe fitters and machine drawing check use this' is garbled; a second-language reader may not parse it.
+- ch 6 [high] Section 1, third bullet (and the 'Inclined to plane' node of the figure): It says a plate inclined to a reference plane gives 'neither a true shape nor a clean edge' and that 'both views are foreshortened ... an inclined view never shows true size or true inclination'. That is false for the standard exam case handled in Section 2: a plate inclined to HP and perpendicular to VP has its front view as a clean edge line, and that line makes the true inclination θ with XY. The worked example itself draws the front view as a line at the true 30° to XY, so the chapter contradicts itself.
+- ch 6 [high] Quiz Q7: The answer says the plate is turned 'about an axis parallel to VP'. A plate perpendicular to VP contains the depth direction, so the only horizontal line in it (the side or the line through the resting corner lying in HP) runs perpendicular to VP. Rotating about an axis parallel to VP would tilt the surface out of perpendicularity to VP and the front view would stop being a line.
+- ch 6 [low] Section 2, fourth bullet: 'Transfer widths from the first true-shape view, measured from a fixed end along lines parallel to XY' is muddled and clashes with the locus rule in the next sentence. Distances measured parallel to XY are precisely the ones that change after tilting; what survives is each corner's perpendicular distance from XY in the non-edge view, which is why the locus through its first position works.
+- ch 6 [low] Section 3, formula block: 'foreshortened length = true length × cos θ' holds only for a length in the plate measured perpendicular to the axis of tilt (the steepest line). A length parallel to the axis of tilt keeps its true length (cos 0, not cos θ), so a student applying the formula to any line in the plate gets a wrong answer.
+- ch 7 [high] Worked example 1, steps 1 and 2: Step 2 says the top view is drawn by projecting the six corners from the front view, which cannot be done. The front-view edge line only fixes where each corner lies along the inclined line; it gives no depth of any corner from VP. The depth information comes from the true-shape hexagon drawn in the starting position, so as written the student has no way to draw the top view. Step 1 has the same gap: the length of the edge line and the position of the six corners on it depend on how the hexagon is oriented in its own plane, and the problem statement never fixes that orientation.
+- ch 7 [low] Section 2, last paragraph: 'The auxiliary plane is parallel to either primary view of the line' is loose: a plane is parallel to a line, not to a view, and the student is not told which reference line to draw.
+- ch 7 [low] Section 3, formula block: The formula appears with no context and only one of the two hexagon relations is given. 'Across flats' is not defined before the example uses it, and across corners is missing.
+- ch 7 [low] Section 3, third paragraph: 'Place an auxiliary plane parallel to the edge line' is incomplete. Parallel to the edge line alone does not fix the plane; it must also stay perpendicular to the same principal plane.
+- ch 7 [low] Section 1, second paragraph: 'There are two single auxiliary planes in this unit' is awkward and can confuse a reader.
+- ch 7 [low] Quiz Q8: The answer is right only if the line is parallel to the AIP, but the question does not say so, so the student may think any line in the auxiliary view shows its true inclination to VP.
+- ch 7 [low] Beyond: 'GD&T uses auxiliary datum planes' is not a standard GD&T term and may mislead.
+- ch 7 [low] Lead and Section 2: The lead promises inclined lines, but the chapter gives only a one-sentence rule for the true length of an oblique line and no worked example; the only example is on a plane figure.
+- ch 8 [high] Quiz Q6, answer: The top view is 60 mm × 30 mm. The upright is a 10 mm thick band at one edge, so the exposed top surface of the base runs 60 − 10 = 50 mm, not 20 mm. The stated 20 mm is wrong and would mislead a student checking their own layout.
+- ch 8 [high] Section 1, first paragraph: "Almost no line on that paper is in true size" is not correct. In isometric drawing, every edge parallel to the three axes is drawn to its true length; what is distorted is the angles (a right angle appears as 60° or 120°) and the shapes of faces, not the axis lengths. (Only in isometric projection proper are those lengths reduced to about 0.816 of true.)
+- ch 8 [low] Section 1, first bullet: "A slanted line on the pictorial becomes horizontal or vertical, because the edge is parallel to an axis" is too broad as written and conflicts with the first exam trap. A slanted line in the pictorial is only guaranteed to become horizontal or vertical if the edge is parallel to a principal axis; a genuinely inclined edge stays inclined and foreshortened.
+- ch 8 [low] Section 3, bullets on hidden edges: "Do not chain hidden lines across a gap; each hidden edge is drawn separately" is unclear and not a standard rule; a student cannot tell what a "gap" is. The real rules are about how a hidden line starts, ends and meets other lines.
+- ch 8 [low] Quiz Q6, question wording: "Upright is 40 mm tall" is ambiguous: if the 40 mm is the upright leg standing on the 10 mm base, the overall height is 50 mm and the stated front view of 60 mm × 40 mm overall is wrong. The answer only fits if 40 mm is the overall height.
