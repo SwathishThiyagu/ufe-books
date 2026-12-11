@@ -1,0 +1,274 @@
+{
+ "lead": "The Wiener filter needs the correlation matrix R and the cross-correlation p before it can be designed, and both are unknown in a real system that keeps changing. An adaptive filter starts from any taps and improves them from every new sample, so it learns while it runs. LMS does this with one cheap gradient step per sample; RLS solves the weighted least-squares problem exactly at every sample at a higher price. Echo cancellers, channel equalisers, noise cancellers and ANC headphones all run one of these two inside.",
+ "prereq": "You need the error surface and normal equations of <a href=\"#wiener-filters-fir-and-iir\">Chapter 7.5</a>, and the correlation ideas of Unit 1, Discrete-Time Signals and Systems.",
+ "sections": [
+  {
+   "h3": "Learning the filter from one sample at a time",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The Wiener filter of <a href=\"#wiener-filters-fir-and-iir\">Chapter 7.5</a> needs R and p before it can compute w = R⁻¹p. In a phone line, a room or a mobile channel those statistics change — the echo path changes the moment someone lifts the handset. An adaptive filter starts from any w(0) and improves itself from the data it sees."
+    },
+    {
+     "type": "formula",
+     "text": "J(w) = E|e[n]|²,   e[n] = d[n] − wᴴ(n) x[n]",
+     "where": "d[n] is the desired (reference) signal; w(n) is the M-tap coefficient vector; x[n] = [x[n], x[n−1], …, x[n−M+1]]ᵀ is the input vector; (·)ᴴ is conjugate transpose; J is the mean-square error, a bowl in M dimensions with its bottom at the Wiener solution."
+    },
+    {
+     "type": "p",
+     "text": "Gradient descent walks downhill: w(n+1) = w(n) − (μ/2)∇J. The true gradient contains E[·], which cannot be computed online, so LMS replaces it by the one-sample estimate ∇̂J = −2e[n]x*[n]. That gives the update rule below."
+    },
+    {
+     "type": "formula",
+     "text": "w(n+1) = w(n) + μ e[n] x*[n]",
+     "where": "μ > 0 is the step size (a small real number); x*[n] is the complex conjugate of the input vector; the other symbols are as above."
+    },
+    {
+     "type": "p",
+     "text": "Each tap costs one multiply-add, so the filter runs in about 2M operations per sample with no matrix inverse. That is why LMS sits comfortably on a fixed-point DSP (Unit 6, Word Length Effects and DSP Processors)."
+    }
+   ]
+  },
+  {
+   "h3": "Step size: speed, stability and misadjustment",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "0 < μ < 2/λ_max",
+     "where": "λ_max is the largest eigenvalue of R = E[x[n]xᴴ[n]], the input correlation matrix. This is the stability bound for convergence in the mean."
+    },
+    {
+     "type": "p",
+     "text": "Each mode of the error decays like (1 − μλ_i)ⁿ, so the smallest eigenvalue sets the slowest time constant τ ≈ 1/(2μλ_i) samples, and the total convergence time is roughly 1/(2μλ_avg)."
+    },
+    {
+     "type": "formula",
+     "text": "M_s = μ tr(R)/2 = μ M σ_x²/2",
+     "where": "M_s is the misadjustment, the fractional excess mean-square error above J_min; tr(R) is the trace (sum of eigenvalues) of R; M is the number of taps; σ_x² is the input variance, the same at every tap of a delay line. With μ = 0.1, M = 8, σ_x² = 1, M_s = 0.4, so the filter settles 40 % above J_min."
+    },
+    {
+     "type": "p",
+     "text": "Small μ is slow but accurate; large μ is fast but noisy. That is the whole design trade-off of LMS. Normalised LMS removes the dependence on input power by using μ(n) = μ̃/(‖x[n]‖² + δ), with small δ to avoid division by zero and 0 < μ̃ < 2 for real signals, so one setting works whether the far-end talker whispers or shouts. Sign-error LMS keeps only the sign, w(n+1) = w(n) + μ sgn(e[n]) x*[n]: it needs no multiplier for the error and suits simple hardware, at the cost of slower convergence."
+    }
+   ]
+  },
+  {
+   "h3": "RLS: exact least squares at every sample",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "ξ(n) = Σ_{k=0}^{n} λ^{n−k} |e(k)|²",
+     "where": "λ is the forgetting factor, a real number with 0 < λ ≤ 1, usually 0.95 to 0.999; old errors are weighted by λ^(n−k). λ = 1 means infinite memory (plain least squares); λ < 1 tracks a changing channel, with an effective window of about 1/(1−λ) samples."
+    },
+    {
+     "type": "p",
+     "text": "Let P(n) be the inverse of the weighted input correlation matrix, initialised as P(0) = δ⁻¹I with small δ, and w(0) = 0. One sample of the real-valued recursion:"
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Filter: y(n) = wᵀ(n−1)x(n), then e(n) = d(n) − y(n).",
+      "Gain vector: k(n) = P(n−1)x(n) / (λ + xᵀ(n)P(n−1)x(n)).",
+      "Taps: w(n) = w(n−1) + k(n)e(n).",
+      "Inverse matrix: P(n) = (1/λ)[P(n−1) − k(n)xᵀ(n)P(n−1)]."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "One step by hand with M = 1: λ = 0.9, P(0) = 10, x(0) = 2, d(0) = 1, w(0) = 0. Gain k(0) = 10×2/(0.9 + 2×10×2) = 20/40.9 ≈ 0.489. Error e(0) = 1, so w(1) ≈ 0.489. Then P(1) = (1/0.9)[10 − 0.489×2×10] ≈ 0.244: after one sample the algorithm is more confident, so P shrinks."
+    },
+    {
+     "type": "p",
+     "text": "RLS converges in about 2M samples against many hundreds for LMS, but each sample costs O(M²) operations because of P. Some syllabi call this an advanced topic; only a few universities teach the full recursion, and others stop at the cost formula."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "The input vector is filtered by the current taps to give y[n]; the error d − y drives a tap update with step size μ, and the new taps are used on the very next sample. The filter therefore changes while it runs.",
+  "spec": {
+   "type": "blocks",
+   "direction": "down",
+   "title": "LMS adaptive filter, one sample at a time",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "x[n]",
+     "note": "input vector",
+     "style": "normal"
+    },
+    {
+     "id": "w",
+     "label": "w(n)",
+     "note": "M taps",
+     "style": "accent"
+    },
+    {
+     "id": "y",
+     "label": "y[n]",
+     "note": "output",
+     "style": "normal"
+    },
+    {
+     "id": "e",
+     "label": "e = d − y",
+     "note": "error",
+     "style": "live"
+    },
+    {
+     "id": "d",
+     "label": "d[n]",
+     "note": "desired",
+     "style": "normal"
+    },
+    {
+     "id": "u",
+     "label": "w(n+1)",
+     "note": "w + μ e x",
+     "style": "next"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "w",
+     "style": "solid"
+    },
+    {
+     "from": "w",
+     "to": "y",
+     "style": "solid"
+    },
+    {
+     "from": "y",
+     "to": "e",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "style": "solid"
+    },
+    {
+     "from": "e",
+     "to": "u",
+     "style": "solid"
+    },
+    {
+     "from": "u",
+     "to": "w",
+     "label": "every sample",
+     "style": "dashed"
+    }
+   ],
+   "aria": "The input vector is filtered by the current taps to give y[n], the error d minus y drives a tap update, and the new tap vector is fed back into the filter on the next sample."
+  }
+ },
+ "examples": [
+  {
+   "question": "A two-tap LMS filter starts with w(0) = [0, 0] and step size μ = 0.1. Sample 0: x(0) = [1, −0.5], d(0) = 1. Sample 1: x(1) = [0.8, 0.6], d(1) = 0.5. Find y(0), e(0), w(1), y(1), e(1), w(2), and the squared error e²(1).",
+   "steps": [
+    "Sample 0, filter output: y(0) = w(0)ᵀx(0) = 0×1 + 0×(−0.5) = 0.",
+    "Sample 0, error: e(0) = d(0) − y(0) = 1 − 0 = 1.0000.",
+    "Sample 0, tap update: w(1) = w(0) + μ e(0) x(0) = [0, 0] + 0.1 × 1.0 × [1, −0.5] = [0.1000, −0.0500].",
+    "Sample 1, filter output: y(1) = 0.1000×0.8 + (−0.0500)×0.6 = 0.0800 − 0.0300 = 0.0500.",
+    "Sample 1, error: e(1) = d(1) − y(1) = 0.5 − 0.0500 = 0.4500.",
+    "Sample 1, squared error: e²(1) = 0.4500² = 0.2025, down from 1.0000 at sample 0.",
+    "Sample 1, tap update: w(2) = [0.1000, −0.0500] + 0.1 × 0.4500 × [0.8, 0.6] = [0.1000 + 0.0360, −0.0500 + 0.0270] = [0.1360, −0.0230]."
+   ],
+   "answer": "w(1) = [0.1, −0.05], y(1) = 0.05, e(1) = 0.45, w(2) = [0.136, −0.023], and the squared error fell from 1 to 0.2025 in two samples.",
+   "check": "def dot(a, b):\n    return a[0]*b[0] + a[1]*b[1]\n\nw = [0.0, 0.0]\nmu = 0.1\n\nx = [1.0, -0.5]\nd = 1.0\ny = dot(w, x)\ne = d - y\nw = [w[i] + mu*e*x[i] for i in range(2)]\nprint(round(w[0], 4))\nprint(round(w[1], 4))\n\nx = [0.8, 0.6]\nd = 0.5\ny = dot(w, x)\ne1 = d - y\nprint(round(y, 4))\nprint(round(e1, 4))\n\nw = [w[i] + mu*e1*x[i] for i in range(2)]\nprint(round(w[0], 4))\nprint(round(w[1], 4))\nprint(round(e1*e1, 4))",
+   "values": [
+    0.1,
+    -0.05,
+    0.05,
+    0.45,
+    0.136,
+    -0.023,
+    0.2025
+   ],
+   "dry_run": {
+    "head": [
+     "n",
+     "x(n)",
+     "d(n)",
+     "y(n)",
+     "e(n)",
+     "w(n+1)"
+    ],
+    "rows": [
+     [
+      "0",
+      "[1, −0.5]",
+      "1.0",
+      "0.0",
+      "1.0",
+      "[0.1, −0.05]"
+     ],
+     [
+      "1",
+      "[0.8, 0.6]",
+      "0.5",
+      "0.05",
+      "0.45",
+      "[0.136, −0.023]"
+     ]
+    ]
+   },
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Quoting a fixed step size such as 0.1 as always safe. The bound is μ < 2/λ_max of the input correlation matrix, so the same μ can be stable for a quiet input and unstable once the input power rises.",
+  "Using λ for two different things: in RLS it is the forgetting factor; in the LMS stability bound λ_max is an eigenvalue of R. Examiners swap them deliberately.",
+  "Flipping the sign in the LMS update. It is w(n+1) = w(n) + μ e[n]x*[n], a plus sign, because the instantaneous gradient estimate carries the minus.",
+  "Treating misadjustment as an absolute error. M_s = μ tr(R)/2 is a fraction of J_min, so the excess mean-square error is M_s × J_min, and it uses tr(R), not λ_max.",
+  "Choosing a forgetting factor above 1 in RLS. The weighting λ^(n−k) must decay, so 0 < λ ≤ 1; λ = 1 means infinite memory and the filter stops tracking."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "Write the LMS tap update equation and define every symbol in it.",
+   "marks": 2,
+   "a": "w(n+1) = w(n) + μ e[n]x*[n], where w(n) is the M-tap coefficient vector, μ > 0 is the step size, e[n] = d[n] − wᴴ(n)x[n] is the error between the desired signal and the filter output, and x[n] is the input vector."
+  },
+  {
+   "level": "remember",
+   "q": "In the LMS stability bound 0 < μ < 2/λ_max, what exactly is λ_max?",
+   "marks": 2,
+   "a": "λ_max is the largest eigenvalue of the input correlation matrix R = E[x[n]xᴴ[n]]. It is a property of the input signal, not the filter order."
+  },
+  {
+   "level": "understand",
+   "q": "LMS uses a one-sample gradient that is full of noise. Why does it still converge to the Wiener solution?",
+   "marks": 3,
+   "a": "The estimate is unbiased: E[−2e[n]x*[n]] is the true gradient of J. Averaging over many samples cancels the noise, so the mean tap motion follows the steepest-descent path, whose fixed point is the Wiener solution R⁻¹p."
+  },
+  {
+   "level": "apply",
+   "q": "A two-tap LMS filter has w = [0.5, −0.2], μ = 0.05, x = [1, 2] and d = 3. Perform one update.",
+   "marks": 4,
+   "a": "y = 0.5×1 + (−0.2)×2 = 0.1. e = 3 − 0.1 = 2.9. w_new = [0.5 + 0.05×2.9×1, −0.2 + 0.05×2.9×2] = [0.645, 0.09]."
+  },
+  {
+   "level": "apply",
+   "q": "For a two-tap filter with R = [[1, 0.5], [0.5, 1]] and μ = 0.1, check stability and find the misadjustment.",
+   "marks": 5,
+   "a": "Eigenvalues of R are 1.5 and 0.5, so the bound is μ < 2/1.5 = 1.333; μ = 0.1 is stable by a wide margin. tr(R) = 1 + 1 = 2, so M_s = μ tr(R)/2 = 0.1 × 2/2 = 0.1, that is 10 % excess mean-square error above J_min."
+  },
+  {
+   "level": "analyze",
+   "q": "A fixed step size works on a quiet far-end signal but the canceller blows up when the talker gets loud. Explain and give the fix.",
+   "marks": 4,
+   "a": "Larger input power raises λ_max of R, so the safe range 2/λ_max shrinks and the old μ now violates the bound; misadjustment μ M σ_x²/2 also grows with power. Normalised LMS with μ(n) = μ̃/(‖x[n]‖² + δ) divides out the power and keeps the effective step constant."
+  },
+  {
+   "level": "analyze",
+   "q": "Compare LMS and RLS on cost per sample, convergence speed and tracking, and say when the extra cost is justified.",
+   "marks": 5,
+   "a": "LMS costs O(M) operations and converges in roughly 1/(2μλ_avg) samples; RLS costs O(M²) because it updates the M×M matrix P and converges in about 2M samples. RLS wins when the filter must lock on fast or the channel changes quickly, such as a fast-fading equaliser; LMS wins when multipliers are scarce, as on a low-cost fixed-point DSP."
+  }
+ ],
+ "beyond": "Not for the exam. RLS is algebraically the same update as the Kalman filter for a random-walk state model, so the same code covers adaptive equalisers and tracking problems in control. Modern acoustic echo cancellers in phones run frequency-domain block LMS, which is LMS plus the FFT of Unit 3. LMS is also plain stochastic gradient descent on a one-layer linear network, which is why the same step-size rules reappear in machine-learning courses. Search for frequency-domain adaptive filtering, affine projection, and proportionate NLMS for sparse echo paths."
+}

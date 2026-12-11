@@ -1,0 +1,635 @@
+{
+ "lead": "This unit covers two things a DSP engineer uses constantly: changing a signal's sampling rate, and building filters that adjust their own coefficients from the data. After it you can design a decimator, interpolator or L/M converter and draw its polyphase form, state the Wiener solution, run LMS and RLS updates by hand for a few samples, and read a periodogram or an AR spectrum without confusing noise for resolution.",
+ "about": "This unit is about changing a signal's sampling rate on purpose, and about filters that tune themselves. Chapters 7.1 to 7.3 build rate conversion from one idea — filter first, then keep or insert samples — for integer and rational factors. 7.4 makes the same arithmetic cheap with polyphase branches, so the filter runs at the low rate. 7.5 sets the target for any optimum filter, the Wiener solution, and 7.6 replaces its offline matrix inverse with the sample-by-sample LMS and RLS updates. 7.7 solves the prediction normal equations efficiently and gives the AR model that 7.8 uses for spectrum estimation. 7.9 collects the places these blocks meet: speech coding, audio rate conversion and image pyramids.",
+ "chapters": [
+  {
+   "k": 1,
+   "idea": "Decimation throws away M−1 of every M samples, and it is only safe after a lowpass filter has removed the band that would fold back.",
+   "depth": "Define decimation (some syllabi call it downsampling or sample-rate compression) as filtering followed by keeping every M-th sample. Derive the output spectrum X_d(e^{jω}) = (1/M) Σ, k = 0 to M−1, of X(e^{j(ω−2πk)/M}), and read off the two facts: the spectrum is stretched by M and M−1 aliasing copies are added. Justify the anti-aliasing filter: ideal lowpass, cutoff π/M, passband gain 1. Give the time relation y[n] = v[nM] with v[n] = x[n] * h[n], and the rate change fs → fs/M. Keep the derivation short; the exam wants the spectrum picture and the filter specification.",
+   "figure": {
+    "type": "blocks",
+    "direction": "right",
+    "title": "Decimator by M",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "rate fs",
+      "style": "normal"
+     },
+     {
+      "id": "h",
+      "label": "H(z)",
+      "note": "cutoff π/M, gain 1",
+      "style": "accent"
+     },
+     {
+      "id": "d",
+      "label": "↓M",
+      "note": "keep n = 0, M, 2M",
+      "style": "live"
+     },
+     {
+      "id": "y",
+      "label": "y[n]",
+      "note": "rate fs/M",
+      "style": "normal"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "h",
+      "style": "solid"
+     },
+     {
+      "from": "h",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "y",
+      "style": "solid"
+     }
+    ],
+    "aria": "A signal x[n] at rate fs passes through a lowpass filter with cutoff π/M and then through a downsampler that keeps every M-th sample, giving y[n] at rate fs/M."
+   },
+   "example": "Let x[n] = 2 + 3cos(0.2πn) + 4cos(1.6πn) and M = 4, with an ideal anti-aliasing filter of cutoff π/4 = 0.25π. The DC term passes: 2. The term 3cos(0.2πn) has 0.2π < 0.25π, passes, and after decimation becomes 0.2π/4 = 0.05π, so 3cos(0.05πn). The term 4cos(1.6πn) is the same discrete-time signal as 4cos(−0.4πn) because 1.6π = 2π − 0.4π, and 0.4π > 0.25π, so the filter removes it. Output: y[n] = 2 + 3cos(0.05πn) at rate fs/4. Without the filter that term would land at 0.4π/4 = 0.1π and sit on top of the wanted tone.",
+   "trap": "Skipping the anti-aliasing filter, or putting it after the downsampler. Once the copies overlap, no later filter can separate them.",
+   "prereq": "Unit 1: sampling theorem and aliasing. Unit 2: frequency response. Unit 3: DTFT and DFT spectra.",
+   "leave": "Polyphase implementation to 7.4, rational factors to 7.3, and the filter design itself to Units 4 and 5."
+  },
+  {
+   "k": 2,
+   "idea": "Interpolation inserts L−1 zeros between samples and then a lowpass filter of gain L fills in the missing values.",
+   "depth": "Define the upsampler: x_u[n] = x[n/L] when n is a multiple of L, else 0. Show that before filtering the spectrum is X(e^{jωL}) — compressed by L, with L−1 unwanted images inside [−π, π). Specify the interpolation filter: ideal lowpass, cutoff π/L, passband gain L, and explain that the gain cancels the 1/L loss caused by zero insertion, so amplitudes come out right. Give the output as bandlimited interpolation, y[m] = Σ, over k, of x[k] h[m − kL], and the rate change fs → L·fs. One line on the zero-order-hold and first-order-hold versions some syllabi mention.",
+   "figure": {
+    "type": "blocks",
+    "direction": "right",
+    "title": "Interpolator by L",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "rate fs",
+      "style": "normal"
+     },
+     {
+      "id": "u",
+      "label": "↑L",
+      "note": "insert L−1 zeros",
+      "style": "live"
+     },
+     {
+      "id": "h",
+      "label": "H(z)",
+      "note": "cutoff π/L, gain L",
+      "style": "accent"
+     },
+     {
+      "id": "y",
+      "label": "y[m]",
+      "note": "rate L·fs",
+      "style": "normal"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "u",
+      "style": "solid"
+     },
+     {
+      "from": "u",
+      "to": "h",
+      "style": "solid"
+     },
+     {
+      "from": "h",
+      "to": "y",
+      "style": "solid"
+     }
+    ],
+    "aria": "A signal x[n] at rate fs is upsampled by inserting L−1 zeros, then filtered by a lowpass with cutoff π/L and gain L to give y[m] at rate L·fs."
+   },
+   "example": "Let x[n] = cos(0.2πn) at fs = 8 kHz and L = 3, so the new rate is 24 kHz. After zero insertion the average power drops by 3 and the spectrum repeats 3 times in [−π, π). The filter cutoff is π/3 = 0.333π, and 0.2π < 0.333π, so the tone survives and the images are removed. With gain 3 the amplitude returns to 1. Output: y[m] = cos(0.2πm/3) = cos(0.0667πm), that is a 0.2π/3 = 0.0667π rad/sample tone at 24 kHz, which is the same analog frequency 0.2π×8000/(2π) = 800 Hz as before.",
+   "trap": "Building the filter with gain 1: the output then comes out L times too small. The cutoff is π/L, not π.",
+   "prereq": "Unit 1: sampling and reconstruction. Unit 2: frequency response. Unit 3: DTFT spectra.",
+   "leave": "Decimation to 7.1, combined L/M conversion to 7.3, efficient structures to 7.4, filter design to Units 4 and 5."
+  },
+  {
+   "k": 3,
+   "idea": "A rational rate change L/M is one interpolator followed by one decimator, sharing a single filter at cutoff π/max(L, M) with gain L.",
+   "depth": "Fix the order: upsample by L, lowpass, downsample by M; getting the order wrong either aliases or wastes computation. The single filter must have cutoff π/max(L, M) and passband gain L, and it runs at the intermediate rate L·fs. Output rate is fs·L/M. Choose L and M coprime from the ratio of the two rates, i.e. L/M = f_new/f_old in lowest terms. Worked numeric reading of a filter specification: passband edge and stopband edge in rad/sample at the high rate, transition width, and why a sharp filter is needed when L and M are large. One line on multistage conversion when L or M is huge; the design of the stages is left to 7.4.",
+   "figure": {
+    "type": "blocks",
+    "direction": "right",
+    "title": "Rate conversion by L/M",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "rate fs",
+      "style": "normal"
+     },
+     {
+      "id": "u",
+      "label": "↑L",
+      "note": "insert L−1 zeros",
+      "style": "live"
+     },
+     {
+      "id": "h",
+      "label": "H(z)",
+      "note": "cutoff π/max(L,M), gain L",
+      "style": "accent"
+     },
+     {
+      "id": "d",
+      "label": "↓M",
+      "note": "keep every M-th",
+      "style": "next"
+     },
+     {
+      "id": "y",
+      "label": "y[m]",
+      "note": "rate fs·L/M",
+      "style": "normal"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "u",
+      "style": "solid"
+     },
+     {
+      "from": "u",
+      "to": "h",
+      "style": "solid"
+     },
+     {
+      "from": "h",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "y",
+      "style": "solid"
+     }
+    ],
+    "aria": "A signal is upsampled by L, filtered once with cutoff π/max(L,M) and gain L, then downsampled by M to give the new rate fs times L over M."
+   },
+   "example": "Convert 44.1 kHz audio to 48 kHz. The ratio is 48000/44100 = 160/147, so L = 160 and M = 147 (coprime, since 48000 and 44100 have gcd 300). The filter works at the intermediate rate 44100×160 = 7,056,000 Hz, that is 7.056 MHz, and 48000×147 = 7,056,000 checks the arithmetic. The filter must be lowpass with cutoff π/160 and passband gain 160; its transition band must fit inside the narrower of the two passbands, so it needs sharp cutoffs and a long impulse response. Filtering directly at 7.056 MHz is wasteful; 7.4 shows how the polyphase form does the work at 48 kHz instead.",
+   "trap": "Using gain M or cutoff π/M, and forgetting that the filter runs at the highest rate in the chain — that is where the cost, and the exam's cost question, lives.",
+   "prereq": "Chapters 7.1 and 7.2, plus DTFT frequency scaling from Unit 2.",
+   "leave": "Polyphase and multistage structures to 7.4; the audio application to 7.9; filter design to Units 4 and 5."
+  },
+  {
+   "k": 4,
+   "idea": "Polyphase decomposition splits the filter into M short filters that each run at the low rate, so no sample is ever computed and then thrown away.",
+   "depth": "Derive the decomposition H(z) = Σ, k = 0 to M−1, of z^{−k} E_k(z^M) with E_k(z) = Σ, over n, of h[nM + k] z^{−n}, and read it as rows of the impulse response. Draw the commutator model of a decimator and the transposed form for an interpolator. State the noble identities: downsampling after H(z^M) equals filtering by H(z) then downsampling, and the mirror identity for upsampling. Give the saving: filtering at fs/M or fs/L instead of the high rate, a factor M or L fewer multiplies per output. Two-channel filter banks and perfect reconstruction in a short paragraph — only a few universities teach filter banks beyond this point, so keep it to the analysis/synthesis block diagram and the aliasing-cancellation condition.",
+   "figure": {
+    "type": "array",
+    "title": "Polyphase branches for M = 3, h = [1, −1, 1, −1, 1, −1]",
+    "show_index": false,
+    "rows": [
+     {
+      "label": "E0 = h[3n]",
+      "cells": [
+       "1",
+       "−1"
+      ],
+      "marks": {
+       "0": "accent"
+      }
+     },
+     {
+      "label": "E1 = h[3n+1]",
+      "cells": [
+       "−1",
+       "1"
+      ]
+     },
+     {
+      "label": "E2 = h[3n+2]",
+      "cells": [
+       "1",
+       "−1"
+      ]
+     }
+    ],
+    "aria": "A six-tap filter is split into three rows of two coefficients each: row E0 takes h[0] and h[3], row E1 takes h[1] and h[4], row E2 takes h[2] and h[5]."
+   },
+   "example": "Decimate by M = 3 with h = [1, −1, 1, −1, 1, −1] and x[n] = 1 for n = 0 to 5, zero elsewhere. Direct route: v[n] = h[n]*x[n] gives v[0] = 1, v[3] = 1 − 1 + 1 − 1 = 0, v[6] = −1 + 1 − 1 = −1, so y = [1, 0, −1]. Polyphase route: E0 = [1, −1], E1 = [−1, 1], E2 = [1, −1]. Each branch filters at one third of the input rate and only the needed values are computed. Branch 0 needs x[0], x[3]; branch 1 needs x[−1], x[2]; branch 2 needs x[−2], x[1]. Adding the three branch outputs at the output instants reproduces y = [1, 0, −1] with 6 multiplies instead of 18.",
+   "trap": "Mixing up which coefficients belong to which branch: E_k holds h[nM + k], and the branch carries delay z^{−k} at the high rate, not a single z^{−1}.",
+   "prereq": "Chapters 7.1 to 7.3, and z-transform manipulation from Unit 2.",
+   "leave": "Perfect-reconstruction filter-bank theory to a later course; the audio coder use to 7.9."
+  },
+  {
+   "k": 5,
+   "idea": "The Wiener filter is the best linear filter in the mean-square sense, and its coefficients solve the normal equations R w = p.",
+   "depth": "Set up the cost J(w) = E|d[n] − w^H x[n]|², where d[n] is the desired signal, x[n] the input vector of M samples, and w the tap vector. State the orthogonality principle and the normal equations R_xx w = p with p = E[x[n] d*[n]]; the FIR solution is w_opt = R^{−1} p and the minimum error is J_min = σ_d² − p^H w_opt. Emphasise the zero-mean assumption and the cost of the inverse, O(M³), which motivates 7.6. Treat the IIR Wiener filter — noncausal H(z) = S_dx(z)/S_xx(z) and the causal spectral-factorisation form — as advanced: only a few universities teach the causal case, so give the noncausal formula and one line on factoring S_xx into minimum-phase parts.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "title": "Wiener filter design loop",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "input",
+      "style": "normal"
+     },
+     {
+      "id": "w",
+      "label": "W(z)",
+      "note": "taps w",
+      "style": "accent"
+     },
+     {
+      "id": "y",
+      "label": "ŷ[n]",
+      "note": "filter output",
+      "style": "normal"
+     },
+     {
+      "id": "e",
+      "label": "e = d − ŷ",
+      "note": "error",
+      "style": "live"
+     },
+     {
+      "id": "d",
+      "label": "d[n]",
+      "note": "desired",
+      "style": "normal"
+     },
+     {
+      "id": "opt",
+      "label": "Minimise E[e²]",
+      "note": "R w = p",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "w",
+      "style": "solid"
+     },
+     {
+      "from": "w",
+      "to": "y",
+      "style": "solid"
+     },
+     {
+      "from": "y",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "opt",
+      "style": "solid"
+     },
+     {
+      "from": "opt",
+      "to": "w",
+      "label": "w = R⁻¹p",
+      "style": "dashed"
+     }
+    ],
+    "aria": "The input x[n] is filtered by W(z) to give ŷ[n], which is subtracted from the desired d[n] to form the error e, and the error drives a design step that sets w equal to R inverse p."
+   },
+   "example": "A two-tap FIR Wiener filter has input correlation matrix R = [[1, 0.5], [0.5, 1]] and cross-correlation p = [0.6, 0.6] with the desired signal, whose power is σ_d² = 1. All signals are zero mean. Determinant of R is 1 − 0.25 = 0.75, so R⁻¹ = (1/0.75)[[1, −0.5], [−0.5, 1]]. Then w_opt = R⁻¹ p = (1/0.75)[0.6 − 0.3, −0.3 + 0.6] = (1/0.75)[0.3, 0.3] = [0.4, 0.4]. The MMSE is J_min = 1 − p^H w_opt = 1 − (0.6×0.4 + 0.6×0.4) = 1 − 0.48 = 0.52. Check: J_min ≥ 0, as it must be.",
+   "trap": "Sign errors: the Wiener normal equations are R w = p, not R w = −p as in linear prediction. Also forgetting to remove the means first, and computing J_min without the p^H w term.",
+   "prereq": "Unit 1 correlation, Unit 2 system function; matrix inverse from first-year mathematics.",
+   "leave": "Sample-by-sample updates to 7.6, AR modelling to 7.7, adaptive uses to 7.9."
+  },
+  {
+   "k": 6,
+   "idea": "LMS walks down the same error surface as the Wiener filter using one sample at a time, and RLS solves the least-squares problem exactly at every step.",
+   "depth": "LMS: cost J = E|e[n]|², update w(n+1) = w(n) + μ e[n] x*[n], where μ is the step size, e[n] = d[n] − w^H(n) x[n] and x[n] is the current input vector. State the stability bound 0 < μ < 2/λ_max of R, the convergence time roughly 1/(2μλ_avg) samples, and the misadjustment roughly μ tr(R)/2 = μ M σ_x²/2 for M taps. Give normalised LMS and one line on sign-error LMS. RLS: minimise Σ, over k, of λ^{n−k}|e(k)|² with forgetting factor λ near 1, update the gain vector and the inverse correlation matrix P recursively; it converges in about 2M samples at O(M²) cost per sample. Mark RLS as advanced — only a few universities teach the full recursion — and keep it to one update step by hand.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "title": "LMS adaptive filter, one sample at a time",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "input vector",
+      "style": "normal"
+     },
+     {
+      "id": "w",
+      "label": "w(n)",
+      "note": "M taps",
+      "style": "accent"
+     },
+     {
+      "id": "y",
+      "label": "y[n]",
+      "note": "output",
+      "style": "normal"
+     },
+     {
+      "id": "e",
+      "label": "e = d − y",
+      "note": "error",
+      "style": "live"
+     },
+     {
+      "id": "d",
+      "label": "d[n]",
+      "note": "desired",
+      "style": "normal"
+     },
+     {
+      "id": "u",
+      "label": "w(n+1)",
+      "note": "w + μ e x",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "w",
+      "style": "solid"
+     },
+     {
+      "from": "w",
+      "to": "y",
+      "style": "solid"
+     },
+     {
+      "from": "y",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "u",
+      "style": "solid"
+     },
+     {
+      "from": "u",
+      "to": "w",
+      "label": "every sample",
+      "style": "dashed"
+     }
+    ],
+    "aria": "The input vector is filtered by the current taps to give y[n], the error d minus y drives a tap update, and the new tap vector is fed back into the filter on the next sample."
+   },
+   "example": "Two-tap LMS filter, w(0) = [0, 0], step size μ = 0.1. Sample 0: x(0) = [1, −0.5], d(0) = 1. y(0) = 0, e(0) = 1, so w(1) = [0, 0] + 0.1×1×[1, −0.5] = [0.1, −0.05]. Sample 1: x(1) = [0.8, 0.6], d(1) = 0.5. y(1) = 0.1×0.8 + (−0.05)×0.6 = 0.08 − 0.03 = 0.05, e(1) = 0.45. Then w(2) = [0.1, −0.05] + 0.1×0.45×[0.8, 0.6] = [0.1 + 0.036, −0.05 + 0.027] = [0.136, −0.023]. The squared error fell from 1 to 0.2025 in one step, which is the descent the algorithm is meant to produce.",
+   "trap": "Quoting a fixed step size such as 0.1 as always safe: the bound is μ < 2/λ_max of the input correlation matrix, so the same μ can be stable for one input and unstable for a louder one. Also, λ is the forgetting factor in RLS but an eigenvalue in the LMS bound — do not mix them.",
+   "prereq": "Chapter 7.5 for the error surface and normal equations, plus the correlation ideas of Unit 1.",
+   "leave": "The exact Wiener solution to 7.5, adaptive prediction and Levinson to 7.7, echo-cancellation detail to 7.9."
+  },
+  {
+   "k": 7,
+   "idea": "Prediction coefficients satisfy Toeplitz normal equations, and Levinson–Durbin solves them in order p² operations while producing the reflection coefficients.",
+   "depth": "Forward linear prediction: e[n] = x[n] + Σ, k = 1 to p, of a_k x[n−k], with error filter A(z) = 1 + Σ a_k z^{−k}. Normal equations R a = −r, where r = [r(1), …, r(p)] and R is the Toeplitz autocorrelation matrix; minimum error E_p = r(0) + Σ a_k r(k). Link to the AR model by Yule–Walker. Give the recursion: k_m = −(r(m) + Σ, k = 1 to m−1, of a_k^{(m−1)} r(m−k)) / E_{m−1}, then a_m^{(m)} = k_m, a_k^{(m)} = a_k^{(m−1)} + k_m a_{m−k}^{(m−1)}, and E_m = (1 − |k_m|²) E_{m−1}. State the stability condition |k_m| < 1 and the O(p²) saving over the O(p³) inverse. Only a few universities teach the full recursion, so keep the worked example at order 2 and show the check against a direct solve.",
+   "figure": {
+    "type": "blocks",
+    "direction": "right",
+    "title": "Order-2 prediction error filter as two lattice stages",
+    "nodes": [
+     {
+      "id": "x",
+      "label": "x[n]",
+      "note": "input",
+      "style": "normal"
+     },
+     {
+      "id": "s1",
+      "label": "Stage 1",
+      "note": "k₁ = −0.5",
+      "style": "accent"
+     },
+     {
+      "id": "s2",
+      "label": "Stage 2",
+      "note": "k₂ = 0",
+      "style": "accent"
+     },
+     {
+      "id": "e",
+      "label": "e[n]",
+      "note": "prediction error",
+      "style": "live"
+     },
+     {
+      "id": "en",
+      "label": "E₂ = 0.75",
+      "note": "error power",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "x",
+      "to": "s1",
+      "style": "solid"
+     },
+     {
+      "from": "s1",
+      "to": "s2",
+      "style": "solid"
+     },
+     {
+      "from": "s2",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "s2",
+      "to": "en",
+      "style": "dashed"
+     }
+    ],
+    "aria": "The signal enters two lattice stages with reflection coefficients minus 0.5 and 0, producing the prediction error and a final error power of 0.75."
+   },
+   "example": "Autocorrelation r(0) = 1, r(1) = 0.5, r(2) = 0.25. Step m = 1: k₁ = −r(1)/r(0) = −0.5, so a₁^(1) = −0.5, and E₁ = (1 − 0.25)×1 = 0.75. Step m = 2: k₂ = −(r(2) + a₁^(1) r(1))/E₁ = −(0.25 + (−0.5)(0.5))/0.75 = −(0)/0.75 = 0. Then a₂^(2) = 0, a₁^(2) = a₁^(1) + k₂ a₁^(1) = −0.5, and E₂ = (1 − 0)×0.75 = 0.75. Check by direct solve of R a = −r: row 1 gives a₁ + 0.5a₂ = −0.5 and row 2 gives 0.5a₁ + a₂ = −0.25, whose solution is a = [−0.5, 0]. The order-2 predictor gains nothing over order 1 because the data come from an AR(1) process.",
+   "trap": "The sign convention. With A(z) = 1 + Σ a_k z^{−k} the normal equations read R a = −r; switching to the other convention silently flips every coefficient.",
+   "prereq": "Unit 1 autocorrelation, Unit 2 system function and poles, plus the normal equations of 7.5.",
+   "leave": "The spectrum from these coefficients to 7.8, adaptive prediction with LMS to 7.6, speech coding detail to 7.9."
+  },
+  {
+   "k": 8,
+   "idea": "The periodogram is the squared DFT of the data; parametric methods fit an AR model and take its spectrum, giving smoother curves at the cost of assuming a model.",
+   "depth": "Periodogram: P̂(f) = (1/N)|Σ, n = 0 to N−1, of x[n] e^{−j2πfn}|². Show the biased autocorrelation equivalent, the resolution limit of about fs/N (the Rayleigh limit), and the key defect: variance stays of the order of P² whatever N is, so the periodogram is inconsistent. Averaging fixes it: Bartlett splits the record, Welch adds overlap and a window, Blackman–Tukey smooths the autocorrelation; variance falls by about K for K segments while resolution worsens. Parametric part: AR spectrum σ²/|A(e^{jω})|² from 7.7, computed by Yule–Walker or Burg, plus one line each on MA and ARMA and on model-order choice. Only a few universities teach the parametric part in depth.",
+   "figure": {
+    "type": "plot",
+    "x": {
+     "label": "f (cycles/sample)",
+     "min": 0,
+     "max": 0.5
+    },
+    "y": {
+     "label": "PSD",
+     "min": 0,
+     "max": 4
+    },
+    "series": [
+     {
+      "name": "true AR(1) PSD",
+      "expr": "0.75/(1.25 - cos(2*pi*x))",
+      "style": "normal"
+     },
+     {
+      "name": "AR estimate",
+      "expr": "0.72/(1.22 - 0.96*cos(2*pi*x))",
+      "style": "accent"
+     },
+     {
+      "name": "periodogram",
+      "expr": "(0.75/(1.25 - cos(2*pi*x)))*(1 + 0.7*sin(50*pi*x)**2)",
+      "style": "live"
+     }
+    ],
+    "aria": "Three power spectral density curves over zero to half a cycle per sample: the smooth true AR(1) density falling from 3 at f equal 0 to 0.33 at f equal 0.5, a close AR estimate, and a periodogram that follows the same shape but with a fast ripple."
+   },
+   "example": "Estimate the spectrum of x[n] = cos(2π×1000n/8000) + noise, sampled at fs = 8 kHz with N = 1024 samples. The bin spacing is fs/N = 8000/1024 = 7.8125 Hz. The tone sits at 1000/7.8125 = 128, exactly on bin 128, so there is no leakage if the record length fits the tone. A rectangular window gives |X(128)| ≈ AN/2 = 512 for unit amplitude, so the periodogram value there is (1/N)|X|² = 512²/1024 = 256. The same peak appears at bin N − 128 = 896 because the periodogram is symmetric for real data. Halving the record to 512 samples moves the spacing to 15.625 Hz and doubles the variance of the estimate, which is the inconsistency the averaging methods attack.",
+   "trap": "Treating the periodogram as a consistent estimate and reading its jagged peaks as real tones. Averaging reduces the ripple but widens the main lobe, so resolution and variance trade against each other.",
+   "prereq": "Unit 3 DFT, windows, leakage and resolution; chapter 7.7 for the AR coefficients.",
+   "leave": "DFT computation and window details to Unit 3; the speech use to 7.9."
+  },
+  {
+   "k": 9,
+   "idea": "Speech, audio and image systems are built from rate changers and adaptive filters, so the exam question is always which block sits where.",
+   "depth": "Speech: 8 kHz and 16 kHz conversion (7.2, 7.3), LPC analysis with order around 10 using the recursion of 7.7, subband and transform coders, adaptive echo and noise cancellation with LMS (7.6). Audio: 44.1 kHz to 48 kHz conversion by 160/147 (7.3) done with polyphase branches (7.4), and polyphase filter banks inside perceptual coders. Images: 2-D decimation and interpolation for Gaussian and Laplacian pyramids, resizing and compression, filtering along rows then columns. Add two lines on the engineering responsibility the syllabi mention: an adaptive canceller that diverges, or a rate converter that aliases, is a safety and quality risk in a hearing aid or a medical front end, so step size and filter specifications must be verified before shipping.",
+   "figure": {
+    "type": "blocks",
+    "direction": "right",
+    "title": "Speech analysis chain",
+    "nodes": [
+     {
+      "id": "m",
+      "label": "Mic",
+      "note": "analog",
+      "style": "normal"
+     },
+     {
+      "id": "a",
+      "label": "ADC",
+      "note": "16 kHz",
+      "style": "normal"
+     },
+     {
+      "id": "d",
+      "label": "↓2",
+      "note": "to 8 kHz",
+      "style": "live"
+     },
+     {
+      "id": "l",
+      "label": "LPC order 10",
+      "note": "Levinson",
+      "style": "accent"
+     },
+     {
+      "id": "q",
+      "label": "Quantise",
+      "note": "bits",
+      "style": "normal"
+     },
+     {
+      "id": "c",
+      "label": "Channel",
+      "note": "to decoder",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "m",
+      "to": "a",
+      "style": "solid"
+     },
+     {
+      "from": "a",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "l",
+      "style": "solid"
+     },
+     {
+      "from": "l",
+      "to": "q",
+      "style": "solid"
+     },
+     {
+      "from": "q",
+      "to": "c",
+      "style": "solid"
+     }
+    ],
+    "aria": "A microphone signal is digitised at 16 kHz, decimated by 2 to 8 kHz, analysed by a tenth-order LPC step, quantised and sent to the channel."
+   },
+   "example": "Build one level of a Gaussian pyramid from a 512×512 image with a separable 9-tap lowpass filter, decimating by 2. Horizontal pass: filter each of the 512 rows and keep every second column, giving 256×512 output samples, each needing 9 multiply-adds, so 256×512×9 = 1,179,648 operations. Vertical pass on that result: 256×256 outputs, 9 multiply-adds each, so 589,824 operations. Total 1,769,472 multiply-adds, and the next pyramid level is 256×256. Doing the horizontal filter without decimating first would cost 512×512×9 = 2,359,296 operations for the same first pass, so decimating early saves roughly half the work at every level.",
+   "trap": "Treating the conversion factor as a fixed number instead of a ratio (44.1 to 48 kHz is 160/147, not 1.089 rounded to something simple), and filtering an image in only one direction, which leaves aliasing along the other axis.",
+   "prereq": "All earlier chapters of this unit, plus Units 4 and 5 for the filters involved.",
+   "leave": "Detailed codec standards and image compression formats are out of scope; this chapter only places the blocks."
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   "decimation and interpolation are mirror operations"
+  ],
+  [
+   2,
+   3,
+   "upsampling then downsampling gives L/M conversion"
+  ],
+  [
+   3,
+   4,
+   "polyphase runs the L/M filter at the low rate"
+  ],
+  [
+   5,
+   6,
+   "LMS descends the error surface the Wiener filter solves exactly"
+  ],
+  [
+   6,
+   7,
+   "adaptive prediction uses the same error signal as LMS"
+  ],
+  [
+   7,
+   8,
+   "AR coefficients from Levinson feed the parametric spectrum"
+  ],
+  [
+   4,
+   9,
+   "polyphase filter banks appear inside audio coders"
+  ],
+  [
+   6,
+   9,
+   "LMS echo cancellers in speech systems"
+  ]
+ ]
+}

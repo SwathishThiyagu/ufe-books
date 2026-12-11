@@ -1,0 +1,292 @@
+{
+ "lead": "A Wiener filter is the best linear filter for a known statistical job: make the output as close as possible, in average squared error, to a signal we want. It exists because we rarely know the signal, only its statistics — the noise floor of a voice clip, the echo in a room, the interference on a phone line. The design reduces to one matrix equation, R w = p, solved once from the correlations. It is the reference design that adaptive filters in 7.6 imitate sample by sample.",
+ "prereq": "You need: autocorrelation and cross-correlation, the system function H(z) and minimum-phase systems, and the matrix inverse from first-year mathematics.",
+ "sections": [
+  {
+   "h3": "The cost J(w) and the orthogonality principle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Collect the last M input samples into a column vector x[n] = [x[n], x[n−1], …, x[n−M+1]]<sup>T</sup>. The filter taps form w = [w<sub>0</sub>, w<sub>1</sub>, …, w<sub>M−1</sub>]<sup>T</sup>. The output is ŷ[n] = w<sup>H</sup>x[n], where superscript H means conjugate transpose (plain transpose for real signals). The error is e[n] = d[n] − ŷ[n], and the cost is the average squared error."
+    },
+    {
+     "type": "formula",
+     "text": "J(w) = E[|e[n]|²] = σ<sub>d</sub>² − w<sup>H</sup>p − p<sup>H</sup>w + w<sup>H</sup>R w",
+     "where": "σ<sub>d</sub>² = E[|d[n]|²] is the power of the desired signal d[n]; R = E[x[n]x<sup>H</sup>[n]] is the M×M input correlation matrix; p = E[x[n]d*[n]] is the M×1 cross-correlation vector; E is the expectation; * is complex conjugate."
+    },
+    {
+     "type": "p",
+     "text": "J is a bowl-shaped quadratic in w, so it has exactly one minimum. Setting the gradient to zero gives the orthogonality principle: at the optimum, the error carries nothing that the input could still predict."
+    },
+    {
+     "type": "formula",
+     "text": "E[e[n]x*[n−k]] = 0, for k = 0, 1, …, M−1",
+     "where": "e[n] is the error with the optimal taps in place; x*[n−k] is the conjugate of the input at lag k."
+    },
+    {
+     "type": "p",
+     "text": "In words: the best linear filter leaves an error that is uncorrelated with every input sample it was allowed to use. Nothing linear is left to squeeze out."
+    }
+   ]
+  },
+  {
+   "h3": "Normal equations and the FIR solution",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Putting e[n] = d[n] − w<sup>H</sup>x[n] into the orthogonality condition gives M linear equations in M unknowns — the Wiener–Hopf or normal equations."
+    },
+    {
+     "type": "formula",
+     "text": "R w<sub>opt</sub> = p, so w<sub>opt</sub> = R<sup>−1</sup>p",
+     "where": "R is the M×M input correlation matrix, assumed invertible; p is the M×1 cross-correlation vector; w<sub>opt</sub> holds the taps of the FIR Wiener filter."
+    },
+    {
+     "type": "formula",
+     "text": "J<sub>min</sub> = σ<sub>d</sub>² − p<sup>H</sup>w<sub>opt</sub> = σ<sub>d</sub>² − p<sup>H</sup>R<sup>−1</sup>p",
+     "where": "J<sub>min</sub> is the smallest mean-square error; p<sup>H</sup>w<sub>opt</sub> is the part of the desired power that the filter explains."
+    },
+    {
+     "type": "p",
+     "text": "Both formulas assume zero means, E[x[n]] = 0 and E[d[n]] = 0. A DC offset puts mean products into R and p, the taps shift, and J<sub>min</sub> comes out larger than the true minimum. Subtract the estimated mean from both signals before you estimate any correlation."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Remove the means, then estimate R and p from data or take them from the signal model.",
+      "Check that R is positive definite; if it is nearly singular, add a small ε to the diagonal (diagonal loading).",
+      "Solve R w = p directly rather than forming R<sup>−1</sup>.",
+      "Compute J<sub>min</sub>; a small drop from σ<sub>d</sub>² means the input is of little use.",
+      "Use w as the taps, or take its DFT for the frequency response."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Cost matters. Inverting R takes about O(M³) operations: for M = 1000 taps roughly 10⁹ arithmetic operations, fine once offline, impossible per sample. If the input is stationary, R is Toeplitz and Levinson–Durbin solves the same equations in O(M²) (see <a href=\"#linear-prediction-and-levinson-durbin-algorithm\">7.7</a>). When the statistics drift, we walk down the same bowl one sample at a time (see <a href=\"#adaptive-filters-lms-and-rls-algorithms\">7.6</a>)."
+    }
+   ]
+  },
+  {
+   "h3": "The IIR Wiener filter",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Let the filter have an impulse response h[k] over all integers k. The finite set R w = p becomes an infinite set, and its z-transform gives a closed form: one ratio of power spectra."
+    },
+    {
+     "type": "formula",
+     "text": "H(z) = S<sub>dx</sub>(z) / S<sub>xx</sub>(z)",
+     "where": "S<sub>xx</sub>(z) is the z-transform of r<sub>xx</sub>[k] = E[x[n]x*[n−k]], the input power spectral density; S<sub>dx</sub>(z) is the z-transform of r<sub>dx</sub>[k] = E[d[n]x*[n−k]], the cross power spectral density; H(z) is the noncausal Wiener filter, evaluated on the unit circle as H(e<sup>jω</sup>) = S<sub>dx</sub>(e<sup>jω</sup>)/S<sub>xx</sub>(e<sup>jω</sup>)."
+    },
+    {
+     "type": "p",
+     "text": "For real signals S<sub>dx</sub> is the complex conjugate of S<sub>xd</sub>; the numerator must be S<sub>dx</sub>(z), not S<sub>xd</sub>(z). This filter is noncausal: h[k] is nonzero for k < 0, so ŷ[n] uses future input samples. That is acceptable for a stored recording, a scan or an image, and impossible in a live call."
+    },
+    {
+     "type": "p",
+     "text": "Its classic use is denoising. Let x = s + v with v uncorrelated with s, and let d = s. Then S<sub>dx</sub> = S<sub>ss</sub> and S<sub>xx</sub> = S<sub>ss</sub> + S<sub>vv</sub>, so H = S<sub>ss</sub>/(S<sub>ss</sub> + S<sub>vv</sub>). Where the signal is strong the gain tends to 1; where noise dominates it tends to 0. This is the Wiener smoother."
+    },
+    {
+     "type": "p",
+     "text": "The causal case is advanced — only a few universities teach it. Factor S<sub>xx</sub>(z) = σ² L(z)L(z<sup>−1</sup>) with L(z) causal, monic and minimum phase; this is spectral factorisation. Then H(z) = [S<sub>dx</sub>(z)/(σ²L(z<sup>−1</sup>))]<sub>+</sub> / L(z), where [·]<sub>+</sub> keeps only the causal part. The extra step is needed because a ratio of spectra is generally two-sided."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "The input is filtered by W(z), subtracted from the desired signal to form e, and the error sets the taps through w = R⁻¹p; the dashed edge closes the design loop.",
+  "spec": {
+   "type": "blocks",
+   "direction": "down",
+   "title": "Wiener filter design loop",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "x[n]",
+     "note": "input",
+     "style": "normal"
+    },
+    {
+     "id": "w",
+     "label": "W(z)",
+     "note": "taps w",
+     "style": "accent"
+    },
+    {
+     "id": "y",
+     "label": "ŷ[n]",
+     "note": "filter output",
+     "style": "normal"
+    },
+    {
+     "id": "e",
+     "label": "e = d − ŷ",
+     "note": "error",
+     "style": "live"
+    },
+    {
+     "id": "d",
+     "label": "d[n]",
+     "note": "desired",
+     "style": "normal"
+    },
+    {
+     "id": "opt",
+     "label": "Minimise E[e²]",
+     "note": "R w = p",
+     "style": "next"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "w",
+     "style": "solid"
+    },
+    {
+     "from": "w",
+     "to": "y",
+     "style": "solid"
+    },
+    {
+     "from": "y",
+     "to": "e",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "style": "solid"
+    },
+    {
+     "from": "e",
+     "to": "opt",
+     "style": "solid"
+    },
+    {
+     "from": "opt",
+     "to": "w",
+     "label": "w = R⁻¹p",
+     "style": "dashed"
+    }
+   ],
+   "aria": "The input x[n] is filtered by W(z) to give ŷ[n], which is subtracted from the desired d[n] to form the error e, and the error drives a design step that sets w equal to R inverse p."
+  }
+ },
+ "examples": [
+  {
+   "question": "A zero-mean wide-sense stationary input x[n] feeds a two-tap FIR Wiener filter. Its correlation matrix is R = [[1, 0.5], [0.5, 1]] and its cross-correlation with the zero-mean desired signal d[n] is p = [0.6, 0.6]. The desired power is σ<sub>d</sub>² = 1. (a) Find the optimal taps and the minimum mean-square error. (b) Find the error for the equal-tap filter w = [0.5, 0.5] and comment.",
+   "steps": [
+    "Real signals, so the conjugate transpose w^H becomes w^T. The cost is J(w) = σ_d² − 2w^T p + w^T R w.",
+    "det R = 1×1 − 0.5×0.5 = 1 − 0.25 = 0.75. It is positive and R[0][0] = 1 > 0, so R is positive definite and invertible.",
+    "R⁻¹ = (1/0.75)[[1, −0.5], [−0.5, 1]] = [[1.3333, −0.6667], [−0.6667, 1.3333]].",
+    "w_opt = R⁻¹p = (1/0.75)[1×0.6 − 0.5×0.6, −0.5×0.6 + 1×0.6] = (1/0.75)[0.3, 0.3] = [0.4, 0.4].",
+    "J_min = σ_d² − p^T w_opt = 1 − (0.6×0.4 + 0.6×0.4) = 1 − 0.48 = 0.52, in units of d².",
+    "Part (b): w^T R w = 0.5²×1 + 2×0.5×0.5×0.5 + 0.5²×1 = 0.25 + 0.25 + 0.25 = 0.75, and 2w^T p = 2(0.3 + 0.3) = 1.2. So J = 1 − 1.2 + 0.75 = 0.55.",
+    "0.55 > 0.52, so [0.4, 0.4] is indeed better; both are nonnegative, and J_min = 0.52 ≤ σ_d² = 1."
+   ],
+   "answer": "w_opt = [0.4, 0.4] with J_min = 0.52 (power units of d²); the equal-tap filter [0.5, 0.5] gives J = 0.55, which is larger.",
+   "check": "from fractions import Fraction as F\nR = [[F(1), F(1,2)], [F(1,2), F(1)]]\np = [F(3,5), F(3,5)]\nsd2 = F(1)\ndet = R[0][0]*R[1][1] - R[0][1]*R[1][0]\nRinv = [[R[1][1]/det, -R[0][1]/det],\n        [-R[1][0]/det, R[0][0]/det]]\nw = [Rinv[0][0]*p[0] + Rinv[0][1]*p[1],\n     Rinv[1][0]*p[0] + Rinv[1][1]*p[1]]\nJmin = sd2 - (p[0]*w[0] + p[1]*w[1])\nwt = [F(1,2), F(1,2)]\nquad = sum(wt[i]*R[i][j]*wt[j] for i in range(2) for j in range(2))\nJeq = sd2 - 2*(wt[0]*p[0] + wt[1]*p[1]) + quad\nprint(float(det))\nprint(float(w[0]))\nprint(float(w[1]))\nprint(float(Jmin))\nprint(float(Jeq))",
+   "values": [
+    0.75,
+    0.4,
+    0.4,
+    0.52,
+    0.55
+   ],
+   "code": {
+    "lang": "python",
+    "code": "",
+    "stdin": ""
+   },
+   "dry_run": {
+    "head": [
+     "step",
+     "quantity",
+     "value"
+    ],
+    "rows": [
+     [
+      "1",
+      "det R",
+      "0.75"
+     ],
+     [
+      "2",
+      "w_opt[0]",
+      "0.4"
+     ],
+     [
+      "3",
+      "w_opt[1]",
+      "0.4"
+     ],
+     [
+      "4",
+      "J_min",
+      "0.52"
+     ],
+     [
+      "5",
+      "J equal taps",
+      "0.55"
+     ]
+    ]
+   },
+   "output": "0.75\n0.4\n0.4\n0.52\n0.55"
+  }
+ ],
+ "traps": [
+  "Sign slip: the Wiener equations are R w = p, with p = E[x d*]. Prediction problems often carry a minus sign; copying that flips every tap.",
+  "Forgetting to remove the means first. The formulas assume zero mean, and a leftover DC term gives wrong taps and an inflated J_min.",
+  "Dropping the p^H w term. J_min = σ_d² − p^H w_opt, not σ_d² alone and not σ_d² − w^H w. A negative J_min proves an error was made.",
+  "Calling the noncausal H(z) = S_dx(z)/S_xx(z) realisable. It needs future samples; the causal version needs spectral factorisation, and examiners ask which one is used on stored data.",
+  "Quoting O(M²) for the inverse. Solving R w = p by inversion is O(M³); O(M²) is Levinson–Durbin and only for Toeplitz R."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "State the FIR Wiener normal equations and name each quantity.",
+   "marks": 2,
+   "a": "R w_opt = p, where R = E[x x^H] is the M×M input correlation matrix, p = E[x d*] is the M×1 cross-correlation vector, and w_opt is the optimal tap vector."
+  },
+  {
+   "level": "remember",
+   "q": "State the orthogonality principle.",
+   "marks": 2,
+   "a": "At the optimum, E[e[n]x*[n−k]] = 0 for k = 0, 1, …, M−1: the error is uncorrelated with every input sample the filter uses."
+  },
+  {
+   "level": "understand",
+   "q": "Why must x[n] and d[n] be zero mean before R and p are formed?",
+   "marks": 3,
+   "a": "The derivation of R w = p assumes E[x] = 0 and E[d] = 0. With nonzero means, R and p collect mean products, a constant error term appears that a linear filter cannot remove from the error in general, and the taps and J_min come out wrong. Estimate and subtract the means first."
+  },
+  {
+   "level": "apply",
+   "q": "R = [[2, 1], [1, 2]], p = [1, 0], σ_d² = 2, all zero mean. Find w_opt and J_min.",
+   "marks": 4,
+   "a": "det R = 4 − 1 = 3; R⁻¹ = (1/3)[[2, −1], [−1, 2]]; w_opt = (1/3)[2, −1] = [0.667, −0.333]; p^T w_opt = 0.667; J_min = 2 − 0.667 = 1.333."
+  },
+  {
+   "level": "apply",
+   "q": "A Wiener filter has M = 1000 taps and R is not Toeplitz. Compare the cost of solving R w = p by inversion with the Toeplitz case.",
+   "marks": 3,
+   "a": "Inversion is O(M³), about 10⁹ operations for M = 1000. With Toeplitz R, Levinson–Durbin solves the same system in O(M²), about 10⁶ operations."
+  },
+  {
+   "level": "analyze",
+   "q": "Can J_min be negative? What does J_min = 0 mean?",
+   "marks": 4,
+   "a": "No. J_min = E[|e|²] is an average of squared magnitudes, so 0 ≤ J_min ≤ σ_d². J_min = 0 means d[n] is exactly a linear combination of the M input samples; in practice 0 < J_min < σ_d²."
+  },
+  {
+   "level": "analyze",
+   "q": "Compare the noncausal IIR Wiener filter with the FIR Wiener filter: what information does each use, and why can only one run live?",
+   "marks": 5,
+   "a": "The IIR solution uses the whole two-sided correlation sequences and gives H = S_dx/S_xx, an infinite filter using past and future samples. The FIR solution uses M past samples only and needs only R and p. The noncausal filter needs k < 0 taps, i.e. future samples, so it cannot run in real time; it is applied to stored data. The causal version requires spectral factorisation of S_xx."
+  }
+ ],
+ "beyond": "Not for the exam. Every adaptive filter in industry is judged against the Wiener solution: echo cancellers in phones, noise-suppressing earbuds and equalisers in 4G/5G receivers all start from R w = p and then replace R and p with running estimates. Kernel Wiener filters and a linear filter followed by a learned nonlinearity (deep Wiener filtering) are active research lines in speech enhancement. Search 'Wiener–Hopf equation', 'spectral factorisation', 'Wiener smoother' and 'diagonal loading' to go further."
+}
