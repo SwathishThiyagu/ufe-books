@@ -1,0 +1,50 @@
+# ec-dsp-u3: free-model run
+
+- Book: `books/ece/ec-dsp/ec-dsp-u3.html`
+- Status: ok
+- Model calls so far: 28 (115,411 tokens in, 286,793 out), 4.3 minutes
+
+## Checker
+
+```
+ec-dsp-u3.html: 9 chapters, 14317 words, 10 figures, 166 KB
+OK
+```
+
+## For the reviewer
+
+- nothing flagged
+
+## Reviewer notes (after any revision)
+
+- ch 1 [high] Section 1 formula and Section 2 time-aliasing example: The chapter writes X[k]=X(ejωk)=Σ_{n=0}^{N−1} x[n]e−j2πkn/N and then applies this to a length-6 sequence with N=4, claiming y[0]=x[0]+x[4] etc. The wrap-around result is true only when X[k] is the DTFT of the full length-6 sequence sampled at four frequencies. If X[k] is the 4-point DFT of only the first four samples, the IDFT returns x[0], x[1], x[2], x[3] with no wrap. The finite sum and the aliasing example contradict each other for sequences longer than N.
+- ch 1 [low] Section 3, sentence about bin 0: It says bin 0 is the average (DC). With the chapter's unnormalised DFT, X[0]=Σx[n], not the average. For x[n]=1,2,3,4, X[0]=10 while the average is 2.5. A student may wrongly divide by N when filling the DC bin.
+- ch 2 [low] Exam traps, trap 4: The trap says treating x[n] outside 0…N−1 as zero in DFT formulas is a mistake. In the DFT sum itself the index only runs n = 0…N−1, so values outside the range never enter and the warning is misleading. The periodic extension matters only for shifts and circular convolution, where x[−1] is read as x[N−1]. As written, a student may think the DFT sum must wrap around, or that a sequence defined outside the window changes X[k].
+- ch 2 [low] Section 1, last sentence: "Some syllabi call the synthesis formula the inverse DFT, or IDFT" suggests the name is optional or varies by syllabus. The synthesis equation x[n] = (1/N)Σ X[k]W_N^(−kn) is called the IDFT in every standard text; there is no syllabus variation to report.
+- ch 2 [low] Quiz Q6, answer: The answer writes x[n] = (1/4)X[0]W_4^(−0) = 1, but the exponent in the IDFT is a product of k and n. With the n left out the formula looks wrong, even though the numerical value is right because k = 0.
+- ch 2 [low] Lead: "Every phone call, music stream and UPI fraud check that uses spectrum features relies on this round trip" overstates the case: spectrum features are computed with the forward DFT alone; the IDFT round trip is not needed to get them.
+- ch 3 [low] Section 2, symmetry for real signals: "Some syllabi call this circular symmetry" gives a second name that is used for a different property in many texts (x[n]=x[(−n) mod N], symmetry of the sequence itself around n=0). A student may attach the wrong name to the conjugate-symmetry result for a real signal.
+- ch 3 [low] Section 1 (periodicity derivation) and Section 3 (shift property), formula lines: Kernels are typed as plain text, e.g. "WNnk", "WNn(k+N)=WNnkWNnN", "WNN=e−j2π", while one formula uses W<sub>N</sub><sup>km</sup>. On a phone a student cannot tell the base from the exponent, and the periodicity proof becomes unreadable.
+- ch 3 [low] Section 1, last sentence: It says the sampling idea "links this to Chapter 3.1" but names the chapter in plain text, so on the phone there is nothing to tap and the student cannot reach the chapter.
+- ch 4 [low] Section 1 (derivation sentence): The complex exponential is written as plain text: 'e−j2πk(m+r)/N splits into e−j2πkm/N times e−j2πkr/N'. On a phone this reads like a product of letters and numbers, not a power of e, so a student can lose the thread of the proof. The same line also jumps straight from 'set r = (n−m) mod N' to the split without saying that n ≡ m + r (mod N) is what makes the exponents add.
+- ch 4 [low] Quiz Q1 answer: The answer is printed as 'yC[n] = Σm=0N−1 x[m]h[(n−m) mod N]'. The limits and the subscript are not marked up, so the sum reads as Σ multiplied by m, 0 and N−1, and yC looks like a product y times C.
+- ch 4 [low] Section 3: 'A short output is a warning sign' is vague — short compared with what? A reader cannot act on it.
+- ch 4 [low] Quiz Q2: The question sets N = L, but h has length M, which may be larger than N; then h itself must be folded to N points before the DFT, and the answer only mentions the wrap-around of the output. A careful student will notice the gap.
+- ch 5 [high] Section 2, overlap-add algorithm bullets: The text says y_k has N samples and that the last M−1 samples are the overlap tail, then says to save the last M−1 samples. This holds only when N = L + M − 1. For the allowed case N > L + M − 1, the linear convolution occupies y_k[0] to y_k[L+M−2]; the samples after that are zero. The overlap tail is y_k[L] to y_k[L+M−2], not the last M−1 samples of the N-point block. Saving the last M−1 samples loses the true tail.
+- ch 5 [low] Lead: The lead calls L the input block length for every block transform. In overlap-save the transformed input block has N samples, and L is the number of new input/output samples per block. The inequality N ≥ L + M − 1 uses L as new samples, not as the overlap-save input block length.
+- ch 5 [low] Section 1, last paragraph: The sentence 'For minimum cost, set N = L + M − 1' confuses smallest transform length with lowest FFT cost. A slightly larger power-of-two N can be cheaper to compute than an arbitrary N = L + M − 1.
+- ch 6 [high] Quiz Q6: The answer is false. If a DIT program expects bit-reversed input and you feed natural-order x, the butterfly network does not compute X[k] and then permute it. It computes the DFT of a different, bit-reversal-permuted input sequence. For example, feeding [1,2,3,4] to the N=4 DIT network gives [10, -1+j, -4, -1-j], not a permutation of the true DFT [10, -2+2j, -2, -2-2j].
+- ch 6 [low] Section 3, procedure and butterfly formula: The letter j is defined earlier as the imaginary unit, but here it is reused as the loop index in 'j = 0 to half - 1' and in W_{2^s}^j. This can confuse students reading the exponent.
+- ch 6 [low] Exam traps, twiddle sign trap: 'The inverse FFT uses +j' is only a shorthand and is not true in general for N > 4. The inverse uses the conjugate twiddle e^{+j2πk/N}, not simply +j.
+- ch 7 [high] Exam traps, fourth bullet: The illustrative claim is arithmetically wrong. Reversing only two bits for N=8 sends index 1 (01) to 10, that is 2, not 1. Only reversing zero bits would leave 1 unchanged, so the example as written does not show what it claims to show and a student who tries it will get a different answer from the book.
+- ch 7 [low] Section 2, description of the butterfly: Calling the DIF butterfly 'the same two-input butterfly used in DIT' is misleading. The DIT butterfly multiplies one input by the twiddle before adding (a + bW, a − bW); the DIF butterfly multiplies the difference after subtracting (a + b, (a − b)W). Same two inputs, different arithmetic.
+- ch 7 [low] Section 2, procedure bullet 3: The loop text reads 'for every block of length L, for n = 0 to L/2−1, save a = A[n] and b = A[n+L/2]'. With the literal indices shown, a reader programming this touches only the first block; for L < N the later blocks are never processed.
+- ch 8 [high] Section 3, second bullet: The bullet says the formula (N/2)log₂N "counts non-trivial twiddle multiplications", yet the same bullet then says real code uses fewer because trivial twiddles are skipped. Both cannot be true. The standard count (N/2)log₂N is one multiplication per butterfly, including the trivial ones (W⁰ = 1 and the ±j, −1 factors). Quiz Q6 gives the correct version ("one complex multiplication per butterfly"), so the chapter contradicts itself.
+- ch 8 [low] Section 3, first bullet: Zero-padding to the next power of two does not compute the same N-point DFT. It gives the DFT of the padded sequence, which samples the same DTFT at finer frequency spacing, so the output values differ from the original X[k]. A student reading the bullet may think the answer is unchanged.
+- ch 8 [low] Section 3, third bullet: "Additions remain N log₂N" can be read as "additions do not fall". In fact the direct DFT needs N(N−1) additions and the FFT needs N log₂N, a large fall; the point being made is only that additions are not eliminated, unlike the factor-of-2 reduction in multiplications.
+- ch 8 [low] Section 1, definition sentence: The summation and the twiddle factor are printed without subscripts or superscripts: "X[k] = Σn=0N−1 x[n] WNnk" and "WN = e−j2π/N" are hard to read on a phone and can be misread as W·N·n·k or as e − j2π/N.
+- ch 8 [low] Figure: The FFT curve is plotted as (x/2)log₂x for every N from 2 to 1024, but that count exists only at powers of two. A reader may believe the radix-2 FFT is defined for N = 100, for example.
+- ch 9 [high] Quiz Q5 (and its answer): The answer calls the −20 dB bump at bin 47 'a sidelobe' of the peak at bin 40. With a 256-point rectangular window that is impossible: the leakage from an on-bin tone falls to an exact null at every whole-bin offset (bin 47 is 7 bins from bin 40), and the rectangular sidelobe envelope 7 bins out is roughly −27 dB, well below −20 dB. Also, with a 2-bin main lobe, two peaks 7 bins apart are already resolved at N = 256, so the claim 'not resolved' is wrong on the numbers given.
+- ch 9 [low] Section 2, first paragraph: 'a weight w[n] that rises smoothly from zero ... and falls smoothly back to zero at both ends' describes the Hann window only. Hamming ends at 0.08, not at zero, and rectangular is 1 at both ends, so the sentence misdescribes two of the three tapered windows in the table.
+- ch 9 [low] Exam traps, point 3: 'Larger N cures leakage' overstates it. A longer record narrows the main lobe, so nearby bins are cleaned up, but the relative sidelobe level of a given window (−13 dB for rectangular) does not change with N, and a tone off the bin still scallops.
+- ch 9 [low] Worked example 1, step 6: 'The 130 Hz tone lies inside its own main lobe' is circular and can confuse a reader: a main lobe is centred on the tone, so this is always true. What the step means is that bins 7 to 10 fall inside the main lobe.

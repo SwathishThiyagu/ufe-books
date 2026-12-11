@@ -1,0 +1,201 @@
+{
+ "lead": "A stream such as audio from a phone microphone can run for hours. One DFT of the whole stream is impossible: memory and delay grow without limit. Overlap-add and overlap-save solve this by filtering fixed-size blocks and stitching exact linear-convolution results. For filter length M and L new input samples per block, overlap-add uses an N-point transform with N ≥ L + M − 1; overlap-save transforms N input samples per block and yields L = N − M + 1 new outputs. The FFT computes each block transform cheaply. The methods appear in real-time FIR filtering, audio plugins, radar, and any DSP that has a block FFT engine.",
+ "prereq": "You need: <a href=\"#circular-convolution-and-linear-filtering-using-dft\">Chapter 3.4</a> for circular convolution and the zero-padding rule that makes it equal linear convolution.",
+ "sections": [
+  {
+   "h3": "Blocks and the no-alias rule",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Let h[n] be the FIR filter, length M samples. Let L be the number of new input samples in one block. Choose an N-point DFT with N ≥ L + M − 1. Why: circular convolution of an L-point block with an M-point filter has length L+M−1. If N is smaller, the tail wraps around and corrupts the start. Zero-padding both the block and h to N points makes the N-point circular convolution equal the linear convolution. For the smallest transform length, set N = L + M − 1. For low FFT cost, round N up to a convenient FFT length, often a power of two. Some syllabi call the whole procedure sectioned convolution: the stream is cut into sections, each section is convolved, and the sections are joined without error. The DFT size N is also the FFT size, so choosing N a power of two is common in hardware. The filter h is transformed once and reused for every block; only the input block changes."
+    },
+    {
+     "type": "formula",
+     "text": "N ≥ L + M − 1",
+     "where": "N is the DFT size in points; L is the number of new input samples per block; M is the FIR filter length in samples. Equality gives the smallest transform."
+    }
+   ]
+  },
+  {
+   "h3": "Overlap-add method",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Overlap-add cuts x[n] into non-overlapping blocks of L samples: B0 = x[0..L−1], B1 = x[L..2L−1], and so on. The symbol ⊛ below means N-point circular convolution."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Zero-pad block B_k to N points.",
+      "Zero-pad h to N points.",
+      "Compute y_k = B_k ⊛ h. Because N ≥ L+M−1, this equals linear convolution of the block.",
+      "y_k has N samples: y_k[0..L−1] is the block body, y_k[L..L+M−2] is the overlap tail, and y_k[L+M−1..N−1] is zero when N > L+M−1.",
+      "Add the previous block's tail to y_k[0..M−2]. Output y_k[0..L−1] of the sum. Save y_k[L..L+M−2] as the new tail."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "y[kL + i] = y<sub>k</sub>[i] + y<sub>k−1</sub>[L + i] for i = 0, ..., M−2",
+     "where": "y[kL + i] is the final output at index kL + i; y<sub>k</sub>[i] is the current block convolution; y<sub>k−1</sub>[L + i] is the previous block's overlap tail. For the first block, the previous tail is zero."
+    },
+    {
+     "type": "p",
+     "text": "If the input has N_x samples, the output has N_x + M − 1 samples. The first block has no tail to add; the last block leaves a tail that is appended after its L body samples."
+    }
+   ]
+  },
+  {
+   "h3": "Overlap-save and timing",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Overlap-save keeps the input block length at N, not L. Each block overlaps the previous block by M−1 samples. Let L = N − M + 1 be the number of new output samples per block."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Form input block X_k = {x[kL − (M−1)], ..., x[kL + L − 1]}, with zeros for negative indices at the start.",
+      "Circularly convolve X_k with h padded to N. The first M−1 outputs are aliased: the wrapped tail lands there.",
+      "Discard the first M−1 samples. Keep the last L samples; they are the valid linear-convolution outputs.",
+      "Move forward by L new input samples, keeping the last M−1 as overlap for the next block."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Overlap-save needs no addition step and no zero-padding of x blocks, but it must store M−1 past input samples. Overlap-add must store M−1 output tail samples. Both need one N-point FFT of the block, one multiply by H[k], and one inverse FFT. That is the block latency: a sample cannot leave until its block is filled and transformed. For real-time audio, keep N small enough that this latency is acceptable. The FFT block transform is the same operation described in <a href=\"#radix-2-decimation-in-time-fft\">Chapter 3.6</a>; its speed is why block convolution is practical (see <a href=\"#computational-savings-of-fft-over-direct-dft\">Chapter 3.8</a>)."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 2,
+  "caption": "Overlap-add timing for the worked example: input blocks are four samples each; each block output is five samples; the extra sample at index 4 is the overlap tail that is added to the next block.",
+  "spec": {
+   "type": "gantt",
+   "title": "Overlap-add blocks",
+   "unit": "samples",
+   "lanes": [
+    {
+     "label": "Input blocks",
+     "bars": [
+      {
+       "label": "B0",
+       "start": 0,
+       "end": 4,
+       "style": "accent"
+      },
+      {
+       "label": "B1",
+       "start": 4,
+       "end": 8,
+       "style": "live"
+      }
+     ]
+    },
+    {
+     "label": "Block outputs",
+     "bars": [
+      {
+       "label": "y0",
+       "start": 0,
+       "end": 5,
+       "style": "accent"
+      },
+      {
+       "label": "y1",
+       "start": 4,
+       "end": 9,
+       "style": "live"
+      }
+     ]
+    }
+   ],
+   "aria": "Input block B0 covers samples 0 to 3 and B1 covers 4 to 7; output y0 spans 0 to 4 and y1 spans 4 to 8, overlapping at sample 4."
+  }
+ },
+ "examples": [
+  {
+   "question": "A stream x[n] = {1, 2, 3, 4, 5, 6, 7, 8} is filtered by h[n] = {1, −1}. Use overlap-add with block length L = 4. Find each block output and the final linear convolution y[n].",
+   "steps": [
+    "Filter length M = 2, so the overlap tail has M−1 = 1 sample. Minimum DFT size N ≥ L+M−1 = 4+2−1 = 5. Choose N = 5.",
+    "Block B0 = {1, 2, 3, 4}. Zero-pad to N = 5: {1, 2, 3, 4, 0}. Filter padded to N: {1, −1, 0, 0, 0}.",
+    "Convolve B0 with h: y0[0] = 1·1 = 1; y0[1] = 2·1 + 1·(−1) = 1; y0[2] = 3·1 + 2·(−1) = 1; y0[3] = 4·1 + 3·(−1) = 1; y0[4] = 0·1 + 4·(−1) = −4. So y0 = {1, 1, 1, 1, −4}.",
+    "Block B1 = {5, 6, 7, 8}. Zero-pad to N = 5: {5, 6, 7, 8, 0}. Convolve with h: y1[0] = 5; y1[1] = 6−5 = 1; y1[2] = 7−6 = 1; y1[3] = 8−7 = 1; y1[4] = 0−8 = −8. So y1 = {5, 1, 1, 1, −8}.",
+    "Place y0 at output indices 0..4 and y1 at output indices 4..8. Add the one-sample overlap at index 4: −4 + 5 = 1.",
+    "Final y = {1, 1, 1, 1, 1, 1, 1, 1, −8}. Check by direct convolution y[n] = x[n] − x[n−1] with x[−1] = 0: the values match."
+   ],
+   "answer": "The final linear convolution is y = {1, 1, 1, 1, 1, 1, 1, 1, −8}, nine samples.",
+   "check": "x = [1,2,3,4,5,6,7,8]\nh = [1,-1]\nL = 4\nM = 2\nN = 5\n\ndef circ(a,b,N):\n    return [sum(a[(i-k)%N]*b[k] for k in range(N)) for i in range(N)]\n\ny = [0]*(len(x)+M-1)\nfor start in range(0,len(x),L):\n    blk = x[start:start+L]\n    blk = blk + [0]*(L-len(blk))\n    a = blk + [0]*(N-L)\n    b = h + [0]*(N-M)\n    c = circ(a,b,N)\n    for i in range(N):\n        y[start+i] += c[i]\nfor v in y:\n    print(v)",
+   "values": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    -8
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "In overlap-save, discarding the last M−1 samples instead of the first M−1. The wrapped alias sits at the start of the circular-convolution block.",
+  "In overlap-add, forgetting to add the overlap tail y_k[L..L+M−2] to the first M−1 samples of the next block. That leaves an error at every block boundary.",
+  "Choosing N < L+M−1. Then circular convolution wraps the tail into the body, so the block result is not linear convolution.",
+  "Using L for the input block length in overlap-add and for the new-output length in overlap-save without saying which. In overlap-save, L = N−M+1; in overlap-add, L is the number of new input samples.",
+  "Thinking each overlap-add block output has only L samples. The convolution result has N samples; only the first L become final after the overlap tail is added."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "For a filter of length M and input block length L, state the minimum DFT size N and say why.",
+   "marks": 2,
+   "a": "N ≥ L + M − 1. The linear convolution of one L-point block with an M-point filter has L + M − 1 samples, so a smaller N would wrap the tail into the start."
+  },
+  {
+   "level": "understand",
+   "q": "Why does overlap-save throw away the first M−1 samples of each circular-convolution block?",
+   "marks": 3,
+   "a": "The input block already includes M−1 old samples. The circular wrap from the end lands in the first M−1 positions, so those positions are aliased. The last L = N−M+1 positions are the valid linear outputs."
+  },
+  {
+   "level": "apply",
+   "q": "A filter has M = 3. Overlap-add uses L = 4. Find the minimum N and the overlap-tail length. Overlap-save uses N = 6 with the same filter; find how many new output samples per block.",
+   "marks": 4,
+   "a": "M−1 = 2. Minimum N = 4+3−1 = 6. Overlap-add tail length = 2 samples. Overlap-save new outputs L = N−M+1 = 6−3+1 = 4 samples."
+  },
+  {
+   "level": "analyze",
+   "q": "Compare what each method stores between blocks and which has an addition step.",
+   "marks": 5,
+   "a": "Overlap-add stores the last M−1 output tail samples and adds them to the next block's first M−1 outputs. Overlap-save stores the last M−1 input samples, overlaps them into the next input block, and has no output addition; it discards the first M−1 circular-convolution outputs. Both use one N-point block transform."
+  },
+  {
+   "level": "apply",
+   "q": "Overlap-save uses N = 16 for a filter of length M = 5. How many valid new output samples are produced per block?",
+   "marks": 3,
+   "a": "L = N−M+1 = 16−5+1 = 12 samples."
+  },
+  {
+   "level": "remember",
+   "q": "Which transform computes the block convolution in overlap-add and overlap-save?",
+   "marks": 2,
+   "a": "The N-point DFT, normally computed by an N-point FFT, followed by multiplication with H[k] and an inverse FFT."
+  },
+  {
+   "level": "analyze",
+   "q": "Why does zero-padding a block to N ≥ L+M−1 remove the circular alias?",
+   "marks": 4,
+   "a": "The linear convolution has at most L+M−1 nonzero samples. If N is at least that length, the wrapped part falls on zero positions and cannot add into the valid output, so circular convolution equals linear convolution."
+  },
+  {
+   "level": "understand",
+   "q": "In the figure, B0 ends at sample 3 but y0 extends to sample 4. Why?",
+   "marks": 3,
+   "a": "The filter length is M = 2, so the overlap tail is M−1 = 1 sample. The block convolution has L+M−1 = 5 samples, one more than the four input samples."
+  }
+ ],
+ "beyond": "Not for the exam. Real-time audio plugins use partitioned convolution: the impulse response is split into partitions, and each partition runs with overlap-save or overlap-add to keep latency low. GPUs and FFT libraries batch thousands of small block transforms. Search for uniformly partitioned convolution, FFT convolution reverb, and low-latency block FIR filtering."
+}
