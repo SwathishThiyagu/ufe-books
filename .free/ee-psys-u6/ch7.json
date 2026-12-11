@@ -1,0 +1,235 @@
+{
+ "lead": "A state estimator turns imperfect SCADA readings into the best set of bus voltage magnitudes and angles for the network. It exists because meters are few, noisy and sometimes wrong. The control centre cannot run security or dispatch applications on raw readings. The estimator uses the network model and redundant measurements to compute one consistent state. It runs every few minutes in an energy management system. The same idea supports bad-data detection. See <a href=\"#energy-control-centres-scada-and-ems\">6.6</a> for the SCADA and EMS setting.",
+ "prereq": "You need: load flow equations and the bus admittance matrix from Unit 2, and the SCADA/EMS picture from <a href=\"#energy-control-centres-scada-and-ems\">6.6</a>.",
+ "sections": [
+  {
+   "h3": "The state and the measurement model",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The state for estimation is the set of bus voltage magnitudes and angles. Write x = [θ<sub>2</sub>, θ<sub>3</sub>, …, θ<sub>N</sub>, V<sub>1</sub>, V<sub>2</sub>, …, V<sub>N</sub>]<sup>T</sup>. N is the number of buses, θ<sub>i</sub> is the voltage angle at bus i, and V<sub>i</sub> is the voltage magnitude in per unit. Bus 1 is the reference, so θ<sub>1</sub> = 0. Only angle differences drive power flow, so one angle is fixed. The state has n = 2N − 1 numbers."
+    },
+    {
+     "type": "p",
+     "text": "Measurements come from SCADA: line power flows, bus power injections, voltage magnitudes, and sometimes current magnitudes. Collect them in z, an m × 1 vector. Redundancy means m > n. The network model gives h(x), the load flow equations that predict each measurement from the state. See Unit 2 for those equations. The measurement model is:"
+    },
+    {
+     "type": "formula",
+     "text": "z = h(x) + e",
+     "where": "z is the measurement vector (m × 1); x is the state vector (n × 1); h is the nonlinear network function; e is the error vector (m × 1)."
+    },
+    {
+     "type": "p",
+     "text": "The error e is not a mistake in the model. It is meter error, communication delay and small unmodelled effects. Assume zero mean. Its covariance matrix R is often diagonal: R<sub>ii</sub> = σ<sub>i</sub>², where σ<sub>i</sub> is the standard deviation of meter i in the measurement unit. A meter with σ = 1 MW is better than one with σ = 4 MW."
+    }
+   ]
+  },
+  {
+   "h3": "Weighted least squares",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Weighted least squares picks the state x that makes the weighted squared mismatch small. The objective is"
+    },
+    {
+     "type": "formula",
+     "text": "J = Σ<sub>i=1</sub><sup>m</sup> w<sub>i</sub> (z<sub>i</sub> − h<sub>i</sub>(x))²",
+     "where": "J is the scalar cost; z<sub>i</sub> is measured value i; h<sub>i</sub>(x) is its predicted value; w<sub>i</sub> = 1/σ<sub>i</sub>² is the weight; σ<sub>i</sub> is the standard deviation of meter i."
+    },
+    {
+     "type": "p",
+     "text": "A small σ gives a large weight. The estimator trusts a good meter more. If all weights are equal, this becomes ordinary least squares. If two meters measure the same quantity, the WLS estimate is the weighted average, not the simple average."
+    },
+    {
+     "type": "p",
+     "text": "h(x) is nonlinear, so solve by iteration. Let H = ∂h/∂x be the m × n Jacobian. Its entry H<sub>ij</sub> = ∂h<sub>i</sub>/∂x<sub>j</sub>. Let W be the m × m diagonal matrix of weights. At iteration k, compute the residual vector r = z − h(x<sup>k</sup>). Then"
+    },
+    {
+     "type": "formula",
+     "text": "Δx = (H<sup>T</sup>WH)<sup>−1</sup> H<sup>T</sup>W r",
+     "where": "Δx is the state correction; H is the Jacobian at the current x; W is the weight matrix; r is the measurement residual vector."
+    },
+    {
+     "type": "p",
+     "text": "Update x<sup>k+1</sup> = x<sup>k</sup> + Δx. Stop when the largest |Δx| is below a small tolerance, such as 10<sup>−4</sup> per unit or 0.01°. The matrix H<sup>T</sup>WH is the gain matrix. It is n × n. Its inverse exists only when the measurements can see every state."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Start from a flat state: all V = 1.0 pu and all θ = 0.",
+      "Build h(x) and H from the current state and Ybus.",
+      "Compute r and W.",
+      "Solve Δx and update x.",
+      "Repeat until Δx is small.",
+      "Compute final residuals and check bad data."
+     ]
+    }
+   ]
+  },
+  {
+   "h3": "Observability and bad data",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Observability means the measurement set can determine all n states. A simple count m ≥ n is not enough. The Jacobian H must have full column rank n. If a bus has no voltage measurement, no injection measurement and no flow measurement on any connected line, its angle is invisible. The gain matrix is singular. Add a meter, add a pseudo-measurement from load forecasting, or merge the unobservable part with a measured island."
+    },
+    {
+     "type": "p",
+     "text": "After the estimate, each residual r<sub>i</sub> = z<sub>i</sub> − h<sub>i</sub>(x̂) shows how far meter i sits from the fitted model. Raw residuals are hard to compare because meters have different σ. Use the normalized residual:"
+    },
+    {
+     "type": "formula",
+     "text": "r<sub>i</sub><sup>N</sup> = r<sub>i</sub> / √(R<sub>ii</sub> − H<sub>i</sub>(H<sup>T</sup>WH)<sup>−1</sup>H<sub>i</sub><sup>T</sup>)",
+     "where": "r<sub>i</sub><sup>N</sup> is the normalized residual; R<sub>ii</sub> is the variance of meter i; H<sub>i</sub> is row i of the Jacobian; the denominator is the standard deviation of residual i after fitting."
+    },
+    {
+     "type": "p",
+     "text": "A value |r<sub>i</sub><sup>N</sup>| above about 3 is suspicious. Find the largest normalized residual first. Remove that measurement or replace it, then run the estimator again. Repeat until all values are below the threshold. Do not delete every large residual at once; one bad meter can make good meters look bad."
+    },
+    {
+     "type": "p",
+     "text": "The estimator's output feeds security analysis, contingency studies and voltage control in the EMS. It is the trusted starting point for later applications. See <a href=\"#energy-control-centres-scada-and-ems\">6.6</a> for where it sits, and <a href=\"#smart-grid-pmus-and-wide-area-monitoring\">6.8</a> for PMU measurements that make the problem linear."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 3,
+  "caption": "Measurements with their σ weights and the network model feed the weighted least-squares minimisation. The result is the state x of voltage magnitudes and angles, followed by the bad-data check.",
+  "spec": {
+   "type": "blocks",
+   "direction": "right",
+   "title": "WLS state estimation",
+   "nodes": [
+    {
+     "id": "meas",
+     "label": "Measurements z",
+     "note": "σ weights",
+     "style": "normal"
+    },
+    {
+     "id": "model",
+     "label": "Network model h(x)",
+     "style": "normal"
+    },
+    {
+     "id": "wls",
+     "label": "Minimise J",
+     "style": "accent"
+    },
+    {
+     "id": "state",
+     "label": "State x",
+     "note": "V, θ",
+     "style": "next"
+    },
+    {
+     "id": "bad",
+     "label": "Bad-data check",
+     "style": "normal"
+    }
+   ],
+   "edges": [
+    {
+     "from": "meas",
+     "to": "wls",
+     "style": "solid"
+    },
+    {
+     "from": "model",
+     "to": "wls",
+     "style": "solid"
+    },
+    {
+     "from": "wls",
+     "to": "state",
+     "style": "solid"
+    },
+    {
+     "from": "state",
+     "to": "bad",
+     "style": "solid"
+    }
+   ],
+   "aria": "Block diagram of weighted least squares state estimation: measurements and network model go to the minimisation, then state and bad-data check."
+  }
+ },
+ "examples": [
+  {
+   "question": "Two independent meters measure the same bus voltage angle. Meter 1 reads z<sub>1</sub> = 10.0° with standard deviation σ<sub>1</sub> = 1.0°. Meter 2 reads z<sub>2</sub> = 14.0° with σ<sub>2</sub> = 2.0°. Use weighted least squares. Find the weights, the estimated angle, the residuals and the weighted residuals.",
+   "steps": [
+    "Weight 1: w<sub>1</sub> = 1/σ<sub>1</sub>² = 1/(1.0°)² = 1.0 deg⁻².",
+    "Weight 2: w<sub>2</sub> = 1/σ<sub>2</sub>² = 1/(2.0°)² = 0.25 deg⁻².",
+    "Estimated angle: x̂ = (w<sub>1</sub>z<sub>1</sub> + w<sub>2</sub>z<sub>2</sub>)/(w<sub>1</sub> + w<sub>2</sub>) = (1.0×10.0 + 0.25×14.0)/(1.0 + 0.25) = (10.0 + 3.5)/1.25 = 13.5/1.25 = 10.8°.",
+    "Residual 1: r<sub>1</sub> = z<sub>1</sub> − x̂ = 10.0° − 10.8° = −0.8°.",
+    "Residual 2: r<sub>2</sub> = z<sub>2</sub> − x̂ = 14.0° − 10.8° = +3.2°.",
+    "Weighted residual 1: w<sub>1</sub>r<sub>1</sub> = 1.0 × (−0.8°) = −0.8 in scaled units.",
+    "Weighted residual 2: w<sub>2</sub>r<sub>2</sub> = 0.25 × (+3.2°) = +0.8 in scaled units."
+   ],
+   "answer": "The estimated angle is 10.8°, with weights 1.0 deg⁻² and 0.25 deg⁻²; the residuals are −0.8° and +3.2°, and the weighted residuals are −0.8 and +0.8.",
+   "check": "z1 = 10.0\nz2 = 14.0\ns1 = 1.0\ns2 = 2.0\nw1 = 1.0 / s1**2\nw2 = 1.0 / s2**2\nx = (w1*z1 + w2*z2) / (w1 + w2)\nr1 = z1 - x\nr2 = z2 - x\nprint(round(w1, 2))\nprint(round(w2, 2))\nprint(round(x, 1))\nprint(round(r1, 1))\nprint(round(r2, 1))\nprint(round(w1*r1, 1))\nprint(round(w2*r2, 1))",
+   "values": [
+    1.0,
+    0.25,
+    10.8,
+    -0.8,
+    3.2,
+    -0.8,
+    0.8
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Averaging two measurements equally. Use weights 1/σ², so a 1° meter dominates a 2° meter.",
+  "Counting 2N states. Fix θ<sub>1</sub> = 0, so n = 2N − 1.",
+  "Stopping after one linear solve. h(x) is nonlinear; update H and iterate.",
+  "Using raw residual size as bad-data proof. Normalize by the residual standard deviation and test the largest first.",
+  "Assuming m ≥ n guarantees observability. H must have full column rank; measurement gaps can make the gain matrix singular."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "Write the measurement model and the WLS objective. Define each symbol briefly.",
+   "marks": 2,
+   "a": "z = h(x) + e, with z measurements, x state (voltage magnitudes and angles), h network function, e error. Minimise J = Σ w<sub>i</sub>(z<sub>i</sub> − h<sub>i</sub>(x))², with w<sub>i</sub> = 1/σ<sub>i</sub>²."
+  },
+  {
+   "level": "understand",
+   "q": "Why is one bus angle fixed, and why does the state have 2N − 1 entries?",
+   "marks": 3,
+   "a": "Only angle differences affect power flow; the absolute angle has no reference. Fix θ<sub>1</sub> = 0. There are N voltage magnitudes and N − 1 unknown angles, total 2N − 1."
+  },
+  {
+   "level": "understand",
+   "q": "Why is w<sub>i</sub> = 1/σ<sub>i</sub>² rather than σ<sub>i</sub>?",
+   "marks": 3,
+   "a": "A meter with small σ is accurate and should pull the estimate strongly. The weight must grow as σ falls. σ itself would do the opposite."
+  },
+  {
+   "level": "apply",
+   "q": "Meter A gives 100.0 MW with σ = 2 MW. Meter B gives 106.0 MW with σ = 4 MW for the same flow. Find the WLS estimate.",
+   "marks": 4,
+   "a": "w<sub>A</sub> = 1/2² = 0.25 MW⁻²; w<sub>B</sub> = 1/4² = 0.0625 MW⁻². x̂ = (0.25×100.0 + 0.0625×106.0)/(0.25 + 0.0625) = (25.0 + 6.625)/0.3125 = 31.625/0.3125 = 101.2 MW."
+  },
+  {
+   "level": "analyze",
+   "q": "A meter with high weight has a large raw residual. Does that prove bad data? What check is used?",
+   "marks": 4,
+   "a": "No. Raw residual scale depends on the meter and network. Use the normalized residual, which divides by the residual standard deviation. Compare |r<sub>i</sub><sup>N</sup>| with a threshold near 3 and examine the largest first."
+  },
+  {
+   "level": "analyze",
+   "q": "How does state estimation differ from load flow?",
+   "marks": 4,
+   "a": "Load flow assumes known bus injections and solves for voltages. State estimation uses redundant noisy measurements and the network model to estimate voltages, then checks observability and bad data. It does not assume every injection is known exactly."
+  },
+  {
+   "level": "apply",
+   "q": "The largest normalized residual is 5.2. What do you do next? Why not remove all residuals above 3 at once?",
+   "marks": 5,
+   "a": "Treat that measurement as suspect. Remove or replace it and re-run the estimator. One bad measurement can distort the fit and make good measurements show large residuals, so remove and re-test one at a time."
+  }
+ ],
+ "beyond": "Not for the exam. Control centres now blend SCADA state estimation with PMU data, sometimes using linear state estimation because PMU phasors are synchronized. Dynamic state estimation uses a Kalman filter to track the state between scans. Distribution systems need state estimation with very few real measurements, so pseudo-measurements and smart-meter data matter. Cybersecurity research studies false data injection that can pass bad-data checks. Search for PMU linear state estimation, Kalman filter state estimation and distribution system state estimation."
+}
