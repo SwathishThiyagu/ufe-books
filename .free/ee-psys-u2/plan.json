@@ -1,0 +1,504 @@
+{
+ "lead": "This unit solves the load flow problem: for a given network and demand, find the voltage magnitude and angle at every bus. You will set up the power balance equations, classify buses, and solve them by Gauss-Seidel, Newton-Raphson, fast decoupled and DC methods. After the unit you can read a load flow result, check convergence and choose a method for a network size.",
+ "about": "Unit 2 treats the steady-state operating point of a power network: given loads and generation, find every bus voltage magnitude and angle. Chapter 2.1 writes the power balance equations and sorts buses into slack, PV and PQ. Chapter 2.2 solves them by Gauss-Seidel, updating one bus at a time. Chapter 2.3 replaces that slow sweep with Newton-Raphson, which linearizes the equations through a Jacobian and converges in a few iterations. Chapter 2.4 keeps the Newton idea but decouples P–θ and Q–V, giving the fast decoupled method used in large systems. Chapter 2.5, taught by only a few universities, drops reactive power and resistance to get the linear DC load flow. Every method uses the Ybus from Unit 1 and feeds fault, stability and control studies later.",
+ "chapters": [
+  {
+   "k": 1,
+   "idea": "The load flow problem finds every bus voltage magnitude and angle from specified power injections and one slack voltage.",
+   "depth": "Start from the power balance at bus i: P_i = V_i Σ_j V_j (G_ij cos θ_ij + B_ij sin θ_ij) and Q_i = V_i Σ_j V_j (G_ij sin θ_ij − B_ij cos θ_ij), where V_i is voltage magnitude in pu, θ_i is angle in rad, Y_ij = G_ij + jB_ij is the (i,j) entry of Ybus, and θ_ij = θ_i − θ_j. P_i and Q_i are net injections in pu: generation minus load. Define the slack (swing, reference) bus with V and θ fixed; PV (voltage-controlled, generator) bus with P and |V| fixed; PQ (load) bus with P and Q fixed. For N buses, one slack and N_PV PV buses leave (N−1) angles and N_PQ magnitudes unknown, matched by (N−1) P equations and N_PQ Q equations. The slack bus supplies the losses. Some syllabi call the whole topic 'power flow analysis'.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Ybus, bus data",
+      "note": "lines, loads, generators",
+      "style": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Classify buses",
+      "note": "slack, PV, PQ",
+      "style": "normal"
+     },
+     {
+      "id": "c",
+      "label": "Slack bus",
+      "note": "V and δ fixed",
+      "style": "normal"
+     },
+     {
+      "id": "d",
+      "label": "PV bus",
+      "note": "P and V fixed",
+      "style": "normal"
+     },
+     {
+      "id": "e",
+      "label": "PQ bus",
+      "note": "P and Q fixed",
+      "style": "normal"
+     },
+     {
+      "id": "f",
+      "label": "Write P, Q equations",
+      "note": "matched unknowns",
+      "style": "normal"
+     },
+     {
+      "id": "g",
+      "label": "Solve iteratively",
+      "note": "chapters 2 to 4",
+      "style": "live"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "f",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "f",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "f",
+      "style": "solid"
+     },
+     {
+      "from": "f",
+      "to": "g",
+      "style": "solid"
+     }
+    ],
+    "aria": "A block diagram starts from Ybus and bus data, classifies buses into slack, PV and PQ, then writes the power equations and solves them iteratively."
+   },
+   "example": "A 3-bus network has bus 1 as slack with V1 = 1.02∠0° pu, bus 2 as PV with P2 = 0.60 pu and |V2| = 1.01 pu, and bus 3 as PQ with a load of 0.80 + j0.50 pu. List the specified values, the unknowns and the equations to solve. Worked answer: specified are V1, θ1, P2, |V2|, P3 = −0.80 pu and Q3 = −0.50 pu; unknowns are θ2, θ3 and |V3|; the equations are P2, P3 and Q3, three equations for three unknowns.",
+   "trap": "The common error is to treat a load as positive injection. S_i in the equations is generation minus load, so a 0.80 + j0.50 pu load gives P = −0.80 pu and Q = −0.50 pu at that bus.",
+   "prereq": "Unit 1: per-unit quantities and Ybus.",
+   "leave": "Ybus building, Zbus and fault studies belong to Units 1 and 3; stability and voltage control to Units 4 and 5."
+  },
+  {
+   "k": 2,
+   "idea": "Gauss-Seidel solves the load flow equations by updating one bus voltage at a time with the newest available values.",
+   "depth": "Write each non-slack bus equation as V_i^(k+1) = (1/Y_ii)[(P_i − jQ_i)/(V_i^(k))* − Σ_{j<i} Y_ij V_j^(k+1) − Σ_{j>i} Y_ij V_j^(k)], where k is the iteration number, * means complex conjugate, P_i and Q_i are specified net injections in pu, and Y_ij are Ybus entries. Use the newest values on the right: buses already updated in this sweep use k+1, buses not yet updated use k. For a PV bus, first compute Q_i from the current voltage, then apply the formula, then reset |V_i| to its specified value while keeping the new angle. An acceleration factor α (often 1.4 to 1.6) can replace V_i by V_i^(k) + α(V_i^(k+1) − V_i^(k)). Stop when every |P_i^calc − P_i^spec| and |Q_i^calc − Q_i^spec| is below a tolerance ε. Convergence is linear, so many iterations are needed; bus ordering changes the count. Some syllabi call this the Gauss–Seidel iterative method.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Flat start",
+      "note": "V=1, θ=0",
+      "style": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Next bus i",
+      "note": "fixed order",
+      "style": "normal"
+     },
+     {
+      "id": "c",
+      "label": "Update V_i",
+      "note": "use latest values",
+      "style": "live"
+     },
+     {
+      "id": "d",
+      "label": "Fix PV |V|",
+      "note": "if bus is PV",
+      "style": "normal"
+     },
+     {
+      "id": "e",
+      "label": "Mismatch check",
+      "note": "max |ΔP|, |ΔQ|",
+      "style": "normal"
+     },
+     {
+      "id": "f",
+      "label": "Converged",
+      "note": "ε reached",
+      "style": "next"
+     },
+     {
+      "id": "g",
+      "label": "Next iteration",
+      "note": "sweep again",
+      "style": "muted"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "label": "if PV",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "e",
+      "label": "if PQ",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "f",
+      "label": "yes",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "g",
+      "label": "no",
+      "style": "dashed"
+     },
+     {
+      "from": "g",
+      "to": "b",
+      "style": "solid"
+     }
+    ],
+    "aria": "A loop diagram shows a Gauss-Seidel sweep: start flat, update each bus voltage with the latest values, fix PV magnitudes when needed, and repeat until the mismatch is small."
+   },
+   "example": "A 2-bus system has Ybus = [[2 − j6, −2 + j6], [−2 + j6, 2 − j6]] pu. Bus 1 is slack with V1 = 1∠0° pu. Bus 2 carries a load of 0.5 + j0.3 pu. Start from V2^0 = 1∠0° pu. Carry out one Gauss-Seidel iteration for bus 2. Worked answer: P2 = −0.5 pu, Q2 = −0.3 pu; (P2 − jQ2)/(V2^0)* = −0.5 + j0.3; Y21 V1 = −2 + j6; the bracket is 1.5 − j5.7; dividing by Y22 = 2 − j6 gives V2^1 = 0.93 − j0.06 pu = 0.932∠−3.69°.",
+   "trap": "Use the newest voltage values, not the previous sweep for all buses; and remember the conjugate. A load of 0.5 + j0.3 pu enters as P = −0.5, Q = −0.3 pu.",
+   "prereq": "2.1 and Unit 1 Ybus.",
+   "leave": "Newton-Raphson (2.3), fast decoupled (2.4) and DC (2.5); Ybus assembly stays in Unit 1."
+  },
+  {
+   "k": 3,
+   "idea": "Newton-Raphson linearizes the load flow equations with a Jacobian and solves a linear correction at each iteration, giving quadratic convergence.",
+   "depth": "Use polar variables θ and |V|. At iteration k compute P_i^calc and Q_i^calc from 2.1 and form the mismatch vector [ΔP; ΔQ], with ΔP_i = P_i^spec − P_i^calc and ΔQ_i = Q_i^spec − Q_i^calc. Solve J [Δθ; ΔV] = [ΔP; ΔQ]. The Jacobian has blocks H = ∂P/∂θ, N = ∂P/∂V, M = ∂Q/∂θ, L = ∂Q/∂V. For i ≠ j: H_ij = V_i V_j (G_ij sin θ_ij − B_ij cos θ_ij), N_ij = V_i (G_ij cos θ_ij + B_ij sin θ_ij), M_ij = −V_i V_j (G_ij cos θ_ij + B_ij sin θ_ij), L_ij = V_i (G_ij sin θ_ij − B_ij cos θ_ij). Diagonal terms: H_ii = −Q_i − B_ii V_i², N_ii = P_i/V_i + G_ii V_i, M_ii = P_i − G_ii V_i², L_ii = Q_i/V_i − B_ii V_i. The vector has (N−1) angles and N_PQ magnitudes; PV buses have no ΔV column and no Q mismatch row. Update θ and V, rebuild J, repeat. Convergence is quadratic: the error roughly squares each iteration. Some syllabi call this the polar Newton-Raphson method.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Guess V, θ",
+      "note": "flat start",
+      "style": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Compute P, Q",
+      "note": "from Ybus",
+      "style": "normal"
+     },
+     {
+      "id": "c",
+      "label": "Mismatch",
+      "note": "ΔP, ΔQ",
+      "style": "live"
+     },
+     {
+      "id": "d",
+      "label": "Build Jacobian",
+      "note": "H, N, M, L",
+      "style": "normal"
+     },
+     {
+      "id": "e",
+      "label": "Solve linear system",
+      "note": "J Δx = mismatch",
+      "style": "normal"
+     },
+     {
+      "id": "f",
+      "label": "Update V, θ",
+      "note": "x = x + Δx",
+      "style": "normal"
+     },
+     {
+      "id": "g",
+      "label": "Mismatch < ε?",
+      "note": "check again",
+      "style": "next"
+     },
+     {
+      "id": "h",
+      "label": "Done",
+      "note": "converged",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "f",
+      "style": "solid"
+     },
+     {
+      "from": "f",
+      "to": "g",
+      "style": "solid"
+     },
+     {
+      "from": "g",
+      "to": "h",
+      "label": "yes",
+      "style": "solid"
+     },
+     {
+      "from": "g",
+      "to": "b",
+      "label": "no",
+      "style": "dashed"
+     }
+    ],
+    "aria": "A Newton-Raphson loop computes power, forms the mismatch and Jacobian, solves a linear system, updates voltages and angles, and repeats until the mismatch is small."
+   },
+   "example": "Use the same 2-bus system: Ybus = [[2 − j6, −2 + j6], [−2 + j6, 2 − j6]] pu, V1 = 1∠0° pu, bus 2 load 0.5 + j0.3 pu, flat start V2 = 1∠0° pu. Do one Newton-Raphson iteration. Worked answer: P2^calc = 0, Q2^calc = 0, so ΔP2 = −0.5, ΔQ2 = −0.3. At flat start the Jacobian is J = [[6, 2], [−2, 6]]. Solving gives Δθ2 = −0.06 rad and ΔV2 = −0.07 pu, so V2 = 0.93 pu and θ2 = −0.06 rad.",
+   "trap": "Rebuild the Jacobian at every iteration; it is not constant. Keep the mismatch sign as specified minus calculated, and do not mix ΔV with ΔV/V; if you use ΔV/V, scale the N and L columns by V.",
+   "prereq": "2.1 and complex power; partial derivatives.",
+   "leave": "Fast decoupled simplification (2.4) and DC linearization (2.5); reactive limits and voltage control to Unit 5."
+  },
+  {
+   "k": 4,
+   "idea": "Fast decoupled load flow uses the weak P–θ and Q–V coupling to replace the Jacobian with two constant matrices and solve two smaller equations.",
+   "depth": "Assume line resistance is small compared with reactance, angle differences are small, and |V| is near 1 pu. Then ∂P/∂V and ∂Q/∂θ are small, so P depends mainly on θ and Q mainly on |V|. The Newton step becomes ΔP/|V| = B' Δθ and ΔQ/|V| = B'' ΔV, where B' uses non-slack buses and branch reactances only; B'' uses PQ buses and the Ybus susceptance including shunts. B' and B'' are constant, so they are factorized once. Each iteration solves one angle system and one voltage system, updates θ and |V|, and checks the mismatches. Convergence is geometric and usually needs a few iterations. Some syllabi call this the Stott decoupled method or the fast decoupled power flow.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Compute ΔP, ΔQ",
+      "note": "at current V, θ",
+      "style": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Solve B' Δθ",
+      "note": "ΔP/V = B' Δθ",
+      "style": "live"
+     },
+     {
+      "id": "c",
+      "label": "Update θ",
+      "note": "θ = θ + Δθ",
+      "style": "normal"
+     },
+     {
+      "id": "d",
+      "label": "Solve B'' ΔV",
+      "note": "ΔQ/V = B'' ΔV",
+      "style": "live"
+     },
+     {
+      "id": "e",
+      "label": "Update V",
+      "note": "V = V + ΔV",
+      "style": "normal"
+     },
+     {
+      "id": "f",
+      "label": "Mismatch < ε?",
+      "note": "check P and Q",
+      "style": "next"
+     },
+     {
+      "id": "g",
+      "label": "Done",
+      "note": "converged",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "style": "solid"
+     },
+     {
+      "from": "d",
+      "to": "e",
+      "style": "solid"
+     },
+     {
+      "from": "e",
+      "to": "f",
+      "style": "solid"
+     },
+     {
+      "from": "f",
+      "to": "g",
+      "label": "yes",
+      "style": "solid"
+     },
+     {
+      "from": "f",
+      "to": "a",
+      "label": "no",
+      "style": "dashed"
+     }
+    ],
+    "aria": "A fast decoupled load flow loop solves the angle correction from B' and the voltage correction from B'', updates both, and repeats until the mismatch is small."
+   },
+   "example": "Same 2-bus system: Ybus = [[2 − j6, −2 + j6], [−2 + j6, 2 − j6]] pu, V1 = 1∠0° pu, bus 2 load 0.5 + j0.3 pu, flat start. Do one fast decoupled iteration. Worked answer: B22 = −6, so B' = B'' = 6. With V2 = 1 pu, ΔP2/V2 = −0.5 = 6 Δθ2 gives Δθ2 = −0.0833 rad; ΔQ2/V2 = −0.3 = 6 ΔV2 gives ΔV2 = −0.05 pu. Hence V2 = 0.95 pu and θ2 = −0.0833 rad.",
+   "trap": "Do not use the full Ybus in both matrices: remove the slack row and column for B', remove PV rows and columns for B'', and keep shunt elements only in B''. The method assumes small R/X and near-1 pu voltages; it is not for a highly resistive network.",
+   "prereq": "2.3 Newton-Raphson and Unit 1 Ybus.",
+   "leave": "Full Newton-Raphson (2.3), DC load flow (2.5), and reactive power control (Unit 5)."
+  },
+  {
+   "k": 5,
+   "idea": "DC load flow ignores reactive power and resistance, leaving a linear P–θ problem that needs one matrix solve.",
+   "depth": "Only a few universities teach this. Assume |V| = 1 pu at every bus, line resistance R = 0, and angle differences small. Then P_ij = (θ_i − θ_j)/x_ij for a line from i to j, where x_ij is line reactance in pu. At bus i, P_i = Σ_j (θ_i − θ_j)/x_ij. In matrix form P = B_DC θ, where B_DC has +Σ 1/x_ij on the diagonal and −1/x_ij off-diagonal, after removing the slack row and column. Set the slack angle to 0, solve the linear system for the other angles, then compute line flows. There is no iteration and no Q or voltage magnitude result. Use it for contingency screening, market studies and a first estimate of flows. Some syllabi call this the linear load flow.",
+   "figure": {
+    "type": "blocks",
+    "direction": "down",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Assume V=1, R=0",
+      "note": "small angles",
+      "style": "accent"
+     },
+     {
+      "id": "b",
+      "label": "Build B matrix",
+      "note": "from line 1/x",
+      "style": "normal"
+     },
+     {
+      "id": "c",
+      "label": "Solve B θ = P",
+      "note": "linear system",
+      "style": "live"
+     },
+     {
+      "id": "d",
+      "label": "Line flows",
+      "note": "P_ij=(θ_i−θ_j)/x_ij",
+      "style": "next"
+     }
+    ],
+    "edges": [
+     {
+      "from": "a",
+      "to": "b",
+      "style": "solid"
+     },
+     {
+      "from": "b",
+      "to": "c",
+      "style": "solid"
+     },
+     {
+      "from": "c",
+      "to": "d",
+      "style": "solid"
+     }
+    ],
+    "aria": "A short block diagram shows the DC load flow: assume flat voltage and zero resistance, build a susceptance matrix from line reactances, solve a linear system for angles, and compute line flows."
+   },
+   "example": "Same line: x = 0.15 pu, bus 1 slack with θ1 = 0, bus 2 has P2 = −0.5 pu. Solve the DC load flow and find the line flow. Worked answer: B_DC = 1/x = 6.667 pu, so −0.5 = 6.667 θ2 and θ2 = −0.075 rad. The line flow from 1 to 2 is (θ1 − θ2)/x = 0.075/0.15 = 0.50 pu.",
+   "trap": "Keep the sign of injections: a load at bus 2 is P2 = −0.5 pu, which gives a negative angle. The slack angle is zero and is not solved. DC load flow cannot give voltage magnitudes or reactive flows.",
+   "prereq": "2.1 and line reactance from Unit 1.",
+   "leave": "Reactive power, voltage magnitude and stability to Units 4 and 5."
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   "bus classification sets the specified P, Q and V for Gauss-Seidel"
+  ],
+  [
+   2,
+   3,
+   "slow linear convergence of Gauss-Seidel motivates Newton-Raphson"
+  ],
+  [
+   1,
+   3,
+   "the power equations from 2.1 are linearized by the Jacobian in 2.3"
+  ],
+  [
+   3,
+   4,
+   "fast decoupled keeps the Newton mismatch with constant B' and B''"
+  ],
+  [
+   4,
+   5,
+   "DC load flow drops Q and R from the decoupled equations"
+  ],
+  [
+   1,
+   5,
+   "the slack angle fixed in 2.1 is the reference in the DC solve"
+  ]
+ ]
+}

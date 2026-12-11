@@ -1,0 +1,276 @@
+{
+ "lead": "Newton-Raphson treats load flow as a set of nonlinear equations and solves it by repeated linear correction. At each step it computes the power mismatch, builds the Jacobian matrix of partial derivatives, solves one linear system, and updates every angle and PQ-bus voltage magnitude. The correction is accurate enough that the error roughly squares each iteration, so three to five iterations usually converge. Energy management systems use it for transmission-network load flow because it is fast and reliable near the operating point.",
+ "prereq": "You need: <a href=\"#load-flow-problem-and-bus-classification\">Chapter 2.1</a> for the P and Q equations and bus types, and partial derivatives from calculus.",
+ "sections": [
+  {
+   "h3": "Linearize, then correct",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "At iteration k, collect the unknowns in x = [θ; V]: angles of all non-slack buses and magnitudes of PQ buses. The specified injections are P<sub>i</sub><sup>spec</sup> and Q<sub>i</sub><sup>spec</sup>. From the current x compute the powers from the Y<sub>bus</sub> equations:"
+    },
+    {
+     "type": "formula",
+     "text": "P<sub>i</sub><sup>calc</sup> = V<sub>i</sub> Σ<sub>j=1</sub><sup>N</sup> V<sub>j</sub> (G<sub>ij</sub> cos θ<sub>ij</sub> + B<sub>ij</sub> sin θ<sub>ij</sub>)",
+     "where": "P<sub>i</sub><sup>calc</sup> is calculated active power at bus i in pu; N is the number of buses."
+    },
+    {
+     "type": "formula",
+     "text": "Q<sub>i</sub><sup>calc</sup> = V<sub>i</sub> Σ<sub>j=1</sub><sup>N</sup> V<sub>j</sub> (G<sub>ij</sub> sin θ<sub>ij</sub> − B<sub>ij</sub> cos θ<sub>ij</sub>)",
+     "where": "Q<sub>i</sub><sup>calc</sup> is calculated reactive power at bus i in pu."
+    },
+    {
+     "type": "p",
+     "text": "Here V<sub>i</sub> is the voltage magnitude in pu, θ<sub>i</sub> is the angle in radians, θ<sub>ij</sub> = θ<sub>i</sub> − θ<sub>j</sub>, and G<sub>ij</sub> + jB<sub>ij</sub> is the (i,j) entry of Y<sub>bus</sub>. Form the mismatch:"
+    },
+    {
+     "type": "formula",
+     "text": "ΔP<sub>i</sub> = P<sub>i</sub><sup>spec</sup> − P<sub>i</sub><sup>calc</sup>, ΔQ<sub>i</sub> = Q<sub>i</sub><sup>spec</sup> − Q<sub>i</sub><sup>calc</sup>",
+     "where": "ΔP<sub>i</sub> and ΔQ<sub>i</sub> are mismatches in pu; P<sub>i</sub><sup>spec</sup> and Q<sub>i</sub><sup>spec</sup> are specified injections."
+    },
+    {
+     "type": "p",
+     "text": "Linearize the mismatch around x. The Jacobian J collects the partial derivatives:"
+    },
+    {
+     "type": "formula",
+     "text": "J = [[H, N], [M, L]], H = ∂P/∂θ, N = ∂P/∂V, M = ∂Q/∂θ, L = ∂Q/∂V",
+     "where": "H, N, M and L are block matrices of partial derivatives."
+    },
+    {
+     "type": "p",
+     "text": "Solve J [Δθ; ΔV] = [ΔP; ΔQ]. Then update θ<sub>i</sub> ← θ<sub>i</sub> + Δθ<sub>i</sub> and V<sub>i</sub> ← V<sub>i</sub> + ΔV<sub>i</sub>. Rebuild J and repeat until max |ΔP<sub>i</sub>| and max |ΔQ<sub>i</sub>| fall below ε. The tangent plane turns a nonlinear problem into one linear solve per step."
+    }
+   ]
+  },
+  {
+   "h3": "The Jacobian entries",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "For i ≠ j, differentiating the power equations gives the four off-diagonal blocks:"
+    },
+    {
+     "type": "formula",
+     "text": "H<sub>ij</sub> = V<sub>i</sub>V<sub>j</sub>(G<sub>ij</sub> sin θ<sub>ij</sub> − B<sub>ij</sub> cos θ<sub>ij</sub>); N<sub>ij</sub> = V<sub>i</sub>(G<sub>ij</sub> cos θ<sub>ij</sub> + B<sub>ij</sub> sin θ<sub>ij</sub>); M<sub>ij</sub> = −V<sub>i</sub>V<sub>j</sub>(G<sub>ij</sub> cos θ<sub>ij</sub> + B<sub>ij</sub> sin θ<sub>ij</sub>); L<sub>ij</sub> = V<sub>i</sub>(G<sub>ij</sub> sin θ<sub>ij</sub> − B<sub>ij</sub> cos θ<sub>ij</sub>)",
+     "where": "θ<sub>ij</sub> = θ<sub>i</sub> − θ<sub>j</sub> in radians; V<sub>i</sub> and V<sub>j</sub> are in pu; G<sub>ij</sub> and B<sub>ij</sub> come from Y<sub>bus</sub>."
+    },
+    {
+     "type": "p",
+     "text": "For i = j, use the current calculated P<sub>i</sub> and Q<sub>i</sub>:"
+    },
+    {
+     "type": "formula",
+     "text": "H<sub>ii</sub> = −Q<sub>i</sub> − B<sub>ii</sub>V<sub>i</sub><sup>2</sup>; N<sub>ii</sub> = P<sub>i</sub>/V<sub>i</sub> + G<sub>ii</sub>V<sub>i</sub>; M<sub>ii</sub> = P<sub>i</sub> − G<sub>ii</sub>V<sub>i</sub><sup>2</sup>; L<sub>ii</sub> = Q<sub>i</sub>/V<sub>i</sub> − B<sub>ii</sub>V<sub>i</sub>",
+     "where": "P<sub>i</sub> and Q<sub>i</sub> are calculated powers at the current iteration; B<sub>ii</sub> and G<sub>ii</sub> are diagonal entries of Y<sub>bus</sub>."
+    },
+    {
+     "type": "p",
+     "text": "Rows follow equations: P rows first, then Q rows. Columns follow variables: θ columns first, then V columns. A PQ bus has both ΔP and ΔQ rows and both Δθ and ΔV columns. A PV bus has V fixed, so remove its ΔV column and its Q mismatch row. The slack bus has V and θ fixed, so remove its P and Q rows and its θ and V columns. The Jacobian size is (N − 1 + N<sub>PQ</sub>) × (N − 1 + N<sub>PQ</sub>), where N is total buses and N<sub>PQ</sub> is the number of PQ buses. Rebuild J every iteration because its entries depend on current V and θ."
+    }
+   ]
+  },
+  {
+   "h3": "Convergence, cost and use",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Near the solution, Newton-Raphson converges quadratically: ε<sub>k+1</sub> ≈ C ε<sub>k</sub><sup>2</sup>, where ε<sub>k</sub> is the largest mismatch at iteration k and C is a constant. A mismatch of 10<sup>−2</sup> often becomes about 10<sup>−4</sup>, then 10<sup>−8</sup>. Transmission cases usually converge in three to five iterations from a flat start."
+    },
+    {
+     "type": "p",
+     "text": "A flat start sets every angle to 0 and every PQ magnitude to 1 pu; PV magnitudes stay at their setpoints. Each iteration builds and factorizes J, so one iteration costs more than one Gauss-Seidel sweep. Solving J costs O(n<sup>3</sup>) for a dense matrix, and sparse ordering reduces this in practice. The smaller iteration count wins for most transmission networks, and energy management systems use this method. Some syllabi call it the polar Newton-Raphson method. The fast decoupled method in <a href=\"#fast-decoupled-load-flow\">Chapter 2.4</a> keeps the mismatch idea but uses constant matrices."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "The loop computes powers, forms the mismatch, builds the Jacobian, solves the linear system, updates voltages and angles, and repeats until the mismatch is small. The dashed return path is the next iteration.",
+  "spec": {
+   "type": "blocks",
+   "direction": "down",
+   "aria": "A Newton-Raphson loop computes power, forms the mismatch and Jacobian, solves a linear system, updates voltages and angles, and repeats until the mismatch is small.",
+   "nodes": [
+    {
+     "id": "a",
+     "label": "Guess V, θ",
+     "note": "flat start",
+     "style": "accent"
+    },
+    {
+     "id": "b",
+     "label": "Compute P, Q",
+     "note": "from Ybus",
+     "style": "normal"
+    },
+    {
+     "id": "c",
+     "label": "Mismatch",
+     "note": "ΔP, ΔQ",
+     "style": "live"
+    },
+    {
+     "id": "d",
+     "label": "Build Jacobian",
+     "note": "H, N, M, L",
+     "style": "normal"
+    },
+    {
+     "id": "e",
+     "label": "Solve linear system",
+     "note": "J Δx = mismatch",
+     "style": "normal"
+    },
+    {
+     "id": "f",
+     "label": "Update V, θ",
+     "note": "x = x + Δx",
+     "style": "normal"
+    },
+    {
+     "id": "g",
+     "label": "Mismatch small?",
+     "note": "check again",
+     "style": "next"
+    },
+    {
+     "id": "h",
+     "label": "Done",
+     "note": "converged",
+     "style": "next"
+    }
+   ],
+   "edges": [
+    {
+     "from": "a",
+     "to": "b",
+     "style": "solid"
+    },
+    {
+     "from": "b",
+     "to": "c",
+     "style": "solid"
+    },
+    {
+     "from": "c",
+     "to": "d",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "e",
+     "style": "solid"
+    },
+    {
+     "from": "e",
+     "to": "f",
+     "style": "solid"
+    },
+    {
+     "from": "f",
+     "to": "g",
+     "style": "solid"
+    },
+    {
+     "from": "g",
+     "to": "h",
+     "label": "yes",
+     "style": "solid"
+    },
+    {
+     "from": "g",
+     "to": "b",
+     "label": "no",
+     "style": "dashed"
+    }
+   ]
+  }
+ },
+ "examples": [
+  {
+   "question": "A 2-bus per-unit system has Y<sub>bus</sub> = [[2 − j6, −2 + j6], [−2 + j6, 2 − j6]] pu. Bus 1 is slack with V<sub>1</sub> = 1∠0° pu. Bus 2 is PQ with load 0.5 + j0.3 pu, so P<sub>2</sub><sup>spec</sup> = −0.5 pu and Q<sub>2</sub><sup>spec</sup> = −0.3 pu. Use a flat start V<sub>2</sub> = 1∠0° pu. Carry out one polar Newton-Raphson iteration and give Δθ<sub>2</sub>, ΔV<sub>2</sub>, updated V<sub>2</sub> and θ<sub>2</sub>.",
+   "steps": [
+    "Read the Y<sub>bus</sub> entries: G<sub>11</sub> = 2, B<sub>11</sub> = −6; G<sub>12</sub> = −2, B<sub>12</sub> = 6; G<sub>21</sub> = −2, B<sub>21</sub> = 6; G<sub>22</sub> = 2, B<sub>22</sub> = −6. The flat start gives θ<sub>1</sub> = 0, V<sub>1</sub> = 1, θ<sub>2</sub> = 0, V<sub>2</sub> = 1, so θ<sub>21</sub> = 0 and θ<sub>22</sub> = 0.",
+    "P<sub>2</sub><sup>calc</sup> = V<sub>2</sub>[V<sub>1</sub>(G<sub>21</sub> cos θ<sub>21</sub> + B<sub>21</sub> sin θ<sub>21</sub>) + V<sub>2</sub>(G<sub>22</sub> cos θ<sub>22</sub> + B<sub>22</sub> sin θ<sub>22</sub>)] = 1[1(−2×1 + 6×0) + 1(2×1 + (−6)×0)] = −2 + 2 = 0 pu.",
+    "Q<sub>2</sub><sup>calc</sup> = V<sub>2</sub>[V<sub>1</sub>(G<sub>21</sub> sin θ<sub>21</sub> − B<sub>21</sub> cos θ<sub>21</sub>) + V<sub>2</sub>(G<sub>22</sub> sin θ<sub>22</sub> − B<sub>22</sub> cos θ<sub>22</sub>)] = 1[1(−2×0 − 6×1) + 1(2×0 − (−6)×1)] = −6 + 6 = 0 pu.",
+    "Mismatch: ΔP<sub>2</sub> = −0.5 − 0 = −0.5 pu; ΔQ<sub>2</sub> = −0.3 − 0 = −0.3 pu.",
+    "Jacobian diagonal entries at flat start: H<sub>22</sub> = −Q<sub>2</sub> − B<sub>22</sub>V<sub>2</sub><sup>2</sup> = 0 − (−6)(1<sup>2</sup>) = 6; N<sub>22</sub> = P<sub>2</sub>/V<sub>2</sub> + G<sub>22</sub>V<sub>2</sub> = 0 + 2×1 = 2; M<sub>22</sub> = P<sub>2</sub> − G<sub>22</sub>V<sub>2</sub><sup>2</sup> = 0 − 2×1 = −2; L<sub>22</sub> = Q<sub>2</sub>/V<sub>2</sub> − B<sub>22</sub>V<sub>2</sub> = 0 − (−6)×1 = 6. Thus J = [[6, 2], [−2, 6]].",
+    "det J = 6×6 − 2×(−2) = 36 + 4 = 40.",
+    "Δθ<sub>2</sub> = (6×(−0.5) − 2×(−0.3))/40 = (−3 + 0.6)/40 = −2.4/40 = −0.06 rad.",
+    "ΔV<sub>2</sub> = (6×(−0.3) − (−2)×(−0.5))/40 = (−1.8 − 1)/40 = −2.8/40 = −0.07 pu.",
+    "Update: θ<sub>2</sub> = 0 − 0.06 = −0.06 rad; V<sub>2</sub> = 1 − 0.07 = 0.93 pu."
+   ],
+   "answer": "After one iteration, Δθ<sub>2</sub> = −0.06 rad and ΔV<sub>2</sub> = −0.07 pu, so V<sub>2</sub> = 0.93 pu and θ<sub>2</sub> = −0.06 rad.",
+   "check": "import math\nG = [[2.0, -2.0], [-2.0, 2.0]]\nB = [[-6.0, 6.0], [6.0, -6.0]]\nV = [1.0, 1.0]\nth = [0.0, 0.0]\nP2 = 0.0\nQ2 = 0.0\nfor j in range(2):\n    tij = th[1] - th[j]\n    P2 += V[1] * V[j] * (G[1][j] * math.cos(tij) + B[1][j] * math.sin(tij))\n    Q2 += V[1] * V[j] * (G[1][j] * math.sin(tij) - B[1][j] * math.cos(tij))\ndP = -0.5 - P2\ndQ = -0.3 - Q2\nH = -Q2 - B[1][1] * V[1]**2\nN = P2 / V[1] + G[1][1] * V[1]\nM = P2 - G[1][1] * V[1]**2\nL = Q2 / V[1] - B[1][1] * V[1]\ndet = H * L - N * M\ndth = (L * dP - N * dQ) / det\ndV = (H * dQ - M * dP) / det\nVnew = V[1] + dV\nthnew = th[1] + dth\nfor x in (P2, Q2, dP, dQ, H, N, M, L, det, dth, dV, Vnew, thnew):\n    print(round(x, 10))",
+   "values": [
+    0.0,
+    0.0,
+    -0.5,
+    -0.3,
+    6.0,
+    2.0,
+    -2.0,
+    6.0,
+    40.0,
+    -0.06,
+    -0.07,
+    0.93,
+    -0.06
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Rebuild J at every iteration. Freezing it is the fast-decoupled approximation, not Newton-Raphson.",
+  "Use ΔP = P<sup>spec</sup> − P<sup>calc</sup> and ΔQ = Q<sup>spec</sup> − Q<sup>calc</sup>. Reversing the sign sends the update the wrong way.",
+  "ΔV is a pu magnitude change, not a fractional change ΔV/V. If you use ΔV/V, multiply the N and L columns by V.",
+  "Do not include a Q mismatch row or a ΔV column for a PV bus. Do not include P or Q rows or θ or V columns for the slack bus.",
+  "The diagonal H, N, M, L entries use the calculated P<sub>i</sub> and Q<sub>i</sub> at the current iteration, not the specified values. Keep B<sub>ij</sub> signs from Y<sub>bus</sub> = G + jB."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "Name the four Jacobian blocks and the variable pair each differentiates.",
+   "marks": 2,
+   "a": "H = ∂P/∂θ, N = ∂P/∂V, M = ∂Q/∂θ, L = ∂Q/∂V."
+  },
+  {
+   "level": "understand",
+   "q": "Why does one Newton-Raphson iteration need a linear solve?",
+   "marks": 3,
+   "a": "The power equations are nonlinear. Newton-Raphson replaces them by the tangent plane at the current point. The correction solves J Δx = mismatch, which is exact for that linear model."
+  },
+  {
+   "level": "apply",
+   "q": "A 4-bus system has one slack bus and one PV bus. How many unknowns does Newton-Raphson solve for, and what is the Jacobian size?",
+   "marks": 4,
+   "a": "Unknown angles: N − 1 = 3. Unknown PQ magnitudes: N<sub>PQ</sub> = 2. Total unknowns = 5. J is 5×5: 3 P mismatch rows and 2 Q mismatch rows."
+  },
+  {
+   "level": "apply",
+   "q": "For J = [[4, 1], [2, 3]] and mismatch [0.2, −0.1], find Δθ and ΔV in one Newton-Raphson correction.",
+   "marks": 5,
+   "a": "det J = 4×3 − 1×2 = 10. Δθ = (3×0.2 − 1×(−0.1))/10 = 0.07 rad. ΔV = (4×(−0.1) − 2×0.2)/10 = −0.08 pu."
+  },
+  {
+   "level": "analyze",
+   "q": "Why is the Jacobian rebuilt every iteration, and what goes wrong if it is frozen?",
+   "marks": 4,
+   "a": "Its entries depend on the current V and θ. Freezing J gives a quasi-Newton method, not full Newton-Raphson; convergence is no longer quadratic and may fail on stressed cases."
+  },
+  {
+   "level": "analyze",
+   "q": "Explain why a PV bus does not need a Q mismatch equation.",
+   "marks": 4,
+   "a": "At a PV bus the voltage magnitude is fixed by excitation, so there is no ΔV variable. Reactive power is free to adjust, so Q is not specified and no Q mismatch row is written."
+  },
+  {
+   "level": "remember",
+   "q": "What is a flat start?",
+   "marks": 2,
+   "a": "All bus angles are set to 0, all PQ voltage magnitudes are set to 1 pu, and PV magnitudes stay at their setpoints."
+  }
+ ],
+ "beyond": "Not for the exam. Production load-flow programs store J sparsely and use ordering and sparse LU so a large transmission case is practical. Continuation power flow repeatedly solves Newton-Raphson steps to trace the nose of the P–V curve for voltage stability. Distribution networks often use current-injection Newton-Raphson or backward-forward sweep because their R/X ratio is high. State estimation uses a similar weighted least-squares Jacobian. Search for sparse Newton-Raphson power flow, continuation power flow, and current-injection load flow."
+}
