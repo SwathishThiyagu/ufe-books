@@ -1,0 +1,216 @@
+{
+ "lead": "A truss member lies at an angle in the structure, but its stiffness is simple only along its own axis. Coordinate transformation rewrites that local stiffness in the global X–Y directions so all members can be added into one matrix. Boundary conditions then remove or restrain the degrees of freedom that cannot move. Together these two steps turn element matrices into a solvable system for real supports: a pin, a roller on an inclined roof, or a footing that settles. Frame and truss software uses this sequence every time it solves a model.",
+ "prereq": "You need: <a href='#element-stiffness-for-truss-beam-and-frame-elements'>Chapter 6.4</a> for local matrices, <a href='#assembly-of-global-stiffness-matrix-direct-stiffness-method'>Chapter 6.5</a> for assembly, and Unit 1 for support conditions.",
+ "sections": [
+  {
+   "h3": "Local axes and the truss transformation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Each 2D truss member has nodes i and j. Work first in a local axis x that points from i to j. The only local displacement that stretches the member is axial: u_local at i and at j. The global model stores two translations per node: u along global X and v along global Y, in metres. The local axial vector is {u_l} = [u_i_local, u_j_local]ᵀ. The global vector is {u_g} = [u_i, v_i, u_j, v_j]ᵀ."
+    },
+    {
+     "type": "formula",
+     "text": "{u_l} = [T]{u_g}, with [T] = [[c, s, 0, 0], [0, 0, c, s]]",
+     "where": "u_l is the 2×1 local axial displacement vector at nodes i and j (m); u_g is the 4×1 global translation vector (m); c = cosθ and s = sinθ; θ is the angle from global X to local x, positive anticlockwise."
+    },
+    {
+     "type": "p",
+     "text": "Row 1 of T projects the global translations at node i onto the member axis. Row 2 does the same at node j. The zeros in row 1 show that node j does not move node i's local axial displacement. A member at θ = 0 has c = 1 and s = 0, so T simply picks u_i and u_j; a vertical member has c = 0 and s = 1, so it picks v_i and v_j."
+    },
+    {
+     "type": "formula",
+     "text": "k_l = (EA/L) [[1, −1], [−1, 1]]",
+     "where": "E is Young's modulus (kN/m²), A is the cross-section area (m²), L is the member length (m); k_l is the 2×2 local stiffness matrix in kN/m."
+    },
+    {
+     "type": "formula",
+     "text": "K_g = Tᵀ k_l T = (EA/L) [[c², cs, −c², −cs], [cs, s², −cs, −s²], [−c², −cs, c², cs], [−cs, −s², cs, s²]]",
+     "where": "K_g is the 4×4 global stiffness matrix in kN/m for DOF order [u_i, v_i, u_j, v_j]; c = cosθ and s = sinθ."
+    }
+   ]
+  },
+  {
+   "h3": "Frame elements: rotate translations, not rotation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A 2D frame member also bends. Its local DOF at each node are axial u, transverse v, and rotation θz, giving six local DOF. The global DOF order is [u_i, v_i, θz_i, u_j, v_j, θz_j]. The 6×6 local matrix k_l comes from <a href='#element-stiffness-for-truss-beam-and-frame-elements'>Chapter 6.4</a>."
+    },
+    {
+     "type": "formula",
+     "text": "[T] = diag(R, 1, R, 1), R = [[c, s], [−s, c]]",
+     "where": "R is the 2×2 rotation that maps global translations [u, v] to local [u_local, v_local]; 1 is the 1×1 identity for the rotation DOF θz; c = cosθ, s = sinθ; θ is from global X to local x."
+    },
+    {
+     "type": "p",
+     "text": "The local transverse axis y is 90° anticlockwise from local x. The 2×2 block R acts on the two translations at each node. The rotational DOF is not rotated because a rotation about Z is the same in both axes. The global matrix is again K_g = Tᵀ k_l T, now 6×6."
+    },
+    {
+     "type": "p",
+     "text": "Use the same sign convention for local y in every member. If local y is taken on the other side, the bending signs inside k_l change, but the final global displacements do not."
+    }
+   ]
+  },
+  {
+   "h3": "Boundary conditions: elimination, penalty, partition",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The assembled global matrix K is singular until supports are applied: a free structure can move as a rigid body. A support either removes a displacement or forces it to a known value. Three methods are common."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Elimination: delete the rows and columns of restrained DOFs, then solve K_ff D_f = P_f. This is exact and is the usual hand method.",
+      "Penalty: add a large stiffness α to the diagonal entry of a restrained DOF. For zero displacement the row forces D_i ≈ 0. For a prescribed value Δ, also add αΔ to the load at that DOF. α around 10⁶ times a typical diagonal term is enough in double precision; much larger values cause ill-conditioning.",
+      "Partition: split DOFs into free f and restrained r. With known D_r (zero or a settlement), K_ff D_f = P_f − K_fr D_r. Reactions follow from P_r = K_rf D_f + K_rr D_r."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Here D_f is the unknown free displacement vector (m), D_r is the known restrained displacement vector (m), P_f is the external load vector at free DOFs (kN), P_r is the reaction vector (kN), and K_ff, K_fr, K_rf, K_rr are stiffness submatrices (kN/m)."
+    },
+    {
+     "type": "p",
+     "text": "For an inclined roller, restrain the displacement along the normal to the support. If the surface makes angle β with horizontal, the normal is (−sinβ, cosβ), so the constraint is −u sinβ + v cosβ = 0. A horizontal roller has β = 0 and gives v = 0; a 45° roof roller gives v = u. Setting only u = 0 or only v = 0 is wrong unless the surface is vertical or horizontal."
+    },
+    {
+     "type": "p",
+     "text": "A support settlement enters as a nonzero D_r in the partition equation. Temperature and lack of fit are not displacements; they enter as equivalent joint loads from Unit 2, after which the same transformation and boundary conditions apply."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "Member i–j at 45° to global X; local x runs from i to j. The dashed lines are the global axes, not extra members.",
+  "spec": {
+   "type": "graph",
+   "directed": false,
+   "aria": "A truss member from a pinned node i to node j at 45 degrees above the global X axis, with global X and Y axes drawn from i.",
+   "nodes": [
+    {
+     "id": "i",
+     "label": "i",
+     "x": 0,
+     "y": 0,
+     "note": "pin",
+     "style": "accent"
+    },
+    {
+     "id": "j",
+     "label": "j",
+     "x": 3,
+     "y": 3,
+     "note": "θ = 45°",
+     "style": "live"
+    },
+    {
+     "id": "x",
+     "label": "X",
+     "x": 4,
+     "y": 0,
+     "note": "global axis",
+     "style": "muted"
+    },
+    {
+     "id": "y",
+     "label": "Y",
+     "x": 0,
+     "y": 4,
+     "note": "global axis",
+     "style": "muted"
+    }
+   ],
+   "edges": [
+    {
+     "from": "i",
+     "to": "j",
+     "label": "member",
+     "style": "accent"
+    },
+    {
+     "from": "i",
+     "to": "x",
+     "label": "X",
+     "style": "dashed"
+    },
+    {
+     "from": "i",
+     "to": "y",
+     "label": "Y",
+     "style": "dashed"
+    }
+   ]
+  }
+ },
+ "examples": [
+  {
+   "question": "A 2D truss member has E = 200 GPa, A = 500 mm², L = 4 m and makes θ = 45° with the global X axis. Write its global stiffness matrix. Give the first row in kN/m.",
+   "steps": [
+    "Convert units: E = 200 GPa = 200 × 10⁶ kN/m²; A = 500 mm² = 500 × 10⁻⁶ m² = 0.0005 m²; L = 4 m.",
+    "Compute axial stiffness: EA/L = (200 × 10⁶ × 0.0005) / 4 = 25,000 kN/m.",
+    "Compute direction cosines: c = cos 45° = 0.70710678; s = sin 45° = 0.70710678. Hence c² = 0.5, s² = 0.5, cs = 0.5.",
+    "Form T: [T] = [[0.70710678, 0.70710678, 0, 0], [0, 0, 0.70710678, 0.70710678]].",
+    "Compute K_g = Tᵀ k_l T = 25,000 × [[0.5, 0.5, −0.5, −0.5], [0.5, 0.5, −0.5, −0.5], [−0.5, −0.5, 0.5, 0.5], [−0.5, −0.5, 0.5, 0.5]].",
+    "Multiply by 25,000: the first row is [12,500, 12,500, −12,500, −12,500] kN/m. The full matrix is 12,500 × [[1, 1, −1, −1], [1, 1, −1, −1], [−1, −1, 1, 1], [−1, −1, 1, 1]] kN/m."
+   ],
+   "answer": "The global stiffness matrix is 12,500 × [[1, 1, −1, −1], [1, 1, −1, −1], [−1, −1, 1, 1], [−1, −1, 1, 1]] kN/m, so its first row is [12,500, 12,500, −12,500, −12,500] kN/m.",
+   "check": "import math\nE = 200e9\nA = 500e-6\nL = 4.0\ntheta = math.radians(45.0)\nEA_L = E * A / L / 1000.0\nc = math.cos(theta)\ns = math.sin(theta)\nK11 = EA_L * c * c\nK12 = EA_L * c * s\nK13 = -EA_L * c * c\nK14 = -EA_L * c * s\nprint(round(K11, 1))\nprint(round(K12, 1))\nprint(round(K13, 1))\nprint(round(K14, 1))",
+   "values": [
+    12500.0,
+    12500.0,
+    -12500.0,
+    -12500.0
+   ],
+   "output": "12500.0\n12500.0\n-12500.0\n-12500.0"
+  }
+ ],
+ "traps": [
+  "Using θ from the member to the X axis instead of from X to the member flips the sign of s. Fix the direction from node i to node j before computing c and s.",
+  "Writing T k_l T instead of Tᵀ k_l T breaks symmetry and strain energy. Check that K_g is symmetric and that a rigid-body translation gives zero force.",
+  "Applying supports before transformation leaves the local matrix in the wrong axes. Transform every element first, assemble in global DOFs, then apply boundary conditions.",
+  "For an inclined roller, setting u = 0 or v = 0 is wrong unless the surface is vertical or horizontal. Constrain the normal component: −u sinβ + v cosβ = 0.",
+  "A penalty α that is too large makes K_ff ill-conditioned; α around 10⁶ times a typical diagonal term is enough in double precision. Do not add α to every DOF."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "What are the two rows of the 2×4 truss transformation matrix T?",
+   "marks": 2,
+   "a": "[c, s, 0, 0] and [0, 0, c, s], with c = cosθ and s = sinθ; θ is from global X to local x."
+  },
+  {
+   "level": "understand",
+   "q": "Why is K_g = Tᵀ k_l T and not T k_l T?",
+   "marks": 3,
+   "a": "Strain energy is ½ u_lᵀ k_l u_l = ½ u_gᵀ Tᵀ k_l T u_g. The congruence Tᵀ k_l T keeps K_g symmetric; T k_l T is not even dimensionally correct for the usual T."
+  },
+  {
+   "level": "apply",
+   "q": "A truss member has θ = 30° and EA/L = 10,000 kN/m. Find K_g(1,1) and K_g(1,2).",
+   "marks": 4,
+   "a": "c = 0.8660, s = 0.5. K_g(1,1) = 10,000 × 0.75 = 7,500 kN/m; K_g(1,2) = 10,000 × 0.4330 = 4,330 kN/m."
+  },
+  {
+   "level": "analyze",
+   "q": "A roller rests on a roof inclined at β = 30° to horizontal. Write its displacement constraint and explain why v = 0 is wrong.",
+   "marks": 5,
+   "a": "The normal is (−sin30, cos30). The constraint is −u sin30 + v cos30 = 0, so v = 0.577u. The roller can move along the roof, so v need not be zero."
+  },
+  {
+   "level": "remember",
+   "q": "Name three methods to impose a zero displacement boundary condition in the stiffness method.",
+   "marks": 2,
+   "a": "Elimination (delete rows and columns), penalty (large diagonal term), and partition (separate free and restrained DOFs)."
+  },
+  {
+   "level": "analyze",
+   "q": "Why does a penalty α that is too large cause trouble, and what size is reasonable?",
+   "marks": 6,
+   "a": "It forces the restrained DOF towards zero, but a huge α makes the condition number of K large, so round-off grows. Use α about 10⁶ times a typical diagonal stiffness in double precision; check reactions afterwards."
+  }
+ ],
+ "beyond": "Not for the exam. Commercial frame programs store a 3×3 direction cosine matrix per member and build T as a block diagonal, so the same Tᵀ k T step works in 3D. Search next for '3D frame transformation matrix direction cosines' and 'penalty method ill-conditioning'. Research codes add master-slave constraints and Lagrange multipliers for inclined rollers and rigid links. Shell and solid elements use the same idea with more DOFs per node."
+}
