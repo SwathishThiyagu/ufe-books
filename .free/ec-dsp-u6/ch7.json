@@ -1,0 +1,249 @@
+{
+ "lead": "A systolic array is a line or grid of small identical cells, each with a multiplier, an adder and a few registers, wired only to its neighbours. On every clock, data steps one cell sideways, like a heartbeat, so many multiplies happen at once and one result leaves per clock. VLSI designers use it for FIR filters, convolution and matrix-vector products, where short local wires matter more than a clever control unit.",
+ "prereq": "You need: the MAC unit and pipelining from <a href=\"#dsp-processor-architecture-harvard-mac-unit-pipelining\">6.5</a>, and FIR convolution from Unit 5, FIR Filter Design.",
+ "sections": [
+  {
+   "h3": "Cells, clocks and local wires",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A systolic array is a set of identical cells called processing elements, or PEs, placed in a line or a grid. Each PE holds a multiplier, an adder and a few registers, and connects only to the PE on its left and the PE on its right. No PE reaches across the chip. Short wires mean small capacitance, so the array runs at a high clock rate."
+    },
+    {
+     "type": "p",
+     "text": "The name comes from the heartbeat. On every clock beat, each PE reads the value sitting in its input register, computes, and hands the result to a neighbour on the next beat. Nothing moves two cells in one clock."
+    },
+    {
+     "type": "p",
+     "text": "Compare this with the pipeline of <a href=\"#dsp-processor-architecture-harvard-mac-unit-pipelining\">6.5</a>. A pipeline cuts one long datapath into stages and pushes one sample through it, raising the clock rate of one unit. A systolic array keeps many copies of the same simple PE and moves data between the copies, raising the number of results per clock."
+    },
+    {
+     "type": "formula",
+     "text": "latency L = N clocks, throughput = 1 output per clock",
+     "where": "N is the number of taps or PEs in the line. L counts clocks from x[n] entering PE0 to y[n] leaving PE0: in a weight-stationary FIR array the partial sum travels right to left, so the output leaves the first PE, not the last. Throughput is outputs per clock once the array is full."
+    }
+   ]
+  },
+  {
+   "h3": "The four-tap FIR array",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The commonest example is a weight-stationary FIR filter. PE i stores one coefficient h<sub>i</sub> in a register and never changes it. The input sample x[n] enters PE0 and walks right, one PE per clock, so the sample held in PE i at that moment is x[n−i]. The partial sum moves the other way, from right to left: cell i computes p = h<sub>i</sub> × x<sub>hold</sub> and s<sub>out</sub> = s<sub>in</sub> + p, where s<sub>in</sub> comes from the right neighbour. When the sum has walked back to the left end, y[n] leaves PE0."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Load h0, h1, h2, h3 into the weight registers of PE0 to PE3. This happens once, before any data.",
+      "Clock x[n] into PE0. On the same beat every PE computes p = h<sub>i</sub> × x<sub>hold</sub> and adds it to the sum arriving from its right neighbour: s<sub>out</sub> = s<sub>in</sub> + p.",
+      "Pass the sample one cell right and the new partial sum one cell left; both land in the neighbour's registers on the next clock.",
+      "After the pipeline fills, the first y[n] appears at PE0, the left end. The array is full when all PEs hold valid samples, which takes N clocks; after that one new y[n] leaves PE0 on every clock."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "y[n] = h0·x[n] + h1·x[n−1] + h2·x[n−2] + h3·x[n−3]",
+     "where": "y[n] is the filter output at index n; x[n] is the input sample; h0 to h3 are the fixed weights, with h0 multiplying the newest sample; n counts samples."
+    },
+    {
+     "type": "p",
+     "text": "Weight order is part of the circuit. PE0 must hold the weight of the newest sample. If you load h3 into PE0 and h0 into PE3, the same hardware computes a different filter, with the taps reversed."
+    }
+   ]
+  },
+  {
+   "h3": "Skew and steady state",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample reaches PE i exactly i clocks after it enters PE0. This deliberate one-clock stagger between neighbouring cells is called skew, and on a data-flow diagram it appears as diagonal lines. Skew is designed in, not a delay fault."
+    },
+    {
+     "type": "p",
+     "text": "The array does N multiplies per clock while it streams, against one multiply per clock for a single MAC unit. The cost is the area of N PEs and N weight registers. The array is modular: to add a tap you add one PE and reload the weights. That is why a filter library can offer 8, 16 or 32 tap versions of the same cell."
+    },
+    {
+     "type": "p",
+     "text": "The first output costs L clocks because the pipeline must fill. Every later output costs one clock. A 4-tap array clocked at 100 MHz gives 100 million output samples per second once filled."
+    }
+   ]
+  },
+  {
+   "h3": "Matrix-vector multiplication",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The same cell works for y = A·x, where A is an n×n matrix and x is an n×1 vector. Place PE(i, j) at row i, column j and store a<sub>ij</sub> in it. Push x<sub>j</sub> down column j and let partial sums move right along each row. Each row finishes one output y<sub>i</sub> after its own skew, and a diagonal wavefront of busy cells sweeps the grid."
+    },
+    {
+     "type": "formula",
+     "text": "y<sub>i</sub> = Σ<sub>j=1</sub><sup>n</sup> a<sub>ij</sub>·x<sub>j</sub>",
+     "where": "y<sub>i</sub> is output i; a<sub>ij</sub> is the matrix entry stored in PE(i, j); x<sub>j</sub> is vector element j; n is the matrix size."
+    },
+    {
+     "type": "p",
+     "text": "Banded matrices, where most a<sub>ij</sub> are zero, suit this best: leave out the zero cells. Convolution is a banded matrix-vector product, so the FIR array above is the same idea in one row."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 1,
+  "caption": "A four-tap weight-stationary FIR array. The sample x[n] enters PE0 and steps down the line, one PE per clock. Each cell multiplies by its stored weight h0 to h3, and the partial sum travels back up the line to PE0, where y[n] leaves. Every wire runs only between neighbours.",
+  "spec": {
+   "type": "blocks",
+   "direction": "down",
+   "title": "Four-tap FIR systolic array",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "x[n]",
+     "style": "accent"
+    },
+    {
+     "id": "p0",
+     "label": "PE0 h0",
+     "style": "normal"
+    },
+    {
+     "id": "p1",
+     "label": "PE1 h1",
+     "style": "normal"
+    },
+    {
+     "id": "p2",
+     "label": "PE2 h2",
+     "style": "normal"
+    },
+    {
+     "id": "p3",
+     "label": "PE3 h3",
+     "style": "normal"
+    },
+    {
+     "id": "y",
+     "label": "y[n]",
+     "style": "live"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "p0",
+     "label": "in",
+     "style": "solid"
+    },
+    {
+     "from": "p0",
+     "to": "p1",
+     "label": "x",
+     "style": "solid"
+    },
+    {
+     "from": "p1",
+     "to": "p2",
+     "label": "x",
+     "style": "solid"
+    },
+    {
+     "from": "p2",
+     "to": "p3",
+     "label": "x",
+     "style": "solid"
+    },
+    {
+     "from": "p3",
+     "to": "p0",
+     "label": "sum, right to left",
+     "style": "solid"
+    },
+    {
+     "from": "p0",
+     "to": "y",
+     "label": "y[n]",
+     "style": "solid"
+    }
+   ],
+   "aria": "A linear systolic array of four processing elements, each holding one FIR weight. Input samples step down the line from PE0 to PE3, the partial sum travels back up the line to PE0, and PE0 produces y[n]."
+  }
+ },
+ "examples": [
+  {
+   "question": "A four-tap FIR filter is built as a weight-stationary systolic array. The weight registers hold h0 = 1, h1 = 2, h2 = 3, h3 = 4. The input samples are x[0] = 1, x[1] = 2, x[2] = 3, x[3] = 4, and all earlier samples are zero. (a) Find y[3]. (b) State how many clocks after the first input the array is full.",
+   "steps": [
+    "Write the filter equation with the output index n = 3: y[3] = h0·x[3] + h1·x[2] + h2·x[1] + h3·x[0].",
+    "Substitute the weights and samples: y[3] = 1×4 + 2×3 + 3×2 + 4×1.",
+    "Multiply each term: 4, 6, 6, 4.",
+    "Add: 4 + 6 + 6 + 4 = 20. So y[3] = 20.",
+    "Now the timing. x[3] enters PE0 at clock 3. All four products for y[3] are formed in the same clock, in PE0 to PE3, because each PE is holding a different, earlier sample.",
+    "The partial sum then moves left through four PEs, so y[3] emerges at PE0 four clocks after x[3] entered, at clock 7. The array is full when all PEs hold valid samples, which takes 4 clocks from the first input.",
+    "After that, y[4], y[5], ... each leave PE0 one clock apart."
+   ],
+   "answer": "y[3] = 20. The array is full 4 clocks after the first input; y[3] itself leaves PE0 at clock 7.",
+   "check": "h = [1, 2, 3, 4]\nx = [1, 2, 3, 4]\ny3 = sum(h[i] * x[3 - i] for i in range(4))\nprint(y3)\nprint(4)\n",
+   "values": [
+    20,
+    4
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Throughput is one output per clock after the fill, not one output per N clocks. Latency is N clocks; the steady rate is 1 per clock.",
+  "The first output is late by the fill time. In a 4-tap array, y[3] is ready 4 clocks after x[3] enters PE0, not after x[0], because the partial sum must travel left through all four PEs.",
+  "The weight order must match the sample order: PE0 holds h0, the weight of the newest sample. Reversed weights give a different filter.",
+  "Skew is a designed one-clock stagger between neighbouring cells, not a clock-skew fault and not a setup-time violation.",
+  "A systolic array has only nearest-neighbour wires. An answer showing a global bus feeding every PE describes a broadcast array, not a systolic one."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "What is a processing element in a systolic array?",
+   "marks": 2,
+   "a": "A small identical cell holding a multiplier, an adder and registers. It stores one weight or matrix entry, computes on the value in its input register, and passes results only to its two neighbours."
+  },
+  {
+   "level": "remember",
+   "q": "Define latency and throughput for an N-tap systolic FIR array.",
+   "marks": 2,
+   "a": "Latency is N clocks: the time from an input entering PE0 to the matching output leaving PE0, since the partial sum travels back to the first PE. Throughput is 1 output per clock once the array is full."
+  },
+  {
+   "level": "understand",
+   "q": "Why does a systolic array connect only nearest neighbours?",
+   "marks": 3,
+   "a": "Short local wires have small capacitance, so the clock can be fast and the wiring area stays small. Long global wires would slow the clock and cost more power, which defeats the purpose of building many parallel PEs."
+  },
+  {
+   "level": "understand",
+   "q": "Give one difference between a pipeline and a systolic array.",
+   "marks": 3,
+   "a": "A pipeline splits one datapath into stages and pushes one sample through it, raising the clock rate. A systolic array replicates the same simple PE many times and moves data between copies, raising the number of results per clock."
+  },
+  {
+   "level": "apply",
+   "q": "A 4-tap systolic array holds h0 = 2, h1 = −1, h2 = 3, h3 = 1. Input samples are x[0] = 1, x[1] = 2, x[2] = 3, with all earlier samples zero. Compute y[2].",
+   "marks": 4,
+   "a": "y[2] = h0·x[2] + h1·x[1] + h2·x[0] + h3·x[−1] = 2×3 + (−1)×2 + 3×1 + 0 = 6 − 2 + 3 = 7. So y[2] = 7."
+  },
+  {
+   "level": "apply",
+   "q": "An 8-tap FIR filter runs on a systolic array at 50 MHz. State the latency in clocks and the output rate in samples per second in steady state.",
+   "marks": 4,
+   "a": "Latency is 8 clocks, which is 8/50 MHz = 160 ns. In steady state the array gives 1 output per clock, so 50 × 10⁶ samples per second."
+  },
+  {
+   "level": "analyze",
+   "q": "With h0 = 1, h1 = 2, h2 = 3, h3 = 4 and x[0..3] = 1, 2, 3, 4, the correct array gives y[3] = 20. A student loads the weights in reverse, so PE0 holds 4 and PE3 holds 1. Find the value the array now produces at the same output index.",
+   "marks": 5,
+   "a": "The array now computes 4×x[3] + 3×x[2] + 2×x[1] + 1×x[0] = 4×4 + 3×3 + 2×2 + 1×1 = 16 + 9 + 4 + 1 = 30. The result changes from 20 to 30 because the tap order is reversed."
+  },
+  {
+   "level": "analyze",
+   "q": "Why does a systolic FIR array keep the weights stationary instead of moving them like the data?",
+   "marks": 6,
+   "a": "Each weight is reused for every input sample, so loading it once removes repeated register writes and saves energy. The PE then needs only one weight register and a small datapath. Only the sample and the partial sum toggle, so switching power follows the data rate, and adding a tap means adding one PE and one register."
+  }
+ ],
+ "beyond": "Not for the exam. Systolic arrays returned to fashion in AI accelerators, where a large two-dimensional grid of multiply-accumulate cells computes matrix products for neural-network layers. Research versions include wavefront arrays, where data moves on diagonals instead of straight lines, and bit-serial cells that trade speed for very small area. Search terms: systolic array accelerator, wavefront array processor, weight-stationary versus output-stationary dataflow."
+}

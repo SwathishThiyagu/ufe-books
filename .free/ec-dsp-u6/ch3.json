@@ -1,0 +1,223 @@
+{
+ "lead": "Two finite-length effects sit between design and hardware. Coefficient quantization replaces ideal coefficients by the nearest grid values, so the running filter differs: poles move, the response ripples, a stable IIR may go unstable. Product round-off adds an error at every multiply, and feedback shapes it. Every fixed-point design budgets for both: a hearing aid, an ECG front end, a radio channel filter.",
+ "prereq": "You need: the fixed-point grid from <a href=\"#fixed-point-and-floating-point-number-representation\">6.1</a>, the quantization noise model from <a href=\"#adc-quantization-noise-truncation-and-rounding\">6.2</a>, and IIR/FIR structures from Units 4 and 5.",
+ "sections": [
+  {
+   "h3": "Coefficients land on a grid",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A coefficient is stored on a grid of step q: only kq survive, k integer, and with B fractional bits q = 2⁻ᴮ. Rounding error e = ĉ − c satisfies |e| ≤ q/2."
+    },
+    {
+     "type": "p",
+     "text": "For FIR, coefficients are h[n]. There is no feedback, poles stay at the origin, and stability is safe. The error changes the response: ΔH(e<sup>jω</sup>) = Σ e[n] e<sup>−jωn</sup>, so |ΔH| ≤ Σ|e[n]| ≤ Nq/2. With N = 64 and q = 2⁻¹⁶, the bound is about 4.9 × 10⁻⁴, below passband ripple."
+    },
+    {
+     "type": "p",
+     "text": "For IIR, denominator a_k place poles; numerator b_k place zeros. Near a pole the response is large, so a small a_k change moves it a lot. If a quantized pole lands on |z| = 1, the section oscillates forever at that frequency; if it lands outside, the output grows without bound."
+    },
+    {
+     "type": "p",
+     "text": "Two budgets exist: data word length and coefficient word length, chosen separately. A filter may use 16-bit data with 14-bit coefficients, or need 20-bit coefficients when poles are close."
+    }
+   ]
+  },
+  {
+   "h3": "Pole sensitivity: radius and angle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Take 1 − a₁z⁻¹ + a₂z⁻² with poles p = r e<sup>±jθ</sup>. Then a₁ = 2r cos θ, a₂ = r²; backwards r = √a₂, θ = cos⁻¹(a₁/(2√a₂))."
+    },
+    {
+     "type": "formula",
+     "text": "r = √a₂,  θ = cos⁻¹(a₁/(2√a₂)),  Δr = Δa₂/(2r),  Δθ = −Δa₁/(2r sin θ)",
+     "where": "r is pole radius, θ is pole angle in radians, a₁ and a₂ are denominator coefficients, Δ is the rounding change, and sin θ is the sine of the pole angle."
+    },
+    {
+     "type": "p",
+     "text": "a₂ alone sets radius r = √a₂. a₁ sets angle through cos θ = a₁/(2√a₂), so rounding a₂ moves radius and angle together; rounding a₁ with a₂ fixed only rotates poles at constant radius. For low-frequency poles sin θ is tiny, so one unit of a₁ rounding swings the angle greatly. Low-frequency poles are expensive."
+    },
+    {
+     "type": "p",
+     "text": "In a high-order direct form one a_k feeds every pole. For closely spaced poles the sensitivity grows roughly as 1/∏|p_i − p_j|, the product of pole separations, so a 10th-order direct-form bandpass may need 24-bit coefficients. Split it into five biquads: each section's coefficients set only its own pole pair; 12 to 16 bits are often enough. The parallel form shares this advantage, so fixed-point designs use cascade or parallel biquads (Unit 4)."
+    }
+   ]
+  },
+  {
+   "h3": "Product round-off noise",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A multiplier gives a double-length product; storing it in one word rounds it. Model each rounded product as exact value plus e, uniform on [−q_p/2, q_p/2] for product step q_p. Mean is 0, variance is q_p²/12; it is white and independent of signal and other errors, the same model as ADC noise in <a href=\"#adc-quantization-noise-truncation-and-rounding\">6.2</a>."
+    },
+    {
+     "type": "p",
+     "text": "FIR direct form y[n] = Σ h[k]x[n−k] uses L multiplications. Product errors add directly; independent variances add: σ²_out = L q_p²/12. Noise is white and independent of coefficient values. rms error is q_p√(L/12), with q_p in volts giving V²."
+    },
+    {
+     "type": "p",
+     "text": "IIR errors are created inside feedback. An error at a multiplier reaches output through impulse response g_i[n] from that point to output. Add all points: σ²_out = (q_p²/12) Σ_i Σ_n g_i²[n]. For a complex pole pair at radius r and angle θ, Σ_n g² ≈ (1 + r²)/[(1 − r²)(1 − 2r²cos 2θ + r⁴)]. This is far above the single-pole estimate 1/(1 − r²). For r = 0.99 and θ = 0.039 rad (50 Hz at 8 kHz), Σg² ≈ 1.5 × 10⁴, about 42 dB. Narrowband filters are noisy; structure sets how much q_p²/12 gets through."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Find q_c = 2⁻ᴮ for coefficients and q_p for products.",
+      "Mark every multiplier output as a noise source of variance q_p²/12.",
+      "Find g_i[n] from each source to the output.",
+      "Total σ²_out = (q_p²/12) Σ_i Σ_n g_i²[n].",
+      "Compare with the allowed floor; change word length or structure if it fails."
+     ]
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 2,
+  "caption": "Rounding a₁ and a₂ to step 0.125 moves poles from 0.8 ± j0.4 to 0.8125 ± j0.2997. Radius drops from 0.894 to 0.866; both stay inside |z| = 1, so the filter is stable.",
+  "spec": {
+   "type": "graph",
+   "directed": false,
+   "nodes": [
+    {
+     "id": "O",
+     "label": "0",
+     "x": 0,
+     "y": 0,
+     "note": "origin",
+     "style": "muted"
+    },
+    {
+     "id": "P1",
+     "label": "p1",
+     "x": 0.8,
+     "y": 0.4,
+     "note": "orig",
+     "style": "accent"
+    },
+    {
+     "id": "P2",
+     "label": "p2",
+     "x": 0.8,
+     "y": -0.4,
+     "note": "orig",
+     "style": "accent"
+    },
+    {
+     "id": "Q1",
+     "label": "p1'",
+     "x": 0.8125,
+     "y": 0.2997,
+     "note": "quant",
+     "style": "live"
+    },
+    {
+     "id": "Q2",
+     "label": "p2'",
+     "x": 0.8125,
+     "y": -0.2997,
+     "note": "quant",
+     "style": "live"
+    },
+    {
+     "id": "U",
+     "label": "1",
+     "x": 1,
+     "y": 0,
+     "note": "|z|=1",
+     "style": "muted"
+    }
+   ],
+   "edges": [
+    {
+     "from": "P1",
+     "to": "Q1",
+     "label": "move",
+     "style": "dashed"
+    },
+    {
+     "from": "P2",
+     "to": "Q2",
+     "label": "move",
+     "style": "dashed"
+    }
+   ],
+   "aria": "Pole-zero sketch: original complex poles at 0.8 plus or minus j0.4 move to about 0.8125 plus or minus j0.30 after coefficient rounding, while the unit-circle point marks the stability limit."
+  }
+ },
+ "examples": [
+  {
+   "question": "For H(z) = 1/(1 − 1.6z⁻¹ + 0.8z⁻²), round a₁ = 1.6 and a₂ = 0.8 to 3 fractional bits (coefficient step q_c = 0.125). Find the new poles and stability. Then for h = [0.5, 0.25, 0.25] with product step q_p = 0.01 V, find direct-form output round-off variance.",
+   "steps": [
+    "q_c = 0.125; error is at most 0.0625.",
+    "a₁: 1.6/0.125 = 12.8 → 13, so â₁ = 1.625; error +0.025.",
+    "a₂: 0.8/0.125 = 6.4 → 6, so â₂ = 0.75; error −0.05.",
+    "Denominator 1 − 1.625z⁻¹ + 0.75z⁻²; poles solve z² − 1.625z + 0.75 = 0.",
+    "Discriminant = 1.625² − 3 = −0.359375; square root = j0.599479.",
+    "Poles = 0.8125 ± j0.2997; original poles were 0.8 ± j0.4, radius 0.894, angle 26.57°.",
+    "New r = √0.75 = 0.866, θ = atan(0.2997/0.8125) = 20.25°; r < 1, stable. Angle fell because a₁ changed; radius fell because a₂ changed.",
+    "FIR: L = 3, product variance q_p²/12 = 0.01²/12 = 8.333 × 10⁻⁶ V².",
+    "σ²_out = L q_p²/12 = 3 × 8.333 × 10⁻⁶ = 2.5 × 10⁻⁵ V²."
+   ],
+   "answer": "Poles are 0.8125 ± j0.2997, with r = 0.866 and θ = 20.25°, so the filter is stable; FIR noise variance is 2.5 × 10⁻⁵ V².",
+   "check": "import math\nq = 2.0**-3\na1 = round(1.6/q)*q\na2 = round(0.8/q)*q\nprint(a1)\nprint(a2)\nre = a1/2.0\nim = math.sqrt(4*a2 - a1*a1)/2.0\nprint(re)\nprint(round(im, 4))\nr = math.hypot(re, im)\nprint(round(r, 4))\nprint(round(math.degrees(math.atan2(im, re)), 2))\nqf = 0.01\nprint(round(3*qf*qf/12.0, 8))",
+   "values": [
+    1.625,
+    0.75,
+    0.8125,
+    0.2997,
+    0.866,
+    20.25,
+    2.5e-05
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "a₂ alone sets radius r = √a₂; a₁ changes angle through cos θ = a₁/(2√a₂). With a₂ fixed, rounding a₁ cannot move the pole outward.",
+  "Per-multiply round-off variance is q_p²/12, not q_p², q_p²/2 or q_p²/6.",
+  "FIR coefficient rounding cannot cause instability; poles stay at the origin. Only IIR denominator rounding can.",
+  "IIR output noise is not Lq_p²/12. Feedback shapes it; a narrowband pair uses Σg² ≈ (1 + r²)/[(1 − r²)(1 − 2r²cos 2θ + r⁴)], not 1/(1 − r²).",
+  "Coefficient and data word lengths are separate; check both."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "State the mean and variance of the error when a number is rounded to the nearest grid point of step q.",
+   "marks": 2,
+   "a": "Mean 0, variance q²/12. The error is uniform on [−q/2, q/2]."
+  },
+  {
+   "level": "understand",
+   "q": "Why can coefficient quantization never make an FIR filter unstable, while it can make an IIR filter unstable?",
+   "marks": 3,
+   "a": "FIR poles sit at the origin, so coefficient errors only ripple the response. IIR denominator coefficients place poles; a rounded pole outside |z| = 1 makes the output grow."
+  },
+  {
+   "level": "apply",
+   "q": "A second-order section has a₁ = 1.6, a₂ = 0.8. Only a₂ is rounded (step 0.125) to 0.75; a₁ is kept exact. Find the new pole radius and angle, and the stability.",
+   "marks": 4,
+   "a": "r = √0.75 = 0.866; cos θ = a₁/(2r) = 1.6/1.7321 = 0.9238, so θ = 22.5°. Poles are 0.866 e<sup>±j22.5°</sup> = 0.8 ± j0.3314; r < 1, stable. Rounding a₂ moved radius and angle together."
+  },
+  {
+   "level": "analyze",
+   "q": "Why is a cascade of biquads less sensitive to coefficient rounding than one high-order direct form?",
+   "marks": 5,
+   "a": "In a high-order direct form each a_k depends on all poles, so rounding moves every pole; sensitivity divides by the product of pole separations, large when poles are close. In a cascade each biquad's a₁, a₂ set only its own pole pair, so the error stays local."
+  },
+  {
+   "level": "apply",
+   "q": "A 5-tap FIR filter runs with product rounding step q = 2⁻¹². Find the direct-form output round-off noise variance.",
+   "marks": 3,
+   "a": "q = 2.441 × 10⁻⁴, q² = 5.96 × 10⁻⁸. σ²_out = L q²/12 = 5 × 5.96 × 10⁻⁸/12 = 2.48 × 10⁻⁸ in squared output units."
+  },
+  {
+   "level": "analyze",
+   "q": "An IIR narrowband section has poles at r = 0.99, θ = 0.039 rad. Use Σg² ≈ (1 + r²)/[(1 − r²)(1 − 2r²cos 2θ + r⁴)] to estimate the noise gain in dB.",
+   "marks": 4,
+   "a": "Σg² ≈ 1.5 × 10⁴; 10 log₁₀ = 42 dB. The single-pole estimate 1/(1 − r²) ≈ 50 (17 dB) is wrong for a resonant pair. Output noise is about 1.5 × 10⁴ times the per-multiplier variance; use a longer word or a lower-noise structure."
+  }
+ ],
+ "beyond": "Not for the exam. Fixed-point tools recommend coefficient word length and scale values because of these effects. Delta-operator, coupled-form, and error-feedback noise shaping lower noise gain for narrowband filters. Word-length optimisation for FPGA/ASIC filter banks saves area and power. Search: pole-sensitivity coefficient wordlength, error-feedback IIR noise shaping, coupled-form digital filters."
+}

@@ -1,0 +1,273 @@
+{
+ "lead": "A fixed-point word holds a fixed range, and every multiply inside a filter is rounded. A large input overflows the range and wraps to the opposite sign. A small input, or none, leaves the feedback loop unable to decay fully, so the output settles into a small self-sustained oscillation called a limit cycle. Scaling controls the first; saturation, longer words and error feedback control the second. Fixed-point DSP products meet both.",
+ "prereq": "You need: <a href=\"#adc-quantization-noise-truncation-and-rounding\">6.2 quantization noise</a>, <a href=\"#coefficient-quantization-and-product-round-off-errors\">6.3 product round-off</a>, and the direct-form and cascade structures of Unit 4.",
+ "sections": [
+  {
+   "h3": "Overflow: wrap-around versus saturation",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A Q15 word has 16 bits. Its value is the stored code divided by 2<sup>15</sup>, so −1 ≤ x ≤ 1 − 2<sup>−15</sup> and one LSB is 2<sup>−15</sup> = 3.05×10<sup>−5</sup>. A sum that leaves this range must go somewhere, and hardware chooses one of two behaviours."
+    },
+    {
+     "type": "formula",
+     "text": "y<sub>wrap</sub> = y − 2·sgn(y)   for 1 ≤ |y| < 2",
+     "where": "y is the true Q15-scale result, sgn(y) is its sign, and y<sub>wrap</sub> is the stored value; the storage error is 2 in magnitude, that is 65536 LSB."
+    },
+    {
+     "type": "p",
+     "text": "Take y = 1.2. Two's complement wrap stores 1.2 − 2 = −0.8, an error of −2.0 with a sign change. A saturator stores 1 − 2<sup>−15</sup> = 0.99997; the error is 0.2 and the sign is kept. A wrapped value returns to the adder with the wrong sign and drives the loop again, so wrap is more dangerous than its size suggests."
+    },
+    {
+     "type": "p",
+     "text": "Guard bits are extra bits above the accumulator sign bit. Each doubles the range without spending a data bit. An accumulator with 4 guard bits above a Q15 word holds |y| < 16; with 8 guard bits, |y| < 256. Guard bits protect the accumulator only; the final register still wraps unless it saturates."
+    }
+   ]
+  },
+  {
+   "h3": "Scaling to prevent overflow",
+   "blocks": [
+    {
+     "type": "formula",
+     "text": "|y[n]| ≤ max|x| · Σ<sub>k</sub>|h[k]| = ||h||<sub>1</sub> · max|x|",
+     "where": "h[k] are the filter coefficients, ||h||<sub>1</sub> is the L1 norm (sum of coefficient magnitudes), and max|x| is the largest input magnitude."
+    },
+    {
+     "type": "p",
+     "text": "This is the exact worst case: every coefficient adds its largest contribution with the worst sign. Scale by s = (1 − 2<sup>−15</sup>)/||h||<sub>1</sub> to make the bound 1 − 2<sup>−15</sup>, the largest Q15 value. Using s = 1/||h||<sub>1</sub> leaves the worst case 0.2 LSB above the top after truncation. Multiply s by 2<sup>15</sup> and truncate to get the Q15 code; truncating keeps the scale safe."
+    },
+    {
+     "type": "table",
+     "head": [
+      "Bound",
+      "Formula",
+      "For h = [0.6, 0.6]",
+      "Use"
+     ],
+     "rows": [
+      [
+       "L1 norm",
+       "Σ|h[k]|",
+       "1.2",
+       "guaranteed no overflow"
+      ],
+      [
+       "L2 norm",
+       "√(Σh²[k])",
+       "0.848528",
+       "tighter, no guarantee"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The L2 bound comes from Cauchy–Schwarz: |y| ≤ ||h||<sub>2</sub>·||x||<sub>2</sub>, where ||h||<sub>2</sub> = √(Σh²[k]) and ||x||<sub>2</sub> is input energy. The bound always holds, but it needs input energy; energy grows with how long the input stays large, so a sustained full-scale passage can peak above the L2 estimate. L2 scaling gives no hard guarantee for a bounded-amplitude input."
+    },
+    {
+     "type": "p",
+     "text": "For an IIR filter in direct form II, the internal state w[n] is driven by 1/A(z), not by the output. Its worst-case gain is the L1 norm of the impulse response of 1/A(z); scale the input by the reciprocal of that. Design tools report L2 norms of such transfer functions by residues in the z-plane."
+    },
+    {
+     "type": "p",
+     "text": "Over-scaling costs 6 dB of SNR per factor of 1/2: signal power drops while the quantization noise floor does not. Use L1 when overflow must never happen, L2 when an occasional clipped peak is acceptable."
+    }
+   ]
+  },
+  {
+   "h3": "Limit cycles and the dead band",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A zero-input limit cycle is a small output that continues for ever with x[n] = 0. The figure shows the cause: the quantizer sits inside the feedback path, so its rounding error returns to the adder as a fresh input. When the true response falls below one rounding step, that error keeps the loop alive."
+    },
+    {
+     "type": "formula",
+     "text": "|y| ≤ (Δ/2) / (1 − |a|)",
+     "where": "Δ = 2<sup>−b</sup> is the quantizer step for b fractional bits, a is the feedback coefficient, and the bound defines the dead band: inside it the output never reaches zero."
+    },
+    {
+     "type": "p",
+     "text": "With a = 0.9 and a Q15 word (b = 15), Δ = 2<sup>−15</sup> = 3.05×10<sup>−5</sup> and Δ/2 = 1.526×10<sup>−5</sup>. The dead band is 1.526×10<sup>−5</sup>/(1 − 0.9) = 1.526×10<sup>−4</sup>, about 5 LSB, so the output oscillates between roughly ±5 codes. That amplitude is inaudible as a tone but appears as a DC offset or low-level buzz. The period can be 2 samples or hundreds; for a complex pole pair at angle θ it is close to 2π/θ."
+    },
+    {
+     "type": "p",
+     "text": "An overflow limit cycle is the opposite: large amplitude, near full scale, started by a wrap in the feedback path. One loud passage pushes the loop out of range, the wrap flips the sign, and the loop sustains a period-2 pattern after the input stops. Because it needs no input, testing with a steady sine misses it."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Saturation arithmetic in the loop removes the sign flip that starts an overflow cycle.",
+      "Scaling keeps the loop inside its linear region, so wrap never occurs.",
+      "Each extra word bit halves Δ and halves the dead band.",
+      "Error feedback (error spectrum shaping) subtracts a filtered copy of the rounding error, pushing it to frequencies where the signal is weak."
+     ]
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 2,
+  "caption": "The quantizer sits inside the loop, so its rounding error returns through the delay as a new input. With x[n] = 0 the loop can keep that error alive. The first-order section is y[n] = Q(a·y[n−1]).",
+  "spec": {
+   "type": "blocks",
+   "direction": "down",
+   "title": "Rounding inside a feedback loop",
+   "aria": "Rounding in the feedback path adds a small error each pass; the loop can settle into a limit cycle.",
+   "nodes": [
+    {
+     "id": "x",
+     "label": "x[n]",
+     "style": "normal"
+    },
+    {
+     "id": "s",
+     "label": "scale",
+     "note": "safe s",
+     "style": "accent"
+    },
+    {
+     "id": "a",
+     "label": "adder",
+     "style": "normal"
+    },
+    {
+     "id": "q",
+     "label": "quantizer",
+     "note": "round",
+     "style": "live"
+    },
+    {
+     "id": "d",
+     "label": "delay",
+     "note": "y[n−1]",
+     "style": "normal"
+    },
+    {
+     "id": "g",
+     "label": "a",
+     "note": "|a| < 1",
+     "style": "accent"
+    },
+    {
+     "id": "y",
+     "label": "y[n]",
+     "style": "accent"
+    }
+   ],
+   "edges": [
+    {
+     "from": "x",
+     "to": "s",
+     "style": "solid"
+    },
+    {
+     "from": "s",
+     "to": "a",
+     "style": "solid"
+    },
+    {
+     "from": "a",
+     "to": "q",
+     "style": "solid"
+    },
+    {
+     "from": "q",
+     "to": "d",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "y",
+     "style": "solid"
+    },
+    {
+     "from": "d",
+     "to": "g",
+     "label": "feedback",
+     "style": "dashed"
+    },
+    {
+     "from": "g",
+     "to": "a",
+     "style": "solid"
+    }
+   ]
+  }
+ },
+ "examples": [
+  {
+   "question": "A 16-bit Q15 DSP runs an FIR filter with h[0] = h[1] = 0.6, and the input satisfies |x[n]| ≤ 1. (a) Find the worst-case |y[n]| without scaling and the wrap error if it occurs. (b) Find the largest safe scale s with s·1.2 ≤ 1 − 2<sup>−15</sup>. (c) Give the truncated Q15 code, realised scale, and worst-case output.",
+   "steps": [
+    "L1 norm: Σ|h| = |0.6| + |0.6| = 1.2.",
+    "Worst-case output: |y| ≤ 1.2 × 1 = 1.2. The Q15 maximum is 1 − 2<sup>−15</sup> = 0.99997, so overflow is possible.",
+    "Wrap at y = 1.2: stored value 1.2 − 2 = −0.8, error −2.0 = −65536 LSB. Sign flipped.",
+    "Safe bound: s ≤ (1 − 2<sup>−15</sup>)/1.2 = 0.9999695/1.2 = 0.833308.",
+    "Q15 code: s × 2<sup>15</sup> = 0.833308 × 32768 = 27305.84, truncated to 27305.",
+    "Realised scale: 27305/32768 = 0.833282.",
+    "Worst-case output: 0.833282 × 1.2 = 0.999938 ≤ 0.9999695, so no overflow."
+   ],
+   "answer": "Largest safe scale s = 0.833308, stored as Q15 code 27305 (realised 0.833282); worst-case output 0.999938, so no overflow.",
+   "check": "h = [0.6, 0.6]\nL1 = sum(abs(c) for c in h)\nsmax = (1 - 2**-15) / L1\ncode = int(smax * 32768)\nreal = code / 32768\nprint(f\"{L1:.1f}\")\nprint(f\"{smax:.6f}\")\nprint(code)\nprint(f\"{real:.6f}\")\nprint(f\"{real * L1:.6f}\")\n",
+   "values": [
+    1.2,
+    0.833308,
+    27305,
+    0.833282,
+    0.999938
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "A wrap error is about 2× full scale, not 1 LSB. Writing 'overflow gives a small error' loses the mark.",
+  "L1 scaling guarantees no overflow but costs 6 dB of SNR per halving; L2 scaling saves bits but guarantees nothing. State this trade-off.",
+  "Limit cycles appear with zero input. A test that applies only a sine misses the fault; the correct test is a loud sine followed by zeros.",
+  "The dead band halves for every extra word bit but never reaches zero, so a longer word reduces the effect instead of removing it.",
+  "Saturation, truncation and wrap are three different things. Saturation clamps, truncation drops low bits, wrap subtracts 2."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "State the range of a Q15 number and the value of one LSB.",
+   "marks": 2,
+   "a": "Range −1 ≤ x ≤ 1 − 2<sup>−15</sup>, that is −1 to 0.99997. One LSB is 2<sup>−15</sup> = 3.05×10<sup>−5</sup>."
+  },
+  {
+   "level": "understand",
+   "q": "Why is a wrap error more damaging than a saturation error of the same size?",
+   "marks": 3,
+   "a": "Wrap changes the sign of the result, so in a feedback loop the wrong-signed value returns to the adder and drives the loop again, which can sustain an overflow limit cycle. Saturation keeps the sign and bounds the disturbance, so the loop recovers when the input falls."
+  },
+  {
+   "level": "apply",
+   "q": "An FIR filter has h = [0.5, −0.9] and |x[n]| ≤ 1. Find the L1 norm, the input scale factor and the truncated Q15 scale code.",
+   "marks": 4,
+   "a": "Σ|h| = 0.5 + 0.9 = 1.4. Scale s = 1/1.4 = 0.714286. Code = 0.714286 × 32768 = 23405.71, truncated to 23405. Realised scale 23405/32768 = 0.714264."
+  },
+  {
+   "level": "apply",
+   "q": "A first-order section y[n] = Q(0.9·y[n−1]) uses a Q15 word (15 fractional bits). Find the dead band in LSB.",
+   "marks": 4,
+   "a": "Δ = 2<sup>−15</sup> = 3.05×10<sup>−5</sup>, so Δ/2 = 1.526×10<sup>−5</sup>. Dead band = 1.526×10<sup>−5</sup>/(1 − 0.9) = 1.526×10<sup>−4</sup> ≈ 5 LSB. Output sticks within ±5 codes of zero."
+  },
+  {
+   "level": "understand",
+   "q": "What are guard bits and why do they not reduce the data word length?",
+   "marks": 2,
+   "a": "Guard bits sit above the sign bit of the accumulator and extend the range of intermediate sums. Each one doubles the range. They are not part of the stored sample, so the data word and its precision are unchanged."
+  },
+  {
+   "level": "analyze",
+   "q": "A filter sounds clean on a steady sine test but produces a low buzz after a loud passage, and the buzz continues with the input muted. Identify the fault and the two fixes.",
+   "marks": 5,
+   "a": "This is an overflow limit cycle: the loud passage wrapped the feedback path, the sign flipped, and the loop sustains a period-2 pattern with zero input. Fix by saturating the accumulator, or by scaling the input by 1/||g||<sub>1</sub>, where g is the impulse response of 1/A(z) (the state-to-input response), so the internal state stays in range; a wider accumulator helps too."
+  },
+  {
+   "level": "analyze",
+   "q": "Explain why doubling the word length reduces but does not remove a zero-input limit cycle.",
+   "marks": 3,
+   "a": "Each extra bit halves Δ = 2<sup>−b</sup>, so the dead band (Δ/2)/(1 − |a|) halves and the oscillation amplitude falls. The rounding error is never zero while b is finite, so a residue always remains; only infinite precision, or a structure that never rounds in the loop, removes the cycle."
+  }
+ ],
+ "beyond": "Not for the exam. Error feedback and error spectrum shaping grow into sigma-delta conversion, where a coarse quantizer inside a loop is made accurate by shaping its own error away from the signal band. Block floating point, used in FFT libraries, scales a whole block by one exponent and trades range against precision. Automotive and hearing-aid firmware validates filters with a loud-then-silent test to catch overflow cycles. Search next: noise shaping, error spectrum shaping, block floating point overflow, saturation arithmetic in fixed-point C."
+}

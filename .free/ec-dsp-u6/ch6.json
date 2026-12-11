@@ -1,0 +1,173 @@
+{
+ "lead": "The TMS320C6x is a VLIW DSP. A single 256-bit fetch packet carries up to eight 32-bit instructions, and eight functional units — two multipliers and six ALUs — can work in parallel. The compiler packs independent operations; the hardware keeps the pipeline simple. The core has 32 registers, load/store memory access, on-chip memory, EDMA, timers and serial ports. Special addressing modes make tight loops possible: post-increment and displacement for arrays, circular buffers for FIR delay lines, and bit-reversed addressing for FFTs. You meet it in modems, audio, radar and medical imaging.",
+ "prereq": "You need: <a href=\"#dsp-processor-architecture-harvard-mac-unit-pipelining\">6.5</a> for Harvard architecture, the MAC unit and pipelining; <a href=\"#fixed-point-and-floating-point-number-representation\">6.1</a> for fixed-point data.",
+ "sections": [
+  {
+   "h3": "VelociTI VLIW core",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "The C6x is a VLIW processor. VLIW means very long instruction word: one instruction word carries several independent operations. The compiler finds those operations and packs them; the hardware does not reorder them at run time. A C6x fetch packet is 256 bits, so it holds 256 ÷ 32 = 8 instructions. The core has eight functional units: two multipliers (.M1, .M2) and six ALUs (.L1, .L2, .S1, .S2, .D1, .D2). The .D units also compute addresses. There are 32 general-purpose 32-bit registers, split into two files, A0–A15 and B0–B15. C6x is load/store: only load and store instructions touch memory; arithmetic reads and writes registers. On-chip L1 program and data memory, a larger L2 memory, an EDMA controller, timers and McBSP serial ports keep the core fed. EDMA is enhanced direct memory access; it moves blocks without the CPU. The pipeline has fetch, decode and execute stages, so a new packet can enter while older ones work."
+    }
+   ]
+  },
+  {
+   "h3": "Addressing modes and wrap-around",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Addressing modes decide where an instruction finds its operands or its memory address. Immediate: the value is a constant inside the instruction, useful for coefficients and shifts. Register: the operand is in a named register, such as A4. Indirect: a register holds the address; the instruction reads or writes memory at that address. Indirect has two useful variants. A displacement adds a constant offset to the base register. A pre-increment adds before the access; a post-increment uses the current address and then adds. The C6x uses these for arrays and delay lines."
+    },
+    {
+     "type": "p",
+     "text": "Circular addressing is indirect addressing with a wrap. The block length N is a power of two and is set in the addressing mode register. The pointer moves by one each access; when it passes the last address, hardware returns it to the base. The next address is:"
+    },
+    {
+     "type": "formula",
+     "text": "a_next = base + ((a + Δ − base) mod N)",
+     "where": "base is the first address of the block; N is the block length in addressable units, a power of two; a is the current address; Δ is the step added per access; mod keeps the result from 0 to N − 1."
+    },
+    {
+     "type": "p",
+     "text": "The figure shows a length-8 buffer from 0x100 to 0x107; the pointer is at 0x106. After one post-increment it becomes 0x107; after the next it wraps to 0x100. Bit-reversed addressing reverses the lower k bits of an offset, where N = 2<sup>k</sup>. For N = 8, offset 1 (001) becomes 4 (100). It loads or stores FFT data in the order needed by a radix-2 decimation-in-time butterfly, as in Unit 3."
+    }
+   ]
+  },
+  {
+   "h3": "FIR and FFT loops",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A FIR filter is a sum of past samples times coefficients. The sample delay line lives in a circular buffer: load the oldest sample, post-increment the pointer, multiply by a coefficient, and accumulate. Coefficients sit in a linear array read with post-increment. Two .M units can do two multiply-accumulates per cycle when the compiler pairs independent taps. If a tap depends on the previous result, the compiler inserts a NOP or a different operation; the packet still has room."
+    },
+    {
+     "type": "p",
+     "text": "An FFT needs a different order. Bit-reversed addressing places input samples so the first butterflies work on pairs that are far apart in natural order; later stages need no extra shuffling. EDMA can move a block into on-chip memory while the core computes the previous block. Load/store instructions use the .D units, so address generation and arithmetic overlap. This mix — packed VLIW instructions, circular buffers for FIR, bit-reversed access for FFT — is why the C6x suits real-time filtering and spectral analysis."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 2,
+  "caption": "A length-8 circular buffer at addresses 0x100 to 0x107; the pointer at 0x106 points to x6. The next post-increment moves it to 0x107, then the following one wraps to 0x100.",
+  "spec": {
+   "type": "array",
+   "title": "Circular buffer of length 8",
+   "show_index": true,
+   "index_from": 0,
+   "rows": [
+    {
+     "label": "Address",
+     "cells": [
+      "100",
+      "101",
+      "102",
+      "103",
+      "104",
+      "105",
+      "106",
+      "107"
+     ],
+     "marks": {
+      "6": "accent"
+     }
+    },
+    {
+     "label": "Data",
+     "cells": [
+      "x0",
+      "x1",
+      "x2",
+      "x3",
+      "x4",
+      "x5",
+      "x6",
+      "x7"
+     ]
+    }
+   ],
+   "pointers": [
+    {
+     "row": 0,
+     "cell": 6,
+     "label": "ptr"
+    }
+   ],
+   "aria": "A circular buffer with eight addresses from 0x100 to 0x107; the pointer sits at 0x106 and wraps to 0x100 after 0x107."
+  }
+ },
+ "examples": [
+  {
+   "question": "A C6x circular buffer has base 0x1000 and length 16. The pointer is at 0x100E. List the next three addresses after three post-increments. For an 8-point FFT, list the bit-reversed order of indices 0 to 7.",
+   "steps": [
+    "Buffer range: base 0x1000 and length 16 give valid addresses 0x1000 to 0x100F.",
+    "Start pointer 0x100E. First post-increment: access 0x100E, then pointer becomes 0x100F (4111 in decimal).",
+    "Second post-increment: 0x100F is the last address, so the next address wraps to base 0x1000 (4096).",
+    "Third post-increment: from 0x1000 the pointer becomes 0x1001 (4097).",
+    "For 8 points, write each index in 3 bits and reverse: 000→000=0; 001→100=4; 010→010=2; 011→110=6; 100→001=1; 101→101=5; 110→011=3; 111→111=7."
+   ],
+   "answer": "The next three addresses are 0x100F, 0x1000 and 0x1001; the 8-point bit-reversed index order is 0, 4, 2, 6, 1, 5, 3, 7.",
+   "check": "base = 0x1000\nlength = 16\nptr = 0x100E\nfor _ in range(3):\n    ptr = (ptr + 1) if ptr + 1 < base + length else base\n    print(ptr)\nfor i in range(8):\n    print(int(format(i, '03b')[::-1], 2))",
+   "values": [
+    4111,
+    4096,
+    4097,
+    0,
+    4,
+    2,
+    6,
+    1,
+    5,
+    3,
+    7
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "A fetch packet of eight instructions is not eight issued instructions every cycle; dependencies, functional-unit conflicts and parallel bits split it into execute packets.",
+  "Circular addressing wraps the address; it does not reverse or wrap the data values.",
+  "Bit-reversed addressing changes the order of addresses, not the values stored at those addresses.",
+  "Post-increment uses the current address and then adds; pre-increment adds first and then uses the new address.",
+  "A circular buffer needs a power-of-two length and a correctly aligned base; otherwise the hardware wrap lands outside the block."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "What is the size of a C6x fetch packet, and how many 32-bit instructions can it hold?",
+   "marks": 2,
+   "a": "A fetch packet is 256 bits, so it can hold 8 instructions of 32 bits each."
+  },
+  {
+   "level": "understand",
+   "q": "Why is the C6x called a VLIW processor rather than a superscalar processor?",
+   "marks": 3,
+   "a": "One long instruction word carries several operations packed by the compiler. The hardware does not dynamically reorder instructions; it issues the packet as prepared."
+  },
+  {
+   "level": "apply",
+   "q": "A circular buffer has base 0x2000 and length 8. The pointer is at 0x2006. List the next two addresses after two post-increments.",
+   "marks": 4,
+   "a": "Valid addresses are 0x2000 to 0x2007. First post-increment gives 0x2007. Second post-increment wraps to 0x2000. Answer: 0x2007, 0x2000."
+  },
+  {
+   "level": "analyze",
+   "q": "A fetch packet has eight instruction slots, but a program may issue fewer than eight instructions in a cycle. Give two reasons.",
+   "marks": 5,
+   "a": "Instructions may depend on earlier results, so they cannot all run together. Also, several operations may need the same functional unit or cross the two register files, and memory loads have latency. The parallel bits group only the safe instructions into an execute packet."
+  },
+  {
+   "level": "remember",
+   "q": "Name the functional units of the C6x core and their counts.",
+   "marks": 2,
+   "a": "Two multiplier units (.M1 and .M2) and six ALU units (.L1, .L2, .S1, .S2, .D1, .D2). The .D units also do address generation."
+  },
+  {
+   "level": "apply",
+   "q": "List the bit-reversed order of indices for a 4-point radix-2 FFT.",
+   "marks": 4,
+   "a": "Use 2-bit indices: 00→00=0; 01→10=2; 10→01=1; 11→11=3. Order: 0, 2, 1, 3."
+  }
+ ],
+ "beyond": "Not for the exam. The C6x ideas continue in later VLIW and SIMD DSPs, where compilers pack operations and hardware provides circular and bit-reversed addressing for filters and FFTs. Search for VelociTI, C6000 addressing mode register, and bit-reversed addressing if you read a device manual. Modern accelerators often replace the fixed eight-unit packet with wider vector instructions, but the same compiler-packing problem remains."
+}

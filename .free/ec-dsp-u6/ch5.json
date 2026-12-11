@@ -1,0 +1,330 @@
+{
+ "lead": "A DSP processor is built around one job: multiply a coefficient by a sample and add it to a running sum, again and again. A general-purpose CPU shares one memory bus between instructions and data, and that sharing throttles this loop. A DSP splits program and data memory (Harvard architecture), adds a dedicated MAC unit, and pipelines the tap loop so one tap leaves the accumulator every clock. You find these chips in modems, hearing aids, motor drives and radar.",
+ "prereq": "You need: <a href=\"#fixed-point-and-floating-point-number-representation\">6.1</a> for fixed-point words and the tap loop of the FIR direct form from Unit 5, FIR Filter Design.",
+ "sections": [
+  {
+   "h3": "Von Neumann, Harvard and modified Harvard",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A von Neumann processor keeps program and data in one memory behind one bus. Each cycle is either an instruction fetch or a data read, never both. For a filter tap that must read a coefficient and a sample before the multiply, this sharing is a bottleneck."
+    },
+    {
+     "type": "p",
+     "text": "A Harvard processor has two memories and two buses: program memory for instructions, data memory for samples and coefficients. In the same cycle the core fetches the next instruction and reads data. Most DSPs go further, with two data buses, so both MAC operands — coefficient c[k] and sample x[n − k] — arrive together."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Modified Harvard: one physical memory, but separate buses and caches for program and data. Program space can also be read as data, so coefficient tables sit in cheap ROM and still feed the MAC.",
+      "A dedicated address generation unit (AGU) works out each address in parallel with the arithmetic, so the ALU never spends a cycle on pointer sums.",
+      "The AGU also does modulo wraparound for the delay line — circular addressing, covered with the C6x in <a href=\"#tms320c6x-dsp-processor-features-and-addressing-modes\">6.6</a>. The pointer returns to the buffer start with no compare instruction."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Harvard gives two buses, not two processors and not two MAC units. Throughput rises because fetch and operand reads stop competing for one wire."
+    }
+   ]
+  },
+  {
+   "h3": "The MAC unit: multiply–accumulate in one cycle",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "MAC means multiply–accumulate: P ← P + a × b. Here a and b are the two operands (a coefficient and a sample), and P is the accumulator register holding the running sum."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Multiplier: two W-bit inputs give a 2W-bit product. In a 16-bit DSP, 16 × 16 gives 32 bits.",
+      "Adder and accumulator: the product is aligned to the accumulator width and added. Rounding or truncating it to that width injects the noise of <a href=\"#coefficient-quantization-and-product-round-off-errors\">6.3</a>.",
+      "Guard bits: extra high-order bits above the data word. A 32-bit data path with a 40-bit accumulator has 8 guard bits, allowing a sum 2⁸ = 256 times larger — about 48 dB of headroom — before overflow.",
+      "Barrel shifter and saturation: the shifter scales the result before storage; saturation clips instead of wrapping (<a href=\"#overflow-signal-scaling-and-limit-cycles\">6.4</a>)."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "P[n] = P[n − 1] + c[k]·x[n − k]",
+     "where": "P[n] is the accumulator after tap k; P[n − 1] is its value before the tap; c[k] is the k-th coefficient; x[n − k] is the sample k steps back in the delay line."
+    },
+    {
+     "type": "p",
+     "text": "One cycle per MAC is possible because the multiplier array and the adder are separate hardware, and both operands arrive from the two data buses at the start of the cycle."
+    }
+   ]
+  },
+  {
+   "h3": "Pipelining: latency and throughput",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A pipeline cuts the tap loop into stages and lets different instructions sit in different stages during the same cycle. A common five-stage split: IF (instruction fetch), ID (decode), OF (operand fetch), MAC (multiply–accumulate), WB (write back)."
+    },
+    {
+     "type": "steps",
+     "items": [
+      "Cycle 1: instruction 1 is fetched.",
+      "Cycle 2: instruction 1 decodes while instruction 2 is fetched.",
+      "By cycle 5 all five stages are busy, each on a different instruction.",
+      "From then on one instruction retires every cycle."
+     ]
+    },
+    {
+     "type": "formula",
+     "text": "T = (S + N − 1)·T_c",
+     "where": "T is the total time in seconds for N instructions; S is the number of stages; N is the number of instructions; T_c = 1/f_clk is one clock period in seconds. Latency L = S·T_c is the delay to the first result; throughput after filling is 1/T_c instructions per second."
+    },
+    {
+     "type": "bullets",
+     "items": [
+      "Data hazard: the next tap needs the accumulator before WB. Forwarding passes it straight from the MAC stage; otherwise one stall cycle.",
+      "Control hazard: a branch. DSPs use a delayed branch, so the instruction after the branch always executes.",
+      "Structural hazard: two accesses to one memory. The Harvard buses remove it."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Latency is not throughput. A 5-stage pipe costs 5 cycles for the first output, then 1 cycle per tap: N + 4 cycles for N taps, not 5N."
+    }
+   ]
+  }
+ ],
+ "figure": {
+  "after_section": 3,
+  "caption": "Four instructions moving through IF, ID, OF, MAC and WB. After cycle 5 one instruction finishes every cycle, and the MAC stage never idles.",
+  "spec": {
+   "type": "gantt",
+   "unit": "cycle",
+   "lanes": [
+    {
+     "label": "IF",
+     "bars": [
+      {
+       "label": "1",
+       "start": 0,
+       "end": 1,
+       "style": "normal"
+      },
+      {
+       "label": "2",
+       "start": 1,
+       "end": 2,
+       "style": "normal"
+      },
+      {
+       "label": "3",
+       "start": 2,
+       "end": 3,
+       "style": "normal"
+      },
+      {
+       "label": "4",
+       "start": 3,
+       "end": 4,
+       "style": "normal"
+      }
+     ]
+    },
+    {
+     "label": "ID",
+     "bars": [
+      {
+       "label": "1",
+       "start": 1,
+       "end": 2,
+       "style": "normal"
+      },
+      {
+       "label": "2",
+       "start": 2,
+       "end": 3,
+       "style": "normal"
+      },
+      {
+       "label": "3",
+       "start": 3,
+       "end": 4,
+       "style": "normal"
+      },
+      {
+       "label": "4",
+       "start": 4,
+       "end": 5,
+       "style": "normal"
+      }
+     ]
+    },
+    {
+     "label": "OF",
+     "bars": [
+      {
+       "label": "1",
+       "start": 2,
+       "end": 3,
+       "style": "normal"
+      },
+      {
+       "label": "2",
+       "start": 3,
+       "end": 4,
+       "style": "normal"
+      },
+      {
+       "label": "3",
+       "start": 4,
+       "end": 5,
+       "style": "normal"
+      },
+      {
+       "label": "4",
+       "start": 5,
+       "end": 6,
+       "style": "normal"
+      }
+     ]
+    },
+    {
+     "label": "MAC",
+     "bars": [
+      {
+       "label": "1",
+       "start": 3,
+       "end": 4,
+       "style": "accent"
+      },
+      {
+       "label": "2",
+       "start": 4,
+       "end": 5,
+       "style": "accent"
+      },
+      {
+       "label": "3",
+       "start": 5,
+       "end": 6,
+       "style": "accent"
+      },
+      {
+       "label": "4",
+       "start": 6,
+       "end": 7,
+       "style": "accent"
+      }
+     ]
+    },
+    {
+     "label": "WB",
+     "bars": [
+      {
+       "label": "1",
+       "start": 4,
+       "end": 5,
+       "style": "normal"
+      },
+      {
+       "label": "2",
+       "start": 5,
+       "end": 6,
+       "style": "normal"
+      },
+      {
+       "label": "3",
+       "start": 6,
+       "end": 7,
+       "style": "normal"
+      },
+      {
+       "label": "4",
+       "start": 7,
+       "end": 8,
+       "style": "normal"
+      }
+     ]
+    }
+   ],
+   "aria": "Five-stage pipeline timing for four instructions: after the first instruction fills the pipeline, one instruction finishes each cycle."
+  }
+ },
+ "examples": [
+  {
+   "question": "A 64-tap FIR filter runs on a DSP clocked at f_clk = 100 MHz with one MAC per cycle. Find the time to compute one output sample and the maximum input sample rate.",
+   "steps": [
+    "One output needs 64 MACs, one for each tap.",
+    "At one MAC per cycle that is 64 cycles (the pipeline fill adds 4 cycles once, at start-up, not per output).",
+    "T_c = 1/f_clk = 1/(100 × 10⁶) = 10 ns.",
+    "Time per output = 64 × 10 ns = 640 ns = 0.64 μs.",
+    "Each output consumes one new input sample, so f_s,max = 1/(0.64 × 10⁻⁶ s) = 1.5625 × 10⁶ samples/s = 1.5625 MHz."
+   ],
+   "answer": "One output takes 0.64 μs, so the filter can accept at most 1.5625 million input samples per second.",
+   "check": "f_clk = 100e6\ntaps = 64\nt_out = taps / f_clk\nf_s = 1 / t_out\nprint(t_out)\nprint(f_s)",
+   "values": [
+    6.4e-07,
+    1562500.0
+   ],
+   "output": ""
+  },
+  {
+   "question": "A 5-stage pipelined DSP at 200 MHz executes a block of 100 instructions with no stalls. How many cycles and how many nanoseconds does it take?",
+   "steps": [
+    "T_c = 1/(200 × 10⁶) = 5 ns.",
+    "Total cycles = S + N − 1 = 5 + 100 − 1 = 104 cycles.",
+    "Time = 104 × 5 ns = 520 ns.",
+    "Steady-state throughput is one instruction per 5 ns, that is 200 million instructions per second."
+   ],
+   "answer": "104 cycles, that is 520 ns.",
+   "check": "S = 5\nN = 100\nf = 200e6\ncyc = S + N - 1\nt = cyc / f\nprint(cyc)\nprint(t)",
+   "values": [
+    104,
+    5.2e-07
+   ],
+   "output": ""
+  }
+ ],
+ "traps": [
+  "Latency is not throughput: a 5-stage pipeline does not cost 5 cycles per tap once it is full.",
+  "Harvard means two memories and two buses, not two processors or two ALUs.",
+  "A real tap costs more than one MAC: two operand reads and an address update. One MAC per cycle is the peak, not the promise.",
+  "Guard bits widen the accumulator only; they do not sharpen coefficient precision or remove product round-off.",
+  "MHz is clock rate, not instruction rate: a 100 MHz DSP with a 2-cycle MAC retires 50 million MACs per second."
+ ],
+ "quiz": [
+  {
+   "level": "remember",
+   "q": "Expand MAC and write the operation it performs.",
+   "marks": 2,
+   "a": "Multiply–accumulate: P ← P + a × b, where P is the accumulator and a, b are the two operands."
+  },
+  {
+   "level": "understand",
+   "q": "Why does a Harvard architecture speed up a filter tap compared with a von Neumann machine?",
+   "marks": 3,
+   "a": "Program and data live in separate memories with separate buses, so the instruction fetch and the data read happen in the same cycle; two data buses also deliver both MAC operands together."
+  },
+  {
+   "level": "understand",
+   "q": "What makes a Harvard architecture 'modified', and what does that buy a DSP?",
+   "marks": 3,
+   "a": "The memory is physically shared but program and data have separate buses and caches; program space can be read as data, so coefficient tables stored in ROM still reach the MAC."
+  },
+  {
+   "level": "apply",
+   "q": "A 48-tap FIR filter runs at 120 MHz with one MAC per cycle. Find the time per output and the maximum sample rate.",
+   "marks": 4,
+   "a": "T_c = 1/(120 × 10⁶) = 8.33 ns. 48 cycles × 8.33 ns = 400 ns. f_s,max = 1/(400 × 10⁻⁹) = 2.5 MHz."
+  },
+  {
+   "level": "apply",
+   "q": "A 5-stage pipeline runs at 200 MHz and executes 100 instructions without stalls. Find the total cycles and the time.",
+   "marks": 4,
+   "a": "Cycles = 5 + 100 − 1 = 104. T_c = 5 ns. Time = 104 × 5 ns = 520 ns."
+  },
+  {
+   "level": "analyze",
+   "q": "Explain, using T = (S + N − 1)·T_c, why the first result of a 5-stage pipeline takes 5 cycles but later ones take 1 cycle each.",
+   "marks": 6,
+   "a": "The formula splits into latency S·T_c = 5T_c for the first result and a slope of 1 cycle per extra instruction. Stages overlap, so each new instruction enters while four others are in flight; only the fill at the start is unpaid overhead."
+  }
+ ],
+ "beyond": "Not for the exam. Production DSP cores pair the MAC with SIMD units that do several multiplies per cycle, and phone chips combine a DSP with general-purpose cores and a neural accelerator built from MAC arrays. Fixed-point MACs still dominate hearing aids, motor control and audio codecs because they are cheap and their power use is predictable. <a href=\"#vlsi-architectures-for-dsp-systolic-arrays\">6.7</a> shows what happens when you tile hundreds of MACs into an array. Search for 'SIMD MAC datapath', 'circular addressing buffer' or 'VLIW DSP datapath' to go further."
+}
