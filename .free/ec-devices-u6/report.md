@@ -1,8 +1,15 @@
 # ec-devices-u6: free-model run
 
 - Book: `books/ece/ec-devices/ec-devices-u6.html`
-- Status: error
-- Model calls so far: 38 (143,875 tokens in, 346,372 out), 9.3 minutes
+- Status: ok
+- Model calls so far: 48 (175,811 tokens in, 389,995 out), 11.8 minutes
+
+## Checker
+
+```
+ec-devices-u6.html: 8 chapters, 14668 words, 9 figures, 152 KB
+OK
+```
 
 ## For the reviewer
 
@@ -10,9 +17,14 @@
 - chapter 4: the figure cannot be drawn: note "3.2 eV" runs off the right edge; shorten it
 - chapter 1: the figure cannot be drawn: note "fast; low drop" runs off the right edge; shorten it
 - chapter 5: the figure cannot be drawn: note "both directions" runs off the right edge; shorten it
+- chapter 1: the figure could not be drawn; a plain box diagram stands in for it
+- chapter 4: the figure could not be drawn; a plain box diagram stands in for it
+- chapter 5: the figure could not be drawn; a plain box diagram stands in for it
 
 ## Reviewer notes (after any revision)
 
+- ch 1 [high] Section 3 (Schottky diode) and Exam trap 3: The text says an ohmic contact 'has no barrier'. Standard textbooks define an ohmic contact by its linear, symmetric I-V curve and negligible contact resistance; a metal-semiconductor ohmic contact made by heavy doping still has a barrier, but the depletion layer is so thin that carriers tunnel through it easily. 'No barrier' contradicts the standard definition and the tunnelling idea the book already used for the tunnel diode.
+- ch 1 [low] Section 3, barrier height values: The text names aluminium and platinum, then gives 0.5 eV to 0.8 eV. Aluminium on n-type silicon gives about 0.6 eV to 0.7 eV, but platinum on n-type silicon gives about 0.8 eV to 0.9 eV, so the upper end of the range does not fit the example metal named.
 - ch 2 [low] Section 1 formula for ηext, worked example 1, exam trap 4, quiz Q4: The ratio Popt/(IF VF) is defined here as 'external efficiency'. In most standard texts the name 'external efficiency' (or external quantum efficiency) means photons out per electron in, a different quantity. The power ratio is usually called power conversion efficiency or wall-plug efficiency. The chapter does define its term and warns about it in the trap, so a reader is not misled inside the chapter, but a student meeting the standard usage in an exam could confuse the two.
 - ch 3 [low] Section 1, responsivity paragraph: The sentence says 'For an ideal detector' but then gives the general relation containing η. An ideal detector has η = 1, so the wording can mislead.
 - ch 3 [low] Section 2, applications sentence: A phototransistor is not the input side of an optocoupler; it is the detector/output side. The LED is the input side.
