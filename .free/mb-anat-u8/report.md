@@ -2,7 +2,7 @@
 
 - Book: `books/mbbs/mb-anat/mb-anat-u8.html`
 - Status: error
-- Model calls so far: 0 (0 tokens in, 0 out), 7.2 minutes
+- Model calls so far: 0 (0 tokens in, 0 out), 14.4 minutes
 
 ## For the reviewer
 
