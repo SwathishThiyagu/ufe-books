@@ -3,7 +3,9 @@
 The rules here are a condensed form of pack/WRITER.md. The model only ever returns JSON; the
 pipeline turns that JSON into the book's HTML, draws the figures and checks the numbers.
 """
-import json, re
+import json, re, os
+
+NCERT = bool(os.environ.get("NCERT"))   # NCERT Class 12 style: examples by exam kind, exercises, points to ponder (skill ufe-exam-ready-books)
 
 SYSTEM = """You write one unit book of the "University free n easy" series: free study notes for Indian B.Tech students, read on a phone the week before an exam. Many readers have English as a second language.
 
@@ -17,6 +19,29 @@ How to write:
 - Text fields may use only these inline tags: <b>, <i>, <code>, <sub>, <sup>, and links to other chapters as <a href="#chapter-id">. No other HTML, no Markdown, no LaTeX. Write formulas with Unicode: x², √, Σ, ≤, ≥, →, ×, ÷, θ, π, log₂ n.
 
 Reply with one JSON object only, exactly in the shape asked for."""
+
+MEDICAL = """
+This book is for Indian MBBS students (first professional year, competency-based curriculum). Facts follow the standard textbooks (for anatomy: BD Chaurasia's Human Anatomy, Gray's Anatomy, Inderbir Singh, Langman). Give root values, nerve supplies, boundaries, contents, relations, blood supply and the applied (clinical) anatomy the way examiners expect, with the structure's name in <b>bold</b> where it first appears. Never give drug doses or treatment plans. Diagrams are schematic and labelled; say clearly which side and view a description uses. In this book, a "worked example" is a model answer to an exam question, written the way a top answer script reads."""
+
+
+def system_for(P):
+    """The system prompt for this packet: MBBS packets get the medical audience and rules."""
+    S = P.get('subject', {})
+    if S.get('scope') == 'mbbs' or str(S.get('id', '')).startswith('mb-'):
+        return SYSTEM.replace('for Indian B.Tech students', 'for Indian MBBS students') + MEDICAL
+    return SYSTEM
+
+
+def _medical(P):
+    S = P.get('subject', {})
+    return S.get('scope') == 'mbbs' or str(S.get('id', '')).startswith('mb-')
+
+
+def _kinds(st):
+    """The exam question kinds for one chapter (packet field "kinds"), from real papers."""
+    ks = st.get('kinds') or []
+    if not ks: return '- (no list: use the kinds of question standard exams set on this topic)'
+    return '\n'.join(f'- {k["id"]} ({"OFTEN" if k.get("often") else "sometimes"}): {k["kind"]}' for k in ks)
 
 
 FIGURES = """FIGURE TYPES. Pick the one type that best shows the chapter's mechanism, and fill its fields. The pipeline draws it, so keep labels short (1-4 words; a node "note" up to 6 words). Every figure also has "aria" (one sentence describing it).
@@ -126,6 +151,7 @@ One "chapters" entry per chapter, in order ({len(U['subtopics'])} entries). Give
 
 
 def chapter(P, k, plan_data):
+    if NCERT: return chapter_ncert(P, k, plan_data)
     U = P['unit']; S = P['subject']; st = U['subtopics'][k - 1]
     pc = plan_data['chapters'][k - 1] if k - 1 < len(plan_data.get('chapters', [])) else {}
     near = []
@@ -168,12 +194,100 @@ Reply with JSON in exactly this shape:
 {FIGURES}"""
 
 
+EXAMPLE_NCERT = """{"kind": "an id from the kinds list", "marks": 5,
+     "question": "The question exactly as an exam would set it, with every given; for a case, the short scenario first.",
+     "steps": ["The solution or model answer in exam layout, one step or point per item; start an item with a bold heading where it helps, e.g. <b>Boundaries.</b> ..."],
+     "answer": "The final answer, or a one-line summary of the model answer.",
+     "check": "Python 3 code that recomputes any numeric answer and prints it; empty string when the answer is not a number.",
+     "values": []}"""
+
+
+def chapter_ncert(P, k, plan_data):
+    """A chapter in the NCERT Class 12 style: teaching, then examples for every exam kind (ufe-exam-ready-books)."""
+    U = P['unit']; S = P['subject']; st = U['subtopics'][k - 1]
+    pc = plan_data['chapters'][k - 1] if k - 1 < len(plan_data.get('chapters', [])) else {}
+    near = [f'- {U["n"]}.{j} {U["subtopics"][j - 1]["t"]} (id {U["subtopics"][j - 1]["id"]}): {c.get("idea", "")}'
+            for j, c in enumerate(plan_data.get('chapters', []), 1) if j != k]
+    med = _medical(P)
+    shape = CHAPTER_SHAPE.replace(CHAPTER_SHAPE[CHAPTER_SHAPE.index('"examples": ['):CHAPTER_SHAPE.index('"traps"')], '"examples": [\n    ' + EXAMPLE_NCERT + '\n  ],\n  ')
+    return f"""Write chapter {U['n']}.{k} of {S['name']}, Unit {U['n']}: {U['name']}, in the NCERT Class 12 textbook style.
+
+Chapter title (fixed): {st['t']}
+Chapter id: {st['id']}
+The plan for this chapter:
+{json.dumps(pc, ensure_ascii=False, indent=1)}
+
+The other chapters of this unit (do not repeat their content; link to them with <a href="#id"> where useful):
+{chr(10).join(near)}
+
+The subject's other units (refer to them, do not re-teach them):
+{_others(P)}
+
+Lines from the syllabus that belong to this chapter (cover this depth):
+{_syllabi(P, st.get('match') or [st['t']])}
+
+THE KINDS OF EXAM QUESTION ON THIS CHAPTER, collected from real university papers (OFTEN = asked again and again):
+{_kinds(st)}
+
+How the NCERT Class 12 books teach, and what to copy (never NCERT's text):
+- Start each idea from what the student already knows, give it in a few short paragraphs, then show it worked at once. Explanation, example, then the next idea.
+- Examples climb in small steps: the first applies the idea directly; each later one adds one twist; the last is a full exam question at its usual marks.
+
+Parts:
+- Teaching: 2 to 4 sections, 900-1500 words in all. Cover everything the kinds list needs.
+- One figure (see the figure types below){"; for anatomy pick a schematic that teaches: a tree for a plexus or branching artery, blocks for boundaries and contents or for a nerve injury chain (cause, muscles lost, deformity, sensory loss)" if med else ""}.
+- 5 to 8 examples. Every OFTEN kind gets one, and most other kinds too; easy to hard; two examples of one kind must differ in something to think about. Each example has "kind" (an id from the list) and "marks".{"""
+  An example here is a MODEL ANSWER: write it the way a top answer script reads. For an essay: definition or introduction, then headings that match the parts asked (for example origin, course, relations, branches, supply, applied), the labelled diagram the examiner expects described in one step ("Diagram: ..., labels: ..."), and the applied or clinical part. For a case: the diagnosis in anatomical terms, then the reasoning point by point. A 10-12 mark answer is 300-450 words, a 4-5 mark answer 150-220 words, a reasoning or 3-mark answer 60-120 words.""" if med else " Numbers are worked in full with units; 'check' recomputes them."}
+- 3 to 5 exam traps.
+- 5 to 6 "Check yourself" quiz questions covering remember, understand, apply and analyze; marks 2 to 6.
+- Beyond the syllabus: 3 to 5 sentences.
+In all, 2,200-3,600 words. Never write a chapter number in front of an example ("Example 3.4"): the book numbers examples itself.
+
+Reply with JSON in exactly this shape:
+{shape}
+
+{FIGURES}"""
+
+
+def practice(P, k, chapter_text):
+    """The exercise set and points to ponder of one chapter (NCERT style)."""
+    U = P['unit']; st = U['subtopics'][k - 1]; med = _medical(P)
+    return f"""Write the exercise set and the points to ponder for chapter {U['n']}.{k} ("{st['t']}"), NCERT Class 12 style: most exercises are the same kinds as the chapter's examples with new details, a few go a little further.
+
+The kinds of exam question on this chapter (OFTEN = asked again and again):
+{_kinds(st)}
+
+Reply with JSON:
+{{"exercises": [{{"group": "short|problem|long", "level": "remember|understand|apply|analyze", "kind": "an id from the list", "q": "the question", "marks": 2, "a": "the answer"}}],
+  "ponder": ["a short note on what students get wrong or wonder about"]}}
+Counts: 12 to 15 exercises: 5 to 6 short (1-3 marks; 3 of them one-best-answer multiple choice with the four options written in "q" as (a) ... (b) ... (c) ... (d) ..., and "a" giving the letter and a one-line reason), 4 to 5 problems or {"short essays (4-6 marks)" if med else "numericals (4-8 marks)"}, 3 to 4 long answers ({"10-12 marks, at least one a case" if med else "8-16 marks"}). Every OFTEN kind appears at least twice. Every answer is given: {"the key points an examiner looks for, and the diagram to draw" if med else "the final value with its unit, or the key steps"}. 3 to 5 points to ponder. Never put a chapter number in a question.
+
+The chapter:
+<<<
+{chapter_text[:14000]}
+>>>"""
+
+
+def mixed(P, chapters_brief):
+    """Mixed examples and exercises that join the unit's chapters."""
+    U = P['unit']; S = P['subject']; med = _medical(P)
+    return f"""Write the "Mixed examples and exercises" section at the end of {S['name']}, Unit {U['n']}: {U['name']}, NCERT Class 12 style. Every item joins two or more chapters.
+
+The chapters and what each teaches:
+{chapters_brief}
+
+Reply with JSON:
+{{"examples": [{EXAMPLE_NCERT}],
+  "exercises": [{{"group": "short|problem|long", "level": "remember|understand|apply|analyze", "kind": "mixed", "q": "the question", "marks": 5, "a": "the answer"}}]}}
+Counts: 4 to 5 examples ({"model answers, at least two of them cases" if med else "full exam questions worked step by step"}), with "kind" "mixed"; 10 to 12 exercises in the three groups, each with its answer. Never put a chapter number in a question."""
+
+
 def review(P, k, text):
     U = P['unit']; S = P['subject']; st = U['subtopics'][k - 1]
-    return f"""You are checking chapter {U['n']}.{k} ("{st['t']}") of a {S['name']} unit book for Indian B.Tech students before it is published. Read it as a strict examiner and a careful teacher.
+    return f"""You are checking chapter {U['n']}.{k} ("{st['t']}") of a {S['name']} unit book for {'Indian MBBS students' if _medical(P) else 'Indian B.Tech students'} before it is published. Read it as a strict examiner and a careful teacher.
 
 Report only real problems:
-- high: a factual or technical error, a wrong number or unit, a wrong step in the worked example, code whose shown output is wrong, a definition that contradicts the standard textbooks, a quiz answer that is wrong, content that belongs to another chapter, a sentence a student would misunderstand.
+- high: a factual or technical error (for anatomy: a wrong root value, nerve supply, boundary, content, relation or side), a wrong number or unit, a wrong step in a worked example or model answer, code whose shown output is wrong, a definition that contradicts the standard textbooks, a quiz answer that is wrong, content that belongs to another chapter, a sentence a student would misunderstand.
 - low: unclear wording, a missing small point, style.
 
 The chapter:
@@ -199,7 +313,7 @@ Chapter JSON:
 
 def resize(P, k, chapter_json, words, low, high):
     verb = 'longer: add explanation, an extra step or a short example in the sections (not filler)' if words < low else 'shorter: cut repetition and side remarks, keep every part'
-    return f"""This chapter JSON has about {words} words; it must have {low}-{high}. Make it {verb}. Keep the same shape, the figure, the worked example and the quiz levels. Reply with the whole chapter JSON.
+    return f"""This chapter JSON has about {words} words; it must have {low}-{high}. Make it {verb}. Keep the same shape, the figure, every worked example (with its kind and marks) and the quiz levels. Reply with the whole chapter JSON.
 
 {json.dumps(chapter_json, ensure_ascii=False)}"""
 

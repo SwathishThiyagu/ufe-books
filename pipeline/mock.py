@@ -30,6 +30,13 @@ def answer(P):
                     'about': para('This unit', 110),
                     'chapters': [{'k': k, 'idea': s['t'], 'figure': 'blocks', 'example': 'a small numeric question', 'trap': 'a common slip'} for k, s in enumerate(U['subtopics'], 1)],
                     'links': [[k, k + 1, 'leads to'] for k in range(1, len(U['subtopics']))]}
+        if task.startswith('px'):
+            return {'exercises': [{'group': g, 'level': 'apply', 'kind': f'k{i % 3}', 'q': f'Exercise {i}: find the average of 2, 4 and {i}.', 'marks': 2 + i % 4, 'a': f'The average is {(6 + i) / 3:.2f}.'}
+                                  for i, g in enumerate(['short'] * 5 + ['problem'] * 4 + ['long'] * 3)],
+                    'ponder': [para('Ponder', 18), para('Wonder', 18), para('Notice', 18)]}
+        if task == 'mixed':
+            return {'examples': [{'kind': 'mixed', 'marks': 10, 'question': f'Mixed question {i}.', 'steps': ['First idea.', 'Second idea.'], 'answer': 'Done.', 'check': '', 'values': []} for i in range(4)],
+                    'exercises': [{'group': g, 'level': 'understand', 'kind': 'mixed', 'q': f'Mixed exercise {i}?', 'marks': 4, 'a': 'Key points here.'} for i, g in enumerate(['short'] * 4 + ['problem'] * 3 + ['long'] * 3)]}
         m = re.match(r'(ch|revise|resize|chfix)(\d+)', task)
         if m:
             k = int(m.group(2)); t = U['subtopics'][k - 1]['t']
@@ -44,9 +51,12 @@ def answer(P):
             if k == 3:
                 secs[1]['blocks'].append({'type': 'code', 'lang': 'python', 'code': 'print(sum(range(5)))', 'output': '10'})
                 secs[2]['blocks'].append({'type': 'table', 'head': ['Call', 'Meaning'], 'rows': [['fork()', 'make a child process'], ['exec()', 'load a new program']]})
+            import os
+            exs = [ex] + ([dict(ex, kind=f'k{i}', marks=4 + i) for i in range(4)] if os.environ.get('NCERT') else [])
+            if os.environ.get('NCERT'): exs[0] = dict(ex, kind='k0', marks=4)
             return {'lead': para(t, 80), 'prereq': '', 'sections': secs,
                     'figure': {'after_section': 1, 'caption': f'How {t.lower()} works.', 'spec': dict(FIGS[(k - 1) % len(FIGS)], aria=f'Diagram of {t}')},
-                    'examples': [ex], 'traps': [para('Trap', 20), para('Slip', 20), para('Look-alike', 20)],
+                    'examples': exs, 'traps': [para('Trap', 20), para('Slip', 20), para('Look-alike', 20)],
                     'quiz': [{'level': l, 'q': f'{l.capitalize()} question about {t}?', 'marks': 2 + i % 3, 'a': para('Answer', 25)} for i, l in enumerate(['remember', 'understand', 'apply', 'analyze', 'apply', 'understand'])],
                     'beyond': 'Not for the exam. ' + para('Industry', 50)}
         if task.startswith('review'):

@@ -100,7 +100,62 @@ def figure_html(spec, uid, num, caption, fallback_title, fallback_steps):
     return f'<figure class="fig">{svg}<figcaption><b>Figure {num}</b> {inline(caption)}</figcaption></figure>', ok
 
 
-def chapter_html(P, k, ch, ids):
+def example_html(j, ex, ids, ncert):
+    """One worked example (NCERT mode: numbered from 1 in each chapter, with its exam kind and marks)."""
+    if ncert:
+        try: mk = int(ex.get('marks', 0))
+        except (TypeError, ValueError): mk = 0
+        kind = re.sub(r'[^a-z0-9-]', '', str(ex.get('kind', '')).lower()) or 'example'
+        head = f'<div class="example" data-kind="{kind}"' + (f' data-marks="{mk}"' if mk else '') + f'><h4>Example {j + 1}</h4>'
+        q = f'<p><b>Question.</b> {inline(ex.get("question"), ids)}' + (f' <i>({mk} marks)</i>' if mk else '') + '</p>'
+    else:
+        head = f'<div class="example"><h4>{"Worked example" if j == 0 else "Worked example 2"}</h4>'
+        q = f'<p><b>Question.</b> {inline(ex.get("question"), ids)}</p>'
+    e = [head, q]
+    cd = ex.get('code') or {}
+    if isinstance(cd, dict) and str(cd.get('code', '')).strip():
+        lang = LANG.get(str(cd.get('lang', '')).lower(), str(cd.get('lang', '')))
+        e.append((f'<p><b>{lang} program.</b></p>' if lang else '') + code_block(cd['code']))
+    if ex.get('steps'):
+        e.append('<ol class="steps">' + ''.join(f'<li>{inline(x, ids)}</li>' for x in ex['steps']) + '</ol>')
+    dr = ex.get('dry_run') or {}
+    if isinstance(dr, dict) and dr.get('rows'):
+        e.append('<p><b>Dry run</b></p>' + table(dr.get('head'), dr.get('rows'), ids))
+    if str(ex.get('output', '')).strip():
+        e.append('<p><b>Output</b></p>' + code_block(ex['output']))
+    if ex.get('answer'):
+        e.append(f'<p><b>Answer.</b> {inline(ex["answer"], ids)}</p>')
+    e.append('</div>')
+    return ''.join(e)
+
+
+EX_GROUPS = (("short", "Short answer"), ("problem", "Problems and short essays"), ("long", "Long answer"))
+
+
+def exercises_html(items, ids):
+    """The exercise set: every question a <details> with its level, kind, marks and answer (check_book.py --ncert)."""
+    items = [x for x in items or [] if isinstance(x, dict) and str(x.get('q', '')).strip()]
+    if not items: return ''
+    out = ['<div class="quiz exercises"><h4>Exercises</h4>']
+    for g, title in EX_GROUPS:
+        grp = [x for x in items if str(x.get('group', '')).lower().startswith(g[:4])] if g != 'problem' else \
+              [x for x in items if not str(x.get('group', '')).lower().startswith(('shor', 'long'))]
+        if not grp: continue
+        out.append(f'<h5>{title}</h5>')
+        for x in grp:
+            lv = str(x.get('level', 'understand')).lower()
+            lv = lv if lv in LEVELS else ('analyze' if lv.startswith('anal') or lv == 'evaluate' else 'understand')
+            try: mk = int(x.get('marks', 2))
+            except (TypeError, ValueError): mk = 2
+            kind = re.sub(r'[^a-z0-9-]', '', str(x.get('kind', '')).lower()) or 'exercise'
+            out.append(f'<details class="q" data-level="{lv}" data-kind="{kind}"><summary><span class="lvl">{lv.capitalize()}</span> '
+                       f'<span style="min-width:0;overflow-wrap:anywhere">{inline(x.get("q"), ids)}</span> <span class="marks">{mk} marks</span></summary>'
+                       f'<p>{inline(x.get("a") or "", ids)}</p></details>')
+    out.append('</div>')
+    return ''.join(out)
+
+
+def chapter_html(P, k, ch, ids, px=None):
     U = P['unit']; st = U['subtopics'][k - 1]; N = U['n']
     out = [f'<section class="ch" id="{st["id"]}" data-n="{k}">',
            f'<h2><span class="num">{N}.{k}</span> {html.escape(st["t"], quote=False)}</h2>',
@@ -121,25 +176,14 @@ def chapter_html(P, k, ch, ids):
                                      [s.get('h3', '') for s in ch.get('sections') or [] if isinstance(s, dict)])
             out.append(fh)
     exs = [e for e in ch.get('examples') or [] if isinstance(e, dict)]
+    ncert = px is not None
     for j, ex in enumerate(exs):
-        h4 = 'Worked example' if j == 0 else 'Worked example 2'
-        e = [f'<div class="example"><h4>{h4}</h4>', f'<p><b>Question.</b> {inline(ex.get("question"), ids)}</p>']
-        cd = ex.get('code') or {}
-        if isinstance(cd, dict) and str(cd.get('code', '')).strip():
-            lang = LANG.get(str(cd.get('lang', '')).lower(), str(cd.get('lang', '')))
-            e.append((f'<p><b>{lang} program.</b></p>' if lang else '') + code_block(cd['code']))
-        if ex.get('steps'):
-            e.append('<ol class="steps">' + ''.join(f'<li>{inline(x, ids)}</li>' for x in ex['steps']) + '</ol>')
-        dr = ex.get('dry_run') or {}
-        if isinstance(dr, dict) and dr.get('rows'):
-            e.append('<p><b>Dry run</b></p>' + table(dr.get('head'), dr.get('rows'), ids))
-        if str(ex.get('output', '')).strip():
-            e.append('<p><b>Output</b></p>' + code_block(ex['output']))
-        if ex.get('answer'):
-            e.append(f'<p><b>Answer.</b> {inline(ex["answer"], ids)}</p>')
-        e.append('</div>')
-        out.append(''.join(e))
-    out.append('<div class="traps"><h4>Exam traps</h4><ul>' + ''.join(f'<li>{inline(t, ids)}</li>' for t in ch.get('traps') or []) + '</ul></div>')
+        out.append(example_html(j, ex, ids, ncert))
+    if ncert:
+        out.append(exercises_html(px.get('exercises'), ids))
+    ponder = [p for p in ((px or {}).get('ponder') or []) if str(p).strip()]
+    out.append('<div class="traps"><h4>Exam traps</h4><ul>' + ''.join(f'<li>{inline(t, ids)}</li>' for t in ch.get('traps') or []) + '</ul>'
+               + ('<h4>Points to ponder</h4><ul>' + ''.join(f'<li>{inline(p, ids)}</li>' for p in ponder) + '</ul>' if ponder else '') + '</div>')
     qs = []
     for q in [q for q in ch.get('quiz') or [] if isinstance(q, dict)]:
         lv = str(q.get('level', 'understand')).lower()
@@ -272,11 +316,24 @@ def sources_html(us, web_checked):
     return ''.join(out)
 
 
-def book(P, shell, plan, chapters_html, us, web_checked):
+def mixed_html(mx, ids=()):
+    """Mixed examples and exercises that join the chapters (NCERT style)."""
+    if not mx: return ''
+    out = ['<section id="mixed"><h2>Mixed examples and exercises</h2>',
+           '<p>These join two or more chapters, the way long exam questions often do.</p>']
+    out += [example_html(j, ex, ids, True) for j, ex in enumerate([e for e in mx.get('examples') or [] if isinstance(e, dict)])]
+    out.append(exercises_html(mx.get('exercises'), ids))
+    out.append('</section>')
+    return ''.join(out)
+
+
+def book(P, shell, plan, chapters_html, us, web_checked, mixed=None):
     U = P['unit']; S = P['subject']
     dept = P.get('departments', {}).get(S.get('dept'), S.get('group', ''))
     total = len(P.get('other_units', [])) + 1
-    main = '\n'.join([about_html(P, plan)] + chapters_html + [summary_html(P, plan, us), bank_html(P, us), glossary_html(us), sources_html(us, web_checked)])
+    ids = {s_['id'] for s_ in U['subtopics']}
+    main = '\n'.join([about_html(P, plan)] + chapters_html + [summary_html(P, plan, us)] + ([mixed_html(mixed, ids)] if mixed else [])
+                      + [bank_html(P, us), glossary_html(us), sources_html(us, web_checked)])
     main = scrub(main)
     chips = f'<span class="chip">Usually Sem {S.get("usual_sem", "")}</span><span class="chip">{len(U["subtopics"])} chapters</span>'
     foot = (f'Built for the University free n easy YouTube channel from the universal syllabus of {S["name"]} (Oct 2026). '

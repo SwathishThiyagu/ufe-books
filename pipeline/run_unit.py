@@ -114,6 +114,7 @@ def check_chapter(P, k, final=False):
     st = P['unit']['subtopics'][k - 1]
     adv = 'advanced' in (st.get('tags') or [])
     lo, hi = (650, 1000) if adv else (900, 1700)
+    if PR.NCERT: lo, hi = (1500, 3000) if adv else (2000, 3800)
     def f(ch):
         p = []
         if not isinstance(ch, dict): return ['reply must be a JSON object']
@@ -141,6 +142,11 @@ def check_chapter(P, k, final=False):
         except F.FigureError as e:
             p.append(f'the figure cannot be drawn: {e}')
         if not str(fig.get('caption', '')).strip(): p.append('the figure needs a caption')
+        if PR.NCERT:
+            exs = [x for x in ch.get('examples') or [] if isinstance(x, dict)]
+            if not 4 <= len(exs) <= 9: p.append(f'give 5 to 8 examples (found {len(exs)}), one for every OFTEN kind')
+            if any(not str(x.get('kind', '')).strip() or not x.get('marks') for x in exs): p.append('every example needs "kind" (an id from the kinds list) and "marks"')
+            if re.search(r'\bExamples?\s+\d+\.\d+', json.dumps(ch, ensure_ascii=False)): p.append('never write a chapter number before an example ("Example 3.4")')
         for j, ex in enumerate(ch.get('examples') or [], 1):
             if not isinstance(ex, dict) or not ex.get('question') or not ex.get('steps') or not ex.get('answer'):
                 p.append(f'worked example {j} needs "question", "steps" and "answer"'); continue
@@ -173,6 +179,34 @@ def settle_code(ch, log, k):
     return flags
 
 
+def check_practice(d):
+    p = []
+    if not isinstance(d, dict): return ['reply must be a JSON object']
+    xs = [x for x in d.get('exercises') or [] if isinstance(x, dict)]
+    if not 10 <= len(xs) <= 17: p.append(f'give 12 to 15 exercises (found {len(xs)})')
+    if any(not str(x.get('q', '')).strip() or len(str(x.get('a', '')).split()) < 2 for x in xs): p.append('every exercise needs "q" and its answer "a"')
+    if any(not str(x.get('kind', '')).strip() for x in xs): p.append('every exercise needs "kind"')
+    try: [int(x.get('marks')) for x in xs]
+    except (TypeError, ValueError): p.append('every exercise needs whole-number "marks"')
+    groups = {str(x.get('group', '')).lower()[:4] for x in xs}
+    if not {'shor', 'long'} <= groups: p.append('exercises must include the groups short, problem and long')
+    if not 3 <= len([x for x in d.get('ponder') or [] if str(x).strip()]) <= 6: p.append('give 3 to 5 points to ponder')
+    if re.search(r'\b(?:Examples?|Exercises?)\s+\d+\.\d+', json.dumps(d, ensure_ascii=False)): p.append('never write chapter numbers ("Exercise 3.4")')
+    p += college_problems(json.dumps(d, ensure_ascii=False))
+    return p
+
+
+def check_mixed(d):
+    p = []
+    if not isinstance(d, dict): return ['reply must be a JSON object']
+    exs = [x for x in d.get('examples') or [] if isinstance(x, dict) and x.get('question') and x.get('steps')]
+    if not 4 <= len(exs) <= 6: p.append('give 4 to 5 examples, each with "question", "steps" and "answer"')
+    xs = [x for x in d.get('exercises') or [] if isinstance(x, dict) and str(x.get('q', '')).strip() and str(x.get('a', '')).strip()]
+    if not 10 <= len(xs) <= 15: p.append('give 10 to 12 exercises, each with "q" and "a"')
+    p += college_problems(json.dumps(d, ensure_ascii=False))
+    return p
+
+
 def check_unit(d):
     p = []
     if not isinstance(d, dict): return ['reply must be a JSON object']
@@ -198,6 +232,7 @@ def main():
     a = ap.parse_args()
     if os.environ.get('FREE_MOCK'): a.mock = a.offline = True     # used only to test ci.sh
     ent, P, shell = load(a.unit)
+    PR.SYSTEM = PR.system_for(P)       # MBBS packets get the medical audience and rules
     out = os.path.join(ROOT, a.out or ent['out'])
     S = State(a.state or os.path.join(ROOT, '.free', a.unit))
     logf = open(os.path.join(S.d, 'log.txt'), 'a', encoding='utf-8')
@@ -306,14 +341,27 @@ def main():
             with ThreadPoolExecutor(workers) as pool:
                 for f in [pool.submit(do_chapter, k) for k in range(1, len(subs) + 1)]: f.result()
         for k in range(1, len(subs) + 1): fix_quiz(k)
+        def do_practice(k):
+            if not PR.NCERT or S.get(f'px{k}'): return
+            d = ask.json(f'px{k}', PR.SYSTEM, PR.practice(P, k, R.plain_text(P, k, S.get(f'ch{k}'))), check=check_practice)
+            for x in check_practice(d): flag(f'chapter {k} exercises: {x}')
+            S.put(f'px{k}', d)
+        if PR.NCERT:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(workers) as pool:
+                for f in [pool.submit(do_practice, k) for k in range(1, len(subs) + 1)]: f.result()
+        brief = []
+        for k, s in enumerate(subs, 1):
+            ch = S.get(f'ch{k}')
+            terms = sorted(set(re.findall(r'<b>([^<]{2,40})</b>', json.dumps(ch, ensure_ascii=False))))[:12]
+            brief.append(f'{N}.{k} {s["t"]} (k={k}): {plan["chapters"][k - 1].get("idea", "")} Key terms: {", ".join(terms)}')
         us = S.get('unit')
         if us is None:
-            brief = []
-            for k, s in enumerate(subs, 1):
-                ch = S.get(f'ch{k}')
-                terms = sorted(set(re.findall(r'<b>([^<]{2,40})</b>', json.dumps(ch, ensure_ascii=False))))[:12]
-                brief.append(f'{N}.{k} {s["t"]} (k={k}): {plan["chapters"][k - 1].get("idea", "")} Key terms: {", ".join(terms)}')
             us = S.put('unit', ask.json('unit', PR.SYSTEM, PR.unit_sections(P, plan, '\n'.join(brief)), check=check_unit))
+        if PR.NCERT and not S.get('mixed'):
+            mx = ask.json('mixed', PR.SYSTEM, PR.mixed(P, '\n'.join(brief)), check=check_mixed)
+            for x in check_mixed(mx): flag(f'mixed section: {x}')
+            S.put('mixed', mx)
         web = S.get('web')
         if web is None:
             web = [] if a.offline else V.check_links(us.get('web'), log)
@@ -324,8 +372,9 @@ def main():
         # assemble, check, fix
         for rnd in range(3):
             chs, fig_bad = [], []
+            px = (lambda k: (S.get(f'px{k}') or {}) if PR.NCERT else None)
             for k in range(1, len(subs) + 1):
-                h, ok = R.chapter_html(P, k, S.get(f'ch{k}'), ids)
+                h, ok = R.chapter_html(P, k, S.get(f'ch{k}'), ids, px(k))
                 chs.append(h)
                 if not ok: fig_bad.append(k)
             for k in fig_bad:
@@ -342,11 +391,11 @@ def main():
                 except (F.FigureError, AttributeError, KeyError):
                     flag(f'chapter {k}: the figure could not be drawn; a plain box diagram stands in for it')
             if fig_bad:
-                chs = [R.chapter_html(P, k, S.get(f'ch{k}'), ids)[0] for k in range(1, len(subs) + 1)]
-            page = R.book(P, shell, plan, chs, us, web)
+                chs = [R.chapter_html(P, k, S.get(f'ch{k}'), ids, px(k))[0] for k in range(1, len(subs) + 1)]
+            page = R.book(P, shell, plan, chs, us, web, mixed=S.get('mixed') if PR.NCERT else None)
             os.makedirs(os.path.dirname(out), exist_ok=True)
             open(out, 'w', encoding='utf-8').write(page)
-            res = subprocess.run([sys.executable, os.path.join(ROOT, 'pack', 'check_book.py'), out, os.path.join(ROOT, 'packets', a.unit + '.json'), '--render'],
+            res = subprocess.run([sys.executable, os.path.join(ROOT, 'pack', 'check_book.py'), out, os.path.join(ROOT, 'packets', a.unit + '.json'), '--render'] + (['--ncert'] if PR.NCERT else []),
                                  capture_output=True, text=True)
             log('  checker: ' + res.stdout.strip().replace('\n', ' | ')[:900])
             if res.returncode == 0:
@@ -361,6 +410,8 @@ def main():
                     if S.get(f'resize{k}.{rnd}'): continue
                     adv = 'advanced' in (subs[k - 1].get('tags') or [])
                     lo, hi = (700, 900) if adv else (1000, 1500)
+                    if PR.NCERT:      # the checker counts the whole chapter (with exercises); resize only the chapter JSON
+                        cw = R.word_count(S.get(f'ch{k}')); hi = max(1500, cw - (w - 4500)); lo = hi - 600
                     new = ask.json(f'resize{k}', PR.SYSTEM, PR.resize(P, k, S.get(f'ch{k}'), w, lo, hi), check=check_chapter(P, k))
                     if isinstance(new, dict) and new.get('sections'):
                         for mm in settle_code(new, log, k): flag(mm)
@@ -380,6 +431,18 @@ def main():
                                 S.put(f'ch{i}', ch); acted = True
                             except (F.FigureError, AttributeError, KeyError):
                                 flag(f'figure {i}: labels spill outside the figure')
+                    continue
+                if PR.NCERT and re.search(r'exercise|mixed', pr):
+                    m = re.match(r'chapter "([^"]+)":', pr)
+                    key = (f'px{next((i for i, s_ in enumerate(subs, 1) if s_["id"] == m.group(1)), 0)}' if m else 'mixed')
+                    if key != 'px0' and not S.get(f'redo-{key}.{rnd}'):
+                        S.put(f'redo-{key}.{rnd}', True)
+                        if os.path.exists(S.path(key)): os.remove(S.path(key))
+                        if key == 'mixed':
+                            mx = ask.json('mixed', PR.SYSTEM, PR.mixed(P, '\n'.join(brief)), check=check_mixed); S.put('mixed', mx)
+                        else:
+                            kk = int(key[2:]); S.put(key, ask.json(key, PR.SYSTEM, PR.practice(P, kk, R.plain_text(P, kk, S.get(f'ch{kk}'))), check=check_practice))
+                        acted = True
                     continue
                 m = re.match(r'chapter "([^"]+)": (.*)', pr)
                 if m and 'words' not in pr:
