@@ -2,7 +2,7 @@
 
 - Book: `books/mbbs/mb-anat/mb-anat-u6.html`
 - Status: error
-- Model calls so far: 14 (64,272 tokens in, 213,965 out), 14.0 minutes
+- Model calls so far: 14 (64,272 tokens in, 213,965 out), 21.2 minutes
 
 ## For the reviewer
 
