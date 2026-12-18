@@ -1,15 +1,27 @@
 # ec-dsp-u1: free-model run
 
 - Book: `books/ece/ec-dsp/ec-dsp-u1.html`
-- Status: error
-- Model calls so far: 24 (96,331 tokens in, 229,587 out), 3.7 minutes
+- Status: ok
+- Model calls so far: 34 (131,922 tokens in, 311,155 out), 11.4 minutes
+
+## Checker
+
+```
+ec-dsp-u1.html: 8 chapters, 13424 words, 9 figures, 162 KB
+OK
+```
 
 ## For the reviewer
 
-- nothing flagged
+- chapter 1: the figure cannot be drawn: tree is too wide (5 leaves); use fewer leaves or shorter labels
+- chapter 1: the figure could not be drawn; a plain box diagram stands in for it
 
 ## Reviewer notes (after any revision)
 
+- ch 1 [high] Section 2, Exam traps and Q6 answer: The text has lost the '<' comparisons. It reads 'Causal: x[n]=0 for n0', 'Non-causal: has at least one nonzero sample for nBounded', 'Causal means zero for n0', and Q6 'nonzero at n0'. A student cannot read the causal/non-causal definition or the bounded definition, and 'nBounded' merges two separate terms.
+- ch 1 [high] Section 3, real exponential: The growth and decay conditions are incomplete: 'If |a|1 it grows; a=1 is constant; a=-1 alternates.' The decay case for |a|<1 is missing, and the growth condition is malformed.
+- ch 1 [high] Quiz Q6: The question explicitly asks whether the sequence is causal, anti-causal, non-causal, even or odd. The answer omits the anti-causal classification. A sequence that is nonzero only at n=-1 has zero samples for n>0, so it is anti-causal as well as non-causal.
+- ch 1 [low] Section 3, complex exponential: 'ejωn' is missing the superscript; a reader may read e, j, ω and n as separate factors.
 - ch 2 [low] Section 2, first two paragraphs on compression and expansion: The descriptions say x[Mn] 'keeps samples at original indices 0, M, 2M, ...' and x[n/M] 'places x[n] at n=0, M, 2M, ...'. Both lists leave out negative indices, even though y[n]=x[Mn] and y[n]=x[n/M] are defined for every integer n, so samples at negative multiples of M are also kept or placed. A student with a nonzero sample at, say, n=-2 could wrongly conclude x[2n] throws it away. The wording also does not clearly separate the original index from the output index.
 - ch 2 [low] Section 2, sentence 'For M=2 this doubles the index spacing': The sentence is ambiguous. In x[2n] the kept samples appear at consecutive output indices n=0,1,2,..., as the figure shows; what doubles is the step in the original index (2 per output sample). A student may read it as the output spacing doubling, which is the opposite of what x[2n] does.
 - ch 3 [high] Quiz Q2 answer: The answer is corrupted and unreadable: "If |x[n]| ≤ Bx y x and By finite numbers that do not depend on n." The implication, the output bound and the definition of Bx/By are all lost, so a student revising from this answer learns nothing correct.
