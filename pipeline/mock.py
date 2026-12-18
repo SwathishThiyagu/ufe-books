@@ -37,6 +37,9 @@ def answer(P):
         if task == 'mixed':
             return {'examples': [{'kind': 'mixed', 'marks': 10, 'question': f'Mixed question {i}.', 'steps': ['First idea.', 'Second idea.'], 'answer': 'Done.', 'check': '', 'values': []} for i in range(4)],
                     'exercises': [{'group': g, 'level': 'understand', 'kind': 'mixed', 'q': f'Mixed exercise {i}?', 'marks': 4, 'a': 'Key points here.'} for i, g in enumerate(['short'] * 4 + ['problem'] * 3 + ['long'] * 3)]}
+        if task.startswith('expand'):
+            n = len(re.findall(r'^Example \d+ \(', prompt, re.M))
+            return {'examples': [{'n': i + 1, 'steps': [para('<b>Point.</b> The full model answer', 60) for _ in range(6)], 'answer': 'Summary line.'} for i in range(n)]}
         m = re.match(r'(ch|revise|resize|chfix)(\d+)', task)
         if m:
             k = int(m.group(2)); t = U['subtopics'][k - 1]['t']

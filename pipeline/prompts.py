@@ -5,6 +5,7 @@ pipeline turns that JSON into the book's HTML, draws the figures and checks the 
 """
 import json, re, os
 
+MED = False                              # set by run_unit for MBBS packets (medical audience, model-answer lengths)
 NCERT = bool(os.environ.get("NCERT"))   # NCERT Class 12 style: examples by exam kind, exercises, points to ponder (skill ufe-exam-ready-books)
 
 SYSTEM = """You write one unit book of the "University free n easy" series: free study notes for Indian B.Tech students, read on a phone the week before an exam. Many readers have English as a second language.
@@ -21,7 +22,7 @@ How to write:
 Reply with one JSON object only, exactly in the shape asked for."""
 
 MEDICAL = """
-This book is for Indian MBBS students (first professional year, competency-based curriculum). Facts follow the standard textbooks (for anatomy: BD Chaurasia's Human Anatomy, Gray's Anatomy, Inderbir Singh, Langman). Give root values, nerve supplies, boundaries, contents, relations, blood supply and the applied (clinical) anatomy the way examiners expect, with the structure's name in <b>bold</b> where it first appears. Never give drug doses or treatment plans. Diagrams are schematic and labelled; say clearly which side and view a description uses. In this book, a "worked example" is a model answer to an exam question, written the way a top answer script reads."""
+This book is for Indian MBBS students (first professional year, competency-based curriculum). Facts follow the standard textbooks (for anatomy: BD Chaurasia's Human Anatomy, Gray's Anatomy, Inderbir Singh, Langman). Give root values, nerve supplies, boundaries, contents, relations, blood supply and the applied (clinical) anatomy the way examiners expect, with the structure's name in <b>bold</b> where it first appears. Where standard textbooks differ (a root value such as the ulnar nerve's, a variant course), give the usual textbook form with the minor contribution in brackets, e.g. ulnar nerve C(7)8, T1, and never build an exam trap on a point the books disagree on. Never give drug doses or treatment plans. Diagrams are schematic and labelled; say clearly which side and view a description uses. In this book, a "worked example" is a model answer to an exam question, written the way a top answer script reads."""
 
 
 def system_for(P):
@@ -35,6 +36,20 @@ def system_for(P):
 def _medical(P):
     S = P.get('subject', {})
     return S.get('scope') == 'mbbs' or str(S.get('id', '')).startswith('mb-')
+
+
+# model-answer length by marks (MBBS and other descriptive subjects): words in "steps" + "answer".
+# (min marks, target low, target high, floor the pipeline accepts): an answer under its floor is sent back to be written out in full
+ANSWER_LEN = [(10, 320, 450, 280), (7, 230, 320, 200), (4, 150, 220, 130), (1, 60, 120, 50)]
+
+
+def answer_len(marks):
+    try: m = int(marks)
+    except (TypeError, ValueError): m = 5
+    return next((lo, hi, fl) for mm, lo, hi, fl in ANSWER_LEN if m >= mm) if m >= 1 else (60, 120, 50)
+
+
+LEN_TABLE = "a 10-12 mark essay or case 320-450 words, a 7-9 mark answer 230-320, a 4-6 mark short essay 150-220, a 1-3 mark answer 60-120 (words in steps and answer together; the pipeline counts them and sends back any answer that is short)"
 
 
 def _kinds(st):
@@ -234,14 +249,14 @@ How the NCERT Class 12 books teach, and what to copy (never NCERT's text):
 - Examples climb in small steps: the first applies the idea directly; each later one adds one twist; the last is a full exam question at its usual marks.
 
 Parts:
-- Teaching: 2 to 4 sections, 900-1500 words in all. Cover everything the kinds list needs.
+- Teaching: 2 to 4 sections, {"700-1100 words in all: the model answers carry the detail, so the sections give the frame (what it is, how it is arranged, why it matters) and do not write out in advance what an example answers" if med else "900-1500 words in all"}. Cover everything the kinds list needs.
 - One figure (see the figure types below){"; for anatomy pick a schematic that teaches: a tree for a plexus or branching artery, blocks for boundaries and contents or for a nerve injury chain (cause, muscles lost, deformity, sensory loss)" if med else ""}.
-- 5 to 8 examples. Every OFTEN kind gets one, and most other kinds too; easy to hard; two examples of one kind must differ in something to think about. Each example has "kind" (an id from the list) and "marks".{"""
-  An example here is a MODEL ANSWER: write it the way a top answer script reads. For an essay: definition or introduction, then headings that match the parts asked (for example origin, course, relations, branches, supply, applied), the labelled diagram the examiner expects described in one step ("Diagram: ..., labels: ..."), and the applied or clinical part. For a case: the diagnosis in anatomical terms, then the reasoning point by point. A 10-12 mark answer is 300-450 words, a 4-5 mark answer 150-220 words, a reasoning or 3-mark answer 60-120 words.""" if med else " Numbers are worked in full with units; 'check' recomputes them."}
+- {"6 to 7 examples, 2 (at most 3) of them 10-12 mark essays or cases" if med else "5 to 8 examples"}. Every OFTEN kind gets one, and most other kinds too; easy to hard; two examples of one kind must differ in something to think about. Each example has "kind" (an id from the list) and "marks".{"""
+  An example here is a MODEL ANSWER: write it the way a top answer script reads. For an essay: definition or introduction, then headings that match the parts asked (for example origin, course, relations, branches, supply, applied), the labelled diagram the examiner expects described in one step ("Diagram: ..., labels: ..."), and the applied or clinical part. For a case: the diagnosis in anatomical terms, then the reasoning point by point. Write every answer out in full for its marks, never as an outline: """ + LEN_TABLE + ". A 10-12 mark answer on a nerve, for example, gives its root value, origin, course with relations at each level, every branch (muscular, cutaneous, articular), and the applied part (site of injury, muscles lost, deformity, sensory loss)." if med else " Numbers are worked in full with units; 'check' recomputes them."}
 - 3 to 5 exam traps.
 - 5 to 6 "Check yourself" quiz questions covering remember, understand, apply and analyze; marks 2 to 6.
 - Beyond the syllabus: 3 to 5 sentences.
-In all, 2,200-3,600 words. Never write a chapter number in front of an example ("Example 3.4"): the book numbers examples itself.
+In all, {"2,600-3,600" if med else "2,200-3,600"} words. Never write a chapter number in front of an example ("Example 3.4"): the book numbers examples itself.
 
 Reply with JSON in exactly this shape:
 {shape}
@@ -260,7 +275,7 @@ The kinds of exam question on this chapter (OFTEN = asked again and again):
 Reply with JSON:
 {{"exercises": [{{"group": "short|problem|long", "level": "remember|understand|apply|analyze", "kind": "an id from the list", "q": "the question", "marks": 2, "a": "the answer"}}],
   "ponder": ["a short note on what students get wrong or wonder about"]}}
-Counts: 12 to 15 exercises: 5 to 6 short (1-3 marks; 3 of them one-best-answer multiple choice with the four options written in "q" as (a) ... (b) ... (c) ... (d) ..., and "a" giving the letter and a one-line reason), 4 to 5 problems or {"short essays (4-6 marks)" if med else "numericals (4-8 marks)"}, 3 to 4 long answers ({"10-12 marks, at least one a case" if med else "8-16 marks"}). Every OFTEN kind appears at least twice. Every answer is given: {"the key points an examiner looks for, and the diagram to draw" if med else "the final value with its unit, or the key steps"}. 3 to 5 points to ponder. Never put a chapter number in a question.
+Counts: 12 to 15 exercises: 5 to 6 short (1-3 marks; 3 of them one-best-answer multiple choice with the four options written in "q" as (a) ... (b) ... (c) ... (d) ..., and "a" giving the letter and a one-line reason), 4 to 5 problems or {"short essays (4-6 marks)" if med else "numericals (4-8 marks)"}, 3 to 4 long answers ({"10-12 marks, at least one a case" if med else "8-16 marks"}). Every OFTEN kind appears at least twice. Every answer is given: {"the key points an examiner looks for, and the diagram to draw, as key points, not an essay: a long answer in 40-70 words, a short essay in 25-45, a short answer in 10-25 (about 1,000 words for the whole set)" if med else "the final value with its unit, or the key steps"}. 3 to 5 points to ponder. Never put a chapter number in a question.
 
 The chapter:
 <<<
@@ -279,7 +294,7 @@ The chapters and what each teaches:
 Reply with JSON:
 {{"examples": [{EXAMPLE_NCERT}],
   "exercises": [{{"group": "short|problem|long", "level": "remember|understand|apply|analyze", "kind": "mixed", "q": "the question", "marks": 5, "a": "the answer"}}]}}
-Counts: 4 to 5 examples ({"model answers, at least two of them cases" if med else "full exam questions worked step by step"}), with "kind" "mixed"; 10 to 12 exercises in the three groups, each with its answer. Never put a chapter number in a question."""
+Counts: 4 to 5 examples ({"model answers written out in full, at least two of them 10-12 mark cases; " + LEN_TABLE if med else "full exam questions worked step by step"}), with "kind" "mixed"; 10 to 12 exercises in the three groups, each with its answer. Never put a chapter number in a question."""
 
 
 def review(P, k, text):
@@ -305,7 +320,8 @@ def revise(P, k, chapter_json, issues):
 Problems:
 {json.dumps(issues, ensure_ascii=False, indent=1)}
 
-Keep every quiz item an object exactly like {{"level": "apply", "q": "the question", "marks": 3, "a": "the answer"}}, 6 to 8 of them with all four levels (remember, understand, apply, analyze).
+Keep every quiz item an object exactly like {{"level": "apply", "q": "the question", "marks": 3, "a": "the answer"}}, 6 to 8 of them with all four levels (remember, understand, apply, analyze).{"""
+Keep every worked example (model answer) at its full length; never shorten one.""" if NCERT else ""}
 
 Chapter JSON:
 {json.dumps(chapter_json, ensure_ascii=False)}"""
@@ -313,9 +329,29 @@ Chapter JSON:
 
 def resize(P, k, chapter_json, words, low, high):
     verb = 'longer: add explanation, an extra step or a short example in the sections (not filler)' if words < low else 'shorter: cut repetition and side remarks, keep every part'
+    if NCERT and words >= low: verb = 'shorter: cut only the teaching sections, the lead, the quiz answers and "beyond" (repetition, side remarks, anything an example already says); copy every worked example word for word'
     return f"""This chapter JSON has about {words} words; it must have {low}-{high}. Make it {verb}. Keep the same shape, the figure, every worked example (with its kind and marks) and the quiz levels. Reply with the whole chapter JSON.
 
 {json.dumps(chapter_json, ensure_ascii=False)}"""
+
+
+def expand(P, k, chapter_text, items):
+    """Write short model answers out in full for their marks. items: [(number, example dict, words now)]."""
+    U = P['unit']; st = U['subtopics'][k - 1]
+    rows = []
+    for j, ex, w in items:
+        lo, hi, _ = answer_len(ex.get('marks'))
+        rows.append(f'Example {j} ({ex.get("marks")} marks, kind {ex.get("kind")}): {w} words now, write {lo}-{hi}.\n' + json.dumps({x: ex.get(x) for x in ('question', 'steps', 'answer')}, ensure_ascii=False))
+    return f"""These model answers in chapter {U['n']}.{k} ("{st['t']}") are too short for their marks: they read as outlines. Rewrite each one in full, the way a top answer script reads in an MBBS university exam: an introduction or definition, then headings that match the parts asked, every fact an examiner gives marks for (root values, origin, course and relations, branches, boundaries, contents, blood and nerve supply, as the question needs), the labelled diagram described in one step ("Diagram: ..., labels: ..."), and the applied or clinical part. Correct facts only, from the standard textbooks; keep what is already right; no filler or repetition. Keep each question exactly as it is.
+
+{chr(10).join(rows)}
+
+Reply with JSON {{"examples": [{{"n": 1, "steps": ["one point per item, a bold heading where it helps"], "answer": "a one-line summary"}}]}}: one item per example above, in the same order, "n" its example number.
+
+The chapter, for context (do not contradict it):
+<<<
+{chapter_text[:12000]}
+>>>"""
 
 
 def figure_fix(P, k, fig, error, caption):

@@ -179,6 +179,22 @@ def settle_code(ch, log, k):
     return flags
 
 
+def answer_words(ex):
+    """Words in a model answer (steps and answer, tags stripped)."""
+    t = ' '.join(str(x) for x in (ex.get('steps') or [])) + ' ' + str(ex.get('answer') or '')
+    return len(re.sub(r'<[^>]+>', ' ', t).split())
+
+
+def short_answers(ch):
+    """MBBS NCERT books: the model answers under the floor for their marks, as [(number, example, words)]."""
+    if not (PR.NCERT and PR.MED) or not isinstance(ch, dict): return []
+    out = []
+    for j, ex in enumerate([x for x in ch.get('examples') or [] if isinstance(x, dict)], 1):
+        w = answer_words(ex)
+        if w < PR.answer_len(ex.get('marks'))[2]: out.append((j, ex, w))
+    return out
+
+
 def check_practice(d):
     p = []
     if not isinstance(d, dict): return ['reply must be a JSON object']
@@ -191,6 +207,9 @@ def check_practice(d):
     groups = {str(x.get('group', '')).lower()[:4] for x in xs}
     if not {'shor', 'long'} <= groups: p.append('exercises must include the groups short, problem and long')
     if not 3 <= len([x for x in d.get('ponder') or [] if str(x).strip()]) <= 6: p.append('give 3 to 5 points to ponder')
+    if PR.MED:
+        aw = sum(len(str(x.get('a', '')).split()) for x in xs)
+        if aw > 1400: p.append(f'~the answers have about {aw} words; give key points only (about 1,000 words for the whole set)')
     if re.search(r'\b(?:Examples?|Exercises?)\s+\d+\.\d+', json.dumps(d, ensure_ascii=False)): p.append('never write chapter numbers ("Exercise 3.4")')
     p += college_problems(json.dumps(d, ensure_ascii=False))
     return p
@@ -203,6 +222,7 @@ def check_mixed(d):
     if not 4 <= len(exs) <= 6: p.append('give 4 to 5 examples, each with "question", "steps" and "answer"')
     xs = [x for x in d.get('exercises') or [] if isinstance(x, dict) and str(x.get('q', '')).strip() and str(x.get('a', '')).strip()]
     if not 10 <= len(xs) <= 15: p.append('give 10 to 12 exercises, each with "q" and "a"')
+    p += [f'~example {j} ({ex.get("marks")} marks) has about {w} words; write it out in full ({PR.answer_len(ex.get("marks"))[0]}-{PR.answer_len(ex.get("marks"))[1]} words)' for j, ex, w in short_answers(d)]
     p += college_problems(json.dumps(d, ensure_ascii=False))
     return p
 
@@ -233,6 +253,7 @@ def main():
     if os.environ.get('FREE_MOCK'): a.mock = a.offline = True     # used only to test ci.sh
     ent, P, shell = load(a.unit)
     PR.SYSTEM = PR.system_for(P)       # MBBS packets get the medical audience and rules
+    PR.MED = PR._medical(P)
     out = os.path.join(ROOT, a.out or ent['out'])
     S = State(a.state or os.path.join(ROOT, '.free', a.unit))
     logf = open(os.path.join(S.d, 'log.txt'), 'a', encoding='utf-8')
@@ -291,6 +312,29 @@ def main():
                 for f in [pool.submit(redo, k) for k in range(1, len(subs) + 1)]: f.result()
             for fn in os.listdir(S.d):
                 if re.match(r'(chfix|resize|spill|figfix)\d+', fn): os.remove(os.path.join(S.d, fn))
+        def do_expand(k, ch, tag):
+            """Send back the model answers that are too short for their marks (MBBS NCERT books)."""
+            if S.get(f'expand{k}{tag}') or not short_answers(ch): return ch
+            items = short_answers(ch)
+            exs = [x for x in ch.get('examples') or [] if isinstance(x, dict)]
+            def chk(d):
+                got = d.get('examples') if isinstance(d, dict) else None
+                if not isinstance(got, list) or len(got) != len(items): return [f'give exactly {len(items)} items in "examples", one per example asked']
+                if any(not isinstance(g, dict) or not g.get('steps') for g in got): return ['every item needs "steps" and "answer"']
+                return [f'~example {j}: about {answer_words(g)} words; write {PR.answer_len(ex.get("marks"))[0]}-{PR.answer_len(ex.get("marks"))[1]}'
+                        for (j, ex, _), g in zip(items, got) if answer_words(g) < PR.answer_len(ex.get('marks'))[2]]
+            d = ask.json(f'expand{k}{tag}', PR.SYSTEM, PR.expand(P, k, R.plain_text(P, k, ch), items), check=chk)
+            if not [x for x in chk(d) if not x.startswith('~')]:
+                before = [w for _, _, w in items]
+                for (j, ex, _), g in zip(items, d['examples']):
+                    if answer_words(g) > answer_words(ex):
+                        exs[j - 1]['steps'] = g['steps']
+                        if str(g.get('answer', '')).strip(): exs[j - 1]['answer'] = g['answer']
+                ch['examples'] = exs
+                log(f'  expand {N}.{k}{tag}: {len(items)} answers, {before} -> {[answer_words(exs[j - 1]) for j, _, _ in items]} words')
+                S.put(f'ch{k}', ch)
+            S.put(f'expand{k}{tag}', True)
+            return ch
         def do_chapter(k):
             key = f'ch{k}'
             ch = S.get(key)
@@ -301,6 +345,7 @@ def main():
                 for x in check_chapter(P, k)(ch):
                     if not x.startswith('~'): flag(f'chapter {k}: {x}')
                 S.put(key, ch)
+            ch = do_expand(k, ch, 'a')       # before the review, so the reviewer reads the full answers
             if not a.no_review and not S.get(key + '.reviewed'):
                 rv = ask.json(f'review{k}', PR.SYSTEM, PR.review(P, k, R.plain_text(P, k, ch)), role='review', temperature=0.2)
                 issues = [i for i in (rv.get('issues') or []) if isinstance(i, dict)]
@@ -316,9 +361,12 @@ def main():
                         ch = fixed
                         for m in settle_code(ch, log, k): flag(m)
                         S.put(key, ch)
+                        ch = do_expand(k, ch, 'b')   # only if the revision shortened an answer
                     else:
                         flag(f'chapter {k}: the reviewer found {len(high)} serious problem(s) and the revision did not pass the checks; read the review in the state folder')
                 S.put(f'review{k}', issues); S.put(key + '.reviewed', True)
+            for j, ex, w in short_answers(S.get(key)):
+                flag(f'chapter {k}: model answer {j} ({ex.get("marks")} marks) is still only {w} words')
         def quiz_ok(ch):
             qz = [q for q in (ch.get('quiz') or []) if isinstance(q, dict) and q.get('q') and q.get('a')]
             return len(qz) >= 5 and set(R.LEVELS) <= {str(q.get('level', '')).lower() for q in qz}

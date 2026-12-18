@@ -83,6 +83,8 @@ Reuse the existing boxes so nothing new needs styling:
 
 With examples and exercises, a chapter is usually 2,500 to 4,500 words; `--ncert` accepts up to 5,000. The teaching text itself stays 900 to 1,600 words: the extra length is examples and exercises, never padding.
 
+**Descriptive subjects (MBBS and the like): a model answer is written out in full for its marks, never as an outline.** A 10-12 mark essay or case is 320-450 words, a 7-9 mark answer 230-320, a 4-6 mark short essay 150-220, a 1-3 mark answer 60-120 (words in the steps and the answer). The DeepSeek pipeline counts them and sends back any answer under 280 / 200 / 130 / 50 words (18 Dec 2026, after the Upper Limb pilot's 10-mark answers came out at about 190 words). To keep the chapter under 5,000 words, the teaching sections shrink to 700-1,100 words (the answers carry the detail), a chapter has 6 or 7 examples with 2 or 3 long ones, and exercise answers are key points (about 1,000 words for the whole set).
+
 ## Hand-back
 
 Per chapter: the number of kinds listed, how many are often, examples, exercises (by group), any kind without an example and why. For the unit: the checker's last line, and the share of often kinds with an example (it must be 100%).
