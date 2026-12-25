@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-tech-u3 (Nitrogen and Phosphate Fertilizer Industries), 25 Dec 2026
+
+- Packet unchanged; all 8 subtopics are chapters. Potash, liquid and biofertilizers, listed by some syllabi for this unit, have no subtopic of their own and are placed in the first chapter (types of fertilizer).
+- Checked by a different thread: 10 mistakes and 13 smaller points, all fixed; passed on recheck. No chapter held.
+- Indian Standards are named by number, title and year; no limit is quoted from a current edition. The 1.5% biuret limit is from IS 5406:1979 (read); the limit in IS 5406:2024 was not opened. IS 4544:2000 is withdrawn, replaced by IS 4544:2025.
+- Not confirmed: the text of the 2025 and 2026 amendments of the Ammonium Nitrate Rules (search listings only); plant values the book calls typical: NO yield by pressure, conversion and stripper data of stripping plants, phosphoric acid recoveries, hemihydrate conditions and free sulfate, DAP mole ratio 1.4, recycle 4 to 6 and 115 °C, CAN 25 to 27% N.
+- Confirmed in US EPA AP-42 chapter 8: urea reactor range, NO yield 93 to 98%, gauze temperature, SSP and TSP acid strengths, ammonia split and granule size for DAP, ammonium nitrate melt strength.
