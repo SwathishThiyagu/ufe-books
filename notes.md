@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-unitop-u4 (Filtration, Packed Beds and Fluidization), 26 Dec 2026
+
+- New book: 5 chapters, 27 figures (10 with a 3D model beside the drawing), 43 worked examples, 82 exercises, 13 long questions with full answers. Checked by a second thread: 24 points found and fixed. Nothing is held.
+- Conventions: Kozeny constant 150/36 = 4.17 (Carman's 5 is named); c is the dry cake mass per m³ of filtrate; the viscous formula is called accurate below Re_p of about 1, and "about 20" only a rough rule, with its error given.
+- The `<title>` keeps "Unit 4" because check_book.py asks for it. Nothing else that students see has a unit number.
+- Packet: the NIT Trichy, NIT Surathkal and Manipal `where` entries are not lists of this unit. NIT Trichy's is a unit on particulate processes and storage, NIT Surathkal's (CH205N) is a laboratory course, and Manipal's (CHE 2221) spans most of the subject.
+- Packet: NIT Calicut is listed as covering the two first filtration subtopics, but has no `where` entry. Anna University is listed for fluidization, but its unit 4 list has no such topic; please check which of its units or courses holds it.
