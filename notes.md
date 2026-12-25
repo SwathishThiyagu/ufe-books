@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u5 (Engineering Geology, Structural Geology and Geological Maps)
+- 7 chapters, 34 drawings, 11 3D models. check_book.py --ncert --render: OK. Checked in a separate thread and passed.
+- Standards: IS 11315 (Parts 1 to 12) was revised in 2023 and IS 7422 in 2024 and 2025. The new text could not be opened, so joint spacing classes come from IS 11315 (Part 2):1987, RQD classes from (Part 11):1985, the joint count from (Part 10):1987, and most map symbols from IS 7422 (Part 5):1992. The book says so.
+- Sliding and toppling conditions: IS 14448:1997, clause 4.2. The 20 degrees for planar sliding is called a common working rule; no source was opened for it.
+- Malpasset: only date, height, deaths, gneiss, missed fault and water pressure are told. The mechanism (fault dip, foliation, wedge) was left out because no source for it could be opened.
+- Textbooks were confirmed from catalogue or search listings, not opened.
+- Packet: some `where` entries hold whole-course topic lists, not only this unit's.
