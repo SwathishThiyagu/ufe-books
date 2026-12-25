@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-proc-u2 · Process Modelling and Dynamic Response (25 Dec 2026)
+
+- Written and checked by two separate threads on Opus 5.6; passed in the second round (checks/ic-proc-u2.md in the project folder). 9 chapters, 31 figures (9 with a 3D model beside the drawing), 64 worked examples, 114 exercises, 13 long questions. `check_book.py --ncert --render`: OK.
+- Packet unchanged; no error found in its data. Small point: the subtopic title "Transportation lag, time delay and Pade approximation" lacks the accent (Padé). The book keeps the title as given and writes Padé in the text.
+- `check_book.py` needs "Unit 2" in the page title; no other unit number is shown to students.
+- Not verified at the source: the names of the two-point methods (Smith; Sundaresan and Krishnaswamy) and the textbook details were seen in search listings only; the 1957 Smith predictor paper itself was not read (date and pages from Wikipedia). The constants of both methods agree with the first-order-plus-dead-time formula.
