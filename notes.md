@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u4 (Design for Multiple Reactions), 25 Dec 2026
+
+- Written new in NCERT style: 6 chapters, 21 figures, 4 of them with a 3D model beside a section drawing (tube bundle, chlorination vessel, side-feed tube, three tanks with split feed). Examples / exercises: 7/14, 7/14, 8/14, 6/13, 7/13, 5/10; mixed 5/12; 12 bank questions with full answers. Checked by a second thread and passed.
+- Packet: all 6 subtopics written as given. The IIT Delhi `where` entry is a whole-course topic list, and the NIT Surathkal entry (unit 1) covers equilibrium, kinetics and ideal reactors together, so neither shows the depth of this unit. "Optimum yield and conversion in CSTR and PFR" is tagged advanced (one syllabus), so its chapter is shorter.
+- Sources behind the industrial figures: 15 to 40 mol of water per mole of ethylene oxide (US 10,710,947); o-xylene oxidation at about 340 to 440 °C, 78 to 80 % selectivity, 10,000 tubes or more (US 7,226,567); iron(III) chloride catalyst for benzene chlorination (US 4,235,825). All three were read through a page-reading tool. The Denbigh (1958) and van de Vusse (1964) papers were confirmed from their records, not read in full. The chlorination vessel is a teaching model.
+- "Unit 4" appears only in the browser title, because check_book.py requires it. Rate constants and costs in the examples are practice values.
