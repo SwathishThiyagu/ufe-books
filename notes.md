@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u5 (Numerical Solution and Simulation Tools), 26 Dec 2026
+
+- 8 chapters, 34 figures (6 of them 3D models beside a section drawing), 52 chapter examples and 97 exercises plus a mixed set of 6 and 13, 15 long questions. Checked by a second thread in three rounds; list in `plans/btech-books/checks/ch-model-u5.md`.
+- Packet: no errors found. Four of the eight subtopics are tagged advanced (RK4, ode45, DAE strategies, Aspen), but the only full unit list for this book asks for RK4 and ode45 by name with tank, enclosed tank, three reactors and mixing vessel, so they are written at normal length. The third list also names split boundary value problems and tubular reactors with dispersion; the unsteady part is here, the steady part belongs to the distributed models unit.
+- MATLAB programs were run in GNU Octave 8.4. Simulink and Aspen Plus were not run; their numbers were calculated in Python and the book says so.
+- Not opened or not confirmed, so left out: MathWorks pages (other solvers, ode object), NIST source of the vapour pressure constants (compared with CoolProp instead, within 0.2 %), CSB report on Texas City (Wikipedia page used, which cites it), Aspen Plus default settings, UniSim and gPROMS.
+- The 3D viewer now slides or hides labels when a model is turned, so that no leader runs through another label (`eng_tail` part of the script in the book).
