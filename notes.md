@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-water-u5 (Canals and Diversion Headworks), 25 Dec 2026
+
+- Packet topics that belong to other units: the CE2002E list also holds gradually varied flow, hydraulic jumps, stilling basins, surges and specific energy (open channel hydraulics); the 21CEC206T list holds dams, their classification, galleries and environmental flows (dams unit); the CEPC22 list holds irrigation methods, micro irrigation, waterlogging and irrigation scheduling (irrigation unit). They were left out of this book. The CEPC22 entry has an empty unit title.
+- Standards read as full text: IS 7112:2002, 5968:1987, 10430:2000, 3873:1993, 9451:1994, 4839 (Parts 1 and 2):1992, 6966 (Part 1):1989, 6936:1992, 7114:1973, 7986:1976, 7784 (Part 1):2013. The 2022 edition of IS 9451 and one amendment each to IS 10430, 3873, 4839 (Parts 1 and 2), 7986 and 6966 (Part 1) could not be read; the book says so.
+- From general practice, no standard cited: tank weir types A to D, crest width a = 0.55(√H + √h), Sarda fall and cistern formulas, drowned coefficient 1.5 in the barrage crest example, regulator and offtake angles, kinds of river crossing on the Narmada canal.
+- IS 7986:1976 sets H_s/D = 0.375 to 0.48 for sharing silt; a proportional share of discharge needs about 0.3.
