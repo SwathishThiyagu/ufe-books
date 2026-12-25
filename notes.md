@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u1 (Foundations of Mathematical Modelling), batch 2, 25 Dec 2026
+
+- 7 chapters, 18 figures, 5 turnable 3D models. Written and checked in two separate threads on Opus 5.6; the checker's 19 points are all corrected.
+- Packet: the conservation-law and continuity chapters are tagged "advanced", but they are core topics of the subject, so they are written at full depth.
+- `check_book.py` requires "Unit 1" in the page title; the number appears nowhere else that students see.
+- Not verified at the source: the 6th edition of Lienhard and Lienhard, and the edition of Luyben, rest on search listings only. The publisher of Hangos and Cameron rests on the checker's search listing of the ISBN.
+- Three source pages (open.umn.edu, ahtt.mit.edu, pmc.ncbi.nlm.nih.gov) had been opened with the web reader although the network settings refuse these sites; their links, and the details that came only from them, were taken out.
+- The van der Waals constants of carbon dioxide are given as data and agree with the values computed from the critical point. The h, k and U values are illustrative.
