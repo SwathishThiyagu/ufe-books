@@ -1184,6 +1184,611 @@
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
 
+## me-cad-u1 (Foundations: CAD, CAM and CIM), new book, 25 Dec 2026
+
+- Written new from the packet: 5 chapters, 23 figures (4 of them technical drawings paired with a 3D model: bracket, vertical machining centre, robot cell, guarded cell), 49 worked examples, 84 exercises, 12 long bank questions. A separate checker passed it after 18 corrections.
+- Packet, wrong courses: `course_used` and `course_names` hold courses that are not CAD/CAM (a CFD course, a simulation and modelling course, a high-frequency circuit CAD course, a ROS integrated-systems course, a VLSI CAD course and an environmental simulation course). They need replacing with the real CAD/CAM or CIM courses, or removing.
+- Packet, coverage: subtopic 1 is credited to anna, srm, nitt and nitk, but `where` holds only the anna list.
+- Packet, gaps: geometric modelling with transformations and NC part programming have no unit in this subject. Topics listed under `where` with no subtopic of their own (computers in CIM, networks, the future automated factory, management of CIM, safety, advances) were placed in the chapters on CIM hardware and software and on implementing CIM.
+- Question kinds were marked often or sometimes by judgement; no real papers were scored for this subject.
+- Checked at source: the 1984 National Research Council report on CIM (its own text: design cost 15 to 30 %, overall lead time 30 to 60 %, production productivity 40 to 70 %, work in process 30 to 60 %). Textbook titles, editions and publishers confirmed for every book listed.
+- Not verified in a published source: the pump maker case history (18, 6 and 1 weeks; stock turns 4, 8 and 48) was found only in teaching slides, and the book says it is used in teaching. The Fanuc unattended-factory facts come from an encyclopedia page that cites a 2003 report.
+
+## me-cad-u2 (Automated Manufacturing, FMS and Process Planning), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a separate thread, which passed it after ten corrections. 9 chapters, 33 figures, 9 moving 3D models (each with a still for print), 50 worked examples and 123 exercises. No chapter held.
+- Packet: it gives only a list of topics for this unit, with no per-syllabus `where` entry, so depth was set from the topic list and standard textbooks. The list also names deadlocks and Petri nets, Industry 4.0, and digital and virtual manufacturing, which have no chapter of their own: deadlocks and Petri nets are in the FMS chapter, the others in the process control chapter. `course_used` looks wrong for some universities (for example Computational Fluid Dynamics, and CAD of High Frequency Circuits).
+- The unit number appears only in the page `<title>`, because check_book.py insists on it.
+- Not verified from an opened source: the full Opitz value table. The digit structure and the values of the 15100 example are confirmed; the other values agree with the table as the writer and the checker know it.
+- Standards given with their years: ISO/IEC 15420:2025, ISO/IEC 16388:2023, ISO/IEC 18004:2024, IEC 61131-3:2025, ISO 3691-4:2023, ISO 23247-1:2021.
+
+## me-cad-u3 (Finite Element Method Fundamentals), 25 Dec 2026
+
+- 9 chapters, 21 figures, 5 three.js models (plate with a hole, stepped bar, element shapes, stress cube, bracket), 64 examples and 125 exercises with the mixed set, 13 full-length bank answers. A second thread checked it: eleven small corrections, all applied.
+- Finite element values (plate with a hole, cantilever convergence, bracket) come from code written for the book. The checking thread confirmed them with separate finite element code and closed-form results.
+- Packet data to fix: `where` lists only 3 universities although more are credited with the subtopics; one entry gives a whole course as unit 1 with an empty title; the NITT entry is a computational fluid dynamics course (finite volume and finite difference topics); several `course_used` entries belong to other subjects; the packet's `out` path (03_Books/...) is out of date, queue.json is right.
+- Syllabus gaps: papers often ask Gauss elimination, which no subtopic names (worked in the pre-processing, solution and post-processing chapter), and eigenvalue problems, which this unit does not list (not added).
+- The checker needs "Unit 3" in the page title; the book shows no unit number anywhere else.
+
+## me-cad-u4 (One-Dimensional Finite Elements), new book, 25 Dec 2026
+
+- New book on Opus 5.6: 8 chapters, 24 figures, 5 of them a technical drawing beside a 3D model with steps (tapered bar, stepped bar between walls, spring rig, two-bar bracket, portal frame). Checked by a different thread, passed. `check_book.py --ncert --render`: OK.
+- Conventions: quadratic bar nodes run left, centre, right; upward and anticlockwise are positive in beams and frames; tension is positive; end forces are [k]{q} − {f}; n_f is the number of degrees of freedom per node.
+- Every number recomputed in Python (bar, spring, truss, beam and frame solvers, with a second route for each answer).
+- Packet notes: the course list of this subject mixes in courses that are not CAD/CAM or finite elements (computational fluid dynamics, VLSI CAD, Monte Carlo simulation, peridynamics, high-frequency circuit CAD, cyber-physical systems, ROS integrated systems), and four of the seven `course_used` entries point to such courses or to one that does not teach this unit. The `where` list has only two entries, so the depth of the unit was set from those two and from the standard textbooks. No subtopic looks misplaced.
+- Known shell point: table headings print in capitals, so units change ("mm" to "MM"); this book sets `th{text-transform:none}`. Matrix brackets drawn with CSS gradients hide the numbers in print; use real borders.
+
+## me-cad-u5 (Two-Dimensional and Isoparametric Elements), written 25 Dec 2026
+
+- Written by Opus 5.6 and passed by a separate checking thread. 9 chapters, 40 figures, 9 3D models. Nothing held.
+- Packet: `where` has rows for only two universities although the subtopics are marked for more. One row puts a whole course under one unit with an empty title. The other lists "1D heat conduction problems", which belongs to the applications unit (me-cad-u6).
+- Packet: several `course_used` entries are other courses (Simulation and Modelling, CAD of High Frequency Circuits, ROS Integrated Systems, CFD), and one is a CIM course, not a finite element course.
+- Packet: `out` differs from queue.json; the queue.json path was used.
+- check_book.py demands "Unit 5" in the page title, so it stays there. No unit number appears in the text.
+- Finite element results (cantilever, thick cylinder, plate with a hole) come from programs written for this book. The checker repeated them with its own program. Mesh, supports and Gauss points are stated beside each result.
+- Left out: who named the isoparametric element, and when. No source could be opened that says it.
+- Not opened by the checker: the COMSOL page on singularities (no answer to its reader); the writer had opened it.
+
+## me-cad-u6 (FEA Applications: Heat, Vibration, Fluids), 25 Dec 2026
+
+- 5 chapters, 25 figures, 7 with a 3D model; 34 chapter examples and 66 exercises, 4 mixed examples and 11 mixed exercises. Written on Opus 5.6 and checked by a separate thread, which repeated the computer runs with its own programs. Nothing held.
+- Packet notes: `where` lists only two syllabi for this unit. The computational fluid dynamics list there (conservativeness, boundedness, transportiveness, finite volumes, explicit, implicit and Crank-Nicolson schemes) is covered in the heat and fluid flow chapters. "Biomedical and MEMS applications" has no subtopic of its own; it is covered in the case studies chapter.
+- Not confirmed: UN R13-H (500 N pedal force) was read in the text published in the EU as 2015/2364. The newer EU text 2026/502 could not be opened. The BAJA rule for primary roll cage tubes could not be confirmed, so the book gives no rule numbers for the cage.
+- The part data of the car components, the sensor beam and the hip stem are invented for teaching.
+- The book does not say that only a few universities teach the two advanced chapters; the checker asked for claims about universities and exams to be removed. The "advanced" tags stay in the chapter list.
+
+## me-materials-u1 (Crystal Structure and Imperfections), new book, 25 Dec 2026
+
+- Written on Opus 5.6. 8 chapters, 23 figures, 8 interactive 3D models beside matching diagrams (32 steps), 59 examples, 113 exercises, 11 long answers written out in full. A separate thread checked it, all of its points were fixed, and it passed. check_book.py --ncert --render prints OK.
+- Packet audit (first unit of the subject), `where` data to fix:
+  - ME25C08: the entry given for this unit is "Constitution of Alloys and Phase Diagrams", which belongs to unit 2. Its topic strings are also broken ("and peritectoid reactions", "Iron" / "Iron carbide equilibrium diagram", "cast-Iron microstructure").
+  - 21MEC203T unit 1 spans phase diagrams and heat treatment, so it belongs to units 2 and 3 as well.
+  - Entries whose topics are only phase diagrams do not support that university's tick for X-ray diffraction or microscopy.
+  - One course title has lost its apostrophe ("It s a materials world!").
+  - CE202N is a civil engineering materials course used for a mechanical subject.
+  - CHL2008 is a whole-course topic list, not one unit.
+  - Several universities ticked in `unis` have no `where` entry.
+- Not confirmed at a primary source: the solubility limits in copper of tin (about 15.8 wt%) and aluminium (about 9.4 wt%), given in the book as rounded atom per cent; the atomic radii were taken from the standard textbook table, not checked one by one; the two lattice parameters of iron at 912 °C only agree with the 1955 measurements after assuming their unit.
+- "Unit 1" appears only in the page title, because check_book.py requires it. The book itself carries no unit or chapter numbers, as the batch rules ask.
+- IS 4748:2021 is based on ISO 643:2019, which ISO 643:2024 has replaced; the book says so.
+- Photographs: three CC BY 4.0 micrographs, credited in the caption and in Sources.
+
+## me-materials-u2 (Phase Diagrams and Iron-Carbon System), 25 Dec 2026
+
+- 8 chapters, 27 figures, 10 turning 3D models. Checked by a separate thread; all its corrections are in.
+- Packet: one syllabus list for this unit is mostly extractive metallurgy and heat treatment, which belong to other units. Two lists include TTT and CCT diagrams, which belong to Heat Treatment of Steels. Hume-Rothery rules overlap Crystal Structure and Imperfections. Ternary diagrams and directional solidification have no subtopic.
+- Iron-carbon values used: 727 C, 0.022, 0.76, 2.14, 4.30, 6.70, 1147 C, 1493 C. The book says which other values students may meet.
+- Not confirmed at a source: the surface energies and the latent heats per cubic metre in the nucleation examples. They are given as data in the questions.
+- The browser title still holds "Unit 2" because check_book.py requires it. No heading or caption has a unit number.
+
+## me-materials-u3 · Engineering Materials and Metallurgy, Heat Treatment of Steels
+
+- 8 chapters, 37,900 words, 40 figures (12 of them moving 3D models beside a diagram), 50 worked chapter examples and 5 mixed ones. `check_book.py --ncert --render` OK. Checked by another thread: 24 points found, all fixed, passed.
+- Packet notes: no unit of this subject teaches diffusion, so the surface hardening chapter explains it briefly. One college list in this packet describes blast furnace extraction, which belongs to Ferrous and Non-Ferrous Alloys.
+- The page title says "Unit 3" only because the checker needs it.
+- Jominy cooling rates are interpolated from an open teaching table that starts at 3.2 mm, so the book gives no rate nearer to the quenched end. The TTT values are typical ones, and the CCT diagram and quench curves are calculated from them.
+- IS 1786:2008 is quoted as the fourth revision; a draft fifth revision went out for comments in 2025. Check it again before the next edition.
+- Nothing is held.
+
+## me-materials-u4 (Ferrous and Non-Ferrous Alloys), new book, 25 Dec 2026
+
+- 9 chapters, 50 figures, 8 3D models, 66 worked examples and 136 exercises. Written and checked by two different threads on Opus 5.6; passed after 22 + 3 points.
+- Packet: one topic list says "Mandrex" process; it should be Midrex. The extraction of copper, zinc, aluminium and titanium, and shape memory alloys, are listed as topics but have no subtopic of their own; they are covered in the chapter of each metal.
+- The last subtopic (iron and steel making) is tagged advanced; it is the shortest chapter.
+- The page title still says "Unit 4" because check_book.py requires it. No unit number is shown inside the page.
+- Not confirmed at a source: the coefficients of the Andrews Ac1 formula; the elongation ranges in the sheet-steel chart, and the tempering and ageing curves (labelled typical or illustrative); most of the conductivity values other than C26000 and C17200. IS 6911:2026 was confirmed only on a certification adviser's page.
+
+## me-materials-u5 (Deformation, Mechanical Testing and Failure), new book, 25 Dec 2026
+
+- Packet unchanged; no errors noticed (not unit 1, so no full audit). 9 chapters, 74 worked examples and 127 exercises with answers (mixed set included), 55 figures, 12 of them 3D models beside a technical diagram, and one public domain photo (tanker Schenectady, US Government). `check_book.py --ncert --render`: OK. Checked by a different thread: 23 points on wording and figures, all fixed.
+- The two chapters tagged advanced (hardness, impact) are short on theory but carry full examples and exercises.
+- Standards: numbers and years read in the BIS committee list of 25 Dec 2026 (IS 1608 Part 1, 1500, 1501, 1586, 6885, 1757, 1598, 5075, 3407, 3531). IS 3531:2024 has the text of ISO 8044:2020, which ISO has replaced with ISO 8044:2024. The text of the standards was not opened: Izod sizes and speeds, the 5 second rule of the cold Charpy test and the F/D² ranges are standard knowledge. IS 8062 is not cited, because its current edition was not confirmed.
+- Kept but not checked against a source: typical K_IC ranges, E = 390 GPa for alumina, the K and n values of the Hollomon curves, and the hardness of copper after annealing in one example (practice data).
+- Which question kinds come up often is a judgement from the syllabi and textbooks; no exam papers were scored for this subject.
+- "Unit 5" stands only in the page title, because the checker asks for it.
+
+## me-materials-u6 (Polymers, Ceramics, Composites and Advanced Materials), 25 Dec 2026
+
+- Nine chapters, 146 drawings, 16 3D models built from the same part lists as their section diagrams. No photos. Checked by a second thread (346 values recomputed, all right; 27 wording and drawing points fixed).
+- Packet: "Commodity and engineering polymers" is tagged advanced, but it is written at full length. Intermetallics are listed for this unit but have no subtopic; they are covered in the chapter on selection of materials.
+- Standards: IS 269:2015, IS 455:2015, IS 1489 (Part 1):2015 and IS 4031 are in force on the BIS list of committee CED 2; revisions of the first three are in print but not yet published. Look again before a reprint.
+- Not confirmed at a source, and worded so in the book: yield stress of electrorheological fluids (no number given), exact calcium and titanium hydride amounts in the melt route for foam (about 1.5 % and 1 to 2 %), strength and modulus of zirconium glass (given as data to take). Prices are assumed. Newer editions of Ashby and Askeland exist; the book names the editions used.
+
+## ec-measure-u1 (Measurement Fundamentals and Errors), 25 Dec 2026
+
+- Audit of the subject's packet data (first unit). "Loading effects" is tagged advanced, but it is standard exam material: suggest removing the tag. The NITT, Manipal and NITK lists for this unit come from metrology or thermal measurement courses mapped in. The SRM list is mostly analog meters (unit 2) and the NITC list mostly belongs to later units. "Oscilloscope for dynamic events" belongs to unit 5, Electronic Instruments and Oscilloscopes.
+- check_book.py insists on "Unit 1" in the page <title>, against the rule of no unit numbers for students. It appears only there.
+- Checked at source: SI defining constants (BIPM), history of the metre (NIST), VIM terms, Legal Metrology Act 2009 (Department of Consumer Affairs), IS 1248 (Part 1):2021, IS 3624:1987, JCGM 101:2008.
+- Not quoted because it could not be opened: the list of accuracy class numbers in IS 1248 and IEC 60051. Exam question kinds rest on one open paper plus standard kinds.
+- Four 3D models beside technical diagrams: Bourdon gauge, dead-weight tester, mirror scale, strip-chart recorder. Passed by a separate checking thread after one round of 19 fixes.
+
+## ec-measure-u2 (Analog Meters and Instrument Transformers), new book, 25 Dec 2026
+
+- Written and checked by two different threads on Opus 5.6. 6 chapters, 25 figures (8 with a 3D model beside the technical drawing), 41 chapter examples and 5 mixed, 80 chapter exercises and 12 mixed, 12 long bank questions with full answers. Every number was computed in Python and recomputed by the checker.
+- Packet: some `course_used` entries (metrology, thermal engineering courses) do not belong to this subject. Rectifier, thermocouple and electrostatic instruments are listed by some syllabi but have no universal subtopic; they are covered inside the PMMC and electrodynamometer chapters. Digital instruments listed under this unit belong to the electronic instruments unit. Magnetic measurements is tagged advanced, so that chapter is shorter.
+- Standards: the class limits are those of IS 2705 (Part 2):1992 and IS 3156 (Part 2):1992, both withdrawn, and the book says so. In force: IS 16227 (Part 2):2016 (= IEC 61869-2:2012) and IS 16227 (Part 3):2015. Their own limit tables could not be opened, so it is not verified that the limits are unchanged.
+- Assumed for drawing, and stated in the captions: the shape of the hysteresis loop between its measured points, and the 0.7 power law of the CT loss current.
+- The checker asks for "Unit 2" in the title element; no unit number appears in the visible text.
+
+## ec-measure-u3 · Measurement of Power and Energy
+
+- Packet unchanged; no wrong subtopic found. Reactive power measurement is tagged advanced, but the one-wattmeter and two-wattmeter methods for vars are common exam questions, so the chapter covers them fully.
+- Covered inside the seven chapters though not listed as subtopics: kVA and trivector metering, phantom loading, three-phase and moving-iron power factor meters, resonance and Weston frequency meters.
+- check_book.py needs "Unit 3" in the title element; no unit number appears elsewhere in the book.
+- Standards used: IS 13010:2002 (limits at unity power factor, creep and starting; the 0.5 power factor rows were unreadable in the scan and are not quoted), IS 1248 (Parts 3 and 5):2021, the CEA meter regulations with the amendment of 1 April 2026, IEEE Std 1459-2025.
+
+## ec-measure-u4 (Measurement of R, L and C), new book, 25 Dec 2026
+
+- 8 chapters, 34 figures, 4 3D models; checked by a separate thread, passed in round 2. No chapter held.
+- Packet: "Ohmmeters", "Frequency measurements" and "Transformer ratio bridges" are listed by the source syllabi but have no universal subtopic. They are covered in the medium-resistance, capacitance-bridge and Wagner-earth chapters. "Wein" in the topic lists should be "Wien".
+- `check_book.py` insists on "Unit 4" in the title element; it appears nowhere else in the book.
+- Standards: IEC 60228:2023 conductor limits were confirmed from cable references that quote it, because the standard is not free to read. The polarization index of 2 or more is given as common practice, with no standard quoted.
+- Print: the shared style sheet hid the second panel of two-panel figures. This book marks them `.duo.two` and shows both panels.
+
+## ec-measure-u5 (Electronic Instruments and Oscilloscopes), new book, 25 Dec 2026
+
+- Packet unchanged; all 9 subtopics written, no chapter added and none held. No error found in the packet's subtopic list. check_book.py insists on "Unit 5" in the title tag, so the number stands there and nowhere else.
+- 57 figures, five of them a 3D model beside a technical diagram (vacuum thermocouple, digital multimeter, variable air capacitor, cathode ray tube, 10:1 probe). All drawn for the book, no borrowed image.
+- Question kinds marked often, each with an example: loading, waveform error of a.c. meters, DVM digits, ramp count, dual-slope count, successive approximation, multirange design, analog against digital multimeter, counter error, Q-meter (basic, shunt error, distributed capacitance), CRT sensitivity, screen reading, probe, Lissajous phase and frequency, DSO memory and aliasing, Wien and function generator, heterodyne wave analyzer, THD, spectrum analyzer sweep.
+- Every number computed in Python, and checked again by the checking thread. Titles and editions confirmed on publisher or standards pages: Kalsi 4th edition 2020, Bell 3rd edition (Oxford University Press India), IEC 61010-2-033:2023, IEEE 1057-2017. Sawhney, and Helfrick and Cooper 1990, were confirmed in catalogues by the check of ec-measure-u1. The textbooks and the two standards themselves were not opened.
+- Checked by a second thread: round 1 found 4 mistakes and 14 smaller points, all fixed; round 2 passed.
+
+## ec-measure-u6 (Transducers and Data Acquisition), 25 Dec 2026
+
+- Packet: all 9 subtopics are chapters; no factual error in the subtopic list. Two entries under `course_names` belong to other subjects (SRM "Software Measurements and Metrics"; NIT Trichy "Computer Relaying and Phasor Measurement Unit").
+- The SRM `where` entry lists oscilloscopes, signal generators and calibration of meters, which belong to other units of this subject. Only its LED, LCD and organic LED topics are covered here.
+- Standards confirmed: IS 2848:2023 (IEC 60751:2022), IS 16923 (Part 1):2018 (IEC 60584-1:2013), ISO 5167-2:2022, IEC 60381-1:1982, IEEE 1451.0-2024.
+- Inputs chosen for an example or drawn by eye, and called that in the book: Venturi loss of 12%; the pressure curves between calculated levels.
+- `check_book.py` insists on "Unit 6" in the title element. The page itself shows no unit number.
+- 56 figures, 11 with a 3D model beside the drawing (own WebGL viewer, no library). No borrowed pictures.
+
+## ec-wireless-u1 (Cellular Concept and System Design), first unit of the subject, 25 Dec 2026
+
+- Book: 8 chapters in packet order, 20 figures, of which 4 are pairs of a technical drawing and a 3D step model (massive MIMO antenna unit, handoff on the road, cavity filter, three-sector mast). Checked by a second thread in two rounds.
+- Packet, wrong course: the NIT Calicut entry is "Static Var Compensation and Harmonic Filtering (EE4034E)", an electrical power course. Its matches for "frequency reuse" and "power control" are false, so those counts are one too high.
+- Packet, too broad: the NIT Surathkal entry is a whole "Fundamentals of 5G" course, not one unit. The SRM entry is unit 4 of a Wireless Networks course.
+- Packet, thin: the NIT Trichy unit has only two topic lines.
+- Packet, tag: "Trunking and grade of service" is tagged advanced, but it is standard in this unit. It was written at normal depth.
+- Kinds of question without a worked example are descriptive ones; they have exercises with model answers.
+- Not confirmed at a source: the 12 by 8 layout of the 192-element antenna. The text calls it an example.
+- check_book.py needs "Unit 1" in the page title, so the browser title still has it; no unit number is shown on the page itself.
+
+## ec-wireless-u2 (Large-Scale Path Loss), 25 Dec 2026
+
+- 6 chapters, 17 figures (6 with a 3D model), 43 chapter examples, 76 exercises, a mixed set and 15 long questions with full answers. Checked by a second thread in two rounds; `check_book.py --ncert --render` prints OK. Nothing held.
+- Packet: the course_used "Static Var Compensation and Harmonic Filtering" (EE4034E) and similar entries do not fit this subject and should be corrected. The 6 subtopics are right.
+- Checker: it insists on "Unit 2" in the page title, against the rule of no unit numbers in what students see.
+- Sources opened: ITU-R P.525-5, P.526-16, P.529-2 (withdrawn series, used for the Hata formula), P.2109-2, Report M.2244, 3GPP TR 38.901 v19.4.0, a GSMA summary of ICNIRP 2020. P.2109-2 gives median entry losses of 15.7 and 30.9 dB at 3.5 GHz.
+- Kept but not checked at a primary source: the path loss exponent table, the usual shadowing ranges and Okumura's 10 to 14 dB spread (standard textbooks). India's present exposure limit was found only in press reports, so the book gives no figure.
+
+## ec-wireless-u3 (Small-Scale Fading and Multipath), 25 Dec 2026
+
+- New book, 8 chapters, written and checked on Opus 5.6; checked by a separate thread in two rounds, every number recomputed.
+- Packet errors: one source in `where` is a whole 5G course, not a wireless communication unit; another is the wrong course ("Static Var Compensation and Harmonic Filtering", its matches are false); one row is a whole-course list whose title is "Total Number of contact hours"; one row mixes in large-scale path loss topics and has an empty title.
+- "Doppler shift" is tagged advanced because only one source lists it by name. It is standard and every later chapter needs it, so it has a full chapter.
+- Topics missing from the subtopics: measurement of small-scale fading (pulse, sliding correlator, swept frequency) is taught in Time-varying channel impulse response; level crossing rate and average fade duration are taught in Statistical fading models.
+- Not verified at source: clause 7.7.2 of 3GPP TR 38.901 could not be read, so the statement that TDL-A, B, C have no line of sight and TDL-D, E have it rests on the K-factor list of the MathWorks nrTDLChannel page. Clarke 1968 was confirmed from its bibliographic record.
+- The words "Unit 3" stay in the browser title only, because check_book.py requires them.
+
+## ec-wireless-u4 (Modulation, Equalization and Diversity), 25 Dec 2026
+
+- New book, 6 chapters in packet order, NCERT mode: 53 worked examples, 99 exercises with answers (chapters and mixed set), 13 long bank questions with full answers, 26 figures, 3 turnable 3D models (MSK phase on a cylinder, ±45° panel antenna, access point with two antennas). check_book.py --ncert --render: OK. Written on Opus 5.6; checked by a different thread, which passed it after one round of fixes. Nothing is held.
+- Every number was computed in Python. The GMSK bandwidth table, the K = 7 coded error curves and the LMS curves come from simulations made for the book, and the checker's own simulations agree. The 4.2 dB for the K = 7 code at a BER of 10⁻⁵ comes from that simulation, not from a published source.
+- Opened at the source: 3GPP TS 45.003 (GSM speech coding), ITU-R M.1371 (edition 6), ETSI EN 300 175-2 V2.9.1 (DECT), the GMSK paper of 1981 and the fading capacity paper of 1997. The general efficiency figures of class C and class A or AB amplifiers were not checked at a source. The PDC system was left out because its modulation could not be confirmed.
+- "Unit 4" is only in the page's <title>, because check_book.py requires it.
+- Packet notes: NIT Calicut's course_used is "Static Var Compensation and Harmonic Filtering (EE4034E)", which is a power subject, not wireless. Manipal's unit title "Total Number of contact hours" and the leading "36" of its first topic are left over from the hours table. SRM's course_used is "Wireless Networks" and NIT Surathkal's is "Fundamentals of 5G", which may not fit this unit.
+
+## ec-wireless-u5 · Spread Spectrum and Multiple Access
+
+- Packet unchanged. check_book.py --ncert --render OK: 6 chapters, 62 figures, 6 of them with a 3D model.
+- Packet error: `course_used` is "Static Var Compensation and Harmonic Filtering", which is not a Wireless Communication course.
+- Packet error: one topic list is about networking and packet reservation (PRMA), not this unit.
+- The other-cell interference (f = 0.44 at path loss exponent 4) was computed for this book over 60 rings of cells.
+- Checked in the standards by the checking thread: GSM (ETSI TS 145 002), W-CDMA (ETSI TS 125 211 and 125 214), GPS (IS-GPS-200N), Bluetooth 1.1. LTE and 5G NR values were checked on secondary pages only.
+
+## ec-wireless-u6 (Wireless Networks and Standards), 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a separate thread (two rounds; report in the project folder, plans/btech-books/checks/ec-wireless-u6.md). check_book.py --ncert --render prints OK: 9 chapters, 44,502 words, 36 figures (31 drawings and 5 pairs of technical drawing and 3D step model, plus print stills), 54 chapter examples and 5 mixed, 103 chapter exercises and 11 mixed.
+- Packet errors: in `where`, the "course_used" of one institute is "Static Var Compensation and Harmonic Filtering (EE4034E)", which is not a wireless course; another institute's topic list for this unit holds laboratory experiments. Neither was used.
+- The packet has the fixed network (PSTN), GSM to 5G, WLAN, sensor networks and mobility in one unit. All 9 subtopics were kept, in packet order.
+- Not read in an official table: the largest LTE transport block of 75,376 bits, the EDGE rates per slot, the eight codes of IS-95B, the upper edge (3.67 GHz) of India's mid-band, and the DECT and HiperLAN values. They agree with secondary sources or papers.
+- Read at the source: TRAI press release 166 of 2026, PIB release 2288305, TS 138 300, TS 145 002, TS 125 211, TS 102 221, ITU-R M.1450-2, RFC 3561, RFC 5944, 47 CFR part 96.
+
+## ee-gtd-u1 (Conventional Power Generation), first of subject, 25 Dec 2026
+
+- Packet errors: the EE3401 unit 1 entry is "Transmission Line Parameters"; only its first topic (structure of a power system) belongs here, the rest belongs to the line parameters unit. EEPC17 is counted for the subtopics but its entry lists no topics. EE403N lists only nuclear topics, nothing on steam, hydro or gas.
+- Standards and rules checked at a source: IS 6512:2019 (replaces the 1984 edition), IS 7396 (Part 1):1985, IS 12800 (Part 1):1993, AERB/NF/SC/S (Rev. 1) 2014, siting guidelines of 1987, Grid Code 2023, ash notification of 31 December 2021, G.S.R. 465(E) of July 2025.
+- Current facts that will age: installed capacity on 31 March 2026, breeder first criticality 6 April 2026, Finnish repository licensed in October 2026 but not yet in use, combined cycle record 64.18 %.
+- Assumed values: the cost figures in the nuclear cost example, as the example says.
+- Question kinds: no past papers were counted for this subject, so "often" is a judgement. Descriptive kinds have full written answers in the exercises and question bank, not a worked example.
+- The page title keeps "Unit 1" because check_book.py asks for it; it appears nowhere else in the book.
+- Checked by a separate thread, two rounds, passed.
+
+## ee-gtd-u2 Power Plant Economics
+- Packet: cost of energy, depreciation and tariffs are standard topics of this unit but have no subtopic of their own. Tariffs are taught in the maximum demand chapter; cost of energy and depreciation in the factors chapter. A subtopic for each would be better.
+- Packet: the NIT Trichy `where` entry is a distribution unit. Only its power factor improvement part belongs here.
+- "Unit 2" stays in `<title>` only because check_book.py insists on it; nothing else that students see has a unit number.
+- India's record demand of 270.8 GW (21 May 2026) is quoted from Down To Earth, which cites the Ministry of Power.
+- B. R. Gupta, Generation of Electrical Energy: chapter names left out because they could not be confirmed.
+- Checked by a second thread: two rounds, 15 points, all fixed.
+
+## ee-gtd-u3 (Transmission Line Parameters), 25 Dec 2026
+
+- Packet: no errors found; all 7 subtopics written as chapters.
+- Indian Standard: IS 398 (Part 2):1996 (ACSR conductors) has been replaced by IS 398 (Part 2):2025, fourth revision. The book names the 2025 edition as the one in force and quotes sizes and resistance limits from the 1996 text, which can be read in full. The final draft of the 2025 revision keeps the resistivity limit (0.028264 ohm mm2/m) and lowers the limits per kilometre a little (0.1363 for 30/7 of 3.00 mm, 0.0677 for 54/7 of 3.18 mm, 0.0549 for 54/7 of 3.53 mm). The published 2025 text was not seen.
+- "Unit 3" appears only in the page <title>, because check_book.py requires it. Headings and captions carry no unit or chapter numbers.
+- Beyond the syllabus: eight wires per phase at 1000 kV (CSEE overview, 2020) and HSIL bundles off the circle (Khan and Ghassemi, CEIDP 2023) were both opened. A claim of equal charge on every wire was removed because no source was found.
+- Checked by a separate thread in two rounds; every number was recomputed in Python.
+
+## ee-gtd-u4 (Performance of Transmission Lines) new book, 25 Dec 2026
+
+- 8 chapters, 32 drawn figures, 4 turnable 3D models (three-phase line with R, L, C and G; EHV shunt reactor; four-conductor bundle with corona ring; line-to-cable junction with arrester), each beside a technical drawing. 55 chapter examples, 112 exercises, a mixed set (5 and 12), 14 long questions. 99 question kinds, 60 with a worked example; the other 39 (mostly short statements) are exercises with answers.
+- Packet: nothing wrong found. All 15 Anna topics and all 9 NIT Trichy topics are covered. The NIT Trichy `where` entry has an empty title. Travelling waves is listed by one syllabus only.
+- Line data come from the CEA draft first amendment (2024) to the Manual on Transmission Planning Criteria, Annexure II, and the book says it is a draft. Voltage limits: CEA Grid Standards 2010. Arresters: IS 15086 (Part 4):2017.
+- Peterson's F values, the surface factors and the 80% foul-weather rule were confirmed on teaching pages and in a paper, not in the original papers.
+- Sources: the edition, year and chapters of Kothari and Nagrath could not be confirmed, so only authors, title and publisher are given.
+- The page `<title>` keeps "Unit 4" because check_book.py requires it; no unit number appears in the page itself.
+
+## ee-gtd-u5 (Overhead Line Design and Insulators), 25 Dec 2026
+
+- 6 chapters, 32 figures (8 with a 3D model beside the technical diagram), 50 worked examples, 95 exercises and a question bank. Checked by a separate thread; all numbers recomputed twice.
+- Packet: "Methods of grounding" is marked as covered by two universities, but the topic list of the second one (Transmission and Distribution of Electrical Energy) does not name grounding. `subject.course_names` and `course_used` also hold courses that do not belong to this subject (Thermal Power Plant Instrumentation; Advanced Materials for Energy Generation and Storage).
+- check_book.py insists on "Unit 5" in the page title, although students should not see unit numbers. The number stands only in the `<title>`.
+- Read in an older edition only: IS 802 (Part 1/Sec 1):1995 (revised 2015) and IEC TS 60815-1:2008 (second edition November 2025). The book says so.
+- Not confirmed at the source: the clearance schedule of the CEA 2023 regulations (not quoted), the air density formula and U10 = U50(1 - 1.3 sigma) of IEC 60060-1, the traditional insulator test values (from a teaching site, marked as textbook values), and the year 1917 of the Petersen patent.
+- Older clearance rule (Indian Electricity Rules 1956, rule 77): 5.2 m plus 0.3 m for every 33 kV above 33 kV, so 6.1 m holds for 132 kV and not for every lower voltage.
+
+## ee-gtd-u6 (Underground Cables and Distribution), 25 Dec 2026
+
+- Packet: only two universities' lists stand behind this unit, and the cable topics are in neither `where` list, although the first four subtopics are about cables. All 9 subtopics were written as named.
+- The `<title>` keeps "Unit 6" because check_book.py asks for it. No other visible text has a unit number.
+- Standards as listed by BIS in December 2026: IS 7098 (Part 1):2025, (Part 2):2011, (Part 3):1993; IS 1554 (Part 1):1988; IS 1255:1983; IS 3961 (Part 6):2016 and (Part 7):2017; IS 1180 (Part 1):2014; IS 12360:2026 (based on IEC 60038, 230/400 V). IS 692:1994 is withdrawn.
+- The +6/-9 % limit at 11 kV is in the 2024 draft of IS 12360 and in the JERC Electricity Supply Code Regulations, 2010; the final edition of IS 12360 was not seen, so the book names the supply code (a 2018 code has followed it).
+- Surge impedances follow ee-gtd-u4: 378, 370, 309, 267, 240 ohm at 132, 220, 400, 765, 1200 kV.
+- Not confirmed at a source: the scope of IEC 60853, IEC 61850 as the language of digital substations, "homopolar links are rarely used". IEC 60287-3-2:2012 was seen as a catalogue title only.
+
+## ee-protect-u1 (Protection Fundamentals and Fuses), new book, 25 Dec 2026
+
+- Written with Opus 5.6 and passed by a separate checking thread. 46 worked examples, 83 exercises, 12 full-prose bank answers, 19 figures; 6 of them pair a drawing with an inline WebGL model (no library).
+- Packet errors: one `where` entry has `course_used` "High Voltage Engineering"; it should be that university's Protection and Switchgear course. Another entry lists "earthing and neutral grounding practices" here, but our syllabus has them in unit 6. An entry also lists relay definitions, codes and standards, classification and characteristic functions here; they belong to unit 2 (Relays). Only two `where` entries exist, so the depth was set from those and the standard textbooks.
+- Standards checked with BIS: IS 13703 Parts 1 and 2 are withdrawn (now IS/IEC 60269-1:2014 and 60269-2:2016); IS 2705 and IS 3156 (1992) are withdrawn (now IS 16227 Parts 2, 3 and 5); IS 2086:1993 is current. Fault clearing times: CEA (Grid Standards) Regulations, 2010, Table 4, read on a SlideShare copy.
+- Computed or typical, not measured: the fuse curves, CT excitation curves and critical-clearing curves; the captions say so. Shares of fault types are given as approximate because sources disagree.
+- The words "Unit 1" are only in the `<title>`, because check_book.py requires them there.
+
+## ee-protect-u2 (Relays and Relaying Schemes), 25 Dec 2026
+
+- New book: 8 chapters, 31 figures, 6 of them with a 3D model (hinged armature, induction disc, induction cup, core-balance CT, balanced beam, carrier equipment). Every drawing, graph and model is original. Checked by a different thread; 13 findings and 2 small edits applied.
+- Packet: one syllabus list puts digital relaying algorithms (least squares, differential equation, travelling wave) here. They belong to the Static and Numerical Relays unit and are only mentioned in the "beyond" boxes.
+- Packet: one `course_used` entry is a High Voltage Engineering course, not Protection and Switchgear.
+- Packet: protection philosophy and primary and backup protection, listed here by some syllabi, are covered in the first unit.
+- check_book.py insists on "Unit 2" in the page title tag; no unit number is visible on the page.
+- Seen only as copies, not on the issuing body's site: the 2010 grid standards clearance times (100 and 160 ms) and the March 2014 model setting calculations. The Merz-Price patent date could not be confirmed, so the book gives none.
+
+## ee-protect-u3 (Static and Numerical Relays), 25 Dec 2026
+
+- New book: 6 chapters, 16 figures, 4 3D models with matching drawings; checked by a different thread and passed.
+- Packet notes: the NIT Surathkal entry for this unit mixes in apparatus protection (transformer, alternator, motor, busbar), which belongs to unit 4 here. The NIT Calicut entry lists overcurrent, directional, differential and distance relays and relay coordination, which belong to unit 2, and pilot and travelling-wave schemes. The NIT Trichy entry adds apparatus and line protection (unit 4). These topics are not taught again in this book.
+- Typical values, not from a standard: burden of electromagnetic relays, GOOSE repeat intervals, output-relay and breaker times, relay life. Pickup crossing times of the full-cycle Fourier algorithm come from a simulation (20 samples a cycle, no offset).
+- IEEE C37.2-2022 and IEC 62439-3:2021 were confirmed from publishers' listings, not from the documents. BIS adoption of IEC 60255-151 is the 2009 edition.
+
+## ee-protect-u4 (Protection of Power Apparatus), new book, 25 Dec 2026
+
+- 7 chapters, 43 figures, 5 3D models (turbo-generator, Buchholz relay, oil transformer, metal-clad switchboard with frame leakage protection, bimetal overload relay). 52 chapter examples and 84 exercises, a mixed set of 5 examples and 12 exercises, 13 long bank answers in full. Written and checked by two different threads on Opus 5.6; every number recomputed by both.
+- Packet data, for the subject: `course_names.anna` holds "IP Core Design and Protection" (a chip-design course) and "High Voltage Engineering"; `course_used.anna` is "High Voltage Engineering (EE3701)", but the course for this subject is "Protection and Switchgear". High Voltage Engineering also appears for three other universities.
+- Packet data, for this unit: the `nitk` topic list also holds static relay topics (duality theorem, phase and amplitude comparison) that belong to the static relays unit. The `nitc` list names the protection of reactors, boosters and capacitors, which no universal subtopic covers; the book does not teach it (syllabus gap).
+- Not verified: the limits of negative sequence current are from IEC 60034-1:2010 and were not compared with IS/IEC 60034-1:2022. The trip-class times of IEC 60947-4-1 were taken from a maker's data sheet, not from the standard. IEEE C37.96 (motor protection) is not cited, because its 2012 edition is listed as inactive.
+- The page title keeps "Unit 4" only because check_book.py requires it.
+
+## ee-protect-u5 (Circuit Breakers), 25 Dec 2026
+
+- 8 chapters, 41 figures, 9 of them with a 3D model beside a matching drawing. Checked by a second thread and passed.
+- Packet: two `where` entries do not belong to this unit. The EE3701 entry is a High Voltage Engineering unit, "Dielectric Breakdown", and the EE4028E entry is "Over voltages and Causes of Fault". Both fit the insulation or overvoltage units better.
+- Topics from the lists with no chapter of their own: isolators and earthing switches are in the air-break and air-blast chapter, auto-reclosing and specifications in the ratings chapter, capacitor switching in the current chopping chapter.
+- Standards: IS/IEC 62271-100:2021 is current. IS 13118:1991 is withdrawn, and the book quotes its limit curve as withdrawn. The text of the 2021 standard was not opened.
+- Not confirmed on an open page: the copper-chromium chopping current of 3 to 5 A, and the vacuum interrupter pressure below about 0.01 Pa. The start of liquefaction of SF6 near -31 degrees C (filled to 6 bar at 20 degrees C) is a calculation with the CoolProp property library, not a quoted value.
+- check_book.py insists on "Unit 5" in the page title, so the browser tab shows it. The page itself shows no unit number.
+
+## ee-protect-u6 (Overvoltages and Insulation Coordination), 25 Dec 2026
+
+- 6 chapters, 27 figures, of which 6 pair a section drawing with a 3D model (tower, metal-oxide arrester, Ferranti surge absorber, transformer with rod gap and arrester, Petersen coil, pipe electrode). 46 chapter examples and 85 exercises, a mixed set of 5 examples and 12 exercises, 11 question bank answers in full. All numbers recomputed in Python and again by the checking thread.
+- Packet: no errors found.
+- Standards named: IS/IEC 60071-1:2019, 60071-2:2023 and 60071-4:2004; IS 2071 (Part 1):2016; IS 15086 Parts 4:2017, 5:2020, 8:2025 and 9:2019; IS 3043 (third revision, 2026). IS 3070 (Part 1) and IS 15086 (Part 1) are withdrawn.
+- Not confirmed on an open page: the volt-time formula V = CFO(0.58 + 1.39/sqrt(t)) for 2 to 11 microseconds (called "an approximate form" in the book), and the safety factors Ks = 1.15 and 1.05 in the 2023 edition of 60071-2 (read in the 1996 text; the free pages of the new edition stop before that clause). The 420 kV pairs 950/1300 and 1050/1425 kV were read from a scan with a disordered table.
+- Illustrative and labelled so in the book: the transformer volt-time curve and the proportions of the absorber, the Petersen coil and the pipe electrode.
+
+## ee-drives-u1 (Foundations: Drive Dynamics and Motor Selection), 25 Dec 2026
+
+- Checked by a separate thread in two rounds; passed. 7 chapters, 27 figures, of which 5 are drawings paired with 3D models; all drawn for the book.
+- Packet errors: the Anna University row (EI25C10) is a "DC Motor" unit with transformer topics and belongs to a machines course; the Manipal row lists a whole course under this unit; the NIT Surathkal topic list is doubled; the NIT Trichy, NIT Surathkal and Manipal rows have no unit title. Load equalisation, closed-loop control and modes of operation are listed by colleges but are in no subtopic; they are covered in the motor rating and drive components chapters. usual_sem 3 looks early for a drives course. The packet's `out` (03_Books/...) differs from this queue's `out` (books/...).
+- Standards: IS/IEC 60034-1:2022 (third revision, BIS, November 2024) supersedes IS 15999 (Part 1):2021. Duty, temperature-rise and excess-torque values in the book are from the open 2004 edition and are labelled so.
+- Not verified: the tables of the 2022 edition, IEC 60085 itself (class temperatures taken from the class names in the 2004 edition), IEC 60072-1 (list of common motor sizes). "Insulation life halves for every 10 °C" is given as a rough rule only.
+- The browser title keeps "Unit 1" because check_book.py requires it.
+
+## ee-drives-u2 (DC Motor Drives), 25 Dec 2026
+
+- Written and checked by different threads. 7 chapters, 51 worked examples (5 mixed), 102 exercises (12 mixed), 12 bank questions, 4 pre-rendered 3D models. `check_book.py --ncert --render` OK.
+- Packet `where` errors: the Anna entry (EI25C10, unit 5, "Tasks") lists tasks on dc generators and transformers, not dc drives; the NITK entry (EE363N, unit 1) is general drive dynamics and heating with its topics repeated, which belong to unit 1; the Manipal entry (MET 3201, unit 2, "Lab component") is a list of laboratory exercises.
+- The SRM, NIT Trichy and NIT Calicut entries also list converter control of dc motors. The book leaves it to the unit on converter-fed dc drives.
+- The packet's `out` path starts with `03_Books/`, the queue's with `books/`; the queue's path was used.
+- `<title>` keeps "Unit 2" because the checker requires it; no unit number is shown elsewhere.
+
+## ee-drives-u3 (Converter-Fed DC Drives), 25 Dec 2026
+
+- Book: 6 chapters, 22 drawings and graphs, 5 3D models each beside its drawing (IGBT module, disc thyristor, drive panel, battery forklift, closed-loop Hall sensor), 42 chapter examples and 84 exercises, 5 mixed examples and 13 exercises, 12 long questions with full answers. All numbers computed in Python. Checked and passed by the "Check Electric Drives books" thread. check_book.py --ncert --render: OK.
+- The unit number stays only in the page title, because check_book.py requires it there.
+- Syllabus data: one `where` entry (Manipal, MET 3201, unit 1) lists the whole course and not this unit. Starting, Ward Leonard and transient analysis in the SRM and NIT Trichy lists belong to unit 2 of the universal syllabus and are not taught again here.
+- Topics in the lists with no subtopic of their own: power diode, BJT and TRIAC are covered inside "Power devices for drives", and field weakening with a field converter inside the three-phase chapter.
+- Typical values that rest on general practice and not on one opened source: the 15 kW limit for single-phase drives, contactor and field reversal times, the 150 to 165 degree inversion limit, device drops and frequency ranges.
+- Sources opened: ABB DCS800 catalogue (480 V and 430 V dc on a 415 V supply), Hitachi Energy, Infineon and LEM product pages, NPTEL course 108104140.
+
+## ee-drives-u4 (Induction Motor Drives: Stator Control), new book, 25 Dec 2026
+
+- 8 chapters, 61 worked examples and 109 exercises with answers, 11 long questions answered in full, 69 figures counted by the checker, 5 3D models (still views and turning steps stored as pictures in the page).
+- Packet: several syllabus lists for this unit also name d-q axes, vector control and starting methods. Vector control belongs to the next unit (Rotor Control and Vector Control), so it is only pointed to here, and starting is covered briefly. No subtopic was added or moved.
+- The page title keeps the unit number only because check_book.py asks for it.
+- From common practice, with no opened source: IGBT carrier frequency of 2 to 16 kHz, a 5 to 10 % derating margin for inverter supply, and a cycloconverter output limit of about one third of the supply frequency.
+- Checked against web pages: Dahlander connection (invented 1897), IEC 61800-9-2:2023 with Amendment 1:2025.
+
+## ee-drives-u5 (Rotor Control and Vector Control), 25 Dec 2026
+
+- Written from the packet: 5 chapters, 21 flat figures and 4 3D models beside their technical drawings, 32 chapter examples and 63 exercises, 5 mixed examples and 11 mixed exercises, 11 question bank answers. Checked by a separate thread: passed after one round of figure fixes.
+- Packet, `course_names`: Manipal's "Design of Mechanical Drives" is a machine design course, not Electric Drives. Remove it.
+- Packet, `usual_sem` is 3, but this unit needs power converters and machines first. Check it against the course tables before it is shown to students.
+- Syllabus gap: one syllabus lists direct torque control and field weakening by name, but no subtopic has them. Both are taught inside the vector control chapter.
+- Naming: "static Scherbius" means the diode rectifier with a line-commutated inverter in some syllabi and the two-way converter in others. The book gives both ways in a table.
+- check_book.py insists on "Unit 5" in the page title, so the title keeps it; nothing else in the page shows a unit number.
+
+## ee-drives-u6 (Synchronous and Special Motor Drives), 25 Dec 2026
+
+- 7 chapters, 65 figures (stills and print strips included), 7 interactive 3D models (synchronous motor, load angle, PMSM rotors, BLDC motor, switched reluctance motor, hybrid stepper, servo motor), all beside technical drawings. No borrowed images. Checked by a separate thread: 11 points in the first round, passed in the second.
+- Packet: the EI25C10 entry (Electrical Machines and Drives, unit 4) lists power devices and dc and ac drives in general; only "Servo drives VFD" touches this unit, so its coverage of the synchronous, PMSM and BLDC subtopics should be checked against the full syllabus. The MET 3201 entry is the whole-course description, not one unit. ICPE44 unit 5 has an empty title.
+- Packet: "Self-controlled and load-commutated synchronous motor drives" is tagged advanced with one university, but 21EVC302J also lists self-control and current source inverter fed drives. It was written as a full chapter.
+- Topics in the lists without a subtopic of their own: cycloconverter-fed drive (taught in the self-control chapter), sensorless and model predictive control of the PMSM (taught in the PMSM chapter), synchronous reluctance motor (short treatment only), linear induction motor and universal motor (not covered here).
+- The page `<title>` has "Unit 6" because check_book.py requires it; no other visible text has a unit number.
+- Not confirmed at a source: the Dubey textbook entry was seen only in search results, not at the publisher; IEC 61800 seen in search results only; typical bandwidths of servo loops are usual engineering ranges without one source.
+
+## ce-env-u1 (Environmental Engineering, unit 1) syllabus-data notes
+- `where` anna: "Equipment for Pollution Control" is an air/water pollution equipment course, not water supply.
+- `where` manipal: course_used "Pollution Control and Safety in Chemical Industry (CHE 2224)" is a chemical engineering course, not civil water supply.
+- `where` nitt: "Energy and Environmental Engineering" is not a water supply course.
+- `where` iitb and nitk: the topic lists describe the whole course (sewage treatment included), not this unit.
+- `where` nitc: the list also holds risk assessment, microbial growth and treatment topics that belong to other units.
+- Gaps: "risk assessment" and "water quality for irrigation, industry and other beneficial uses" have no subtopic of their own; both are covered in the drinking water standards chapter.
+- The checker requires "Unit 1" in the page title; it is the only unit number left in the book.
+
+## ce-env-u2 (Water Treatment Processes), 25 Dec 2026
+
+- Packet used unchanged; one chapter for each of the 8 subtopics. NCERT style: 61 examples, 125 exercises, 14 full long answers, 43 figures, 14 of them with a 3D model beside the drawing.
+- Syllabus gap: one syllabus lists rain water harvesting and the protection of water bodies, but no subtopic of the packet covers them.
+- Page rule: the browser-tab title says "Unit 2" because check_book.py asks for it; nothing else in the book carries a unit number.
+- Standards: IS 8419 (Part 1):1977 on filter media is superseded by IS 17955:2023; IS 299:2012 (alum) is current. Only their BIS status pages were read, so the book quotes no limits from them.
+- Not confirmed at source: rapid filter values and grain sizes of carbon (usual practice, not credited to the CPHEEO manual 2024), the HOCl pKa formula, the US EPA CT values, energy use and rupee prices (usual or assumed values).
+
+## ce-env-u3 (Water Conveyance and Distribution), 25 Dec 2026
+
+- Packet unchanged; one chapter per subtopic (8). No subtopic is in the wrong unit.
+- Topics that syllabi list for this unit but no subtopic names: pumping stations and their operation, leak detection and maintenance of distribution systems (CE3303), and saline water intrusion (CEPC17). They are treated inside the chapters that fit best. A later packet could name pumping and leak detection as a subtopic.
+- The entries of 21CEC203T, CE 433 and CE254N hold the topic list of a whole course unit (demand, sources, treatment, even wastewater), not only of this unit. The titles for CE 433, CEPC17 and CE254N are empty.
+- Left without a year or edition in the book, because the current one could not be confirmed: IS 784, IS 3589, IS 1239 (Part 1), and the textbook by S. K. Garg. IS 12288 is quoted with "a margin" over static pressure because the scan of clause 8.3 b) is unclear. A draft to replace IS 8329:2000 is in circulation.
+- The page <title> keeps "Unit 3" because check_book.py requires it. No other unit number is shown to students.
+
+## ce-env-u4 (Sewerage Systems and Sewage Characteristics), 25 Dec 2026
+
+- Packet unchanged. All 7 subtopics are chapters, and no error was found in the packet.
+- 7 chapters, 36 figures (10 with a 3D model beside the drawing), 49 chapter examples and 102 exercises, plus 5 mixed examples and 13 mixed exercises. A separate reader checked it and passed it; check_book.py --ncert --render prints OK.
+- Read at the source: IS 4111 (Part 1):1986 (manhole spacing and sizes), IS 3025 (Part 44):1993 (3-day BOD at 27 °C), CPHEEO 1993 (sulphide formula, infiltration, inlet time), CPHEEO 2013 chapter 3 (infiltration limit, 3 m/s, 0.8 depth), peak factors 3.0 to 2.0, and the current years of IS 458, IS 4127 and the IS 3025 parts quoted.
+- Not opened at the source: the CPHEEO 2013 pages with 27 g BOD per person, 80 % return and the minimum velocities 0.6 and 0.8 m/s; the text of IS 3025 (Part 44):2023; current editions of IS 651 and IS 8329, which are quoted without a year.
+
+## ce-env-u5 · Wastewater Treatment and Disposal (25 December 2026)
+
+- Checked by a separate thread and passed. 9 chapters, 43 figures, 13 3D models, 67 worked examples.
+- Packet: the NITK, IIT Bombay and NIT Calicut `where` entries are descriptions of whole courses, not of this unit. The Manipal course used here (Pollution Control and Safety in Chemical Industry) belongs to another subject. SRM lists septic tanks, which no subtopic names; they are worked in "Aerobic and anaerobic treatment concepts".
+- check_book.py asks for "Unit 5" in the title tag; the visible page has no unit number.
+- Values from the CPHEEO manual of 1993 (activated sludge, trickling filters, thickeners, digesters, 45 g of BOD per person) and of 2013 (screens, grit, weir loading, 27 g of BOD per person). Septic tank from IS 2470 (Part 1):1985, clauses 3.4.5 and 3.4.6. Edition years from the BIS committee list.
+- Not opened at a source: the four nitrifier constants (0.90, 0.17, 1.072, 1.029), which are the usual textbook values, and the edition of Garg.
+
+## ce-env-u6 (Solid Waste, Air and Noise Pollution), 25 Dec 2026
+
+- Packet: the subtopics name six universities, but `where` holds entries for two only, so the depth of the other four could not be read. The Manipal entry is a pollution control and safety course for chemical engineers; its nutrient and hydrologic cycles, effluents of fertiliser, refinery, pulp and tannery plants, ventilation, lighting and labour relations belong to other units and were left out. No subtopic is in the wrong unit.
+- Rules used: Solid Waste Management Rules, 2026 (press release summary); the liner values come from the Rules of 2016. Air Act penalties as amended from 1 April 2024, with the section 39D exception.
+- Confirmed at a source after the check, no change to the book: Bhopal (Supreme Court judgment of 14 March 2023 for the date, 5,295 deaths and 5,27,894 injuries; UK Health and Safety Executive case page for methyl isocyanate and the entry of water; a CAG page for the 1986 Act following it); Bharat Stage VI from 1 April 2020 (PIB release 1573815); National Green Tribunal Act, No. 19 of 2010, with appeals under the Air Act in section 16(f) (India Code); 850 °C for at least 2 s (Directive 2010/75/EU, Article 50(2)).
+- Not opened: the schedules of the 2026 Rules. The book quotes no figure from them.
+
+## ce-mat-u1 (Stones, Bricks, Lime and Other Materials), new book, 25 Dec 2026
+
+- Packet audit: consistent, with three points. One course name has the typo "Sustainale". One syllabus list holds the topics of many other units. One of the ten universities lists no course for this subject.
+- Standards replaced lately, for the other units of this subject: IS 1077:2025 (the 1992 edition was withdrawn on 26 Feb 2026), IS 2062 (Part 1):2025 (the 2011 edition was withdrawn on 29 June 2026), IS 654:2023, IS 1121 (Part 1):2023, IS 1706:2024. The book gives the 1992 limits of IS 1077 and the 2011 values of IS 2062, and says so.
+- Read in older editions, and said so in the sources list: IS 1121 (Part 1), IS 1125, IS 1126, IS 1706, IS 3495 and IS 15622.
+- Not confirmed by the checker: the tile absorption groups of IS 15622; the texts of IS 1125:2013, IS 1126:2013 and IS 1121 (Part 1):2023; the lime cementation index bands and clay percentages; the hardness, toughness and attrition guide values. The book calls the guide values rules of thumb.
+- Question kinds were built from the syllabi and textbooks, not from real exam papers.
+- check_book.py makes "Unit 1" compulsory in the page title. It is the only place where the unit number appears.
+
+## ce-mat-u2 (Masonry and Building Components), 25 Dec 2026
+
+- Packet unchanged: 9 chapters. One `where` entry is a whole-course description, not a unit list, and one course name has a typing error ("Sustainale").
+- check_book.py insists on "Unit 2" in the page `<title>`; no other unit or chapter number is shown to students.
+- Editions checked in the BIS committee lists (December 2026): IS 1597 (Parts 1 and 2):1992, IS 2212:1991, IS 1905:1987, IS 4326:2013, IS 1904:2021, IS 1080:1985, IS 6403:1981, IS 2911 (Part 3):2021, IS 3764:1992, IS 456:2000, IS 14687:1999, IS 1661:1972, IS 1003 (Part 1):2003, IS 2202 (Part 1):2023, IS 2750:1964 are in force. SP 7:2026 replaces NBC 2016.
+- Not read: IS 3696:2026 (scaffolds and ladders) and the final text of IS 1200 (Part 12):2026 (plaster measurement). The book quotes IS 3696:1987/1991 and the 1976 plaster rules and says so; the published draft of Part 12 keeps the same deduction limits.
+- Not confirmed: the edition of Sushil Kumar, *Building Construction* (listed without one).
+
+## ce-mat-u3 (Cement, Aggregates and Admixtures), 25 Dec 2026
+
+- Packet: no errors found. All 7 subtopics written; no chapter held.
+- `check_book.py` requires "Unit 3" in `<title>`; the unit number appears nowhere on the page itself.
+- Editions: IS 6452, 6909, 8041 and 8043 are in force as 2026 editions, but their text was not available. Only number and year were checked. The rapid hardening limits (325 m²/kg, 16 and 27 N/mm²) are from IS 8041:1990 and are marked so in the book.
+- IS 9103:1999 was read as scanned text. Amendment 1 (2003) gives the final set of a retarding superplasticizer as "Max +3, Min not set"; the page image was not seen.
+- Not confirmed in an opened source: the usual length of a 5 m kiln (60 m or more), the flame temperature (near 2000 °C), typical particle sizes and oxide ranges of the mineral admixtures, and the sea water salt figures (35 g/l salts, 19 g/l chloride, about 3 g/l sulphate). The cementing efficiency factors 0.35 (fly ash) and 0.6 (slag) are assumed values, stated as such.
+- Six models (kiln, Vicat, Le Chatelier, impact tester, flow table, precipitator) stand beside matching drawings; the frames and the precipitator are simplified forms, said so in the captions.
+- Checked by a separate checking thread: 244 values recomputed, 15 corrections made, passed on the second round.
+- Printing fix after the pass: the page now opens every answer for printing (all 146 answers found in the PDF; before, most were missing). The shell itself does not do this, so other books may need the same line.
+
+## ce-mat-u4 (Fresh and Hardened Concrete), new book, 25 Dec 2026
+
+- 8 chapters in packet order, 24 figures drawn for the book, 12 of them with a 3D model. Checked by a different thread: 21 corrections, all fixed.
+- Packet data: no error found in the unit's subtopics. `check_book.py` needs "Unit 4" in the page title, so the unit number stays in `<title>` only.
+- Indian Standards: pulse velocity limits follow Amendment 1 (2019) to IS 516 (Part 5/Sec 1):2018. IS 456:2000 values include Amendments 4 and 6 where they matter (batching limits, 25 % fly ash, air content).
+- Not read at source: the second amendment to IS 516 (Part 5/Sec 1):2018; the 2024 edition of IS 6461 (Part 7), so its workability definition is from the 1973 edition; IS 456 Amendment 4, known from a clause table. The page says which edition is meant.
+- The fifth revision of IS 456 is still a draft. Check the exposure, cover and modulus values when it is issued.
+
+## ce-mat-u5 (Concrete Mix Design and Quality Control), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a second thread (10 points fixed, then passed). 5 chapters, 28,899 words, 24 figures, 6 of them 3D models beside a scale drawing. Every example and answer recomputed in Python.
+- Packet: the `where` list has topics for Anna Univ, NITT and Manipal only, although SRM, IITB and NITK are listed under subtopics; their syllabus text should be added. EN 206 and mixes with supplementary cementitious materials (Manipal) are covered in the IS and ACI chapter and the admixture chapter. NDT is listed under NITT here; it is covered briefly in the quality control chapter.
+- Standards read: IS 10262:2019, IS 456:2000 with Amendments 1 to 3 (and Amendment 6, April 2024, through a page reader), SP 23:1982. IS 456 Amendment 4 (2013: batching limits, acceptance table, small quantities) was confirmed by the checker from second sources, not from the amendment itself. ACI 211.1-91 tables come from teaching pages that reprint them.
+- The strength curve f = 163/29.2^w is the writer's own fit to three readings of curve 2 of IS 10262:2019; the captions say so. Curves 1 and 3 were not seen and are not used.
+- Powers' constant is 240 here and 234 in ce-mat-u4; the book says that both are printed.
+
+## ce-mat-u6 (Special and Sustainable Concretes), B.Tech batch 1, 25 Dec 2026
+
+- Written new on Opus 5.6 in NCERT mode and checked by a separate thread (10 points fixed). All 8 subtopics of the packet are chapters; none was held.
+- Packet data: one course name is misspelt ("Sustainale"), and one syllabus list under this unit is a general building-materials unit that does not match its topics. The packet's "out" path starts with 03_Books/, while queue.json has books/civil/ce-mat/.
+- check_book.py insists on "Unit 6" in the page title; the number appears nowhere else that students see.
+- Standards read in full text: IS 10262:2019 (Annex D is an M70 mix, so the book's worked mix is M75 with other data), IS 456:2000, IS 4926:2003, IS 9012:1978, IS 9142 (Part 2):2018, IS 13356:1992, IS 17161:2020, IS 17452:2020.
+- Grid factor 0.727 kg/kWh is named as the 2023-24 value; 0.675 for 2025-26 comes from two compliance sites, because the CEA version 22.0 file would not open.
+- Not verified at a primary source: LEED v5 levels of 40, 50 and 60 points (80 is confirmed), the origin of the name Mivan, and textbook ranges for the transition zone, latex dosage and foamed and no-fines densities.
+- Kinds with exercises but no worked example are definitions and descriptive notes; they are covered by the text and the full model answers.
+
+## ch-cre-u1 (Kinetics of Homogeneous Reactions), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and passed by a separate checking thread (9 fixes, no wrong numbers). 8 chapters, 21 drawings in 18 figures, 3D models of a stirred reactor, an SN2 transition state and trypsin, each beside a drawing from the same side. 209 printed values recomputed in Python.
+- Packet audit: the subtopic list is sound. Four of the seven syllabus entries (IIT Delhi, IIT Bombay, NIT Surathkal, Manipal) list the whole course, not this unit. Batch data analysis and half-life appear in some lists but belong to the next unit, so this book only points to them.
+- Checked against sources: HI rate constants (OpenStax); pasteurisation 63 °C for 30 min and 72 °C for 15 s (FSSAI); trypsin model PDB 1GBT (CC0); ammonia ΔG° −32.9 kJ (Purdue); N₂O₄ K = 0.148 (JANAF); Bodenstein and Lind, Z. physik. Chem. 57, 168 (1907); Christiansen and Herzfeld 1919, Polanyi 1920; Lindemann proposed 1921, published 1922; Nobel Prizes 1999 and 2018; Montreal Protocol 1987.
+- Not checked against a source: the Atkins entry in the reading list; E₂ = 74 kJ/mol for Br· + H₂ (given as a "take" value); that the question kinds match real papers (they come from the syllabi and textbook topics). Phosgene and NO-oxidation rate values are made up and labelled illustrative.
+- 1GBT's first helix record (144–156) is noted there as a single alpha turn, then irregular; the model colours only the helical part (residue indices 143–151, counted from 0).
+- Rule conflict: check_book.py requires "Unit 1" in the `<title>`, so it stays there; no unit number shows on the page.
+
+## ch-cre-u2 (Interpretation of Batch Reactor Data), 25 Dec 2026
+
+- The chapter list is sound: 7 subtopics, 7 chapters.
+- Several `where` lists cover the whole course rather than this unit (reactor design, recycle reactors and others). The depth was set from the batch-data topics only.
+- Autocatalytic reactions with a recycle reactor also appear in the reactor-design unit's syllabus list. This book treats the kinetics and compares mixed flow with plug flow; the best recycle ratio is left to that unit.
+- The packet's `out` path starts `03_Books/`, while `queue.json` has `books/`. The `queue.json` path was used.
+- The browser-tab title keeps "Unit 2" because `check_book.py` requires it; no other text shows a unit number.
+- Question kinds came from the syllabus lists and standard textbook types, not from real exam papers.
+- Definition, procedure, derivation and comparison kinds have no worked example of their own; they are answered in full as questions.
+- An independent check recomputed the examples, check lines and exercises and passed the book after 8 fixes to labels, drawings and wording.
+
+## ch-cre-u3 (Design of Ideal Reactors), 25 Dec 2026
+
+- New book in the NCERT-style format: 8 chapters, 27 figures (6 of them a 3D model beside a section drawing), 49 chapter examples and 5 mixed, 92 chapter exercises and 10 mixed. All arithmetic recomputed in Python; checked by a different thread (7 fixes, all applied).
+- Packet unchanged. The `where` entries of five syllabi (IIT Delhi, IIT Bombay, NIT Trichy, NITK, Manipal) are whole-course topic lists labelled unit 1, not this unit.
+- `space-time-and-space-velocity` is tagged "added" although it is a standard topic of this unit.
+- 3D models use a small viewer without a library (orthographic, depth buffer). A label hides while its part is hidden or its words would cover the model.
+
+## ch-cre-u4 (Design for Multiple Reactions), 25 Dec 2026
+
+- Written new in NCERT style: 6 chapters, 21 figures, 4 of them with a 3D model beside a section drawing (tube bundle, chlorination vessel, side-feed tube, three tanks with split feed). Examples / exercises: 7/14, 7/14, 8/14, 6/13, 7/13, 5/10; mixed 5/12; 12 bank questions with full answers. Checked by a second thread and passed.
+- Packet: all 6 subtopics written as given. The IIT Delhi `where` entry is a whole-course topic list, and the NIT Surathkal entry (unit 1) covers equilibrium, kinetics and ideal reactors together, so neither shows the depth of this unit. "Optimum yield and conversion in CSTR and PFR" is tagged advanced (one syllabus), so its chapter is shorter.
+- Sources behind the industrial figures: 15 to 40 mol of water per mole of ethylene oxide (US 10,710,947); o-xylene oxidation at about 340 to 440 °C, 78 to 80 % selectivity, 10,000 tubes or more (US 7,226,567); iron(III) chloride catalyst for benzene chlorination (US 4,235,825). All three were read through a page-reading tool. The Denbigh (1958) and van de Vusse (1964) papers were confirmed from their records, not read in full. The chlorination vessel is a teaching model.
+- "Unit 4" appears only in the browser title, because check_book.py requires it. Rate constants and costs in the examples are practice values.
+
+## ch-cre-u5 (Non-Isothermal Reactor Design), new book, 25 Dec 2026
+
+- Packet: no errors found, all 6 subtopics written. One tag to look at: "Heat exchange in batch, CSTR and PFR" is tagged advanced, although heat exchange is standard in this unit, so it was written at full length.
+- Checked by a second thread and passed. 6 chapters, 29 figures, 5 of them a 3D model beside a section (stirred tank with coil, adiabatic packed bed, tank with outside cooler, four-bed SO2 converter, ammonia converter with cold gas between beds). Models and sections are for teaching and not to scale.
+- Examples / exercises: 7/12, 8/12, 8/11, 7/12, 8/13, 7/13, mixed 5/12, plus the question bank.
+- Chosen as given data, not taken from a source: the reaction A to B (k = 0.050 per min at 330 K, E = 80 kJ/mol), the reversible reaction A to B and back (K = 30 at 330 K), and Kp = 0.23 bar for styrene at 873 K. Ammonia and SO2 equilibrium uses ideal gas.
+- Checked at the source: the textbook editions, van Heerden 1953, Bilous and Amundson 1955, the CSB report on T2 Laboratories, US patents 3,475,136 and 4,696,799 (70 to 325 bar, 340 to 525 °C for ammonia synthesis).
+- Unit number: only the page title carries it, because check_book.py asks for it.
+
+## ch-cre-u6 (Non-Ideal Flow and RTD), batch 1, 25 Dec 2026
+
+- 6 chapters, 51 worked examples (46 in chapters, 5 mixed), 91 exercises, 12 question bank answers in full prose, 27 figures, 7 of them 3D models beside a section drawing. Passed by the checking thread; check_book.py --ncert --render: OK.
+- Packet: used as it stands. One syllabus list names "F and I curves", so the internal age distribution is taught in the first chapter. Two small data errors: "Non-ideal flow" is split into two topics ("Non", "ideal flow") in the nitt list, and the iitd and iitb lists describe the whole course, not this unit.
+- Every number was computed in Python. One set of tracer data (mean 12 min, variance 32 min²) runs through the tracer, direct conversion, dispersion and tanks-in-series chapters, so the methods can be compared.
+- Zwietering (1959): volume and pages were taken from the reference list of a later paper, because the record of the paper itself could not be opened. The packed bed value ud_p/D of about 2 is the usual textbook value; only the abstract of Miller and King (1966) was read. The list of common tracers is general knowledge.
+
+## ch-cre-u7 (Catalysis and Heterogeneous Reactions), 25 Dec 2026
+
+- New book, checked and passed by a separate thread. 8 chapters, 58 examples and 113 exercises with the mixed section, 34 figures, 10 of them a 3D model beside a section drawing. `check_book.py --ncert --render`: OK.
+- Packet note: the `where` lists for this unit hold mostly general reactor topics; one lists "Recycle reactor, auto catalytic reactions", which belongs to the units on reactor design. Catalyst deactivation is in a syllabus list but has no subtopic of its own. The book covers it in the chapters on catalysts, on kinetics and on reactors.
+- The title tag keeps "Unit 7" because check_book.py asks for it. Nothing else in the page shows a unit number.
+- SO₂ equilibrium: log₁₀K_p = 4956/T − 4.678 (atm) was compared with NIST-JANAF tables O-034 and O-058; the difference is at most 0.06 from 700 to 1000 K.
+
+## m-transforms-u1 (Laplace Transforms), 25 Dec 2026
+
+- Packet made with make_packet.py. NCERT mode: 9 chapters, 79 worked examples, 155 exercises, 13 long questions, 13 figures, 1 3D model (mass, spring and damper, still picture). Checked by a separate thread; check_book.py --ncert --render OK.
+- Packet errors: the `where` lists for four universities belong to other topics. SRM lists its Z-transform unit, NIT Trichy numerical solution of ODEs, NIT Calicut Fourier integrals and series solutions, Manipal optimization and probability. Only the Anna and NIT Surathkal lists cover Laplace transforms.
+- Syllabus gaps: change of scale, evaluating integrals by transforms and integral equations are common exam kinds with no subtopic of their own (placed in the closest chapters). The error function is not covered.
+- "Unit 1" stays in the <title> only, because check_book.py requires it; it is left out of the visible page.
+- Not verified: the chapter names given for Grewal and for Boyce and DiPrima.
+
+## m-transforms-u2 (Fourier Series), 25 Dec 2026
+
+- Written from the packet; all 8 subtopics are chapters in packet order. 8 chapters, 28 figures, no 3D model (no physical device in this unit). Nothing held.
+- Packet error: the "Harmonic analysis" subtopic credits one university (nitc) whose listed unit is Complex Analysis; its topic is "Harmonic functions", which is a different subject. The match should be removed.
+- Every coefficient, sum, table and answer was recomputed numerically by the writer and again by a separate checker.
+- Not verified: real exam papers could not be opened, so the question kinds come from the syllabus lists and standard textbooks' exercise types, not from a count of papers.
+
+## m-transforms-u3 (Fourier Transforms), 25 Dec 2026
+
+- Packet made with make_packet.py; all 7 subtopics are written. The checking thread recomputed about 480 results and found no wrong number; its 5 fixes are in.
+- Tag to correct: "Convolution theorem and Parseval's identity for transforms" is tagged advanced and matched to one university, but the packet's own lists show convolution at three and Parseval at two. The chapter is written at full length and still shows the tag.
+- List to correct: the NIT Calicut entry ("Fourier Integrals") also holds series solutions, Legendre and Bessel topics, which belong to a differential equations unit.
+- The finite Fourier transforms chapter is matched to SRM, although its list names only the heat equation for a finite rod. The book solves that rod by finite transforms.
+- "Unit 3" stands only in the page title, because check_book.py requires it.
+- Question kinds came from one open question collection, syllabus lists and textbook kinds. Real exam papers were not opened, so "often" is the writer's judgement.
+- Not opened: the publisher's page for the Dover edition of Sneddon (seen in bookseller listings, ISBN 9780486685229).
+
+## m-transforms-u4 (Z-Transforms and Difference Equations), 25 Dec 2026
+
+- Written by Opus 5.6, checked by a separate thread (1,160 values recomputed, seven wording and figure fixes made). 6 chapters, 28,383 words, 16 figures (34 svg panels), no 3D device models (maths; one computed |X(z)| surface beside its pole-zero plot), 57 worked examples, 104 exercises and 13 long questions with full answers. `check_book.py --ncert --render`: OK. Nothing held.
+- Syllabus data: one entry in `where` lists complex analysis and function spaces, and another is a whole-course list (optimisation, probability, numerical methods) with Z-transforms at the end. Neither describes this unit.
+- The convolution theorem has no subtopic of its own, although it is listed for the unit, so it is taught in the properties chapter. Pole-zero plots with a computing tool are also listed, and are covered in the standard sequences and long division chapters.
+- "Unit 4" appears only in the title tag, because `check_book.py` requires it.
+- Not checked against a source: the general remarks in the Beyond boxes (second-order sections, FFT convolution, exponential smoothing, logistic map). The 2nd edition of Oppenheim and Willsky comes from a search result title; its chapter list was seen on the publisher's page.
+
+## m-transforms-u5 (Boundary Value Problems Using Fourier Methods), 25 Dec 2026
+- New book, NCERT mode: 6 chapters, 29,066 words, 17 figures (29 drawings); 51 examples in the chapters plus 5 mixed, 80 exercises plus 12 mixed. Checked by a separate thread (361 values recomputed, 7 findings, all fixed).
+- Packet error: the Manipal `where` entry (Engineering Mathematics-IV) lists the whole mixed course under this unit: linear programming, probability, numerical methods and Z-transforms as well. Only its PDE lines belong here, and only those were used.
+- Nothing in this unit is a machine or a device, so there are no 3D models.
+- Transform convention as in the Fourier Transforms unit: F(s) = (1/√(2π)) ∫ f(x) e^{isx} dx.
+- Question kinds were compared with only two real exam papers; the rest come from the syllabus lists and standard textbooks.
+- Grewal's textbook is not in the sources because its details could not be confirmed.
+
+## m-complex-u1 (Complex Numbers and Analytic Functions), new NCERT-style book, 25 Dec 2026
+
+- Written and checked on Opus 5.6 by two separate threads. 8 chapters, 71 worked examples (5 of them in the mixed set), 122 exercises with answers, 14 long questions answered in full, 20 figures, 4 of them with a 3D view. check_book.py --ncert --render: OK. 266 SymPy and numerical checks passed; the checker's 13 points were all fixed.
+- Every question kind marked "often" has a worked example. Kinds were taken from open question papers of 2023 and 2024, an older model paper, one open question bank and one open problem sheet.
+- No unit number, chapter number or figure number is shown in the page. "Unit 1" stays in the <title> only, because check_book.py requires it.
+- Packet audit: the 8 subtopics and their order are right. The IIT Bombay `where` entry is the whole-course description (with "Part A (60% of the course)" and Part B on function spaces), not this unit. The SRM list holds stray "Tutorial:" items. The Anna, NIT Calicut and Manipal lists also carry conformal mapping, integration or series, which belong to later units. IIT Madras, IIT Delhi and Christ are in `taught_at` but have no syllabus in `syllabi_compared`.
+- Syllabus gap: no unit of the subject has a subtopic for the elementary functions (exponential, trigonometric, hyperbolic, logarithm) or for branch points and branch cuts, though the IIT Bombay and NIT Calicut lists name them. This book gives only the basics (e^z, sin z, cos z, Log z and the cut of Arg z).
+- From memory, not opened: the full text of the five textbooks listed; the checker confirmed the entries.
+
+## m-complex-u2 (Conformal Mapping and Bilinear Transformation) new book, 25 Dec 2026
+
+- Written on Opus 5.6, checked by a separate thread. 5 chapters, 18 figures (two with 3D drawings: coaxial cable, wing), 55 examples, 97 exercises, 15 long questions. 1280 numeric checks of the results agree.
+- Packet: several `where` entries describe a whole course or list topics of other units (the IIT Bombay entry is the whole course; most Manipal and Anna topics belong to other units). The lists also name w = √z, the logarithmic map, two-dimensional electrostatics and the word "homographic"; all are covered. No syllabus gap was found.
+- The packet's `out` path is 03_Books/common/m-complex/; in this repo the book is at books/common/m-complex/. The unit was not in queue.json, so an entry was added.
+- check_book.py insists on "Unit 2" in the page title, against the brief's rule of no unit numbers. It appears there only.
+- Not looked up at the source by the checker: the Grewal and Ponnusamy book entries (the writer confirmed them), the remarks on hyperbolic distance and conformal field theory, and the uses of Schwarz-Christoffel maps.
+
+## m-complex-u3 (Complex Integration and Cauchy's Theorems)
+
+- 7 chapters, 30,517 words, 17 figures (3 pair a 3D surface with a flat map), 59 worked examples, 98 exercises, 13 full question-bank answers. Nothing held. A separate checker thread passed the file with md5 c193168b2b9e8b5ce567b54717d5dfd8.
+- 187 results recomputed in Python (SymPy, mpmath, NumPy). The dates, textbook chapters and named references were matched to sources; the other "Beyond the syllabus" remarks were not looked up.
+- Packet: several `where` lists span other units (series, residues, conformal maps). The iitb entry is the whole-course description, with function spaces and asymptotics. Its Darboux inequality and saddle points are covered under line integrals and the maximum modulus theorem.
+- Packet: the srm list calls the integral formula "Cauchy integral theorem (proof) and formula for derivatives", and the theorem "Cauchy fundamental theorem".
+- The identity theorem and the Taylor series are used here (local maximum of |f|, Schwarz's lemma) and credited to the Taylor and Laurent series unit, so that unit needs to prove both.
+
+## m-complex-u4 (Taylor and Laurent Series, Singularities), 25 Dec 2026
+
+- New book, 7 chapters, 19 drawn figures, no 3D models, nothing held. Written and checked by two different threads (Opus 5.6); 406 numeric checks in Python.
+- Packet: the "nitc" list (Mathematics III, "Fourier Integrals", series solutions) does not belong to this unit: it has no complex-series content. The "iitb" PH 223 list is the whole-course description, not a unit. The "srm" list mixes conformal mapping (taught in the conformal mapping unit) into this one.
+- Syllabus gaps: the argument principle, meromorphic functions and branch points have no subtopic of their own. They are taught inside the Rouche and isolated-singularities chapters.
+- check_book.py insists on "Unit 4" in the page's title element, so the unit number stays in the browser tab only.
+- Not verified: the chapter titles of Brown and Churchill were confirmed by the writer but not by the checker. Grewal and Ponnusamy are confirmed only as existing titles, so no chapters are named for them.
+
+## m-complex-u5 (Residues and Contour Integration), new book, 25 Dec 2026
+
+- 5 chapters, 20 figures, no 3D models. 252 numeric checks (NumPy, SciPy, mpmath) agree; a separate thread checked the book and passed it.
+- Packet: no error in the five subtopics. In one `where` list "conical" contours is probably "sector" contours. Some `where` topics are cut short ("Evaluation of Integral of the type"). `main_course_at` is empty.
+- Syllabus gap: asymptotic methods (Laplace's method, stationary phase, steepest descent) are listed by one syllabus and have no universal subtopic. The book only names steepest descent under Beyond the syllabus.
+- Covered here although not named in the subtopics: branch-cut (keyhole and logarithm) integrals, poles on the real line, the residue at infinity, summing series with cot. The argument principle and Rouché's theorem are in the Taylor and Laurent series book.
+- check_book.py insists on "Unit 5" in the page title; it appears nowhere else in the text students read.
+- Grewal and Ponnusamy are listed by author and title without an edition, because no edition was opened.
+
+
 ## Batch 1 print corrections, 25 Dec 2026
 
 - 26 finished books taken from their writers' branches and corrected for print only; text, numbers and drawings are unchanged. When the branches are gathered, these copies replace the writers' copies.
