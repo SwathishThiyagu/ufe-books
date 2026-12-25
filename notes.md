@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-unitop-u3 (Settling, Sedimentation and Classification), new book, 25 Dec 2026
+
+- 5 chapters, 26,245 words, 47 worked examples, 86 exercises, 13 long questions with full answers, 27 figures of which 12 are a technical drawing beside a 3D model of the same width and direction. Checked by a separate thread in three rounds; passed.
+- Packet: the subtopic list and order suit the unit. The `where` lists are uneven: NITT and Manipal give the topics of the whole course, not of this unit (screens, crushers, fluidization, silos, feeders, filtration); NITK is the laboratory course CH205N; NITC is Unit Operations BT1002E, a biotechnology course whose unit also holds flow meters and pumps. Only the Anna entry (CH25C02 unit 3) is a clean list for this unit. The NITT, NITK and Manipal entries have empty titles.
+- Packet: gas-liquid separation is listed only by NITT, gas-solid separation mostly as "cyclone". Centrifugal settling has no subtopic of its own; the book treats it with cyclones and hydrocyclones.
+- The page `<title>` keeps "Unit 3" because check_book.py requires it; no unit number is visible to students.
+- Every number was recomputed in Python. Settling velocities outside the Stokes range use the drag relation named beside them (Schiller-Naumann or Turton-Levenspiel).
+- Not checked against a source: the Pettyjohn-Christiansen shape-factor formulas (given for compact shapes only) and the ranges given as rough guides (thickener size, cyclone inlet speed, air-to-cloth ratio, collector sizes). Dorr's year 1905 comes from the review by Concha and Bürger, opened by the writer but not by the checker, as with all four source links.
