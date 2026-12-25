@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u6 (Polymers, Ceramics, Composites and Advanced Materials), 25 Dec 2026
+
+- Nine chapters, 146 drawings, 16 3D models built from the same part lists as their section diagrams. No photos. Checked by a second thread (346 values recomputed, all right; 27 wording and drawing points fixed).
+- Packet: "Commodity and engineering polymers" is tagged advanced, but it is written at full length. Intermetallics are listed for this unit but have no subtopic; they are covered in the chapter on selection of materials.
+- Standards: IS 269:2015, IS 455:2015, IS 1489 (Part 1):2015 and IS 4031 are in force on the BIS list of committee CED 2; revisions of the first three are in print but not yet published. Look again before a reprint.
+- Not confirmed at a source, and worded so in the book: yield stress of electrorheological fluids (no number given), exact calcium and titanium hydride amounts in the melt route for foam (about 1.5 % and 1 to 2 %), strength and modulus of zirconium glass (given as data to take). Prices are assumed. Newer editions of Ashby and Askeland exist; the book names the editions used.
