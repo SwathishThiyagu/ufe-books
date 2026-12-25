@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u7 (Linearised, Transonic and Hypersonic Flows), 25 Dec 2026
+
+- Written new; checked by a second thread in two rounds (18 points, then 2 lines), all corrected. check_book.py --ncert --render: 9 chapters, 51470 words, 38 figures (10 with a 3D model), 1372 KB; OK.
+- Packet: Anna Univ is marked for all 9 subtopics but has no `where` row, and its `course_used` is Low Speed Aerodynamics (AE25C01). Its High Speed Aerodynamics course is the one that would hold this unit.
+- Packet: SRM's row is Incompressible Aerodynamics (21ASC204T) unit 1. It supports only the critical and drag divergence Mach numbers, although SRM is marked for the first five subtopics. Compressible Aerodynamics, listed in `course_names`, should be used.
+- Packet: IITB's row puts the whole of AE 339 under "unit 1" with an empty title, and two items are fused ("static and stagnation conditions Subsonic compressible flow past airfoils", "area rule Supersonic flows"). It lists no hypersonic topic, although IITB is marked for hypersonic flow and Newtonian theory.
+- Packet: Manipal's row (AAE 3122 unit 4) ends at the supercritical airfoil. Nothing in it supports the marks for linearised supersonic flow, conical flow or the three hypersonic subtopics.
+- Exam question kinds were judged from the syllabi and the usual textbook exercises; no scored open papers were available for this unit.
+- Data: gamma = 1.4 perfect-gas relations computed in Python, not read from tables; International Standard Atmosphere with geopotential height.
+- Not confirmed by the checker: the 1 m sizes of the two hypersonic facilities at Thiruvananthapuram (the writer read them in the PTI report of 20 March 2017), and the NTRS and Virginia Tech source links, which did not open for the checker.
