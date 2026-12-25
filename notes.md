@@ -1796,3 +1796,9 @@
 - Table headings no longer in capitals: ce-env-u1, ce-mat-u1 (was right on phones only), ec-measure-u1, m-complex-u1, m-complex-u3.
 - ec-wireless-u2: the second drawing of the knife-edge figure prints. ce-env-u1 to u5: drawing and 3D model print side by side; the 3D picture was cut across two pages.
 - A short answer stays on the same page as its question in all 26. Chrome ignores break-after on `summary`, so the rule is break-inside on details with a short answer.
+
+## Batch 1 print corrections, second pass, 26 Dec 2026
+
+- Five long formulas ran out of their box and lost their last characters in print: ch-cre-u3, ch-cre-u7, ec-measure-u3, ee-gtd-u3, ee-protect-u1. They now go on to a second line. On screen nothing changes.
+- ce-env-u6: the last column of the wind and stability table was cut at the page edge in print. The columns are closer together in print.
+- All 71 books were measured again at the A4 print width: no text is cut at the right edge.
