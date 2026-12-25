@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+
+## m-complex-u4 (Taylor and Laurent Series, Singularities), 25 Dec 2026
+
+- New book, 7 chapters, 19 drawn figures, no 3D models, nothing held. Written and checked by two different threads (Opus 5.6); 406 numeric checks in Python.
+- Packet: the "nitc" list (Mathematics III, "Fourier Integrals", series solutions) does not belong to this unit: it has no complex-series content. The "iitb" PH 223 list is the whole-course description, not a unit. The "srm" list mixes conformal mapping (taught in the conformal mapping unit) into this one.
+- Syllabus gaps: the argument principle, meromorphic functions and branch points have no subtopic of their own. They are taught inside the Rouche and isolated-singularities chapters.
+- check_book.py insists on "Unit 4" in the page's title element, so the unit number stays in the browser tab only.
+- Not verified: the chapter titles of Brown and Churchill were confirmed by the writer but not by the checker. Grewal and Ponnusamy are confirmed only as existing titles, so no chapters are named for them.
