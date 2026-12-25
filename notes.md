@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u3 (Static and Numerical Relays), 25 Dec 2026
+
+- New book: 6 chapters, 16 figures, 4 3D models with matching drawings; checked by a different thread and passed.
+- Packet notes: the NIT Surathkal entry for this unit mixes in apparatus protection (transformer, alternator, motor, busbar), which belongs to unit 4 here. The NIT Calicut entry lists overcurrent, directional, differential and distance relays and relay coordination, which belong to unit 2, and pilot and travelling-wave schemes. The NIT Trichy entry adds apparatus and line protection (unit 4). These topics are not taught again in this book.
+- Typical values, not from a standard: burden of electromagnetic relays, GOOSE repeat intervals, output-relay and breaker times, relay life. Pickup crossing times of the full-cycle Fourier algorithm come from a simulation (20 samples a cycle, no offset).
+- IEEE C37.2-2022 and IEC 62439-3:2021 were confirmed from publishers' listings, not from the documents. BIS adoption of IEC 60255-151 is the 2009 edition.
