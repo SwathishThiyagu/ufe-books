@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-env-u2 (Water Treatment Processes), 25 Dec 2026
+
+- Packet used unchanged; one chapter for each of the 8 subtopics. NCERT style: 61 examples, 125 exercises, 14 full long answers, 43 figures, 14 of them with a 3D model beside the drawing.
+- Syllabus gap: one syllabus lists rain water harvesting and the protection of water bodies, but no subtopic of the packet covers them.
+- Page rule: the browser-tab title says "Unit 2" because check_book.py asks for it; nothing else in the book carries a unit number.
+- Standards: IS 8419 (Part 1):1977 on filter media is superseded by IS 17955:2023; IS 299:2012 (alum) is current. Only their BIS status pages were read, so the book quotes no limits from them.
+- Not confirmed at source: rapid filter values and grain sizes of carbon (usual practice, not credited to the CPHEEO manual 2024), the HOCl pKa formula, the US EPA CT values, energy use and rupee prices (usual or assumed values).
