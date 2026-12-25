@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u1 (Kinetics of Homogeneous Reactions), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and passed by a separate checking thread (9 fixes, no wrong numbers). 8 chapters, 21 drawings in 18 figures, 3D models of a stirred reactor, an SN2 transition state and trypsin, each beside a drawing from the same side. 209 printed values recomputed in Python.
+- Packet audit: the subtopic list is sound. Four of the seven syllabus entries (IIT Delhi, IIT Bombay, NIT Surathkal, Manipal) list the whole course, not this unit. Batch data analysis and half-life appear in some lists but belong to the next unit, so this book only points to them.
+- Checked against sources: HI rate constants (OpenStax); pasteurisation 63 °C for 30 min and 72 °C for 15 s (FSSAI); trypsin model PDB 1GBT (CC0); ammonia ΔG° −32.9 kJ (Purdue); N₂O₄ K = 0.148 (JANAF); Bodenstein and Lind, Z. physik. Chem. 57, 168 (1907); Christiansen and Herzfeld 1919, Polanyi 1920; Lindemann proposed 1921, published 1922; Nobel Prizes 1999 and 2018; Montreal Protocol 1987.
+- Not checked against a source: the Atkins entry in the reading list; E₂ = 74 kJ/mol for Br· + H₂ (given as a "take" value); that the question kinds match real papers (they come from the syllabi and textbook topics). Phosgene and NO-oxidation rate values are made up and labelled illustrative.
+- 1GBT's first helix record (144–156) is noted there as a single alpha turn, then irregular; the model colours only the helical part (residue indices 143–151, counted from 0).
+- Rule conflict: check_book.py requires "Unit 1" in the `<title>`, so it stays there; no unit number shows on the page.
