@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u5 (Overhead Line Design and Insulators), 25 Dec 2026
+
+- 6 chapters, 32 figures (8 with a 3D model beside the technical diagram), 50 worked examples, 95 exercises and a question bank. Checked by a separate thread; all numbers recomputed twice.
+- Packet: "Methods of grounding" is marked as covered by two universities, but the topic list of the second one (Transmission and Distribution of Electrical Energy) does not name grounding. `subject.course_names` and `course_used` also hold courses that do not belong to this subject (Thermal Power Plant Instrumentation; Advanced Materials for Energy Generation and Storage).
+- check_book.py insists on "Unit 5" in the page title, although students should not see unit numbers. The number stands only in the `<title>`.
+- Read in an older edition only: IS 802 (Part 1/Sec 1):1995 (revised 2015) and IEC TS 60815-1:2008 (second edition November 2025). The book says so.
+- Not confirmed at the source: the clearance schedule of the CEA 2023 regulations (not quoted), the air density formula and U10 = U50(1 - 1.3 sigma) of IEC 60060-1, the traditional insulator test values (from a teaching site, marked as textbook values), and the year 1917 of the Petersen patent.
+- Older clearance rule (Indian Electricity Rules 1956, rule 77): 5.2 m plus 0.3 m for every 33 kV above 33 kV, so 6.1 m holds for 132 kV and not for every lower voltage.
