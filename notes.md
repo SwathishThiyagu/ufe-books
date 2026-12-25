@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-building-u1 (Foundations: Drawing Conventions and Projections), 25 Dec 2026
+
+- 6 chapters, 37003 words, 56 figures, 10 3D models. Checked by a separate reader in two rounds; every number recomputed in code.
+- Packet audit (first unit of the subject): `where` is empty and all six topics are tagged `added` with no syllabus named, though the topics are standard in building drawing courses; only two syllabi were compared for this subject while `taught_at` lists six. The tag should be checked against the other four syllabi. No topic looks wrong or misplaced.
+- Standards quoted from their own texts: IS 962:1989, IS 7973:1976, IS 10711:2001, IS 10713:1983, IS 11665:2010, IS 11664:1986, IS 10714 (Part 20):2001, IS 9609 (Part 0):2001, IS 11669:1986, IS 15021 (Parts 2 to 4):2001, IS 11663:1986, IS 11670:1993 and SP 46:2003.
+- Newer texts not opened, and named so in the book: IS 10714 (Parts 1 to 3):2023 (Part 2 replaces Part 20), IS 9609:2024 (replaces Part 0:2001), IS 18257 (Part 1):2023, and the one amendment of IS 10711:2001.
+- The small house, its plot, the building line and the clinic are made up for the book, and all drawings and models come from one set of sizes.
