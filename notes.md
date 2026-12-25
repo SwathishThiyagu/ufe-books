@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u3 (Cement, Aggregates and Admixtures), 25 Dec 2026
+
+- Packet: no errors found. All 7 subtopics written; no chapter held.
+- `check_book.py` requires "Unit 3" in `<title>`; the unit number appears nowhere on the page itself.
+- Editions: IS 6452, 6909, 8041 and 8043 are in force as 2026 editions, but their text was not available. Only number and year were checked. The rapid hardening limits (325 m²/kg, 16 and 27 N/mm²) are from IS 8041:1990 and are marked so in the book.
+- IS 9103:1999 was read as scanned text. Amendment 1 (2003) gives the final set of a retarding superplasticizer as "Max +3, Min not set"; the page image was not seen.
+- Not confirmed in an opened source: the usual length of a 5 m kiln (60 m or more), the flame temperature (near 2000 °C), typical particle sizes and oxide ranges of the mineral admixtures, and the sea water salt figures (35 g/l salts, 19 g/l chloride, about 3 g/l sulphate). The cementing efficiency factors 0.35 (fly ash) and 0.6 (slag) are assumed values, stated as such.
+- Six models (kiln, Vicat, Le Chatelier, impact tester, flow table, precipitator) stand beside matching drawings; the frames and the precipitator are simplified forms, said so in the captions.
+- Checked by a separate checking thread: 244 values recomputed, 15 corrections made, passed on the second round.
