@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u5 (Rotor Control and Vector Control), 25 Dec 2026
+
+- Written from the packet: 5 chapters, 21 flat figures and 4 3D models beside their technical drawings, 32 chapter examples and 63 exercises, 5 mixed examples and 11 mixed exercises, 11 question bank answers. Checked by a separate thread: passed after one round of figure fixes.
+- Packet, `course_names`: Manipal's "Design of Mechanical Drives" is a machine design course, not Electric Drives. Remove it.
+- Packet, `usual_sem` is 3, but this unit needs power converters and machines first. Check it against the course tables before it is shown to students.
+- Syllabus gap: one syllabus lists direct torque control and field weakening by name, but no subtopic has them. Both are taught inside the vector control chapter.
+- Naming: "static Scherbius" means the diode rectifier with a line-commutated inverter in some syllabi and the two-way converter in others. The book gives both ways in a table.
+- check_book.py insists on "Unit 5" in the page title, so the title keeps it; nothing else in the page shows a unit number.
