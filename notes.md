@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-proc-u1 (Foundations: Process Control Concepts), new book, 25 Dec 2026
+
+- First unit of the subject, so the packet was audited. The NIT Calicut entry (CH4038E, unit 2) is a multivariable control unit and does not belong to this unit. The Anna entry is unit 3, "Closed Loop Systems"; only its block diagram and servo/regulatory topics fit here. The IIT Bombay, NIT Surathkal and Manipal entries list whole courses, not one unit.
+- Every chapter works on one heated tank (1200 kg, 2.0 kg/s, 25 to 60 °C, 292.6 kW). 27 figures, 5 of them a 3D model beside its drawing. Exam kinds: every kind marked often has a worked example.
+- Checked by a separate thread; its 19 points and 3 word corrections are in the book.
+- Not opened, and said so in the book: the texts of IS 3232:2024 and ANSI/ISA-5.1-2024. Letters and tags were compared with IS 3232:1999. The 20 to 100 kPa air signal was not read at its source (IEC 60382), so the book names no standard for it.
