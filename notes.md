@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u6 (Process Optimization Basics), 26 Dec 2026
+
+- Packet: all 7 subtopics written in packet order. Data points to fix: `where` lists only the NIT Calicut course, although four subtopics are also marked for NIT Trichy, whose topic list is missing. Its topics name dynamic programming, the revised simplex method and barrier methods, which have no subtopic of their own; they are in the sensitivity, linear programming and constrained nonlinear chapters.
+- Not confirmed: publication years of the textbooks and the edition of Nocedal and Wright (left out of the book). The web pages of SciPy, HiGHS, IPOPT, the ACM award and INFORMS are refused by the workspace network; they are not linked. SciPy facts come from its installed documentation.
+- check_book.py --ncert --render: OK. 7 chapters, 24 figures (4 with a 3D model), 58 examples, 108 exercises, 12 long bank questions.
