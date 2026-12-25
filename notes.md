@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u1 (Foundations: Drive Dynamics and Motor Selection), 25 Dec 2026
+
+- Checked by a separate thread in two rounds; passed. 7 chapters, 27 figures, of which 5 are drawings paired with 3D models; all drawn for the book.
+- Packet errors: the Anna University row (EI25C10) is a "DC Motor" unit with transformer topics and belongs to a machines course; the Manipal row lists a whole course under this unit; the NIT Surathkal topic list is doubled; the NIT Trichy, NIT Surathkal and Manipal rows have no unit title. Load equalisation, closed-loop control and modes of operation are listed by colleges but are in no subtopic; they are covered in the motor rating and drive components chapters. usual_sem 3 looks early for a drives course. The packet's `out` (03_Books/...) differs from this queue's `out` (books/...).
+- Standards: IS/IEC 60034-1:2022 (third revision, BIS, November 2024) supersedes IS 15999 (Part 1):2021. Duty, temperature-rise and excess-torque values in the book are from the open 2004 edition and are labelled so.
+- Not verified: the tables of the 2022 edition, IEC 60085 itself (class temperatures taken from the class names in the 2004 edition), IEC 60072-1 (list of common motor sizes). "Insulation life halves for every 10 °C" is given as a rough rule only.
+- The browser title keeps "Unit 1" because check_book.py requires it.
