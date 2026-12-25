@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u4 (Ferrous and Non-Ferrous Alloys), new book, 25 Dec 2026
+
+- 9 chapters, 50 figures, 8 3D models, 66 worked examples and 136 exercises. Written and checked by two different threads on Opus 5.6; passed after 22 + 3 points.
+- Packet: one topic list says "Mandrex" process; it should be Midrex. The extraction of copper, zinc, aluminium and titanium, and shape memory alloys, are listed as topics but have no subtopic of their own; they are covered in the chapter of each metal.
+- The last subtopic (iron and steel making) is tagged advanced; it is the shortest chapter.
+- The page title still says "Unit 4" because check_book.py requires it. No unit number is shown inside the page.
+- Not confirmed at a source: the coefficients of the Andrews Ac1 formula; the elongation ranges in the sheet-steel chart, and the tempering and ageing curves (labelled typical or illustrative); most of the conductivity values other than C26000 and C17200. IS 6911:2026 was confirmed only on a certification adviser's page.
