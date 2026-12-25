@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-water-u3 (Groundwater Hydrology), written 25 Dec 2026, batch 2
+
+- 8 chapters, 42 527 words, 52 figures, 14 of them with a 3D model beside the technical drawing. Checked by a separate thread (22 points and then label places in six models, all corrected). check_book.py --ncert --render prints OK.
+- Packet errors: the NIT Calicut `where` entry is the topic list of an open channel flow unit, not of groundwater; the NIT Surathkal entry is a list for the whole course, not for this unit.
+- Steady flow formulas with log to base 10 use 2.73 (2π divided by 2.303); many books round it to 2.72, and the book says so.
+- Standards: check dams normally 2 to 3 m high from IS 15792:2008.
+- Usual textbook values, worded as such, not confirmed at a source that opened: average porosities in the bar chart; K'/A of 0.25, 0.50 and 1.00 per hour in the recuperation test; working head of one third of the critical head; new wells 70 to 90 % efficient; usual ranges of S; infiltration wells 4 to 6 m deep. The editions of Raghunath and Fetter were not confirmed, so they are left out. Two free software names (welltestpy, TTim) were not opened at a source.
