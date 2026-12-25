@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-tech-u5 (Petroleum Refining Processes), 25 Dec 2026
+
+- 9 chapters, 42 figures, 15 of them a 3D model beside a section drawing; 73 worked examples and 143 exercises. Written and checked on Opus 5.6; the fact check passed in round 2. No chapter held.
+- Indian Standards: limits come from the editions read: IS 2796:2017 with amendments 1 to 4, IS 1460:2017 with amendment 2, IS 1571:2018 with amendments 1 to 4, IS 1459:2018, IS 4576:2021, IS 1593:2018 and IS 73:2013. Not read: IS 2796 amendments 5 and 6, IS 1571 amendment 5, the 4 amendments of IS 73, and the newer IS 1460:2025, IS 1459:2026 and IS 1593:2026. The book says so.
+- Not confirmed at a source, kept as typical values: the ASTM D2270 L and H at 10.00 mm²/s, the Maxwell-Bonnell constants, the viscosity blending number, the coker yield rules, the Bureau of Mines key-fraction limits, the element ranges of crude, the heats of reaction, and some operating ranges (isomerization, lube oil, hydrotreating pressures).
+- Packet: no error noticed in the 9 subtopics.
