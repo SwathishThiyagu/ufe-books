@@ -1186,7 +1186,7 @@
 
 ## ec-wireless-u6 (Wireless Networks and Standards), 25 Dec 2026
 
-- Written on Opus 5.6 and checked by a separate thread (two rounds; report in the project folder, plans/btech-books/checks/ec-wireless-u6.md). check_book.py --ncert --render prints OK: 9 chapters, 44,502 words, 36 figures (31 drawings and 5 pairs of technical drawing and 3D step model, plus print stills), 53 chapter examples and 5 mixed, 100 chapter exercises and 11 mixed.
+- Written on Opus 5.6 and checked by a separate thread (two rounds; report in the project folder, plans/btech-books/checks/ec-wireless-u6.md). check_book.py --ncert --render prints OK: 9 chapters, 44,502 words, 36 figures (31 drawings and 5 pairs of technical drawing and 3D step model, plus print stills), 54 chapter examples and 5 mixed, 103 chapter exercises and 11 mixed.
 - Packet errors: in `where`, the "course_used" of one institute is "Static Var Compensation and Harmonic Filtering (EE4034E)", which is not a wireless course; another institute's topic list for this unit holds laboratory experiments. Neither was used.
 - The packet has the fixed network (PSTN), GSM to 5G, WLAN, sensor networks and mobility in one unit. All 9 subtopics were kept, in packet order.
 - Not read in an official table: the largest LTE transport block of 75,376 bits, the EDGE rates per slot, the eight codes of IS-95B, the upper edge (3.67 GHz) of India's mid-band, and the DECT and HiperLAN values. They agree with secondary sources or papers.
