@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u5 (Lateral and Directional Stability and Control), new book, 25 Dec 2026
+
+- Written on Opus 5.6, checked by a separate thread on Opus 5.6 (three rounds, passed). 8 chapters, 40 figures, 10 drawing and 3D model pairs, 55 worked examples, 114 exercises, 14 bank questions with full written answers.
+- Packet: one listed course, "Power System Stability and Control" (EE4026E), belongs to another subject. The IIT Bombay `where` entry is a whole-course topic list. SRM is listed for five subtopics but has no `where` entry; its course used is "Aircraft Performance", while the topics fit "Aircraft Stability and Control".
+- Data: the aircraft in the worked examples are made up. The factor 0.83 on thin airfoil flap theory is this book's chosen working value, and the book says so. Air density is ISA (1.225 kg/m3 at sea level).
+- Rudder and aileron ratios follow the tables in Sadraey's design textbook; the checking thread compared them with that table. Schairer's 1941 paper was confirmed by its listing only; the paper itself was not read.
