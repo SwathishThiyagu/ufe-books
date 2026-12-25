@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u2 (Masonry and Building Components), 25 Dec 2026
+
+- Packet unchanged: 9 chapters. One `where` entry is a whole-course description, not a unit list, and one course name has a typing error ("Sustainale").
+- check_book.py insists on "Unit 2" in the page `<title>`; no other unit or chapter number is shown to students.
+- Editions checked in the BIS committee lists (December 2026): IS 1597 (Parts 1 and 2):1992, IS 2212:1991, IS 1905:1987, IS 4326:2013, IS 1904:2021, IS 1080:1985, IS 6403:1981, IS 2911 (Part 3):2021, IS 3764:1992, IS 456:2000, IS 14687:1999, IS 1661:1972, IS 1003 (Part 1):2003, IS 2202 (Part 1):2023, IS 2750:1964 are in force. SP 7:2026 replaces NBC 2016.
+- Not read: IS 3696:2026 (scaffolds and ladders) and the final text of IS 1200 (Part 12):2026 (plaster measurement). The book quotes IS 3696:1987/1991 and the 1976 plaster rules and says so; the published draft of Part 12 keeps the same deduction limits.
+- Not confirmed: the edition of Sushil Kumar, *Building Construction* (listed without one).
