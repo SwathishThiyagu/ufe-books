@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u6 (FEA Applications: Heat, Vibration, Fluids), 25 Dec 2026
+
+- 5 chapters, 25 figures, 7 with a 3D model; 34 chapter examples and 66 exercises, 4 mixed examples and 11 mixed exercises. Written on Opus 5.6 and checked by a separate thread, which repeated the computer runs with its own programs. Nothing held.
+- Packet notes: `where` lists only two syllabi for this unit. The computational fluid dynamics list there (conservativeness, boundedness, transportiveness, finite volumes, explicit, implicit and Crank-Nicolson schemes) is covered in the heat and fluid flow chapters. "Biomedical and MEMS applications" has no subtopic of its own; it is covered in the case studies chapter.
+- Not confirmed: UN R13-H (500 N pedal force) was read in the text published in the EU as 2015/2364. The newer EU text 2026/502 could not be opened. The BAJA rule for primary roll cage tubes could not be confirmed, so the book gives no rule numbers for the cage.
+- The part data of the car components, the sensor beam and the hip stem are invented for teaching.
+- The book does not say that only a few universities teach the two advanced chapters; the checker asked for claims about universities and exams to be removed. The "advanced" tags stay in the chapter list.
