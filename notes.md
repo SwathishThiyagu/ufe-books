@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-transport-u2 (Shell Momentum Balances and Laminar Flow), 25 Dec 2026
+
+- New book, 7 chapters, 24 figures (8 with a 3D model beside a section drawing), 51 examples, 99 exercises, 13 long questions. Checked by a different thread and passed in round 2.
+- Packet: several `where` entries list a whole course ("unit 1" of iitd, nitt and nitk) instead of this unit. The seven subtopics and their order are fine.
+- Film limits (Re = 4Γ/μ of about 20 and 1500) were read by the checker in Bird, Stewart and Lightfoot, 2nd edition. The falling-ball wall correction 1 − 2.104x + 2.09x³ was recomputed and read in a thesis.
+- The browser title keeps "Unit 2" because check_book.py asks for it. No unit or chapter numbers appear elsewhere.
