@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-calc-u6 (Bioprocess Stoichiometry and Balances), 25 Dec 2026
+
+- Written on Opus 5.6 and passed by a separate checker thread. 6 chapters, 18 figures (4 with a 3D model beside a section), 42 worked examples, 80 exercises, 13 long questions.
+- Packet: `where` holds one entry only, and its topic list is the whole course, not this unit. The depth therefore comes from the subtopics and the standard textbooks.
+- Packet: "Theoretical oxygen demand" most likely means the oxygen demand of the culture here. The chapter covers both meanings (culture, and ThOD of a waste with COD and BOD).
+- "Unit 6" stands only in the page's title tag, because check_book.py requires it.
+- Not opened: the DOI page of Luedeking and Piret 1959 (the publisher refuses automated requests). The checker confirmed the reference from Crossref records.
+- Kinds taught in the text and exercises but without their own worked example: nitrogen source, product types, unit conversion, comparison of reactor modes, and the derivations of the electron balance, maintenance, oxygen demand, energy balance and chemostat equations.
