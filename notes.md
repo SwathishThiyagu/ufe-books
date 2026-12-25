@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u4 (One-Dimensional Finite Elements), new book, 25 Dec 2026
+
+- New book on Opus 5.6: 8 chapters, 24 figures, 5 of them a technical drawing beside a 3D model with steps (tapered bar, stepped bar between walls, spring rig, two-bar bracket, portal frame). Checked by a different thread, passed. `check_book.py --ncert --render`: OK.
+- Conventions: quadratic bar nodes run left, centre, right; upward and anticlockwise are positive in beams and frames; tension is positive; end forces are [k]{q} − {f}; n_f is the number of degrees of freedom per node.
+- Every number recomputed in Python (bar, spring, truss, beam and frame solvers, with a second route for each answer).
+- Packet notes: the course list of this subject mixes in courses that are not CAD/CAM or finite elements (computational fluid dynamics, VLSI CAD, Monte Carlo simulation, peridynamics, high-frequency circuit CAD, cyber-physical systems, ROS integrated systems), and four of the seven `course_used` entries point to such courses or to one that does not teach this unit. The `where` list has only two entries, so the depth of the unit was set from those two and from the standard textbooks. No subtopic looks misplaced.
+- Known shell point: table headings print in capitals, so units change ("mm" to "MM"); this book sets `th{text-transform:none}`. Matrix brackets drawn with CSS gradients hide the numbers in print; use real borders.
