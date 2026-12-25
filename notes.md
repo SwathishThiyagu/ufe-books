@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u3 (Manoeuvre, Take-Off and Landing Performance), written and checked 25 Dec 2026 on Opus 5.6
+
+- Packet unchanged; 6 chapters, 25 figures, 10 of them with a 3D model. The topics "pull up and pull down" and "impact on structural design" are taught in the load-factor chapter.
+- Packet data to correct: the Anna Univ topic list for this unit includes "Range and endurance", which belongs to the unit on steady level, climbing and gliding flight; the NIT Calicut entry lists power-system stability and helicopter courses, which are not this subject.
+- `check_book.py` needs "Unit 3" in the page `<title>`, so the browser tab still shows a unit number. No visible heading does.
+- The two aircraft (24 000 kg jet, 1100 kg light aeroplane), the flight-test points and the position-error data are made-up sample data. One-engine figures use the airborne polar C_D = 0.045 + 0.045C_L² plus 0.008, climb at V₂: gradient 2.8 %, balanced field 1515 m at 63.9 m/s.
+- Rules (14 CFR 25.107, 25.109, 25.113, 25.125, 25.337, 25.1323, 25.1325, 121.195) were read through a summarising tool, not word for word. The checker could not open the JAR-23 PDF, NASA RP-1046 or AC 23-8C; the writer did.
