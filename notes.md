@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-transforms-u3 (Fourier Transforms), 25 Dec 2026
+
+- Packet made with make_packet.py; all 7 subtopics are written. The checking thread recomputed about 480 results and found no wrong number; its 5 fixes are in.
+- Tag to correct: "Convolution theorem and Parseval's identity for transforms" is tagged advanced and matched to one university, but the packet's own lists show convolution at three and Parseval at two. The chapter is written at full length and still shows the tag.
+- List to correct: the NIT Calicut entry ("Fourier Integrals") also holds series solutions, Legendre and Bessel topics, which belong to a differential equations unit.
+- The finite Fourier transforms chapter is matched to SRM, although its list names only the heat equation for a finite rod. The book solves that rod by finite transforms.
+- "Unit 3" stands only in the page title, because check_book.py requires it.
+- Question kinds came from one open question collection, syllabus lists and textbook kinds. Real exam papers were not opened, so "often" is the writer's judgement.
+- Not opened: the publisher's page for the Dover edition of Sneddon (seen in bookseller listings, ISBN 9780486685229).
