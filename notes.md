@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u3 (Mineralogy: Rock-Forming Minerals), 26 Dec 2026
+
+- 5 chapters, 27,920 words, 22 drawings and 7 3D models, no photos. Written and checked on Opus 5.6 by two different threads. check_book.py --ncert --render: OK.
+- Packet: coal, petroleum and the mineral resources of India stand in one college list but have no subtopic of their own; they are placed in the chapter on non-silicate and ore minerals. Garnet, gypsum and asbestos are listed by some colleges without a subtopic. One college list spans the whole subject, not this unit.
+- IS 9451: the canal values are those of the 1994 edition. IS 9451:2022 has replaced it and could not be opened; the book says so.
+- Mineral resource tonnages: iron ore, bauxite and chromite as on 1.4.2013, limestone and gypsum as on 1.4.2010 (Press Information Bureau). A newer inventory could not be opened.
+- Kept as usual textbook values, not confirmed at a source that opened: quartz solubility (6 to 11 mg/L), calcite equilibrium constants, carbon ranges of the coal ranks, Karnataka first in limestone and Andhra Pradesh in bauxite by resource, textbook editions.
