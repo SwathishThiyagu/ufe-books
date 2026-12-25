@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## Batch 1 print corrections, 25 Dec 2026
+
+- 26 finished books taken from their writers' branches and corrected for print only; text, numbers and drawings are unchanged. When the branches are gathered, these copies replace the writers' copies.
+- Answers now open in print: ce-env-u1, ce-mat-u1 (question bank), ch-cre-u1 to u3, ec-measure-u3 (script line for other browsers), ee-gtd-u1 to u4, m-complex-u1 to u3, m-transforms-u1 to u3, me-cad-u1 to u4.
+- Table headings no longer in capitals: ce-env-u1, ce-mat-u1 (was right on phones only), ec-measure-u1, m-complex-u1, m-complex-u3.
+- ec-wireless-u2: the second drawing of the knife-edge figure prints. ce-env-u1 to u5: drawing and 3D model print side by side; the 3D picture was cut across two pages.
+- A short answer stays on the same page as its question in all 26. Chrome ignores break-after on `summary`, so the rule is break-inside on details with a short answer.
