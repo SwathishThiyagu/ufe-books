@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-building-u2 (Principles of Building Planning), written 26 Dec 2026
+
+- Packet: one syllabus's topic list for this unit is mostly town planning and belongs to the unit on town planning; its topics were not added here.
+- Two editions are used on purpose. NBCS 2026 (SP 7:2026): occupancy, fire safety, light, air, sanitation. NBC 2016 Part 3 (withdrawn 30 April 2026): room sizes, open spaces, FAR, height, parking, ramps, because the 2026 edition leaves these to the States. The book names the edition beside each value.
+- NBCS 2026 Part F, list in 3.1.1 prints groups H and J the other way round; clauses 3.1.9 and 3.1.10 and all tables have H = storage, J = hazardous.
+- Stack effect Q = 7.0 A sqrt(h dt) is in m3 per minute (SP 41:1987, A-2.1). NBCS 2026 Part D, Section 1, 5.6.1.2 prints m3/h, a misprint.
+- NBC 2016 Part 3: Table 4 (side and rear open spaces) is for residential buildings only; offices, shops and stores follow 8.3.1 (d). Cars need 3.6 m clear round the building (10.2.1).
+- Not confirmed: publishers of the four textbooks (left out). The withdrawal date rests on the Gazette notice read by the writer only.
