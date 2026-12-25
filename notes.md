@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u5 (Non-Isothermal Reactor Design), new book, 25 Dec 2026
+
+- Packet: no errors found, all 6 subtopics written. One tag to look at: "Heat exchange in batch, CSTR and PFR" is tagged advanced, although heat exchange is standard in this unit, so it was written at full length.
+- Checked by a second thread and passed. 6 chapters, 29 figures, 5 of them a 3D model beside a section (stirred tank with coil, adiabatic packed bed, tank with outside cooler, four-bed SO2 converter, ammonia converter with cold gas between beds). Models and sections are for teaching and not to scale.
+- Examples / exercises: 7/12, 8/12, 8/11, 7/12, 8/13, 7/13, mixed 5/12, plus the question bank.
+- Chosen as given data, not taken from a source: the reaction A to B (k = 0.050 per min at 330 K, E = 80 kJ/mol), the reversible reaction A to B and back (K = 30 at 330 K), and Kp = 0.23 bar for styrene at 873 K. Ammonia and SO2 equilibrium uses ideal gas.
+- Checked at the source: the textbook editions, van Heerden 1953, Bilous and Amundson 1955, the CSB report on T2 Laboratories, US patents 3,475,136 and 4,696,799 (70 to 325 bar, 340 to 525 °C for ammonia synthesis).
+- Unit number: only the page title carries it, because check_book.py asks for it.
