@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-prop-u6 (Advanced and Non-Chemical Propulsion), new book, 25 Dec 2026
+
+- New book: 7 chapters, 32 figures, 15 turnable 3D models. Written on Opus 5.6 and passed by a separate checker thread after two rounds of fixes (24 points, then 3). Nothing held.
+- Packet: one syllabus lists electrostatic thrusters (ion, bombardment, Hall), but no subtopic owns them; they are covered in the mission optimisation chapter. The pulsed plasma thruster is in the electromagnetic chapter, and laser propulsion is only in "Beyond the syllabus" of the electrothermal chapter. The second `where` entry (liquid rocket propulsion) belongs mostly to the liquid-rocket unit.
+- The browser title keeps "Unit 6" because check_book.py insists on it; no unit number is shown on the page.
+- Engine data taken from Wikipedia, not from an original source: CE-7.5, CE-20 cycle, RL10, RD-701, SPT-100B, NSTAR, NERVA XE, Dawn, and the I_sp ranges of liquid and gas cores.
+- The checker could not open these at the source: 510 s in NASA CR-72695; Telstar 401 arcjets (502 s, 1.8 kW); EO-1 pulsed plasma thruster (860 μN s, 56 J, 1400 s); more than 43 000 pulses on the Space Flyer Unit; the nuclear engine study (909 s, 2790 K, area ratio 300; the writer read it as text of NASA report 20150023036); 3.25 mg/s for Dawn. The fuel channel spacing of 4.1 mm is an estimate, and its caption says so. The propellants of NASA's detonation engine test are not named on its page or in the book.
+- Typical I_sp and efficiency ranges of thruster families are general knowledge, marked "typical".
