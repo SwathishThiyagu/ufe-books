@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u4 (Induction Motor Drives: Stator Control), new book, 25 Dec 2026
+
+- 8 chapters, 61 worked examples and 109 exercises with answers, 11 long questions answered in full, 69 figures counted by the checker, 5 3D models (still views and turning steps stored as pictures in the page).
+- Packet: several syllabus lists for this unit also name d-q axes, vector control and starting methods. Vector control belongs to the next unit (Rotor Control and Vector Control), so it is only pointed to here, and starting is covered briefly. No subtopic was added or moved.
+- The page title keeps the unit number only because check_book.py asks for it.
+- From common practice, with no opened source: IGBT carrier frequency of 2 to 16 kHz, a 5 to 10 % derating margin for inverter supply, and a cycloconverter output limit of about one third of the supply frequency.
+- Checked against web pages: Dahlander connection (invented 1897), IEC 61800-9-2:2023 with Amendment 1:2025.
