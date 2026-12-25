@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-cm-u6 (Valuation of Real Property), new book, 26 Dec 2026
+
+- 9 chapters, 25 drawn figures and 8 3D models. No packet errors found in the subtopic list; the file has no per-university topic lists, so depth follows the subtopics and the standard textbooks.
+- Law read at its source: Transfer of Property Act 1882 (section 106 as replaced by Act No. 3 of 2003), Easements Act 1882, Act of 2013 on land acquisition, Income-tax Act 2025; press releases for carpet area, registered valuers, Model Tenancy Act, SARFAESI Act and the wholesale price index (base 2022-23).
+- Not confirmed: the text of the International Valuation Standards (no wording quoted); which market value the 12 % a year of section 30(3) is charged on in practice (the book reads it as the value before the factor and says so); the textbooks beyond search results (no editions given).
+- Left out because no source could be opened: rent control percentages, Model Tenancy Act deposit limits, loan-to-value limits, the SARFAESI notice period.
