@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u2 (Relays and Relaying Schemes), 25 Dec 2026
+
+- New book: 8 chapters, 31 figures, 6 of them with a 3D model (hinged armature, induction disc, induction cup, core-balance CT, balanced beam, carrier equipment). Every drawing, graph and model is original. Checked by a different thread; 13 findings and 2 small edits applied.
+- Packet: one syllabus list puts digital relaying algorithms (least squares, differential equation, travelling wave) here. They belong to the Static and Numerical Relays unit and are only mentioned in the "beyond" boxes.
+- Packet: one `course_used` entry is a High Voltage Engineering course, not Protection and Switchgear.
+- Packet: protection philosophy and primary and backup protection, listed here by some syllabi, are covered in the first unit.
+- check_book.py insists on "Unit 2" in the page title tag; no unit number is visible on the page.
+- Seen only as copies, not on the issuing body's site: the 2010 grid standards clearance times (100 and 160 ms) and the March 2014 model setting calculations. The Merz-Price patent date could not be confirmed, so the book gives none.
