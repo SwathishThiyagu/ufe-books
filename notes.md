@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-wireless-u2 (Large-Scale Path Loss), 25 Dec 2026
+
+- 6 chapters, 17 figures (6 with a 3D model), 43 chapter examples, 76 exercises, a mixed set and 15 long questions with full answers. Checked by a second thread in two rounds; `check_book.py --ncert --render` prints OK. Nothing held.
+- Packet: the course_used "Static Var Compensation and Harmonic Filtering" (EE4034E) and similar entries do not fit this subject and should be corrected. The 6 subtopics are right.
+- Checker: it insists on "Unit 2" in the page title, against the rule of no unit numbers in what students see.
+- Sources opened: ITU-R P.525-5, P.526-16, P.529-2 (withdrawn series, used for the Hata formula), P.2109-2, Report M.2244, 3GPP TR 38.901 v19.4.0, a GSMA summary of ICNIRP 2020. P.2109-2 gives median entry losses of 15.7 and 30.9 dB at 3.5 GHz.
+- Kept but not checked at a primary source: the path loss exponent table, the usual shadowing ranges and Okumura's 10 to 14 dB spread (standard textbooks). India's present exposure limit was found only in press reports, so the book gives no figure.
