@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-measure-u3 · Measurement of Power and Energy
+
+- Packet unchanged; no wrong subtopic found. Reactive power measurement is tagged advanced, but the one-wattmeter and two-wattmeter methods for vars are common exam questions, so the chapter covers them fully.
+- Covered inside the seven chapters though not listed as subtopics: kVA and trivector metering, phantom loading, three-phase and moving-iron power factor meters, resonance and Weston frequency meters.
+- check_book.py needs "Unit 3" in the title element; no unit number appears elsewhere in the book.
+- Standards used: IS 13010:2002 (limits at unity power factor, creep and starting; the 0.5 power factor rows were unreadable in the scan and are not quoted), IS 1248 (Parts 3 and 5):2021, the CEA meter regulations with the amendment of 1 April 2026, IEEE Std 1459-2025.
