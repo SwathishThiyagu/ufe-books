@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u4 (Static Longitudinal Stability and Control), 26 Dec 2026
+
+- 9 chapters, 26 figures (7 with a 3D model), 59 examples, 128 exercises, 13 long questions. Checked by a second thread in two rounds; check_book.py --ncert --render prints OK.
+- The four-seater, trainer, six-seater and airliner are invented; their data were judged realistic by the checker. The rear centre of gravity limit h = 0.30 holds with a small bobweight, otherwise 0.28.
+- Rules quoted: 14 CFR 25.173(c), and 14 CFR 23.155 as it stood before Amendment 23-64 (stick controls), which the checker read on govinfo.gov.
+- Packet note: the IIT Bombay `where` entry is the whole-course description (lateral and dynamic topics too). The NIT Calicut course "Power System Stability and Control" in the ae-flight data is a wrong match.
+- Not opened by the checker: the texts of NACA Reports 711 and 927 and the two FAA handbook chapters (its network refused the sites; the writer opened the record pages and chapters).
