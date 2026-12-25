@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u4 (Fitting Models to Process Data) new book, 25 Dec 2026
+
+- 5 chapters, 39 worked examples, 78 exercises, 12 bank questions, 23 figures, 4 of them 3D views that turn (sum of squares bowl, fitted plane, pressure filter, orifice meter with manometer). Every number was recomputed in Python. A second thread checked the book and its 18 points were fixed.
+- Packet: the first subtopic lists two universities (anna, nitt), but `where` has an entry for anna only. Nothing else looked wrong. Four of the five subtopics are tagged advanced; they were written at full depth because a fit without the matrix form, the power law and the quality tests cannot be examined or used.
+- Not verified by opening a page: Montgomery, Peck and Vining (6th edition) and Chapra and Canale (8th edition). Title, authors and edition agree with search listings only. The year of the first is left out because the listings differ.
+- check_book.py asks for "Unit 4" in the page title, so it is in the browser tab only.
+- No exam papers were available; the question kinds come from the packet's topics and the textbooks' subject lists.
