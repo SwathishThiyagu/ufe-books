@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u6 (Equations of Motion and Dynamic Stability), new book, 25 Dec 2026
+
+- Packet: one `where` entry (unit 1, empty title) is a whole-course description, not this unit. "Power System Stability and Control (EE4026E)" and "Helicopter Theory/Engineering" are listed as course names but do not belong to this subject.
+- The browser tab title keeps "Unit 6" because `check_book.py` asks for it; no unit number appears in the visible page.
+- The business jet and the light trainer are invented aircraft; the trainer's lift and drag curves are invented typical shapes, given as a table. Air data: International Standard Atmosphere (geopotential height).
+- MIL-F-8785C (1980) limits were read in open publications that quote it (MathWorks page for Category B; Kim and Tahk, ICAS 2008, for the short period in Category C), not in the specification itself.
+- Checked by a second thread: 26 points in round 1, all fixed; passed in round 2.
