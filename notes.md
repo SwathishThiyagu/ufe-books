@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u1 (Conventional Power Generation), first of subject, 25 Dec 2026
+
+- Packet errors: the EE3401 unit 1 entry is "Transmission Line Parameters"; only its first topic (structure of a power system) belongs here, the rest belongs to the line parameters unit. EEPC17 is counted for the subtopics but its entry lists no topics. EE403N lists only nuclear topics, nothing on steam, hydro or gas.
+- Standards and rules checked at a source: IS 6512:2019 (replaces the 1984 edition), IS 7396 (Part 1):1985, IS 12800 (Part 1):1993, AERB/NF/SC/S (Rev. 1) 2014, siting guidelines of 1987, Grid Code 2023, ash notification of 31 December 2021, G.S.R. 465(E) of July 2025.
+- Current facts that will age: installed capacity on 31 March 2026, breeder first criticality 6 April 2026, Finnish repository licensed in October 2026 but not yet in use, combined cycle record 64.18 %.
+- Assumed values: the cost figures in the nuclear cost example, as the example says.
+- Question kinds: no past papers were counted for this subject, so "often" is a judgement. Descriptive kinds have full written answers in the exercises and question bank, not a worked example.
+- The page title keeps "Unit 1" because check_book.py asks for it; it appears nowhere else in the book.
+- Checked by a separate thread, two rounds, passed.
