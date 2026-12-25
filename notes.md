@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-calc-u2 (Gases, Vapours and Humidity), new book, 25 Dec 2026
+
+- 9 chapters, 61 worked examples, 135 exercises with answers, 12 long bank questions answered in full, 24 captioned figures, 7 of them 3D models beside a drawing (gas cylinder, P-V-T surface of CO2, isoteniscope, flash drum, sling psychrometer, cooling and reheat coil, Swenson-Walker crystalliser). Checked by a second thread: 9 points and 13 smaller ones, all points fixed.
+- Data: vapour pressures, reference densities and the humidity chart from CoolProp; Antoine constants (kPa, deg C) fitted for this book to CoolProp, within 0.4% over the ranges printed; compressibility chart from the Lee-Kesler simple-fluid equation (AIChE Journal 21, 1975, 510-527); solubilities and Henry's constants from Wikipedia tables.
+- Syllabus gap: one syllabus lists "pH of solutions" in this unit. No chapter of the packet covers it, so the book does not either.
+- Packet note: the `where` entries of IITD, IITB, NITK, NITC and Manipal give the topics of the whole course, not of this unit.
+- Not confirmed at a source: who recommends the psychrometer constant 6.53e-4 per K and at what air speed (the book calls it widely used and names nobody); the year of Amagat's law (left out).
