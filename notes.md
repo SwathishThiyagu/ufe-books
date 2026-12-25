@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-complex-u2 (Conformal Mapping and Bilinear Transformation) new book, 25 Dec 2026
+
+- Written on Opus 5.6, checked by a separate thread. 5 chapters, 18 figures (two with 3D drawings: coaxial cable, wing), 55 examples, 97 exercises, 15 long questions. 1280 numeric checks of the results agree.
+- Packet: several `where` entries describe a whole course or list topics of other units (the IIT Bombay entry is the whole course; most Manipal and Anna topics belong to other units). The lists also name w = √z, the logarithmic map, two-dimensional electrostatics and the word "homographic"; all are covered. No syllabus gap was found.
+- The packet's `out` path is 03_Books/common/m-complex/; in this repo the book is at books/common/m-complex/. The unit was not in queue.json, so an entry was added.
+- check_book.py insists on "Unit 2" in the page title, against the brief's rule of no unit numbers. It appears there only.
+- Not looked up at the source by the checker: the Grewal and Ponnusamy book entries (the writer confirmed them), the remarks on hyperbolic distance and conformal field theory, and the uses of Schwarz-Christoffel maps.
