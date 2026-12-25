@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-prop-u5 (Solid, Liquid and Hybrid Rockets), 25 Dec 2026
+- Written on Opus 5.6 and passed by a separate checking thread. 7 of 9 chapters. Held after a safety block, not written: "Solid propellants: composition and processing" and "Igniters and solid motor components". Because of them check_book.py --ncert --render reports the chapter list and cannot print OK; it reports nothing else. Queue status is "held", not "ok".
+- 34,786 words, 39 figures, 10 of them 3D models beside drawings; 47 worked examples in the chapters and 5 mixed. The chapters are numbered 1 to 7 without gaps; renumber when the held ones are added.
+- Packet: the `where` topic lists of this unit cover only liquid rockets, so the depth of the grain chapter (burning rate law, equilibrium pressure, neutral and progressive grains) was chosen by the writer.
+- Data: flame temperatures and ideal specific impulses computed with Cantera and GRI-Mech 3.0 (70 bar, area ratio 40); the checker found the same with NASA polynomials. Hybrid fits from Zilliac and Karabeyoglu, AIAA 2006-4504. LVM3-M5 masses from the ISRO brochure (read by the writer only).
+- Not verified: a number for the coking limit of kerosene; the book gives none.
