@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-measure-u1 (Measurement Fundamentals and Errors), 25 Dec 2026
+
+- Audit of the subject's packet data (first unit). "Loading effects" is tagged advanced, but it is standard exam material: suggest removing the tag. The NITT, Manipal and NITK lists for this unit come from metrology or thermal measurement courses mapped in. The SRM list is mostly analog meters (unit 2) and the NITC list mostly belongs to later units. "Oscilloscope for dynamic events" belongs to unit 5, Electronic Instruments and Oscilloscopes.
+- check_book.py insists on "Unit 1" in the page <title>, against the rule of no unit numbers for students. It appears only there.
+- Checked at source: SI defining constants (BIPM), history of the metre (NIST), VIM terms, Legal Metrology Act 2009 (Department of Consumer Affairs), IS 1248 (Part 1):2021, IS 3624:1987, JCGM 101:2008.
+- Not quoted because it could not be opened: the list of accuracy class numbers in IS 1248 and IEC 60051. Exam question kinds rest on one open paper plus standard kinds.
+- Four 3D models beside technical diagrams: Bourdon gauge, dead-weight tester, mirror scale, strip-chart recorder. Passed by a separate checking thread after one round of 19 fixes.
