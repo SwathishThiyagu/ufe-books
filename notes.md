@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u2 Power Plant Economics
+- Packet: cost of energy, depreciation and tariffs are standard topics of this unit but have no subtopic of their own. Tariffs are taught in the maximum demand chapter; cost of energy and depreciation in the factors chapter. A subtopic for each would be better.
+- Packet: the NIT Trichy `where` entry is a distribution unit. Only its power factor improvement part belongs here.
+- "Unit 2" stays in `<title>` only because check_book.py insists on it; nothing else that students see has a unit number.
+- India's record demand of 270.8 GW (21 May 2026) is quoted from Down To Earth, which cites the Ministry of Power.
+- B. R. Gupta, Generation of Electrical Energy: chapter names left out because they could not be confirmed.
+- Checked by a second thread: two rounds, 15 points, all fixed.
