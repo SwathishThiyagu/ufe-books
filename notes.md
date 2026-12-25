@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-measure-u6 (Transducers and Data Acquisition), 25 Dec 2026
+
+- Packet: all 9 subtopics are chapters; no factual error in the subtopic list. Two entries under `course_names` belong to other subjects (SRM "Software Measurements and Metrics"; NIT Trichy "Computer Relaying and Phasor Measurement Unit").
+- The SRM `where` entry lists oscilloscopes, signal generators and calibration of meters, which belong to other units of this subject. Only its LED, LCD and organic LED topics are covered here.
+- Standards confirmed: IS 2848:2023 (IEC 60751:2022), IS 16923 (Part 1):2018 (IEC 60584-1:2013), ISO 5167-2:2022, IEC 60381-1:1982, IEEE 1451.0-2024.
+- Inputs chosen for an example or drawn by eye, and called that in the book: Venturi loss of 12%; the pressure curves between calculated levels.
+- `check_book.py` insists on "Unit 6" in the title element. The page itself shows no unit number.
+- 56 figures, 11 with a 3D model beside the drawing (own WebGL viewer, no library). No borrowed pictures.
