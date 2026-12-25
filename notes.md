@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-cm-u1 (Foundations: Construction Project Management), new book, 26 Dec 2026
+
+- 8 chapters, 27 figures, 3 models that turn (hanger joint, tube scaffold, filler slab), 35,044 words. Checked by a second reader: 18 corrections made, then passed.
+- Packet errors: the course name "Corporate Valuation" belongs to another subject; "Climate Change and Sustainability Estimation, Costing and Valuation" looks like two course names joined; one source course covers only the valuation of real properties; one topic list for this unit is mostly network planning, which belongs to the planning and scheduling unit.
+- Not confirmed at a source: IS 3696:2026 and IS 3786:2022 (the book gives values from the 1987 and 1983 editions and says so), the four-sample rule of the IS 456 amendment, and the original report on the Hyatt Regency walkway collapse (including the 102 mm rod spacing).
