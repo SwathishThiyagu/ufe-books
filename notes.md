@@ -1186,7 +1186,7 @@
 
 ## ae-prop-u3 (Compressors and Turbines) new book, 25 Dec 2026
 
-- New NCERT-style book, 9 chapters, 46 figures, 9 turnable 3D models (30 steps) beside drawings at the same scale. Written by Opus 5.6 and checked by a separate thread in two rounds; every printed calculation recomputed in Python.
+- New NCERT-style book, 9 chapters, 36 figures (46 drawings, because some models have one drawing per step), 9 turnable 3D models (30 steps) beside drawings at the same scale. Written by Opus 5.6 and checked by a separate thread in two rounds; every printed calculation recomputed in Python.
 - Values used: air cp 1005 J/kg K, γ 1.4, R 287 J/kg K; gas cp 1148 J/kg K, γ 1.333; standard atmosphere ISO 2533:1975. Angles are measured from the axis, on radial wheels from the radius. The compressor map comes from a simple loss model written for the book, and the caption says so.
 - Packet: `where` holds only the AS3403 entry for compressors (its unit 2) and the ME457N entry. The AS3403 unit with the turbine topics and the SRM entries are missing, although the subtopics cite both. The ME457N entry is the whole-course description with an empty title.
 - Rule on visible unit numbers: the book shows none, but its `<title>` keeps "Unit 3" because check_book.py requires it.
