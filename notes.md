@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-design-u4 (Mass Transfer Equipment Design), 26 Dec 2026
+
+- 5 chapters, 28 figures, 7 of the pictures are turnable 3D models. Checked by a second reader against a list of 25 points; all corrected except the browser title, which keeps "Unit 4" because check_book.py requires it.
+- Packet: some syllabi list dryers and cooling towers with this unit, while the universal syllabus has them in Unit 5; they are left there. The match "Food Plant Equipment Design" looks odd for this subject and should be looked at.
+- Not confirmed at a source: the Leva flooding line, the Kister and Gill rule, the weep constant K2 (a fit for 55 to 85 mm), the packing table, the HETP rules, Onda's constants, the O'Connell and Eduljee fits, the ammonia table and the textbook editions. Gilliland, Colburn, Hunt, Onda, McCabe and Thiele, and Fenske agree with Crossref.
