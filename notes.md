@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-design-u2 (Mechanical Design of Vessels), 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a second thread (first check and recheck passed). 9 chapters, 46 figures, 14 turnable 3D models. check_book.py --ncert --render prints OK. Nothing held.
+- Packet notes: one syllabus entry on food plant equipment lists heat exchangers and separators that belong to other units; another lists mainly simulation topics. No subtopic had to be added.
+- Editions: IS 2825:1969 (reaffirmed 2022, 5 amendments), IS 803:1976 (reaffirmed 2022), IS 875 (Part 3):2015, IS 1893 (Part 1):2016 (the 2025 edition was withdrawn in March 2026), IS 1893 (Part 4):2024, API 650 (2007) and API 620 (2002) for their pressure limits only.
+- Design rules chosen: combined and axial tension are kept below fJ, one step safer than f in IS 2825 clause 3.3.2.4, and the book says so; the core area of the thread is used for all bolts.
+- Not confirmed at a source: power numbers 5 and 1.3 (given as question data), the shape factor 0.7 (question data), the gasket table m and y of ASME VIII-1 Appendix 2, API RP 941.
+- The page title keeps "Unit 2" only because check_book.py asks for it.
