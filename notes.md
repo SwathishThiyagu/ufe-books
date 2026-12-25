@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-wireless-u1 (Cellular Concept and System Design), first unit of the subject, 25 Dec 2026
+
+- Book: 8 chapters in packet order, 20 figures, of which 4 are pairs of a technical drawing and a 3D step model (massive MIMO antenna unit, handoff on the road, cavity filter, three-sector mast). Checked by a second thread in two rounds.
+- Packet, wrong course: the NIT Calicut entry is "Static Var Compensation and Harmonic Filtering (EE4034E)", an electrical power course. Its matches for "frequency reuse" and "power control" are false, so those counts are one too high.
+- Packet, too broad: the NIT Surathkal entry is a whole "Fundamentals of 5G" course, not one unit. The SRM entry is unit 4 of a Wireless Networks course.
+- Packet, thin: the NIT Trichy unit has only two topic lines.
+- Packet, tag: "Trunking and grade of service" is tagged advanced, but it is standard in this unit. It was written at normal depth.
+- Kinds of question without a worked example are descriptive ones; they have exercises with model answers.
+- Not confirmed at a source: the 12 by 8 layout of the 192-element antenna. The text calls it an example.
+- check_book.py needs "Unit 1" in the page title, so the browser title still has it; no unit number is shown on the page itself.
