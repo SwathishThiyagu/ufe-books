@@ -1186,7 +1186,7 @@
 
 ## ch-transport-u5 (Mass Transport and Concentration Profiles), 25 Dec 2026
 
-- New book: 6 chapters, 19 figures (6 with a 3D model), 40 chapter examples and 5 mixed, 81 exercises, 13 full bank answers. Checked by a separate thread, which recomputed every number.
+- New book: 6 chapters, 19 figures (6 with a 3D model), 40 chapter examples and 5 mixed, 87 exercises, 13 full bank answers. Checked by a separate thread, which recomputed every number.
 - Packet: the `where` lists of the IIT Delhi, IIT Bombay and NIT Surathkal entries describe the whole course, not this unit. No subtopic was added or moved.
 - The page title carries "Unit 5" only because check_book.py requires it.
 - Not verified at a source: bulb and tube sizes of the 1962 two-bulb test, Lennard-Jones values, oxide growth constants, property data one by one (all given as problem data), and the editions of Bird (2007) and Welty (seventh) by the checker.
