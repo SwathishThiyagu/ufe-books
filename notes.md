@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-transforms-u1 (Laplace Transforms), 25 Dec 2026
+
+- Packet made with make_packet.py. NCERT mode: 9 chapters, 79 worked examples, 155 exercises, 13 long questions, 13 figures, 1 3D model (mass, spring and damper, still picture). Checked by a separate thread; check_book.py --ncert --render OK.
+- Packet errors: the `where` lists for four universities belong to other topics. SRM lists its Z-transform unit, NIT Trichy numerical solution of ODEs, NIT Calicut Fourier integrals and series solutions, Manipal optimization and probability. Only the Anna and NIT Surathkal lists cover Laplace transforms.
+- Syllabus gaps: change of scale, evaluating integrals by transforms and integral equations are common exam kinds with no subtopic of their own (placed in the closest chapters). The error function is not covered.
+- "Unit 1" stays in the <title> only, because check_book.py requires it; it is left out of the visible page.
+- Not verified: the chapter names given for Grewal and for Boyce and DiPrima.
