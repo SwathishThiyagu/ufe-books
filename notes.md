@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u2 (Plate Tectonics, Earthquakes and Hazards), 26 Dec 2026
+
+- Packet unchanged; no errors found in it. All 6 subtopics are chapters, in packet order. The tsunami chapter is tagged advanced and is shorter.
+- Zones, zone factors and the design force follow IS 1893 (Part 1):2016 with Amendments 1 and 2. The edition of November 2025 could not be opened; the Government told Parliament on 1 April 2026 that its zonation was withdrawn in March 2026.
+- The base shears in the examples are static values. Clause 7.6 allows the static method alone only for regular buildings lower than 15 m in Zone II, and the book says so at each example.
+- Not opened, only confirmed in the BIS lists: IS 14680:2024 (movement names and the 4 m wall limit come from the 1999 edition), IS 1893 (Part 6):2022, and the amendment to IS 14496 (Part 2):1998.
+- The positions of old earthquakes on the map, above all 1819, may be wrong by 100 km or more; the caption says so. Sites, slopes and costs in the examples are invented, and the introduction says so.
+- Checked by a second thread: 25 points, all fixed.
