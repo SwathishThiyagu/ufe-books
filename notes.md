@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-design-u3 (Heat Transfer Equipment Design), new book, 26 Dec 2026
+
+- Written and checked on Opus 5.6 by two separate sessions. 7 chapters, 54 worked examples, 100 exercises, 13 long questions with full answers, 9 3D models beside section drawings. check_book.py --ncert --render: OK.
+- Packet: no errors found. No chapter held.
+- Corrected in the check: K_b for reboiler bundles is 0.44 for square and 0.41 for triangular pitch; the TEMA edition was dropped (an eleventh edition of 2023 is on sale); rippled-film gain in condensers about 30 % at Re_f = 599.
+- Not confirmed at an open source, called usual design values in the book: bundle constants K1 and n1, shell clearances, the 0.7 on the bundle heat flux limit, plate correlations and the limits 25 bar and 180 C, milk at 72 C for 15 s, F0 of 3 minutes. API 560 and API 530: titles only.
+- IS 4503:1967 was read as scanned text at archive.org, tables included, not as page images. The Boilers Act, 2025 (No. 12 of 2025): number and date from search results; the Act itself was not read.
