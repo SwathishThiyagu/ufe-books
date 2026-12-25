@@ -1186,7 +1186,7 @@
 
 ## ch-model-u5 (Numerical Solution and Simulation Tools), 26 Dec 2026
 
-- 8 chapters, 34 figures (6 of them 3D models beside a section drawing), 52 chapter examples and 97 exercises plus a mixed set of 6 and 13, 15 long questions. Checked by a second thread in three rounds; list in `plans/btech-books/checks/ch-model-u5.md`.
+- 8 chapters, 34 figures (6 of them 3D models beside a section drawing), 57 chapter examples and 97 exercises plus a mixed set of 6 and 13, 15 long questions. Checked by a second thread in three rounds; list in `plans/btech-books/checks/ch-model-u5.md`.
 - Packet: no errors found. Four of the eight subtopics are tagged advanced (RK4, ode45, DAE strategies, Aspen), but the only full unit list for this book asks for RK4 and ode45 by name with tank, enclosed tank, three reactors and mixing vessel, so they are written at normal length. The third list also names split boundary value problems and tubular reactors with dispersion; the unsteady part is here, the steady part belongs to the distributed models unit.
 - MATLAB programs were run in GNU Octave 8.4. Simulink and Aspen Plus were not run; their numbers were calculated in Python and the book says so.
 - Not opened or not confirmed, so left out: MathWorks pages (other solvers, ode object), NIST source of the vapour pressure constants (compared with CoolProp instead, within 0.2 %), CSB report on Texas City (Wikipedia page used, which cites it), Aspen Plus default settings, UniSim and gPROMS.
