@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u6 (Non-Ideal Flow and RTD), batch 1, 25 Dec 2026
+
+- 6 chapters, 51 worked examples (46 in chapters, 5 mixed), 91 exercises, 12 question bank answers in full prose, 27 figures, 7 of them 3D models beside a section drawing. Passed by the checking thread; check_book.py --ncert --render: OK.
+- Packet: used as it stands. One syllabus list names "F and I curves", so the internal age distribution is taught in the first chapter. Two small data errors: "Non-ideal flow" is split into two topics ("Non", "ideal flow") in the nitt list, and the iitd and iitb lists describe the whole course, not this unit.
+- Every number was computed in Python. One set of tracer data (mean 12 min, variance 32 min²) runs through the tracer, direct conversion, dispersion and tanks-in-series chapters, so the methods can be compared.
+- Zwietering (1959): volume and pages were taken from the reference list of a later paper, because the record of the paper itself could not be opened. The packed bed value ud_p/D of about 2 is the usual textbook value; only the abstract of Miller and King (1966) was read. The list of common tracers is general knowledge.
