@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-env-u1 (Environmental Engineering, unit 1) syllabus-data notes
+- `where` anna: "Equipment for Pollution Control" is an air/water pollution equipment course, not water supply.
+- `where` manipal: course_used "Pollution Control and Safety in Chemical Industry (CHE 2224)" is a chemical engineering course, not civil water supply.
+- `where` nitt: "Energy and Environmental Engineering" is not a water supply course.
+- `where` iitb and nitk: the topic lists describe the whole course (sewage treatment included), not this unit.
+- `where` nitc: the list also holds risk assessment, microbial growth and treatment topics that belong to other units.
+- Gaps: "risk assessment" and "water quality for irrigation, industry and other beneficial uses" have no subtopic of their own; both are covered in the drinking water standards chapter.
+- The checker requires "Unit 1" in the page title; it is the only unit number left in the book.
