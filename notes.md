@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-env-u5 · Wastewater Treatment and Disposal (25 December 2026)
+
+- Checked by a separate thread and passed. 9 chapters, 43 figures, 13 3D models, 67 worked examples.
+- Packet: the NITK, IIT Bombay and NIT Calicut `where` entries are descriptions of whole courses, not of this unit. The Manipal course used here (Pollution Control and Safety in Chemical Industry) belongs to another subject. SRM lists septic tanks, which no subtopic names; they are worked in "Aerobic and anaerobic treatment concepts".
+- check_book.py asks for "Unit 5" in the title tag; the visible page has no unit number.
+- Values from the CPHEEO manual of 1993 (activated sludge, trickling filters, thickeners, digesters, 45 g of BOD per person) and of 2013 (screens, grit, weir loading, 27 g of BOD per person). Septic tank from IS 2470 (Part 1):1985, clauses 3.4.5 and 3.4.6. Edition years from the BIS committee list.
+- Not opened at a source: the four nitrifier constants (0.90, 0.17, 1.072, 1.029), which are the usual textbook values, and the edition of Garg.
