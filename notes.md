@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u2 (Lumped Parameter Models), written 25 Dec 2026, model Opus 5.6
+
+- 8 chapters, 28 figures (9 of them 3D models beside a section drawing), 50 worked examples and 90 exercises in the chapters, 5 mixed examples and 12 mixed exercises, 13 full bank questions. No chapter held. Checked by a second thread: 21 points in round 1, all corrected, passed in round 2.
+- Steam values computed with IAPWS-IF97 (Python package iapws); benzene and toluene vapour pressures checked with CoolProp.
+- Eight web pages (MDPI Water 2020, NIST WebBook, OneMine, nbviewer, NPTEL archive, Lund University Publications, IAPWS, coolprop.org) were read with the web reader before it was noticed that the network settings refuse these sites. The sentence that rested on the Water article and all eight links were taken out.
+- `<title>` keeps "Unit 2" because check_book.py asks for it.
+- Packet data to check: (1) subtopics 5 (CSTRs), 8 (flash units) and 1 list "anna" among their universities, but the topic list of CCH331 unit 2 in the packet names neither CSTRs nor flash nor a lumped systems introduction. (2) The CLPC23 and CHE 3122 entries hold the topics of the whole course, not of one unit, and have no unit title. (3) CLPC23 lists the "heated tank" (covered here in the first chapter) and the "distillation column" (covered by the unit on staged models, not here).
