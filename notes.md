@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-wireless-u6 (Wireless Networks and Standards), 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a separate thread (two rounds; report in the project folder, plans/btech-books/checks/ec-wireless-u6.md). check_book.py --ncert --render prints OK: 9 chapters, 44,502 words, 36 figures (31 drawings and 5 pairs of technical drawing and 3D step model, plus print stills), 53 chapter examples and 5 mixed, 100 chapter exercises and 11 mixed.
+- Packet errors: in `where`, the "course_used" of one institute is "Static Var Compensation and Harmonic Filtering (EE4034E)", which is not a wireless course; another institute's topic list for this unit holds laboratory experiments. Neither was used.
+- The packet has the fixed network (PSTN), GSM to 5G, WLAN, sensor networks and mobility in one unit. All 9 subtopics were kept, in packet order.
+- Not read in an official table: the largest LTE transport block of 75,376 bits, the EDGE rates per slot, the eight codes of IS-95B, the upper edge (3.67 GHz) of India's mid-band, and the DECT and HiperLAN values. They agree with secondary sources or papers.
+- Read at the source: TRAI press release 166 of 2026, PIB release 2288305, TS 138 300, TS 145 002, TS 125 211, TS 102 221, ITU-R M.1450-2, RFC 3561, RFC 5944, 47 CFR part 96.
