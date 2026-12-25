@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-transforms-u5 (Boundary Value Problems Using Fourier Methods), 25 Dec 2026
+- New book, NCERT mode: 6 chapters, 29,066 words, 17 figures (29 drawings); 51 examples in the chapters plus 5 mixed, 80 exercises plus 12 mixed. Checked by a separate thread (361 values recomputed, 7 findings, all fixed).
+- Packet error: the Manipal `where` entry (Engineering Mathematics-IV) lists the whole mixed course under this unit: linear programming, probability, numerical methods and Z-transforms as well. Only its PDE lines belong here, and only those were used.
+- Nothing in this unit is a machine or a device, so there are no 3D models.
+- Transform convention as in the Fourier Transforms unit: F(s) = (1/√(2π)) ∫ f(x) e^{isx} dx.
+- Question kinds were compared with only two real exam papers; the rest come from the syllabus lists and standard textbooks.
+- Grewal's textbook is not in the sources because its details could not be confirmed.
