@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-transport-u1 (Foundations: Viscosity and Momentum Transport), 25 Dec 2026
+
+- New book by Opus 5.6: 8 chapters, 34 figures (8 with a 3D model), 67 worked examples, 121 exercises, 13 long questions. A second thread (Opus 5.6) checked it and passed it after 11 corrections. check_book.py --ncert --render prints OK.
+- Packet audit (first unit of the subject). The `where` lists of IIT Delhi, IIT Bombay, NIT Trichy and NITK are whole-course lists, not lists for this unit, so they name topics of the later units. The NIT Calicut entry is that course's unit 2: its shell momentum balance topics belong to ch-transport-u2. The IIT Bombay course "Advanced Transport Phenomena" is an advanced elective, not the core course. The eight universal subtopics fit the unit.
+- Sign convention for the subject: momentum flux tau_yx = -mu dv_x/dy, pi = p delta + tau, phi = rho v v + pi (Bird, Stewart and Lightfoot). K is the Boltzmann constant.
+- Sources: Bird, Stewart and Lightfoot (revised 2nd edition, 2007) was confirmed on its Wikipedia page and Wilke 1950 in the Crossref record. Introductory Transport Phenomena (2015) and Geankoplis 5th edition (2018) rest on search results only. The year 2015 is probable: one listing says 2014.
+- ISO 3104:2023: the writer read only its iso.org page, which marks it for revision; the checker could not open that page. The book quotes no limit from it. The checker could not open the NIST, Wiley and Pearson pages either.
+- Reference property values were computed with CoolProp, not read from a printed table.
+- "Unit 1" stands in the browser title only, because check_book.py asks for it.
