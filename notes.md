@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u3 (Finite Wing Theory), 25 Dec 2026
+
+- New book: 9 chapters, 40 figures (11 of them a 3D model beside its drawing), 66 worked examples and 108 exercises in the chapters plus a mixed set of 5 and 12. Checked by a second writer in two rounds; every number recomputed in Python. Air data: International Standard Atmosphere, ISO 2533:1975.
+- Packet: one syllabus list describes a whole course and not this unit, and one splits "Biot-Savart law" into two topics.
+- `check_book.py` demands the unit number in `<title>`; it stands nowhere else in the page.
+- Delta wing constants come from the book's own vortex lattice carried to infinitely many strips: AR 1.5 K_p 1.784, K_v 3.146; AR 1 K_p 1.293, K_v 3.132.
+- Not opened (hosts blocked): the NTRS and NASA Beginner's Guide links in the sources. Not checked against an opened source: the history dates (Lanchester 1907, Prandtl 1918-19 and 1933, Jones 1946, Polhamus 1966) beyond search results. The 747 sweep of 37.5 degrees comes from Wikipedia; the A320 value from the Jenkinson data table.
