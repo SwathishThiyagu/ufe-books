@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-water-u6 (Dams, Reservoirs and Hydropower)
+
+- Packet unchanged. 9 chapters, 48,326 words, 33 figures, 7 3D models, 68 examples, 134 exercises (with the mixed set). Written on Opus 5.6 and checked by another thread in three rounds (32 points, then one label).
+- Packet notes: the NIT Calicut `where` entry is an open channel flow course, not this unit. The IIT Bombay entry is a whole-course list with an empty title.
+- Editions: BIS standards were read in the text named under Sources. Newer editions that could not be opened: IS 4997:2026, IS 6934:2024, IS 12182:2025, IS 5477 Part 2:2020 and Part 4:2019. The values come from the older editions and the book says so. IS 18662:2024 is named only.
+- Not confirmed: limits of low, medium and high head (the book says they differ from book to book) and the textbook editions.
+- No photos are used. All figures and models are drawn for the book and computed from the worked examples.
+- Model viewer: when two label lines would cross after a turn, the labels change places.
