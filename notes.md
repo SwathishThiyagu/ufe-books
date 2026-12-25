@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-transport-u4 (Energy Transport and Temperature Profiles), new book, 25 Dec 2026
+
+- Written by one thread and checked by another (two rounds, passed). 7 chapters, 54 examples, 112 exercises, 12 long questions with full answers, 8 3D models beside drawings.
+- Packet: one syllabus entry is a whole first unit of a metallurgy course, not only this unit. The subtopics on heat sources and on composite walls are tagged "advanced", although a main syllabus lists them; both are written at full length.
+- Properties come from CoolProp 8.1.0. IS 3346:1980 (reaffirmed 2022) is named for the guarded hot plate; a newer edition was not found, but could not be ruled out.
+- Not opened when checked, because the network refuses the sites: the NIST reprint of Ho, Powell and Liley (1972) and the ASTM page for C177-19(2026). Both are listed by name only. The fuel rod sizes are example sizes.
