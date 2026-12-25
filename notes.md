@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-design-u6 (Plant Design, Simulation and Safety), 25 Dec 2026
+
+- Packet: all 5 subtopics are chapters, no error found. One of its source lists comes from a food plant equipment course, so the hazard and economics topics were checked against the other lists.
+- Written on Opus 5.6 and passed by a separate checker thread after one round of corrections. One example plant (50 000 t/y of cyclohexane from benzene) runs through all chapters. Its stream table comes from a Peng-Robinson model with all k_ij = 0. Prices, failure rates and site data are example values.
+- Question kinds are marked often or sometimes from the syllabus lists and the exercises, not from real papers.
+- Not confirmed at a source: upper limit of methane in pure oxygen (61 %); Lang factors 3.10, 3.63 and 4.74 (an open LibreTexts page gives 3.8, 4.3 and 5.0); Aspen Plus limits of -5 and 0 for Wegstein's q; Dow radius factor 0.256 m and material factor 21 for hydrogen; whether IS 15656:2006 is still in force (values are from the 2006 text); the editions in the book list (seen only in web search results).
+- Sites the network refused include NIST WebBook, CSB, HSE, BIS, AIChE and AspenTech. The accident facts, the five estimate classes and the start date of the OSH Code rest on Wikipedia.
