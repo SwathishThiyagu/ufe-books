@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-cm-u5 (Contracts and Arbitration), 26 Dec 2026
+
+- Packet: no errors found. Value engineering is left to unit 1; tender notice and rate analysis to their own unit. Standard documents (IBRD, MORTH), measurement book and running bills are in the chapter on contract documents; litigation and legal requirements in the chapters on arbitration and on bidding and law.
+- 7 chapters, 40,146 words, 13 figures and one 3D model; examples / exercises 8/14, 9/15, 9/15, 5/11, 9/14, 8/14, 9/14, mixed 5/11. check_book.py --ncert --render: OK. A second thread checked it in two rounds.
+- Read at source: Indian Contract Act, 1872; Arbitration and Conciliation Act, 1996; Limitation Act, 1963; Manual for Procurement of Works, 2025; Uttarakhand standard bid document, 2025; Kailash Nath Associates v DDA (2015).
+- Not confirmed at a source: the MORTH and World Bank standard documents (described in general words only; sites refused), the texts of the Competition, MSMED and Right to Information Acts, the date of the labour codes (search results), two of the three textbooks. FIDIC time limits and CPWD clause numbers are left out.
+- To review later: the Mediation Act, 2023 was not fully in force in November 2026 (section 27 not listed); the 2019 change on arbitral institutions was not in force in April 2026.
