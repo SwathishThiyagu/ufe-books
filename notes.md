@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u6 (Underground Cables and Distribution), 25 Dec 2026
+
+- Packet: only two universities' lists stand behind this unit, and the cable topics are in neither `where` list, although the first four subtopics are about cables. All 9 subtopics were written as named.
+- The `<title>` keeps "Unit 6" because check_book.py asks for it. No other visible text has a unit number.
+- Standards as listed by BIS in December 2026: IS 7098 (Part 1):2025, (Part 2):2011, (Part 3):1993; IS 1554 (Part 1):1988; IS 1255:1983; IS 3961 (Part 6):2016 and (Part 7):2017; IS 1180 (Part 1):2014; IS 12360:2026 (based on IEC 60038, 230/400 V). IS 692:1994 is withdrawn.
+- The +6/-9 % limit at 11 kV is in the 2024 draft of IS 12360 and in the JERC Electricity Supply Code Regulations, 2010; the final edition of IS 12360 was not seen, so the book names the supply code (a 2018 code has followed it).
+- Surge impedances follow ee-gtd-u4: 378, 370, 309, 267, 240 ohm at 132, 220, 400, 765, 1200 kV.
+- Not confirmed at a source: the scope of IEC 60853, IEC 61850 as the language of digital substations, "homopolar links are rarely used". IEC 60287-3-2:2012 was seen as a catalogue title only.
