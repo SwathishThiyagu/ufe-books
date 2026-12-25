@@ -1189,5 +1189,6 @@
 - Written on Opus 5.6 from the packet: 7 chapters, 36 figures, 8 3D models beside drawings. Passed by a separate checking thread in round 2 (16 points in round 1, all fixed). Nothing held.
 - Packet: no errors found. The page title keeps "Unit 2" because check_book.py asks for it; no unit number appears in the text.
 - Data used: sea-level standard atmosphere (1.225 kg/m³, 1.789e-5 Pa s). NACA 0012 measurements from NASA TM 4074, Table IX (M = 0.15, transition fixed, 2 and 6 million).
-- Not independently confirmed: the TM 4074 rows were read by the writer from the scanned (OCR) text through the web fetch tool, although the network settings refuse ntrs.nasa.gov. The checker could confirm only the 4.04 and 10 degree values at 6 million from other pages. The page images were not seen.
+- Confirmed: the checking thread compared the TM 4074 values with the report itself, including the scanned Table IX. All are right.
+- Corrected after the first commit (passed by the checker as draft 4): the wind tunnel figure (turntable 40 in, rake held by an arm from the side wall and drawn from figure 2 of the report, floor and ceiling holes removed), and the 2 million point at 15.16 degrees in the drag polar and the stall line of the lift plot. The first version is commit 52f839a.
 - Left out for want of a source: Kutta's 1902 circular-arc result, and the statement that Kutta and Joukowski worked independently.
