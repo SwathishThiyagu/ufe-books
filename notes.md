@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u7 (Catalysis and Heterogeneous Reactions), 25 Dec 2026
+
+- New book, checked and passed by a separate thread. 8 chapters, 58 examples and 113 exercises with the mixed section, 34 figures, 10 of them a 3D model beside a section drawing. `check_book.py --ncert --render`: OK.
+- Packet note: the `where` lists for this unit hold mostly general reactor topics; one lists "Recycle reactor, auto catalytic reactions", which belongs to the units on reactor design. Catalyst deactivation is in a syllabus list but has no subtopic of its own. The book covers it in the chapters on catalysts, on kinetics and on reactors.
+- The title tag keeps "Unit 7" because check_book.py asks for it. Nothing else in the page shows a unit number.
+- SO₂ equilibrium: log₁₀K_p = 4956/T − 4.678 (atm) was compared with NIST-JANAF tables O-034 and O-058; the difference is at most 0.06 from 700 to 1000 K.
