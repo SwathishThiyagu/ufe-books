@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u6 (Synchronous and Special Motor Drives), 25 Dec 2026
+
+- 7 chapters, 65 figures (stills and print strips included), 7 interactive 3D models (synchronous motor, load angle, PMSM rotors, BLDC motor, switched reluctance motor, hybrid stepper, servo motor), all beside technical drawings. No borrowed images. Checked by a separate thread: 11 points in the first round, passed in the second.
+- Packet: the EI25C10 entry (Electrical Machines and Drives, unit 4) lists power devices and dc and ac drives in general; only "Servo drives VFD" touches this unit, so its coverage of the synchronous, PMSM and BLDC subtopics should be checked against the full syllabus. The MET 3201 entry is the whole-course description, not one unit. ICPE44 unit 5 has an empty title.
+- Packet: "Self-controlled and load-commutated synchronous motor drives" is tagged advanced with one university, but 21EVC302J also lists self-control and current source inverter fed drives. It was written as a full chapter.
+- Topics in the lists without a subtopic of their own: cycloconverter-fed drive (taught in the self-control chapter), sensorless and model predictive control of the PMSM (taught in the PMSM chapter), synchronous reluctance motor (short treatment only), linear induction motor and universal motor (not covered here).
+- The page `<title>` has "Unit 6" because check_book.py requires it; no other visible text has a unit number.
+- Not confirmed at a source: the Dubey textbook entry was seen only in search results, not at the publisher; IEC 61800 seen in search results only; typical bandwidths of servo loops are usual engineering ranges without one source.
