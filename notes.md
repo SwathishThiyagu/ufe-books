@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-tech-u2 (Industrial Gases, Cement, Glass and Paints), new book, 25 Dec 2026
+
+- 8 chapters, 58 examples and 116 exercises in the chapters, 4 and 11 in the mixed part, 28 figures, 9 of them with a turnable 3D model. No chapter was held back.
+- Packet: some `course_names` entries (such as "Electrochemical Technology" and "VLSI Process Technology") look like other subjects, and one syllabus list mixes fertilizers, which belong to unit 3, into this unit.
+- Editions: cylinder colours follow IS 4379:1981 (the 2021 edition could not be opened); acetylene purity follows IS 308:1988 (the 2024 edition could not be opened). IS 14900:2026, IS 8041:2026 and IS 6452:2026 are named by title only, from the BIS work lists.
+- Typical round values, not data of one plant: gasifier table, gas temperatures along the preheater, constants of the glass viscosity curve, acetylene content of the methane route.
