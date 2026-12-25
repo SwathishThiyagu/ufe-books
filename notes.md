@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-cm-u4 (Rate Analysis, Specifications and Tenders), 26 Dec 2026
+
+- Written in NCERT style on Opus 5.6 and passed by a separate checker: 8 chapters, 23 figures (4 with a 3D model), 63 examples and 113 exercises in the chapters, 5 mixed examples and 13 mixed exercises. All 34 question kinds marked often have an example. No past papers could be opened; the kinds come from textbooks and the packet's topic lists.
+- Packet: no errors found. Departmental procedures is tagged advanced and comes from one syllabus only.
+- Editions not opened, so the older text is used and named in the book: the 2024 to 2026 parts of IS 1200 (read: Part 1:1992, Part 2:1974, Part 3:1976), CPWD Works Manual after 2019 (cpwd.gov.in is blocked here), road specifications after the fifth revision of 2013. IS 1077:2025 is only named.
+- IS 7272 (Part 1):1974 already includes mortar mixing in its plaster constant. The plaster quantities of IS 10067:1982 used in the book are those for traditional brickwork; the values for modular brickwork are given in a note.
+- Tender limits (bid security, performance security, time limits, damages) are from the Manual for Procurement of Works, second edition, 2025. Prices, bids and sites are invented and marked so.
