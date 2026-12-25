@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-prop-u2 (Inlets, Combustors and Nozzles), new book, 25 Dec 2026
+
+- 8 chapters, 63 figures, 12 3D models, 58 worked examples, 124 exercises with answers. Checked by a second session in two rounds (29 fixes, then 3), then passed.
+- Packet: the 8 subtopics are right and in a good order. The `where` entry from "Rocket Propulsion" (AAE 3126, "Nozzle theory") is rocket nozzle theory that belongs mostly to the book Rocket Fundamentals and Nozzles; its performance curves, critical pressures, shock cells, Mach disk and barrel shock are covered here in the exhaust nozzle chapter. The entry from "Gas Turbine and Jet Propulsion" (ME457N) has an empty title and lists the whole course.
+- Data used: air c_p 1005, gamma 1.4; gas c_p 1148, gamma 4/3; R 287 J/kg K; kerosene 43 MJ/kg; International Standard Atmosphere. Shock and nozzle values are computed, not read from a printed table.
+- Mach disk rule x = D sqrt(p0/(2.4 pa)) is used only for a convergent nozzle above a pressure ratio of about 5 (Crist, Glass and Sherman, 1966, read through a paper that quotes it).
+- Not checked at a source: the typical ranges (flame speeds, Mach number ahead of the flame holders, nozzle coefficients, 2 % dry afterburner loss, swirl number); they agree with the standard textbooks as known. The UK CAA page on the landing and take-off cycle was opened by the writer only.
