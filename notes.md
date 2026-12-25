@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-transport-u3 (Equations of Change: Isothermal Systems), new book, 25 Dec 2026
+
+- Packet unchanged; one chapter for each of the 5 subtopics. Checked by a separate thread in two rounds: eight points corrected, none of them a wrong calculated answer.
+- Syllabus data: the NITK (MT250N), IITD (CHL1001), IITB (CL 336) and NITT (CLPC19) rows each put a whole course under "unit 1", with an empty title. The IITB list also holds the course description, cut at its commas ("However", "Given a physical problem", "etc"). NITT has two items broken at a hyphen ("Flow of non" / "Newtonian fluids Equation of Motion", "Euler and Navier" / "Stokes equation").
+- `unis`: NITT lists "Euler and Navier-Stokes equation" but is not marked for the Euler and Bernoulli subtopic. NITK lists friction loss in pipes and the entrance loss coefficient but is not marked for the mechanical energy subtopic. SRM and IITM are in `taught_at` and Manipal is in `syllabi_compared`, but none of the three has a `where` row.
+- Syllabus gap to consider: dimensional analysis of the equations of change, listed by three syllabi, is not a subtopic of any unit; it is taught here inside the Navier-Stokes chapter and in the question bank.
+- Editions: the Venturi discharge coefficients (0.995 and 0.984) and the places of the pressure holes come from ISO 5167-4:2003; the cone angles and throat length come from ISO 5167-4:2022. The clauses of the 2022 edition for the coefficients and the holes could not be read; its foreword names one change, a value for machined tubes above Re_D = 10^6.
+- To look at again later: the sentence on the Navier-Stokes prize problem (proofs announced in 2026 and still being checked in December 2026) will go out of date.
+- check_book.py insists on the unit number in the page's `<title>`, so "Unit 3" stands there and nowhere else.
