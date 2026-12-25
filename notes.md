@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-cm-u2 (Construction Planning and Scheduling), 26 Dec 2026
+
+- Packet unchanged; all 8 subtopics are chapters, and no error was found in the syllabus data. The two course entries (CE 482 and CE3024E) list whole courses under unit 1. Job layout and the labour, material and equipment schedules from CE3024E are covered in "Execution of construction projects".
+- Checked by a second thread: 18 points in round 1, all fixed, passed in round 2.
+- Read in the edition named: IS 4082:1996 (storage values), IS 4926:2003 (2 hours from mixing to discharge, with exceptions). The text of Amendment 1 to IS 4926:2003 was not seen.
+- Not confirmed at a second source: 22 storeys of steel in 22 working days in July 1930 (credited in the text to Engineering News-Record); Primavera founded 1983 and bought by Oracle 2008; Microsoft Project first released 1984; P6 version 25.12; the original cost of the 1,775 central projects (Rs 33.70 lakh crore); the edition of Punmia and Khandelwal (none given).
