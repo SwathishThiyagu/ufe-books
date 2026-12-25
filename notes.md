@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u2 (Phase Diagrams and Iron-Carbon System), 25 Dec 2026
+
+- 8 chapters, 27 figures, 10 turning 3D models. Checked by a separate thread; all its corrections are in.
+- Packet: one syllabus list for this unit is mostly extractive metallurgy and heat treatment, which belong to other units. Two lists include TTT and CCT diagrams, which belong to Heat Treatment of Steels. Hume-Rothery rules overlap Crystal Structure and Imperfections. Ternary diagrams and directional solidification have no subtopic.
+- Iron-carbon values used: 727 C, 0.022, 0.76, 2.14, 4.30, 6.70, 1147 C, 1493 C. The book says which other values students may meet.
+- Not confirmed at a source: the surface energies and the latent heats per cubic metre in the nucleation examples. They are given as data in the questions.
+- The browser title still holds "Unit 2" because check_book.py requires it. No heading or caption has a unit number.
