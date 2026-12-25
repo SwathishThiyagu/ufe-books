@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-measure-u2 (Analog Meters and Instrument Transformers), new book, 25 Dec 2026
+
+- Written and checked by two different threads on Opus 5.6. 6 chapters, 25 figures (8 with a 3D model beside the technical drawing), 41 chapter examples and 5 mixed, 80 chapter exercises and 12 mixed, 12 long bank questions with full answers. Every number was computed in Python and recomputed by the checker.
+- Packet: some `course_used` entries (metrology, thermal engineering courses) do not belong to this subject. Rectifier, thermocouple and electrostatic instruments are listed by some syllabi but have no universal subtopic; they are covered inside the PMMC and electrodynamometer chapters. Digital instruments listed under this unit belong to the electronic instruments unit. Magnetic measurements is tagged advanced, so that chapter is shorter.
+- Standards: the class limits are those of IS 2705 (Part 2):1992 and IS 3156 (Part 2):1992, both withdrawn, and the book says so. In force: IS 16227 (Part 2):2016 (= IEC 61869-2:2012) and IS 16227 (Part 3):2015. Their own limit tables could not be opened, so it is not verified that the limits are unchanged.
+- Assumed for drawing, and stated in the captions: the shape of the hysteresis loop between its measured points, and the 0.7 power law of the CT loss current.
+- The checker asks for "Unit 2" in the title element; no unit number appears in the visible text.
