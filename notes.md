@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-proc-u3 (Controller Modes and PID Control), 25 Dec 2026
+
+- Written new from the packet: 9 chapters, 40 figures, 5 of them with a 3D model beside the section (heated tank, storage water heater, float valve, pneumatic PI controller, steam heater). Checked by a second reader; all findings fixed.
+- One process runs through the book: a heated tank (60 kg, 0.1 kg/s, 15 kW, 0.3589 °C per %, 10 min, with heater and sensor lags of 1 and 2 min). Every curve and number is computed from it.
+- Packet notes: the IIT Bombay, NITK and Manipal `where` entries are whole-course descriptions, not the topics of this unit. The SRM entry also lists tuning topics that belong to the unit on stability and tuning.
+- Not confirmed at a source: the sampling times of 1, 5 and 20 s (called older guide values in the book) and the title of ISA-TR5.9-2023 on the publisher's own page.
