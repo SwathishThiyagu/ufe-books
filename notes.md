@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u3 (Converter-Fed DC Drives), 25 Dec 2026
+
+- Book: 6 chapters, 22 drawings and graphs, 5 3D models each beside its drawing (IGBT module, disc thyristor, drive panel, battery forklift, closed-loop Hall sensor), 42 chapter examples and 84 exercises, 5 mixed examples and 13 exercises, 12 long questions with full answers. All numbers computed in Python. Checked and passed by the "Check Electric Drives books" thread. check_book.py --ncert --render: OK.
+- The unit number stays only in the page title, because check_book.py requires it there.
+- Syllabus data: one `where` entry (Manipal, MET 3201, unit 1) lists the whole course and not this unit. Starting, Ward Leonard and transient analysis in the SRM and NIT Trichy lists belong to unit 2 of the universal syllabus and are not taught again here.
+- Topics in the lists with no subtopic of their own: power diode, BJT and TRIAC are covered inside "Power devices for drives", and field weakening with a field converter inside the three-phase chapter.
+- Typical values that rest on general practice and not on one opened source: the 15 kW limit for single-phase drives, contactor and field reversal times, the 150 to 165 degree inversion limit, device drops and frequency ranges.
+- Sources opened: ABB DCS800 catalogue (480 V and 430 V dc on a 415 V supply), Hitachi Energy, Infineon and LEM product pages, NPTEL course 108104140.
