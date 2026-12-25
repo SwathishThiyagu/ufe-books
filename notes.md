@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u4 (Protection of Power Apparatus), new book, 25 Dec 2026
+
+- 7 chapters, 43 figures, 5 3D models (turbo-generator, Buchholz relay, oil transformer, metal-clad switchboard with frame leakage protection, bimetal overload relay). 52 chapter examples and 84 exercises, a mixed set of 5 examples and 12 exercises, 13 long bank answers in full. Written and checked by two different threads on Opus 5.6; every number recomputed by both.
+- Packet data, for the subject: `course_names.anna` holds "IP Core Design and Protection" (a chip-design course) and "High Voltage Engineering"; `course_used.anna` is "High Voltage Engineering (EE3701)", but the course for this subject is "Protection and Switchgear". High Voltage Engineering also appears for three other universities.
+- Packet data, for this unit: the `nitk` topic list also holds static relay topics (duality theorem, phase and amplitude comparison) that belong to the static relays unit. The `nitc` list names the protection of reactors, boosters and capacitors, which no universal subtopic covers; the book does not teach it (syllabus gap).
+- Not verified: the limits of negative sequence current are from IEC 60034-1:2010 and were not compared with IS/IEC 60034-1:2022. The trip-class times of IEC 60947-4-1 were taken from a maker's data sheet, not from the standard. IEEE C37.96 (motor protection) is not cited, because its 2012 edition is listed as inactive.
+- The page title keeps "Unit 4" only because check_book.py requires it.
