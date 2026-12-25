@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-complex-u3 (Complex Integration and Cauchy's Theorems)
+
+- 7 chapters, 30,517 words, 17 figures (3 pair a 3D surface with a flat map), 59 worked examples, 98 exercises, 13 full question-bank answers. Nothing held. A separate checker thread passed the file with md5 c193168b2b9e8b5ce567b54717d5dfd8.
+- 187 results recomputed in Python (SymPy, mpmath, NumPy). The dates, textbook chapters and named references were matched to sources; the other "Beyond the syllabus" remarks were not looked up.
+- Packet: several `where` lists span other units (series, residues, conformal maps). The iitb entry is the whole-course description, with function spaces and asymptotics. Its Darboux inequality and saddle points are covered under line integrals and the maximum modulus theorem.
+- Packet: the srm list calls the integral formula "Cauchy integral theorem (proof) and formula for derivatives", and the theorem "Cauchy fundamental theorem".
+- The identity theorem and the Taylor series are used here (local maximum of |f|, Schwarz's lemma) and credited to the Taylor and Laurent series unit, so that unit needs to prove both.
