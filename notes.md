@@ -1186,7 +1186,7 @@
 
 ## ch-tech-u2 (Industrial Gases, Cement, Glass and Paints), new book, 25 Dec 2026
 
-- 8 chapters, 58 examples and 116 exercises in the chapters, 4 and 11 in the mixed part, 28 figures, 9 of them with a turnable 3D model. No chapter was held back.
+- 8 chapters, 57 examples and 115 exercises in the chapters, 4 and 11 in the mixed part, 28 figures, 9 of them with a turnable 3D model. No chapter was held back.
 - Packet: some `course_names` entries (such as "Electrochemical Technology" and "VLSI Process Technology") look like other subjects, and one syllabus list mixes fertilizers, which belong to unit 3, into this unit.
 - Editions: cylinder colours follow IS 4379:1981 (the 2021 edition could not be opened); acetylene purity follows IS 308:1988 (the 2024 edition could not be opened). IS 14900:2026, IS 8041:2026 and IS 6452:2026 are named by title only, from the BIS work lists.
 - Typical round values, not data of one plant: gasifier table, gas temperatures along the preheater, constants of the glass viscosity curve, acetylene content of the methane route.
