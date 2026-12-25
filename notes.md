@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u4 (Fresh and Hardened Concrete), new book, 25 Dec 2026
+
+- 8 chapters in packet order, 24 figures drawn for the book, 12 of them with a 3D model. Checked by a different thread: 21 corrections, all fixed.
+- Packet data: no error found in the unit's subtopics. `check_book.py` needs "Unit 4" in the page title, so the unit number stays in `<title>` only.
+- Indian Standards: pulse velocity limits follow Amendment 1 (2019) to IS 516 (Part 5/Sec 1):2018. IS 456:2000 values include Amendments 4 and 6 where they matter (batching limits, 25 % fly ash, air content).
+- Not read at source: the second amendment to IS 516 (Part 5/Sec 1):2018; the 2024 edition of IS 6461 (Part 7), so its workability definition is from the 1973 edition; IS 456 Amendment 4, known from a clause table. The page says which edition is meant.
+- The fifth revision of IS 456 is still a draft. Check the exposure, cover and modulus values when it is issued.
