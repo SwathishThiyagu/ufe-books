@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-prop-u3 (Compressors and Turbines) new book, 25 Dec 2026
+
+- New NCERT-style book, 9 chapters, 46 figures, 9 turnable 3D models (30 steps) beside drawings at the same scale. Written by Opus 5.6 and checked by a separate thread in two rounds; every printed calculation recomputed in Python.
+- Values used: air cp 1005 J/kg K, γ 1.4, R 287 J/kg K; gas cp 1148 J/kg K, γ 1.333; standard atmosphere ISO 2533:1975. Angles are measured from the axis, on radial wheels from the radius. The compressor map comes from a simple loss model written for the book, and the caption says so.
+- Packet: `where` holds only the AS3403 entry for compressors (its unit 2) and the ME457N entry. The AS3403 unit with the turbine topics and the SRM entries are missing, although the subtopics cite both. The ME457N entry is the whole-course description with an empty title.
+- Rule on visible unit numbers: the book shows none, but its `<title>` keeps "Unit 3" because check_book.py requires it.
+- Not confirmed at a source that could be opened, so the book words them as given or common values: Howell's drag rules (0.020 s/h and 0.018 CL²), Soderberg's loss formulas, Zweifel 0.8, specific speed 0.3 to 0.8 for radial turbines, de Haller 0.72, diffusion factor 0.6 and 0.4, work-done factor 0.98 to 0.85, Greitzer limit B = 0.8, stall cell at about half the rotor speed, diffuser angles 7 to 12°, share of cooling air, cooling effectiveness levels, ceramic conductivity, metal temperature and tip speed limits, and the textbook editions.
+- Nothing is held.
