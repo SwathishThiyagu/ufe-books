@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-building-u4 (Residential, Public and Industrial Buildings)
+
+- 9 chapters, 23 figures, 9 3D models. Checked by a different thread in two rounds (25 Dec 2026); all points corrected.
+- NBCS 2026 (SP 7:2026) leaves room sizes, open spaces, coverage and FAR to local authorities, so the book quotes NBC 2016 Part 3 for these as a guide and says so.
+- Editions quoted are the ones whose text could be read (IS 3861:2002, IS 8827:1978, IS 12433-1:1988 and -2:2001, IS 1905:1987, IS 4326:2013, IS 456:2000, IS 800:2007, IS 875-2:1987 and -3:2015, IS 3103:1975, IS 6060:1971). Exception: IS 4326:2013 was read in its 1993 edition; the values are the same in NBCS 2026 Part C.
+- Not confirmed: space for each worker under the 2020 labour code (the book quotes IS 3103:1975, old Factories Act); least column size in IS 13920:2016 (the book gives 300 mm as common practice, without a code).
+- Packet: no error found in the unit's subtopics. Four of the nine chapters (house drawings, load-bearing and framed, site plan, offices and banks) are tagged "added".
+- check_book.py insists on "Unit 4" in the page title; it is nowhere else in the book.
