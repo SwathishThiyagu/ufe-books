@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-model-u3 (Staged and Distributed Parameter Models), written on Opus 5.6, December 2026
+
+- 7 chapters, 38 figures (7 of them 3D models beside a section drawing), 45 chapter examples and 92 chapter exercises, plus 5 mixed examples and 12 mixed exercises. Every number was recomputed in Python. Another thread checked the book: 22 points found, all fixed, recheck passed.
+- Every question kind that is used has an example and an exercise. The unit number stands only in the browser tab title, because check_book.py insists on it.
+- Syllabus gap: one syllabus (nitt, CLPC23) lists sedimentation as an unsteady distributed system. No unit of this subject has a subtopic for it, and this book does not teach it.
+- Packet note: the `where` entries of nitt and manipal are whole-course lists, not lists for this unit. Their PDE solution methods (explicit, implicit, Crank-Nicolson) belong to Unit 5, "Finite difference solution of parabolic, elliptic and hyperbolic PDEs".
+- Not verified at the publisher's own page: B. V. Babu, Process Plant Simulation. The author, title and publisher come from a search listing; the year is left out.
