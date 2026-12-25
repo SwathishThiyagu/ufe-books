@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-wireless-u5 · Spread Spectrum and Multiple Access
+
+- Packet unchanged. check_book.py --ncert --render OK: 6 chapters, 62 figures, 6 of them with a 3D model.
+- Packet error: `course_used` is "Static Var Compensation and Harmonic Filtering", which is not a Wireless Communication course.
+- Packet error: one topic list is about networking and packet reservation (PRMA), not this unit.
+- The other-cell interference (f = 0.44 at path loss exponent 4) was computed for this book over 60 rings of cells.
+- Checked in the standards by the checking thread: GSM (ETSI TS 145 002), W-CDMA (ETSI TS 125 211 and 125 214), GPS (IS-GPS-200N), Bluetooth 1.1. LTE and 5G NR values were checked on secondary pages only.
