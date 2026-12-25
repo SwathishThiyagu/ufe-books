@@ -1186,7 +1186,7 @@
 
 ## ch-calc-u6 (Bioprocess Stoichiometry and Balances), 25 Dec 2026
 
-- Written on Opus 5.6 and passed by a separate checker thread. 6 chapters, 18 figures (4 with a 3D model beside a section), 42 worked examples, 80 exercises, 13 long questions.
+- Written on Opus 5.6 and passed by a separate checker thread. 6 chapters, 18 figures (4 with a 3D model beside a section), 42 worked examples, 86 exercises, 13 long questions.
 - Packet: `where` holds one entry only, and its topic list is the whole course, not this unit. The depth therefore comes from the subtopics and the standard textbooks.
 - Packet: "Theoretical oxygen demand" most likely means the oxygen demand of the culture here. The chapter covers both meanings (culture, and ThOD of a waste with COD and BOD).
 - "Unit 6" stands only in the page's title tag, because check_book.py requires it.
