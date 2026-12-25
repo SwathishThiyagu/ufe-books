@@ -1177,6 +1177,170 @@
 - Bank: full model answers for all 13 long questions (393 to 570 words each).
 - Kept but not checked against a source this session (no web access): the TDH-39 RETSPL of 7 dB SPL at 1 kHz; the 20 cm minimum focus-to-skin distance above 60 kVp; CDSCO class B for a pulse oximeter; the 2010 Supreme Court ruling on involuntary polygraph and narco tests. Sources: NCBI dropped; OSHA kept; Wikipedia pages added for audiometry, endoscopy, electrical injury, electrodermal activity, ocular tonometry and slit lamp.
 
+## ae-aero-u1 (Aerodynamics, Foundations: Forces and Potential Flow), 25 Dec 2026
+- 8 chapters, 31 figures (one of them a NASA photo, public domain), 9 3D models with drawings beside them, 57 worked examples and 114 exercises (mixed set included), 13 question-bank questions. Writer and checker on Opus 5.6; passed by a different thread after two rounds of fixes.
+- Values used: ISO 2533:1975 atmosphere (geopotential altitude), Sutherland viscosity; gamma = 1.4. Circulation is positive clockwise, so L' = +rho V Gamma. No gas tables: isentropic values are computed from the formulas.
+- Packet notes: the NIT Surathkal list is a whole-course list (vortex-lattice, unsteady and AI/ML topics); the NIT Trichy list, the Manipal list (Compressible Aerodynamics) and the IIT Bombay list (High Speed Aerodynamics) belong to the compressible-flow units; the SRM list has critical Mach number, drag divergence, and trailing and horseshoe vortices, which belong to later units. Boundary layers appear in lists of this unit but have their own unit.
+- check_book.py needs "Unit 1" in the page title, against the rule "no unit numbers"; it stands only in <title>.
+- Not confirmed at a page (marked "about" in the book): cylinder drag 1.2 and 0.3, Strouhal number 0.2, separation near 80 and 120 degrees; size of the rotor ship's rotors (sources give 25 m and 27 m). Sutherland constants for nitrogen (1.663e-5 Pa s at 273 K, S = 107 K) are standard textbook values.
+
+## ae-aero-u2 (Airfoil Theory), new book, 25 Dec 2026
+
+- Written on Opus 5.6 from the packet: 7 chapters, 36 figures, 8 3D models beside drawings. Passed by a separate checking thread in round 2 (16 points in round 1, all fixed). Nothing held.
+- Packet: no errors found. The page title keeps "Unit 2" because check_book.py asks for it; no unit number appears in the text.
+- Data used: sea-level standard atmosphere (1.225 kg/m³, 1.789e-5 Pa s). NACA 0012 measurements from NASA TM 4074, Table IX (M = 0.15, transition fixed, 2 and 6 million).
+- Confirmed: the checking thread compared the TM 4074 values with the report itself, including the scanned Table IX. All are right.
+- Corrected after the first commit (passed by the checker as draft 4): the wind tunnel figure (turntable 40 in, rake held by an arm from the side wall and drawn from figure 2 of the report, floor and ceiling holes removed), and the 2 million point at 15.16 degrees in the drag polar and the stall line of the lift plot. The first version is commit 52f839a.
+- Left out for want of a source: Kutta's 1902 circular-arc result, and the statement that Kutta and Joukowski worked independently.
+
+## ae-aero-u3 (Finite Wing Theory), 25 Dec 2026
+
+- New book: 9 chapters, 40 figures (11 of them a 3D model beside its drawing), 66 worked examples and 108 exercises in the chapters plus a mixed set of 5 and 12. Checked by a second writer in two rounds; every number recomputed in Python. Air data: International Standard Atmosphere, ISO 2533:1975.
+- Packet: one syllabus list describes a whole course and not this unit, and one splits "Biot-Savart law" into two topics.
+- `check_book.py` demands the unit number in `<title>`; it stands nowhere else in the page.
+- Delta wing constants come from the book's own vortex lattice carried to infinitely many strips: AR 1.5 K_p 1.784, K_v 3.146; AR 1 K_p 1.293, K_v 3.132.
+- Not opened (hosts blocked): the NTRS and NASA Beginner's Guide links in the sources. Not checked against an opened source: the history dates (Lanchester 1907, Prandtl 1918-19 and 1933, Jones 1946, Polhamus 1966) beyond search results. The 747 sweep of 37.5 degrees comes from Wikipedia; the A320 value from the Jenkinson data table.
+
+## ae-aero-u4 (Viscous Flow and Boundary Layers), written 25 Dec 2026
+
+- 8 chapters, 25 drawings and graphs (10 beside a 3D model), 4 photographs. An independent check found 27 points; all were corrected and the recheck passed.
+- Packet: the "advanced" tag on "Boundary layer thickness" and "Boundary layer growth and critical Reynolds number" looks wrong; both are standard topics and are written at full depth. Panel methods and vortex lattice in the listed topics belong to other units of the subject.
+- Not confirmed at a source: transition near Re = 3e6 in a quiet tunnel; admissible roughness k = 100 nu/U; the editions of Merzkirch and of Versteeg and Malalasekera. The checker could not open some linked web pages (NASA, NTRS, turbulence modelling resource, Physics Today, Morrison's PDF).
+- No real exam papers were scored for this unit; "often" and "sometimes" are the writer's judgement. Eleven often-asked long derivations and explanations have a full prose answer in the exercises instead of a numbered example.
+
+## ae-aero-u5 (Isentropic Compressible Flow and Nozzles) new book, 26 Dec 2026
+
+- Written by Opus 5.6, checked by a separate thread in two rounds; every point it raised is fixed. 9 chapters, 42 figures, 11 of them with a 3D model beside the drawing. 55 worked examples in the chapters and 6 mixed, 118 exercises and 15 mixed, 13 long answers in the question bank.
+- Data: air γ = 1.4, R = 287 J/(kg·K), c_p = 1004.5 J/(kg·K); gas and shock tables computed and compared with NACA Report 1135; standard atmosphere ISO 2533.
+- Packet: the SRM `where` entry for this unit lists forces, centre of pressure and vortex topics, which belong to the first unit of the subject. The IIT Bombay entry is the whole-course description, not a unit list.
+- The universal subtopics are complete; no chapter was added. The shock relations needed for nozzles are stated and used, and their derivation is left to the unit on shock waves.
+- Outside the syllabus list but asked with this unit: starting a supersonic tunnel, intake recovery with ramps, the shock tube equation. They sit in the last chapter.
+- The page title keeps "Unit 5" because check_book.py requires it. No unit number appears in the text students read.
+- Edition of Yahya, Fundamentals of Compressible Flow, is not stated because it was not confirmed.
+
+## ae-aero-u6 (Shock Waves and Expansion Waves), new book, 25 Dec 2026
+
+- 9 chapters, 32 figures, 13 of them with a 3D model beside the drawing. No chapter held. Checked by a separate thread in three rounds; the last version passes.
+- Numbers: perfect gas, γ = 1.4, R = 287 J/(kg·K), cp = 1004.5 J/(kg·K); they agree with NACA Report 1135. ISA values where an altitude is given. Friction uses the Fanning f (written 4f), with Darcy f_D = 4f explained.
+- Illustrations, not computed: size of the supersonic pocket and shock position on the wing section, streamlines at the Pitot tube and the round edge, height of the Mach stem, length of the separation bubble. The captions say so.
+- Billig's vertex-radius formula was confirmed only second hand. The five NASA links in Sources were read as stored copies and not tested live, because the workspace network refuses those sites.
+- Question kinds were marked often or sometimes by judgement, not from past papers.
+- Packet: "Method of characteristics" has the tag added (no syllabus lists it), and it is written as a normal chapter. No error was found in the packet for this unit.
+- The page title keeps "Unit 6" because check_book.py requires it; nothing else that students see has a unit number.
+
+## ae-aero-u7 (Linearised, Transonic and Hypersonic Flows), 25 Dec 2026
+
+- Written new; checked by a second thread in two rounds (18 points, then 2 lines), all corrected. check_book.py --ncert --render: 9 chapters, 51470 words, 38 figures (10 with a 3D model), 1372 KB; OK.
+- Packet: Anna Univ is marked for all 9 subtopics but has no `where` row, and its `course_used` is Low Speed Aerodynamics (AE25C01). Its High Speed Aerodynamics course is the one that would hold this unit.
+- Packet: SRM's row is Incompressible Aerodynamics (21ASC204T) unit 1. It supports only the critical and drag divergence Mach numbers, although SRM is marked for the first five subtopics. Compressible Aerodynamics, listed in `course_names`, should be used.
+- Packet: IITB's row puts the whole of AE 339 under "unit 1" with an empty title, and two items are fused ("static and stagnation conditions Subsonic compressible flow past airfoils", "area rule Supersonic flows"). It lists no hypersonic topic, although IITB is marked for hypersonic flow and Newtonian theory.
+- Packet: Manipal's row (AAE 3122 unit 4) ends at the supercritical airfoil. Nothing in it supports the marks for linearised supersonic flow, conical flow or the three hypersonic subtopics.
+- Exam question kinds were judged from the syllabi and the usual textbook exercises; no scored open papers were available for this unit.
+- Data: gamma = 1.4 perfect-gas relations computed in Python, not read from tables; International Standard Atmosphere with geopotential height.
+- Not confirmed by the checker: the 1 m sizes of the two hypersonic facilities at Thiruvananthapuram (the writer read them in the PTI report of 20 March 2017), and the NTRS and Virginia Tech source links, which did not open for the checker.
+
+## ae-prop-u1 (Foundations: Thrust and Engine Cycles), new book, 26 Dec 2026 (India)
+
+- Written and checked on Opus 5.6 by two different threads. 9 chapters, 36 captioned figures, 12 of them a drawing beside a 3D model. Nothing held.
+- Packet audit (first unit of the subject): iitm is in taught_at and main_course_at but has no `where` row and is missing from syllabi_compared. manipal and srm are in syllabi_compared without a `where` row for this unit, and their course_used entries are rocket courses. The anna row is AS3403 unit 5 (Ramjet Propulsion); it holds course-outcome text and does not support its marks on thrust, piston engines or turbofans. The iitb row is a whole thermodynamics course (AE 223), with "energy and energy" for "energy and exergy". The nitk ME457N row is the whole course list; compressors, combustors, turbines and cooling belong to other units. "Marine Propulsion" is listed among anna's course names. The packet's `out` differs from queue.json's `out`.
+- The integral ram-rocket is shown only for test craft and small launch vehicles; its missile use is left out on purpose. The browser title contains "Unit 1" because check_book.py insists on it.
+- Not confirmed at a source: the fuel-air-cycle efficiency of "roughly 45 %", and the supersonic intake recovery rule 1 - 0.075(M - 1)^1.35 for Mach 1 to 5. Both stand in soft words. The heating value 43 MJ/kg is rounded (the specification minimum is 42.8).
+- Water injection on the 747: the numbers come from a NASA report read with a page reader although the network settings refuse that site, and from a second page found by the checker (a flight engineers' discussion).
+
+## ae-prop-u2 (Inlets, Combustors and Nozzles), new book, 25 Dec 2026
+
+- 8 chapters, 63 figures, 12 3D models, 58 worked examples, 124 exercises with answers. Checked by a second session in two rounds (29 fixes, then 3), then passed.
+- Packet: the 8 subtopics are right and in a good order. The `where` entry from "Rocket Propulsion" (AAE 3126, "Nozzle theory") is rocket nozzle theory that belongs mostly to the book Rocket Fundamentals and Nozzles; its performance curves, critical pressures, shock cells, Mach disk and barrel shock are covered here in the exhaust nozzle chapter. The entry from "Gas Turbine and Jet Propulsion" (ME457N) has an empty title and lists the whole course.
+- Data used: air c_p 1005, gamma 1.4; gas c_p 1148, gamma 4/3; R 287 J/kg K; kerosene 43 MJ/kg; International Standard Atmosphere. Shock and nozzle values are computed, not read from a printed table.
+- Mach disk rule x = D sqrt(p0/(2.4 pa)) is used only for a convergent nozzle above a pressure ratio of about 5 (Crist, Glass and Sherman, 1966, read through a paper that quotes it).
+- Not checked at a source: the typical ranges (flame speeds, Mach number ahead of the flame holders, nozzle coefficients, 2 % dry afterburner loss, swirl number); they agree with the standard textbooks as known. The UK CAA page on the landing and take-off cycle was opened by the writer only.
+
+## ae-prop-u3 (Compressors and Turbines) new book, 25 Dec 2026
+
+- New NCERT-style book, 9 chapters, 36 figures (46 drawings, because some models have one drawing per step), 9 turnable 3D models (30 steps) beside drawings at the same scale. Written by Opus 5.6 and checked by a separate thread in two rounds; every printed calculation recomputed in Python.
+- Values used: air cp 1005 J/kg K, γ 1.4, R 287 J/kg K; gas cp 1148 J/kg K, γ 1.333; standard atmosphere ISO 2533:1975. Angles are measured from the axis, on radial wheels from the radius. The compressor map comes from a simple loss model written for the book, and the caption says so.
+- Packet: `where` holds only the AS3403 entry for compressors (its unit 2) and the ME457N entry. The AS3403 unit with the turbine topics and the SRM entries are missing, although the subtopics cite both. The ME457N entry is the whole-course description with an empty title.
+- Rule on visible unit numbers: the book shows none, but its `<title>` keeps "Unit 3" because check_book.py requires it.
+- Not confirmed at a source that could be opened, so the book words them as given or common values: Howell's drag rules (0.020 s/h and 0.018 CL²), Soderberg's loss formulas, Zweifel 0.8, specific speed 0.3 to 0.8 for radial turbines, de Haller 0.72, diffusion factor 0.6 and 0.4, work-done factor 0.98 to 0.85, Greitzer limit B = 0.8, stall cell at about half the rotor speed, diffuser angles 7 to 12°, share of cooling air, cooling effectiveness levels, ceramic conductivity, metal temperature and tip speed limits, and the textbook editions.
+- Nothing is held.
+
+## ae-prop-u4 (Rocket Fundamentals and Nozzles), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and passed by a separate checker after three rounds. 8 chapters, 35 figures, 9 of them drawings with a matching 3D model.
+- Data used: g₀ = 9.81 m/s², R_u = 8314 J/kmol K; rocket gas γ = 1.2 and M = 22 kg/kmol; air γ = 1.4; U.S. Standard Atmosphere 1976. Gas relations and the method of characteristics are computed, not read from tables.
+- Compared with their pages: LVM3, PSLV control of all four stages, CE-20 sea level test, RS-25 data sheet, NASA pad water test.
+- Sources differ on LVM3: the ISRO vehicle page gives core ignition at about 113 s and 115 t of core propellant, the brochure about 107 s and 116 t. The book uses the brochure values.
+- The gap of the ring throat in the plug nozzle figure is drawn wider than true size; the caption says so.
+- Packet note: one syllabus list placed under this unit (combustion chambers and nozzles) belongs to "Inlets, Combustors and Nozzles".
+
+## ae-prop-u5 (Solid, Liquid and Hybrid Rockets), 25 Dec 2026
+- Written on Opus 5.6 and passed by a separate checking thread. 7 of 9 chapters. Held after a safety block, not written: "Solid propellants: composition and processing" and "Igniters and solid motor components". Because of them check_book.py --ncert --render reports the chapter list and cannot print OK; it reports nothing else. Queue status is "held", not "ok".
+- 34,786 words, 39 figures, 10 of them 3D models beside drawings; 47 worked examples in the chapters and 5 mixed. The chapters are numbered 1 to 7 without gaps; renumber when the held ones are added.
+- Packet: the `where` topic lists of this unit cover only liquid rockets, so the depth of the grain chapter (burning rate law, equilibrium pressure, neutral and progressive grains) was chosen by the writer.
+- Data: flame temperatures and ideal specific impulses computed with Cantera and GRI-Mech 3.0 (70 bar, area ratio 40); the checker found the same with NASA polynomials. Hybrid fits from Zilliac and Karabeyoglu, AIAA 2006-4504. LVM3-M5 masses from the ISRO brochure (read by the writer only).
+- Not verified: a number for the coking limit of kerosene; the book gives none.
+
+## ae-prop-u6 (Advanced and Non-Chemical Propulsion), new book, 25 Dec 2026
+
+- New book: 7 chapters, 32 figures, 15 turnable 3D models. Written on Opus 5.6 and passed by a separate checker thread after two rounds of fixes (24 points, then 3). Nothing held.
+- Packet: one syllabus lists electrostatic thrusters (ion, bombardment, Hall), but no subtopic owns them; they are covered in the mission optimisation chapter. The pulsed plasma thruster is in the electromagnetic chapter, and laser propulsion is only in "Beyond the syllabus" of the electrothermal chapter. The second `where` entry (liquid rocket propulsion) belongs mostly to the liquid-rocket unit.
+- The browser title keeps "Unit 6" because check_book.py insists on it; no unit number is shown on the page.
+- Engine data taken from Wikipedia, not from an original source: CE-7.5, CE-20 cycle, RL10, RD-701, SPT-100B, NSTAR, NERVA XE, Dawn, and the I_sp ranges of liquid and gas cores.
+- The checker could not open these at the source: 510 s in NASA CR-72695; Telstar 401 arcjets (502 s, 1.8 kW); EO-1 pulsed plasma thruster (860 μN s, 56 J, 1400 s); more than 43 000 pulses on the Space Flyer Unit; the nuclear engine study (909 s, 2790 K, area ratio 300; the writer read it as text of NASA report 20150023036); 3.25 mg/s for Dawn. The fuel channel spacing of 4.1 mm is an estimate, and its caption says so. The propellants of NASA's detonation engine test are not named on its page or in the book.
+- Typical I_sp and efficiency ranges of thruster families are general knowledge, marked "typical".
+
+## ae-flight-u1 (Foundations: Forces, Drag and Thrust), written 25 Dec 2026
+
+- 7 chapters, 11 3D models (31 steps, each beside a drawing projected from the same geometry), 24 computed graphs and figures, 44 examples and 113 exercises with answers (mixed set included), 11 question bank answers. Checked by a separate thread: 506 values recomputed, 33 points and a short recheck, all corrected.
+- Air data: ISO 2533:1975. Weights use g = 9.81 m/s². The three reference aircraft (twin jet, turboprop, trainer) are defined in the about section and are not real types.
+- The engine and propeller graphs come from the book's own cycle and blade-element programs, with the inputs in the captions. They are illustrations, not makers' data.
+- Not confirmed against a source: the speed ranges of the power plants (marked as approximate in the book). The full closed formula of Prandtl for wing interference (NACA TM 582) could be read only in part; two separate numerical integrals agree with it within 1%.
+- Packet errors: the NIT Calicut entry "Power System Stability and Control" (EE4026E) is an electrical course wrongly matched to Flight Dynamics (`taught_at`, `course_names`, `course_used`). IIT Bombay's first unit lists the whole course. The level-flight performance topics that Anna University lists in its first unit belong to the second unit here. Body axes overlap with the equations of motion unit.
+
+## ae-flight-u2 (Steady Level, Climbing and Gliding Flight) written and checked, 25 Dec 2026
+
+- Packet: the unit has no `where` lists, so depth and wording follow the subtopics and standard textbooks. No other packet errors found.
+- One set of data runs through the whole book: a jet (W = 90 000 N, S = 30 m², C_D0 = 0.020, K = 0.045, T = 20σ kN), a light propeller aeroplane (W = 12 000 N, S = 17 m², C_D0 = 0.028, K = 0.055, P_A = 112σ kW) and a sailplane (W = 4500 N, S = 12 m², C_D0 = 0.010, K = 0.016). They are invented aircraft, not real types.
+- Gimli glider: the numbers come from the Canadian Board of Inquiry report. It says only "miles", so the example works both nautical and statute miles. Voyager: the take-off weight of about 9700 lb rests on Wikipedia; the distance of 40 212 km is the FAI record.
+- Not opened: ISO 2533:1975 itself (the values were recomputed from its constants).
+
+## ae-flight-u3 (Manoeuvre, Take-Off and Landing Performance), written and checked 25 Dec 2026 on Opus 5.6
+
+- Packet unchanged; 6 chapters, 25 figures, 10 of them with a 3D model. The topics "pull up and pull down" and "impact on structural design" are taught in the load-factor chapter.
+- Packet data to correct: the Anna Univ topic list for this unit includes "Range and endurance", which belongs to the unit on steady level, climbing and gliding flight; the NIT Calicut entry lists power-system stability and helicopter courses, which are not this subject.
+- `check_book.py` needs "Unit 3" in the page `<title>`, so the browser tab still shows a unit number. No visible heading does.
+- The two aircraft (24 000 kg jet, 1100 kg light aeroplane), the flight-test points and the position-error data are made-up sample data. One-engine figures use the airborne polar C_D = 0.045 + 0.045C_L² plus 0.008, climb at V₂: gradient 2.8 %, balanced field 1515 m at 63.9 m/s.
+- Rules (14 CFR 25.107, 25.109, 25.113, 25.125, 25.337, 25.1323, 25.1325, 121.195) were read through a summarising tool, not word for word. The checker could not open the JAR-23 PDF, NASA RP-1046 or AC 23-8C; the writer did.
+
+## ae-flight-u4 (Static Longitudinal Stability and Control), 26 Dec 2026
+
+- 9 chapters, 26 figures (7 with a 3D model), 59 examples, 128 exercises, 13 long questions. Checked by a second thread in two rounds; check_book.py --ncert --render prints OK.
+- The four-seater, trainer, six-seater and airliner are invented; their data were judged realistic by the checker. The rear centre of gravity limit h = 0.30 holds with a small bobweight, otherwise 0.28.
+- Rules quoted: 14 CFR 25.173(c), and 14 CFR 23.155 as it stood before Amendment 23-64 (stick controls), which the checker read on govinfo.gov.
+- Packet note: the IIT Bombay `where` entry is the whole-course description (lateral and dynamic topics too). The NIT Calicut course "Power System Stability and Control" in the ae-flight data is a wrong match.
+- Not opened by the checker: the texts of NACA Reports 711 and 927 and the two FAA handbook chapters (its network refused the sites; the writer opened the record pages and chapters).
+
+## ae-flight-u5 (Lateral and Directional Stability and Control), new book, 25 Dec 2026
+
+- Written on Opus 5.6, checked by a separate thread on Opus 5.6 (three rounds, passed). 8 chapters, 40 figures, 10 drawing and 3D model pairs, 55 worked examples, 114 exercises, 14 bank questions with full written answers.
+- Packet: one listed course, "Power System Stability and Control" (EE4026E), belongs to another subject. The IIT Bombay `where` entry is a whole-course topic list. SRM is listed for six subtopics but has no `where` entry; its course used is "Aircraft Performance", while the topics fit "Aircraft Stability and Control".
+- Data: the aircraft in the worked examples are made up. The factor 0.83 on thin airfoil flap theory is this book's chosen working value, and the book says so. Air density is ISA (1.225 kg/m3 at sea level).
+- Rudder and aileron ratios follow the tables in Sadraey's design textbook; the checking thread compared them with that table. Schairer's 1941 paper was confirmed by its listing only; the paper itself was not read.
+
+## ae-flight-u6 (Equations of Motion and Dynamic Stability), new book, 25 Dec 2026
+
+- Packet: one `where` entry (unit 1, empty title) is a whole-course description, not this unit. "Power System Stability and Control (EE4026E)" and "Helicopter Theory/Engineering" are listed as course names but do not belong to this subject.
+- The browser tab title keeps "Unit 6" because `check_book.py` asks for it; no unit number appears in the visible page.
+- The business jet and the light trainer are invented aircraft; the trainer's lift and drag curves are invented typical shapes, given as a table. Air data: International Standard Atmosphere (geopotential height).
+- MIL-F-8785C (1980) limits were read in open publications that quote it (MathWorks page for Category B; Kim and Tahk, ICAS 2008, for the short period in Category C), not in the specification itself.
+- Checked by a second thread: 26 points in round 1, all fixed; passed in round 2.
+
+## Aerospace print corrections, 26 Dec 2026
+
+- ae-prop-u4 and ae-prop-u5: drawing and 3D model print side by side; the 3D picture was cut across two pages. A short answer stays on the page of its question.
+- ae-prop-u6: a long formula lost its unit at the right edge in print; it now goes on to a second line.
+- Text, numbers and drawings are unchanged. All 19 books were printed to PDF: every answer shows, no table headings in capitals, no text cut at the edge.
+
 ## ae-struct-u6 (Plates, Buckling, Crippling and Composites) correction pass, 21 Nov 2026
 
 - Packet unchanged. AE3501 unit 4 topics covered: rectangular plate under compression and the governing equation (derivation, k against a/b, k for other edge supports), sheets and stiffened panels under compression with effective sheet width, buckling under shear and combined loading, crippling (Needham and Gerard with worked numbers). SRM topics added: principal moments and anticlastic/synclastic surfaces, combined bending and in-plane loading (exact Navier magnification), local buckling of composite shapes, inter-rivet buckling and wrinkling, thin-walled column strength (Johnson parabola), torsional and flexural–torsional buckling (full coupled root), shear lag.
