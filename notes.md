@@ -1193,3 +1193,40 @@
 - Editions: the Venturi discharge coefficients (0.995 and 0.984) and the places of the pressure holes come from ISO 5167-4:2003; the cone angles and throat length come from ISO 5167-4:2022. The clauses of the 2022 edition for the coefficients and the holes could not be read; its foreword names one change, a value for machined tubes above Re_D = 10^6.
 - To look at again later: the sentence on the Navier-Stokes prize problem (proofs announced in 2026 and still being checked in December 2026) will go out of date.
 - check_book.py insists on the unit number in the page's `<title>`, so "Unit 3" stands there and nowhere else.
+- Kinds, examples and exercises (every worked example is of a different kind):
+
+| Chapter | Kinds of question | Examples | Exercises |
+|---|---|---|---|
+| Equation of continuity | 17 | 8 | 15 |
+| Equation of motion and Navier-Stokes | 19 | 7 | 12 |
+| Euler and Bernoulli | 21 | 8 | 14 |
+| Mechanical energy | 16 | 5 | 10 |
+| One-dimensional flow problems | 21 | 8 | 14 |
+| Mixed set | 18 | 5 | 13 |
+
+- Figures, the usual drawing and the choice made instead (8 of the 22 have a 3D model beside the technical drawing):
+
+| Figure | Usual drawing | Drawn instead |
+|---|---|---|
+| box | one arrow in, one out | flux named at each of the six faces, no arrow on an edge |
+| stretch | a bare statement of ∇·v | the same 25 dots of mass carried in two computed flows |
+| wedge | the Cartesian box again | a wedge whose outer face is visibly longer, the reason r stands inside the derivative |
+| syringe (3D) | two circles with v₁ and v₂ | cut-open syringe beside its section |
+| mombox | all forces on one box | x-momentum only, coloured by how it is carried |
+| cube (3D) | flat stress square | nine stresses on a cube that can be turned |
+| collapse | one velocity profile | three cases that fall on one curve |
+| startup | velocity against time | share of the pressure force taken by acceleration and by friction |
+| streamtube | streamline with an arrow | the forces along and across the streamline |
+| venturi (3D) | sketch without scale | proportions of ISO 5167-4, standpipes with levels |
+| pitot (3D) | two separate tubes | one Pitot-static tube cut open, both pressures traced to their outlets |
+| siphon | the siphon alone | pressure plotted along it with the boiling line |
+| heat | formula for dissipation | tube section shaded by the local rate, with the half-heat circle |
+| plant (3D) | chain of boxes | tanks, pump, bends and valve as built |
+| headline | energy bar chart | total head along the pipe, computed fitting by fitting |
+| strike | table of assumptions | the equation itself with each term struck out and the reason under it |
+| cpflow | one profile | five profiles from forward to backward flow |
+| visco (3D) | two circles | cup and bob with torque meter beside the section |
+| couettes | a straight line | the curved profiles for inner and outer cylinder turning |
+| spin (3D) | an unnamed parabola | the vessel of the example with its levels in mm |
+| wire (3D) | a box called die | die cut open with the computed velocity curves |
+| map | chapters in a chain of boxes | point equations against balances, with and without friction |
