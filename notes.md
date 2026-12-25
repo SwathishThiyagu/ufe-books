@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-proc-u4 (Final Control Elements and Control Valves), 25 Dec 2026
+
+- New book, NCERT style: 8 chapters, 33 figures, 9 of them with a 3D model beside the drawing. Written and checked in two separate threads on Opus 5.6.
+- Packet: "energy efficient valves" appears in a syllabus list but has no subtopic of its own; it is covered in the sizing chapter (loss of energy in a valve, throttling against speed control). The `where` list holds only three syllabuses.
+- Values come from IS/IEC 60534-2-1:1998, IS/ISO 8573-1:2001, IS 7722:1975 and IS 7728:1984, read at archive.org. The current editions IS 10189 (Part 2/Sec 1):2024 (= IEC 60534-2-1:2011) and IS/ISO 8573-1:2010 are named in the book but were not opened.
+- Not confirmed: the texts of ANSI/FCI 70-2 and ISA-7.0.01-1996 (named without limits, sites not reachable), and whether IS 7728:1984 is still current. The damper loss formula is an illustration and is marked so.
