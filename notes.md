@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u3 (Transmission Line Parameters), 25 Dec 2026
+
+- Packet: no errors found; all 7 subtopics written as chapters.
+- Indian Standard: IS 398 (Part 2):1996 (ACSR conductors) has been replaced by IS 398 (Part 2):2025, fourth revision. The book names the 2025 edition as the one in force and quotes sizes and resistance limits from the 1996 text, which can be read in full. The final draft of the 2025 revision keeps the resistivity limit (0.028264 ohm mm2/m) and lowers the limits per kilometre a little (0.1363 for 30/7 of 3.00 mm, 0.0677 for 54/7 of 3.18 mm, 0.0549 for 54/7 of 3.53 mm). The published 2025 text was not seen.
+- "Unit 3" appears only in the page <title>, because check_book.py requires it. Headings and captions carry no unit or chapter numbers.
+- Beyond the syllabus: eight wires per phase at 1000 kV (CSEE overview, 2020) and HSIL bundles off the circle (Khan and Ghassemi, CEIDP 2023) were both opened. A claim of equal charge on every wire was removed because no source was found.
+- Checked by a separate thread in two rounds; every number was recomputed in Python.
