@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-unitop-u5 (Mixing, Conveying and Storage of Solids) new book, 25 Dec 2026
+
+- 8 chapters, 42,936 words, 31 figures and 12 of them with a 3D model beside the drawing. Examples / exercises per chapter: 8/11, 7/12, 8/12, 6/12, 5/11, 5/11, 6/11, 6/11; mixed 5/12; 14 long bank questions. Checked by a second thread in two rounds. All drawings are original.
+- Packet: the unit lists four universities, but only two of them have topic lists for it, so depth was set from those two lists and the standard textbooks.
+- Standards: rules are quoted from IS 4995 (Part 1):1974, IS 9178 (Part 3):1980 and IS 11592:2000 (reaffirmed 2025), read as scans at archive.org. IS 5563:2024, IS 7167:1974, IS 13324:1992, IS 12401:1988 and ASTM D6128-22 are named by number, year and title only.
+- Not confirmed at a page that opens, labelled in the book as given or commonly used values: the powder flow scale (angle of repose, Carr index, Hausner ratio), the impeller constants K_L and K_T, a and b, k_s and the flow numbers, the screw conveyor factors, the cone angle formula and H(theta) of Jenike's method, and the ranges quoted for the Rizk and Beverloo equations.
+- The belt factor C is given in each question (2.1 at 60 m, 1.92 at 80 m), because IS 11592:2000 says that its coefficient is unsure below 80 m.
