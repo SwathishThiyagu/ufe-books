@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-tech-u6 (Petrochemicals and Polymer Production), 25 Dec 2026
+
+- 6 chapters, 35 figures (8 with a 3D model beside the section drawing), 47 worked examples, 94 exercises, 14 bank questions. Checked by a second writer in three rounds; `check_book.py --ncert --render` prints OK.
+- Packet: one syllabus entry lists "chloro methanol"; this is read as the chloromethanes, which are in the methanol chapter. No chapter owns butadiene, isopropanol, acrylonitrile, phenol or nylon, so they are taught inside the cracking and aromatics chapters. The packet's entry on natural and pharmaceutical industries (pulp, fermentation, rayon, tablets) does not belong to this unit. PVC is tagged advanced because only one syllabus lists it.
+- The page title keeps "Unit 6" only because the checker requires it.
+- Typical values without an open source, worded as typical in the book: cracking residence time, steam ratios and refrigeration levels; HDPE loop, gas-phase bed and LDPE conditions; PVC heat of reaction, K-value and monomer held in the grains; extractor and cumene oxidation temperatures; p-xylene share and adsorption recovery; CO2 per tonne of ethylene; "early 1970s" for the Vadodara complex.
+- Indian Standards read: IS 517:2020, IS 7328:2020, IS 10951:2020, IS 17658:2021. A newer edition could not be ruled out, and the book says so.
+- Exam question kinds come from the packet topics and standard questions; no past papers were in reach.
