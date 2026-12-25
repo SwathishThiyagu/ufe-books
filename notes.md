@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u5 (Concrete Mix Design and Quality Control), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a second thread (10 points fixed, then passed). 5 chapters, 28,899 words, 24 figures, 6 of them 3D models beside a scale drawing. Every example and answer recomputed in Python.
+- Packet: the `where` list has topics for Anna Univ, NITT and Manipal only, although SRM, IITB and NITK are listed under subtopics; their syllabus text should be added. EN 206 and mixes with supplementary cementitious materials (Manipal) are covered in the IS and ACI chapter and the admixture chapter. NDT is listed under NITT here; it is covered briefly in the quality control chapter.
+- Standards read: IS 10262:2019, IS 456:2000 with Amendments 1 to 3 (and Amendment 6, April 2024, through a page reader), SP 23:1982. IS 456 Amendment 4 (2013: batching limits, acceptance table, small quantities) was confirmed by the checker from second sources, not from the amendment itself. ACI 211.1-91 tables come from teaching pages that reprint them.
+- The strength curve f = 163/29.2^w is the writer's own fit to three readings of curve 2 of IS 10262:2019; the captions say so. Curves 1 and 3 were not seen and are not used.
+- Powers' constant is 240 here and 234 in ce-mat-u4; the book says that both are printed.
