@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u4 (Viscous Flow and Boundary Layers), written 25 Dec 2026
+
+- 8 chapters, 25 drawings and graphs (10 beside a 3D model), 4 photographs. An independent check found 27 points; all were corrected and the recheck passed.
+- Packet: the "advanced" tag on "Boundary layer thickness" and "Boundary layer growth and critical Reynolds number" looks wrong; both are standard topics and are written at full depth. Panel methods and vortex lattice in the listed topics belong to other units of the subject.
+- Not confirmed at a source: transition near Re = 3e6 in a quiet tunnel; admissible roughness k = 100 nu/U; the editions of Merzkirch and of Versteeg and Malalasekera. The checker could not open some linked web pages (NASA, NTRS, turbulence modelling resource, Physics Today, Morrison's PDF).
+- No real exam papers were scored for this unit; "often" and "sometimes" are the writer's judgement. Eleven often-asked long derivations and explanations have a full prose answer in the exercises instead of a numbered example.
