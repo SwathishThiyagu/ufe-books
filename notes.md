@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u2 (Interpretation of Batch Reactor Data), 25 Dec 2026
+
+- The chapter list is sound: 7 subtopics, 7 chapters.
+- Several `where` lists cover the whole course rather than this unit (reactor design, recycle reactors and others). The depth was set from the batch-data topics only.
+- Autocatalytic reactions with a recycle reactor also appear in the reactor-design unit's syllabus list. This book treats the kinetics and compares mixed flow with plug flow; the best recycle ratio is left to that unit.
+- The packet's `out` path starts `03_Books/`, while `queue.json` has `books/`. The `queue.json` path was used.
+- The browser-tab title keeps "Unit 2" because `check_book.py` requires it; no other text shows a unit number.
+- Question kinds came from the syllabus lists and standard textbook types, not from real exam papers.
+- Definition, procedure, derivation and comparison kinds have no worked example of their own; they are answered in full as questions.
+- An independent check recomputed the examples, check lines and exercises and passed the book after 8 fixes to labels, drawings and wording.
