@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u5 (Deformation, Mechanical Testing and Failure), new book, 25 Dec 2026
+
+- Packet unchanged; no errors noticed (not unit 1, so no full audit). 9 chapters, 74 worked examples and 127 exercises with answers (mixed set included), 55 figures, 12 of them 3D models beside a technical diagram, and one public domain photo (tanker Schenectady, US Government). `check_book.py --ncert --render`: OK. Checked by a different thread: 23 points on wording and figures, all fixed.
+- The two chapters tagged advanced (hardness, impact) are short on theory but carry full examples and exercises.
+- Standards: numbers and years read in the BIS committee list of 25 Dec 2026 (IS 1608 Part 1, 1500, 1501, 1586, 6885, 1757, 1598, 5075, 3407, 3531). IS 3531:2024 has the text of ISO 8044:2020, which ISO has replaced with ISO 8044:2024. The text of the standards was not opened: Izod sizes and speeds, the 5 second rule of the cold Charpy test and the F/D² ranges are standard knowledge. IS 8062 is not cited, because its current edition was not confirmed.
+- Kept but not checked against a source: typical K_IC ranges, E = 390 GPa for alumina, the K and n values of the Hollomon curves, and the hardness of copper after annealing in one example (practice data).
+- Which question kinds come up often is a judgement from the syllabi and textbooks; no exam papers were scored for this subject.
+- "Unit 5" stands only in the page title, because the checker asks for it.
