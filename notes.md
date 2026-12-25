@@ -1186,8 +1186,9 @@
 
 ## ch-calc-u5 (Energy Balances and Thermochemistry), new NCERT-style book, 26 Dec 2026
 
-- Written on Opus 5.6 and checked by a separate thread: 24 corrections in round 1, all fixed, passed in round 2. 9 chapters, 62 examples, 132 exercises, 25 figures (7 of them 3D models beside a section).
+- Written on Opus 5.6 and checked by a separate thread: 24 corrections in round 1, all fixed, passed in round 2. 9 chapters, 62 examples, 131 exercises, 25 figures (7 of them 3D models beside a section).
 - Packet: no wrong topic found. The lists of four syllabi (IIT Delhi, IIT Bombay, NIT Surathkal, Manipal) are whole-course lists, not one unit, so they could not set the depth of this unit. "Energy balance for closed systems" is tagged advanced because only two lists name it, but every bomb calorimeter and batch heating question needs it, so it has full examples and exercises. Heat of mixing (NIT Trichy) has no chapter of its own; it is taught in "Energy balances on non-reactive processes".
 - Data: gas heat capacities and heats of formation from the open `chemicals` package (NIST Shomate and CRC values), compared with Cantera; steam values from IAPWS-IF97. NIST, JANAF, Cantera, IAPWS and LibreTexts pages are refused by the network here, so none of them is linked.
 - Not confirmed at a primary table: heats of solution of sulfuric acid (read from a 1943 chart, marked in the book as approximate, about 10%). The lime heat capacity in the kiln example (0.91 kJ/kg K) agrees with a recomputation, but its source equation was not opened.
 - Which question kinds count as "often" is an estimate from the syllabus lists and the subject's standard textbooks; no exam papers were opened.
+- Figures, default and choice: steam tables (default: a bare dome) show the throttling line with an enlarged box where it crosses the dome line; the 10 bar line on temperature against enthalpy (default: a labelled region map) carries the three states the question asks for; the bomb and flow calorimeters (default: a block diagram) are cut-open 3D models with the exam section drawing at the same width beside them.
