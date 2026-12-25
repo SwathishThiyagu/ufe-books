@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-unitop-u2 (Screening, Size Reduction and Enlargement), 25 Dec 2026
+
+- New book: 7 chapters, 33 figures and drawings with 10 three-dimensional models, 54 worked examples, 110 exercises, 13 long questions answered in full. Another thread checked it in three rounds and passed it.
+- Packet: no subtopic is missing or out of place.
+- Typical values, not confirmed at an open source, and marked as typical in the book: the work index table, the constants 44.5, 0.23, 0.82 and 1.102 of the grindability formula, the dry factor 4/3, and the usual speeds, sizes and ratios of the machines.
+- Confirmed in a 1982 CANMET contract report on comminution (archive.org): mills at 65 to 90 % of critical speed, critical speed 42.3/√D, jaw crusher ratio 3 to 8, and that the best circulating load differs from plant to plant.
+- Known limit: check_book.py needs "Unit 2" in the browser title, so it stays there and nowhere else.
