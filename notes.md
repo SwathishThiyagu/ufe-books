@@ -1193,3 +1193,4 @@
 - Not confirmed in an opened source: the usual length of a 5 m kiln (60 m or more), the flame temperature (near 2000 °C), typical particle sizes and oxide ranges of the mineral admixtures, and the sea water salt figures (35 g/l salts, 19 g/l chloride, about 3 g/l sulphate). The cementing efficiency factors 0.35 (fly ash) and 0.6 (slag) are assumed values, stated as such.
 - Six models (kiln, Vicat, Le Chatelier, impact tester, flow table, precipitator) stand beside matching drawings; the frames and the precipitator are simplified forms, said so in the captions.
 - Checked by a separate checking thread: 244 values recomputed, 15 corrections made, passed on the second round.
+- Printing fix after the pass: the page now opens every answer for printing (all 146 answers found in the PDF; before, most were missing). The shell itself does not do this, so other books may need the same line.
