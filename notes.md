@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-prop-u4 (Rocket Fundamentals and Nozzles), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and passed by a separate checker after three rounds. 8 chapters, 35 figures, 9 of them drawings with a matching 3D model.
+- Data used: g₀ = 9.81 m/s², R_u = 8314 J/kmol K; rocket gas γ = 1.2 and M = 22 kg/kmol; air γ = 1.4; U.S. Standard Atmosphere 1976. Gas relations and the method of characteristics are computed, not read from tables.
+- Compared with their pages: LVM3, PSLV control of all four stages, CE-20 sea level test, RS-25 data sheet, NASA pad water test.
+- Sources differ on LVM3: the ISRO vehicle page gives core ignition at about 113 s and 115 t of core propellant, the brochure about 107 s and 116 t. The book uses the brochure values.
+- The gap of the ring throat in the plug nozzle figure is drawn wider than true size; the caption says so.
+- Packet note: one syllabus list placed under this unit (combustion chambers and nozzles) belongs to "Inlets, Combustors and Nozzles".
