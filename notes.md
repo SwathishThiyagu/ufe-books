@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u3 (Finite Element Method Fundamentals), 25 Dec 2026
+
+- 9 chapters, 21 figures, 5 three.js models (plate with a hole, stepped bar, element shapes, stress cube, bracket), 64 examples and 125 exercises with the mixed set, 13 full-length bank answers. A second thread checked it: eleven small corrections, all applied.
+- Finite element values (plate with a hole, cantilever convergence, bracket) come from code written for the book. The checking thread confirmed them with separate finite element code and closed-form results.
+- Packet data to fix: `where` lists only 3 universities although more are credited with the subtopics; one entry gives a whole course as unit 1 with an empty title; the NITT entry is a computational fluid dynamics course (finite volume and finite difference topics); several `course_used` entries belong to other subjects; the packet's `out` path (03_Books/...) is out of date, queue.json is right.
+- Syllabus gaps: papers often ask Gauss elimination, which no subtopic names (worked in the pre-processing, solution and post-processing chapter), and eigenvalue problems, which this unit does not list (not added).
+- The checker needs "Unit 3" in the page title; the book shows no unit number anywhere else.
