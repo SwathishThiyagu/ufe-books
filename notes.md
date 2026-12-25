@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-water-u4 (Irrigation and Crop Water Requirements), 26 Dec 2026
+
+- Packet: the chapters list Anna University and NIT Calicut among the universities that teach them, but the unit's `where` list has no entry for either. The NITK entry is a whole-course description, not one unit. The SRM entry also lists canal alignment, channel losses and Kennedy's and Lacey's theories; these belong to Canals and Diversion Headworks and are not taught here.
+- Standards: values come from IS 11624:1986, IS 11711:1986, IS 13062:1991, IS 14792:2000 and IS 10799:1999. The first three are replaced by IS 11624:2019, IS 11711:2025 and IS 13062:2026, whose texts could not be opened. The book says so.
+- Not verified at a source: the Maas and Hoffman salt tolerance values, the 2000 ha line between minor and medium projects, the 0.6/S rule for furrow streams, and the usual delta ranges. The book marks them.
