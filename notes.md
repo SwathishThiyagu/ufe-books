@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-transforms-u4 (Z-Transforms and Difference Equations), 25 Dec 2026
+
+- Written by Opus 5.6, checked by a separate thread (1,160 values recomputed, seven wording and figure fixes made). 6 chapters, 28,383 words, 16 figures (34 svg panels), no 3D device models (maths; one computed |X(z)| surface beside its pole-zero plot), 57 worked examples, 104 exercises and 13 long questions with full answers. `check_book.py --ncert --render`: OK. Nothing held.
+- Syllabus data: one entry in `where` lists complex analysis and function spaces, and another is a whole-course list (optimisation, probability, numerical methods) with Z-transforms at the end. Neither describes this unit.
+- The convolution theorem has no subtopic of its own, although it is listed for the unit, so it is taught in the properties chapter. Pole-zero plots with a computing tool are also listed, and are covered in the standard sequences and long division chapters.
+- "Unit 4" appears only in the title tag, because `check_book.py` requires it.
+- Not checked against a source: the general remarks in the Beyond boxes (second-order sections, FFT convolution, exponential smoothing, logistic map). The 2nd edition of Oppenheim and Willsky comes from a search result title; its chapter list was seen on the publisher's page.
