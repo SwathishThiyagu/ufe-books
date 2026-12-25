@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u5 (Circuit Breakers), 25 Dec 2026
+
+- 8 chapters, 41 figures, 9 of them with a 3D model beside a matching drawing. Checked by a second thread and passed.
+- Packet: two `where` entries do not belong to this unit. The EE3701 entry is a High Voltage Engineering unit, "Dielectric Breakdown", and the EE4028E entry is "Over voltages and Causes of Fault". Both fit the insulation or overvoltage units better.
+- Topics from the lists with no chapter of their own: isolators and earthing switches are in the air-break and air-blast chapter, auto-reclosing and specifications in the ratings chapter, capacitor switching in the current chopping chapter.
+- Standards: IS/IEC 62271-100:2021 is current. IS 13118:1991 is withdrawn, and the book quotes its limit curve as withdrawn. The text of the 2021 standard was not opened.
+- Not confirmed on an open page: the copper-chromium chopping current of 3 to 5 A, and the vacuum interrupter pressure below about 0.01 Pa. The start of liquefaction of SF6 near -31 degrees C (filled to 6 bar at 20 degrees C) is a calculation with the CoolProp property library, not a quoted value.
+- check_book.py insists on "Unit 5" in the page title, so the browser tab shows it. The page itself shows no unit number.
