@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u6 (Special and Sustainable Concretes), B.Tech batch 1, 25 Dec 2026
+
+- Written new on Opus 5.6 in NCERT mode and checked by a separate thread (10 points fixed). All 8 subtopics of the packet are chapters; none was held.
+- Packet data: one course name is misspelt ("Sustainale"), and one syllabus list under this unit is a general building-materials unit that does not match its topics. The packet's "out" path starts with 03_Books/, while queue.json has books/civil/ce-mat/.
+- check_book.py insists on "Unit 6" in the page title; the number appears nowhere else that students see.
+- Standards read in full text: IS 10262:2019 (Annex D is an M70 mix, so the book's worked mix is M75 with other data), IS 456:2000, IS 4926:2003, IS 9012:1978, IS 9142 (Part 2):2018, IS 13356:1992, IS 17161:2020, IS 17452:2020.
+- Grid factor 0.727 kg/kWh is named as the 2023-24 value; 0.675 for 2025-26 comes from two compliance sites, because the CEA version 22.0 file would not open.
+- Not verified at a primary source: LEED v5 levels of 40, 50 and 60 points (80 is confirmed), the origin of the name Mivan, and textbook ranges for the transition zone, latex dosage and foamed and no-fines densities.
+- Kinds with exercises but no worked example are definitions and descriptive notes; they are covered by the text and the full model answers.
