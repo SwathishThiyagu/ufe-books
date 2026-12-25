@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-env-u4 (Sewerage Systems and Sewage Characteristics), 25 Dec 2026
+
+- Packet unchanged. All 7 subtopics are chapters, and no error was found in the packet.
+- 7 chapters, 36 figures (10 with a 3D model beside the drawing), 49 chapter examples and 102 exercises, plus 5 mixed examples and 13 mixed exercises. A separate reader checked it and passed it; check_book.py --ncert --render prints OK.
+- Read at the source: IS 4111 (Part 1):1986 (manhole spacing and sizes), IS 3025 (Part 44):1993 (3-day BOD at 27 °C), CPHEEO 1993 (sulphide formula, infiltration, inlet time), CPHEEO 2013 chapter 3 (infiltration limit, 3 m/s, 0.8 depth), peak factors 3.0 to 2.0, and the current years of IS 458, IS 4127 and the IS 3025 parts quoted.
+- Not opened at the source: the CPHEEO 2013 pages with 27 g BOD per person, 80 % return and the minimum velocities 0.6 and 0.8 m/s; the text of IS 3025 (Part 44):2023; current editions of IS 651 and IS 8329, which are quoted without a year.
