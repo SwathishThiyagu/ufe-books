@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-env-u3 (Water Conveyance and Distribution), 25 Dec 2026
+
+- Packet unchanged; one chapter per subtopic (8). No subtopic is in the wrong unit.
+- Topics that syllabi list for this unit but no subtopic names: pumping stations and their operation, leak detection and maintenance of distribution systems (CE3303), and saline water intrusion (CEPC17). They are treated inside the chapters that fit best. A later packet could name pumping and leak detection as a subtopic.
+- The entries of 21CEC203T, CE 433 and CE254N hold the topic list of a whole course unit (demand, sources, treatment, even wastewater), not only of this unit. The titles for CE 433, CEPC17 and CE254N are empty.
+- Left without a year or edition in the book, because the current one could not be confirmed: IS 784, IS 3589, IS 1239 (Part 1), and the textbook by S. K. Garg. IS 12288 is quoted with "a margin" over static pressure because the scan of clause 8.3 b) is unclear. A draft to replace IS 8329:2000 is in circulation.
+- The page <title> keeps "Unit 3" because check_book.py requires it. No other unit number is shown to students.
