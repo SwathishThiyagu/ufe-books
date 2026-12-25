@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ei-ind-u1 Industrial Instrumentation, Foundations: Measurement System Characteristics (first of subject)
+- 4 chapters, 24 figures (5 canvas 3D models beside a section drawing), 31 examples and 56 exercises in the chapters, 5 and 12 in the mixed set, 10 question bank answers in full prose. Checked by a second thread: no wrong number, 17 points fixed, then passed.
+- Sources: IS 3624:1987 read in full (reaffirmed April 2018). Pt100 equation and tolerance classes read in the preview of IEC 60751:2022; IS 2848:2023 is identical by the BIS list, its text was not opened.
+- Not confirmed at the original source: VIM definitions (JCGM 200:2012), read as quoted on Wikipedia; JCGM 100:2008 and ISO/IEC 17025:2017 by title and year only.
+- Packet audit: the Anna and SRM `where` lists of this unit belong to their temperature and pressure units, only "Calibration" matches; the NIT Calicut list covers a whole course; NIT Trichy is credited with all four subtopics but has no `where` list, so its depth could not be read.
+- The checker script counts 35 figures because it counts every drawing inside a pair; the book has 24.
