@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ec-wireless-u3 (Small-Scale Fading and Multipath), 25 Dec 2026
+
+- New book, 8 chapters, written and checked on Opus 5.6; checked by a separate thread in two rounds, every number recomputed.
+- Packet errors: one source in `where` is a whole 5G course, not a wireless communication unit; another is the wrong course ("Static Var Compensation and Harmonic Filtering", its matches are false); one row is a whole-course list whose title is "Total Number of contact hours"; one row mixes in large-scale path loss topics and has an empty title.
+- "Doppler shift" is tagged advanced because only one source lists it by name. It is standard and every later chapter needs it, so it has a full chapter.
+- Topics missing from the subtopics: measurement of small-scale fading (pulse, sliding correlator, swept frequency) is taught in Time-varying channel impulse response; level crossing rate and average fade duration are taught in Statistical fading models.
+- Not verified at source: clause 7.7.2 of 3GPP TR 38.901 could not be read, so the statement that TDL-A, B, C have no line of sight and TDL-D, E have it rests on the K-factor list of the MathWorks nrTDLChannel page. Clarke 1968 was confirmed from its bibliographic record.
+- The words "Unit 3" stay in the browser title only, because check_book.py requires them.
