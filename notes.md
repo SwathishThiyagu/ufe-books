@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u1 (Protection Fundamentals and Fuses), new book, 25 Dec 2026
+
+- Written with Opus 5.6 and passed by a separate checking thread. 46 worked examples, 83 exercises, 12 full-prose bank answers, 19 figures; 6 of them pair a drawing with an inline WebGL model (no library).
+- Packet errors: one `where` entry has `course_used` "High Voltage Engineering"; it should be that university's Protection and Switchgear course. Another entry lists "earthing and neutral grounding practices" here, but our syllabus has them in unit 6. An entry also lists relay definitions, codes and standards, classification and characteristic functions here; they belong to unit 2 (Relays). Only two `where` entries exist, so the depth was set from those and the standard textbooks.
+- Standards checked with BIS: IS 13703 Parts 1 and 2 are withdrawn (now IS/IEC 60269-1:2014 and 60269-2:2016); IS 2705 and IS 3156 (1992) are withdrawn (now IS 16227 Parts 2, 3 and 5); IS 2086:1993 is current. Fault clearing times: CEA (Grid Standards) Regulations, 2010, Table 4, read on a SlideShare copy.
+- Computed or typical, not measured: the fuse curves, CT excitation curves and critical-clearing curves; the captions say so. Shares of fault types are given as approximate because sources disagree.
+- The words "Unit 1" are only in the `<title>`, because check_book.py requires them there.
