@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-mat-u1 (Stones, Bricks, Lime and Other Materials), new book, 25 Dec 2026
+
+- Packet audit: consistent, with three points. One course name has the typo "Sustainale". One syllabus list holds the topics of many other units. One of the ten universities lists no course for this subject.
+- Standards replaced lately, for the other units of this subject: IS 1077:2025 (the 1992 edition was withdrawn on 26 Feb 2026), IS 2062 (Part 1):2025 (the 2011 edition was withdrawn on 29 June 2026), IS 654:2023, IS 1121 (Part 1):2023, IS 1706:2024. The book gives the 1992 limits of IS 1077 and the 2011 values of IS 2062, and says so.
+- Read in older editions, and said so in the sources list: IS 1121 (Part 1), IS 1125, IS 1126, IS 1706, IS 3495 and IS 15622.
+- Not confirmed by the checker: the tile absorption groups of IS 15622; the texts of IS 1125:2013, IS 1126:2013 and IS 1121 (Part 1):2023; the lime cementation index bands and clay percentages; the hardness, toughness and attrition guide values. The book calls the guide values rules of thumb.
+- Question kinds were built from the syllabi and textbooks, not from real exam papers.
+- check_book.py makes "Unit 1" compulsory in the page title. It is the only place where the unit number appears.
