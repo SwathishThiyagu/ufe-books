@@ -1190,4 +1190,5 @@
 - Packet: nothing wrong found. All 15 Anna topics and all 9 NIT Trichy topics are covered. The NIT Trichy `where` entry has an empty title. Travelling waves is listed by one syllabus only.
 - Line data come from the CEA draft first amendment (2024) to the Manual on Transmission Planning Criteria, Annexure II, and the book says it is a draft. Voltage limits: CEA Grid Standards 2010. Arresters: IS 15086 (Part 4):2017.
 - Peterson's F values, the surface factors and the 80% foul-weather rule were confirmed on teaching pages and in a paper, not in the original papers.
+- Sources: the edition, year and chapters of Kothari and Nagrath could not be confirmed, so only authors, title and publisher are given.
 - The page `<title>` keeps "Unit 4" because check_book.py requires it; no unit number appears in the page itself.
