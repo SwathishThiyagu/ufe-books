@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-cre-u3 (Design of Ideal Reactors), 25 Dec 2026
+
+- New book in the NCERT-style format: 8 chapters, 27 figures (6 of them a 3D model beside a section drawing), 49 chapter examples and 5 mixed, 92 chapter exercises and 10 mixed. All arithmetic recomputed in Python; checked by a different thread (7 fixes, all applied).
+- Packet unchanged. The `where` entries of five syllabi (IIT Delhi, IIT Bombay, NIT Trichy, NITK, Manipal) are whole-course topic lists labelled unit 1, not this unit.
+- `space-time-and-space-velocity` is tagged "added" although it is a standard topic of this unit.
+- 3D models use a small viewer without a library (orthographic, depth buffer). A label hides while its part is hidden or its words would cover the model.
