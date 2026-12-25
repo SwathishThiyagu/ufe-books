@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u1 (Physical Geology and Earth Processes), new book, 25 Dec 2026
+
+- 6 chapters, 29,779 words, 32 drawings, 9 3D models each beside a technical drawing, no photos. Written on Opus 5.6, checked by a second thread (13 corrections and 11 small points, then passed).
+- Packet audit, first unit of the subject: topographic maps and contouring, and the geological formation of India, appear in the colleges' lists but have no chapter in any unit of Engineering Geology. No chapter was added; the packet has to change first.
+- Ages follow the December 2024 international chart; the June 2026 edition was not compared. Soil grain sizes follow IS 1498:1970 as amended (gravel up to 75 mm, Amendment 2 of 1987). Majuli areas: 734 km2 (1914), 502 (2004), 524 (2016), from the Press Information Bureau.
+- Not confirmed at a source, worded as usual textbook values: bund spacing formula; bunds up to about 6 %; bench terraces for 16 to 33 %; Conrad depth 15 to 20 km; textbook editions; the 60 m limit of P = 0.5 for contour ploughing (Handbook 537 not opened).
