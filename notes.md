@@ -1186,7 +1186,7 @@
 
 ## me-cad-u2 (Automated Manufacturing, FMS and Process Planning), new book, 25 Dec 2026
 
-- Written on Opus 5.6 and checked by a separate thread, which passed it after ten corrections. 9 chapters, 33 figures, 9 moving 3D models (each with a still for print), 50 worked examples and 122 exercises. No chapter held.
+- Written on Opus 5.6 and checked by a separate thread, which passed it after ten corrections. 9 chapters, 33 figures, 9 moving 3D models (each with a still for print), 50 worked examples and 123 exercises. No chapter held.
 - Packet: it gives only a list of topics for this unit, with no per-syllabus `where` entry, so depth was set from the topic list and standard textbooks. The list also names deadlocks and Petri nets, Industry 4.0, and digital and virtual manufacturing, which have no chapter of their own: deadlocks and Petri nets are in the FMS chapter, the others in the process control chapter. `course_used` looks wrong for some universities (for example Computational Fluid Dynamics, and CAD of High Frequency Circuits).
 - The unit number appears only in the page `<title>`, because check_book.py insists on it.
 - Not verified from an opened source: the full Opitz value table. The digit structure and the values of the 15100 example are confirmed; the other values agree with the table as the writer and the checker know it.
