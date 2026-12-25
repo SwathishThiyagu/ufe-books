@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u5 (Isentropic Compressible Flow and Nozzles) new book, 26 Dec 2026
+
+- Written by Opus 5.6, checked by a separate thread in two rounds; every point it raised is fixed. 9 chapters, 42 figures, 11 of them with a 3D model beside the drawing. 55 worked examples in the chapters and 6 mixed, 118 exercises and 15 mixed, 13 long answers in the question bank.
+- Data: air γ = 1.4, R = 287 J/(kg·K), c_p = 1004.5 J/(kg·K); gas and shock tables computed and compared with NACA Report 1135; standard atmosphere ISO 2533.
+- Packet: the SRM `where` entry for this unit lists forces, centre of pressure and vortex topics, which belong to the first unit of the subject. The IIT Bombay entry is the whole-course description, not a unit list.
+- The universal subtopics are complete; no chapter was added. The shock relations needed for nozzles are stated and used, and their derivation is left to the unit on shock waves.
+- Outside the syllabus list but asked with this unit: starting a supersonic tunnel, intake recovery with ramps, the shock tube equation. They sit in the last chapter.
+- The page title keeps "Unit 5" because check_book.py requires it. No unit number appears in the text students read.
+- Edition of Yahya, Fundamentals of Compressible Flow, is not stated because it was not confirmed.
