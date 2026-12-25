@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-drives-u2 (DC Motor Drives), 25 Dec 2026
+
+- Written and checked by different threads. 7 chapters, 51 worked examples (5 mixed), 102 exercises (12 mixed), 12 bank questions, 4 pre-rendered 3D models. `check_book.py --ncert --render` OK.
+- Packet `where` errors: the Anna entry (EI25C10, unit 5, "Tasks") lists tasks on dc generators and transformers, not dc drives; the NITK entry (EE363N, unit 1) is general drive dynamics and heating with its topics repeated, which belong to unit 1; the Manipal entry (MET 3201, unit 2, "Lab component") is a list of laboratory exercises.
+- The SRM, NIT Trichy and NIT Calicut entries also list converter control of dc motors. The book leaves it to the unit on converter-fed dc drives.
+- The packet's `out` path starts with `03_Books/`, the queue's with `books/`; the queue's path was used.
+- `<title>` keeps "Unit 2" because the checker requires it; no unit number is shown elsewhere.
