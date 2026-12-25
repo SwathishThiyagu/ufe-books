@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-calc-u1 (Units, Dimensions and Basic Calculations), 25 Dec 2026
+
+- Written and checked on Opus 5.6 (a different thread checked it, passed in round 2). 8 chapters, 30 figures, 10 turning 3D models beside their drawings, 58 worked examples, 115 exercises, 13 bank questions.
+- Packet audit (first unit of the subject): no subtopic is in the wrong unit. Two of the `where` lists contain topics of later units (van der Waals and Redlich-Kwong equations, Raoult's and Henry's laws belong to the gases unit). "Mole concept and choice of basis" and "Temperature scales and types of pressure" are tagged advanced but are standard topics of every material balance course, so they were written at full depth.
+- Not confirmed at a page: the upper limit Gr·Pr of about 10^9 for h = 0.27(ΔT/D)^0.25 (McAdams 1942 gives the lower limit and the 150 °F film temperature); the B. I. Bhatt and S. B. Thakore 6th edition was seen in search results only. The Legal Metrology Act, 2009 was read in a reprint, not in the official text.
+- Dates: Little's "unit operations" is given as about 1916, and only the second edition (1904) of Davis's Handbook is dated, because pages for 1915 and 1901 did not open.
+- Real exam papers did not open; the question kinds come from the syllabus lists and standard exam patterns.
