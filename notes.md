@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-gtd-u4 (Performance of Transmission Lines) new book, 25 Dec 2026
+
+- 8 chapters, 32 drawn figures, 4 turnable 3D models (three-phase line with R, L, C and G; EHV shunt reactor; four-conductor bundle with corona ring; line-to-cable junction with arrester), each beside a technical drawing. 55 chapter examples, 112 exercises, a mixed set (5 and 12), 14 long questions. 99 question kinds, 60 with a worked example; the other 39 (mostly short statements) are exercises with answers.
+- Packet: nothing wrong found. All 15 Anna topics and all 9 NIT Trichy topics are covered. The NIT Trichy `where` entry has an empty title. Travelling waves is listed by one syllabus only.
+- Line data come from the CEA draft first amendment (2024) to the Manual on Transmission Planning Criteria, Annexure II, and the book says it is a draft. Voltage limits: CEA Grid Standards 2010. Arresters: IS 15086 (Part 4):2017.
+- Peterson's F values, the surface factors and the 80% foul-weather rule were confirmed on teaching pages and in a paper, not in the original papers.
+- The page `<title>` keeps "Unit 4" because check_book.py requires it; no unit number appears in the page itself.
