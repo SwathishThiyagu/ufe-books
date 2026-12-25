@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-building-u3 (Drawing of Building Components), new book, 26 Dec 2026
+
+- 7 chapters, 34 figure sets, 15 3D models. Checked by a separate thread in three rounds: 421 results recomputed, 29 points corrected.
+- Packet: all 7 subtopics written. "Toilets" stands in a source syllabus for this unit but is no subtopic of the packet; it is covered in the chapter on detailed working drawings. The packet has no `where` key, so the depth was set from the subtopics alone.
+- Read in the standard itself: SP 7:2026, IS 1080:1985, 1904:2021, 2212:1991, 1905:1987, 4021:1995, 1634:1992, 2858:1984, 654:2023, 9893:1981, 4326:2013, 1346:1991, 962:1989, 456:2000, 1077:1992, 1003 (Part 1):2003, 3007 (Part 1):1999, 875 (Part 2):1987, SP 20:1991, SP 62:1997.
+- Newer editions that could not be read: IS 1077:2025, IS 1948:2024, IS 4351:2024, IS 800:2026. Where a value comes from an older edition, the book names that edition. Window fractions and low-cost bath sizes are from SP 7:2016 and are marked so.
+- Not confirmed at a source: the editions and publishers of the textbooks; whether IS 962, IS 9893 and IS 3007 (Part 1) are still the editions in force. Truss spans and the 1 in 75 floor fall are given as common practice.
