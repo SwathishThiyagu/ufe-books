@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u6 (Shock Waves and Expansion Waves), new book, 25 Dec 2026
+
+- 9 chapters, 32 figures, 13 of them with a 3D model beside the drawing. No chapter held. Checked by a separate thread in three rounds; the last version passes.
+- Numbers: perfect gas, γ = 1.4, R = 287 J/(kg·K), cp = 1004.5 J/(kg·K); they agree with NACA Report 1135. ISA values where an altitude is given. Friction uses the Fanning f (written 4f), with Darcy f_D = 4f explained.
+- Illustrations, not computed: size of the supersonic pocket and shock position on the wing section, streamlines at the Pitot tube and the round edge, height of the Mach stem, length of the separation bubble. The captions say so.
+- Billig's vertex-radius formula was confirmed only second hand. The five NASA links in Sources were read as stored copies and not tested live, because the workspace network refuses those sites.
+- Question kinds were marked often or sometimes by judgement, not from past papers.
+- Packet: "Method of characteristics" has the tag added (no syllabus lists it), and it is written as a normal chapter. No error was found in the packet for this unit.
+- The page title keeps "Unit 6" because check_book.py requires it; nothing else that students see has a unit number.
