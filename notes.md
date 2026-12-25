@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u2 (Automated Manufacturing, FMS and Process Planning), new book, 25 Dec 2026
+
+- Written on Opus 5.6 and checked by a separate thread, which passed it after ten corrections. 9 chapters, 33 figures, 9 moving 3D models (each with a still for print), 50 worked examples and 122 exercises. No chapter held.
+- Packet: it gives only a list of topics for this unit, with no per-syllabus `where` entry, so depth was set from the topic list and standard textbooks. The list also names deadlocks and Petri nets, Industry 4.0, and digital and virtual manufacturing, which have no chapter of their own: deadlocks and Petri nets are in the FMS chapter, the others in the process control chapter. `course_used` looks wrong for some universities (for example Computational Fluid Dynamics, and CAD of High Frequency Circuits).
+- The unit number appears only in the page `<title>`, because check_book.py insists on it.
+- Not verified from an opened source: the full Opitz value table. The digit structure and the values of the 15100 example are confirmed; the other values agree with the table as the writer and the checker know it.
+- Standards given with their years: ISO/IEC 15420:2025, ISO/IEC 16388:2023, ISO/IEC 18004:2024, IEC 61131-3:2025, ISO 3691-4:2023, ISO 23247-1:2021.
