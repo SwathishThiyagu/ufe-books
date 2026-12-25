@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u1 (Foundations: Forces, Drag and Thrust), written 25 Dec 2026
+
+- 7 chapters, 11 3D models (31 steps, each beside a drawing projected from the same geometry), 24 computed graphs and figures, 44 examples and 113 exercises with answers (mixed set included), 11 question bank answers. Checked by a separate thread: 506 values recomputed, 33 points and a short recheck, all corrected.
+- Air data: ISO 2533:1975. Weights use g = 9.81 m/s². The three reference aircraft (twin jet, turboprop, trainer) are defined in the about section and are not real types.
+- The engine and propeller graphs come from the book's own cycle and blade-element programs, with the inputs in the captions. They are illustrations, not makers' data.
+- Not confirmed against a source: the speed ranges of the power plants (marked as approximate in the book). The full closed formula of Prandtl for wing interference (NACA TM 582) could be read only in part; two separate numerical integrals agree with it within 1%.
+- Packet errors: the NIT Calicut entry "Power System Stability and Control" (EE4026E) is an electrical course wrongly matched to Flight Dynamics (`taught_at`, `course_names`, `course_used`). IIT Bombay's first unit lists the whole course. The level-flight performance topics that Anna University lists in its first unit belong to the second unit here. Body axes overlap with the equations of motion unit.
