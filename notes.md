@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u3 · Engineering Materials and Metallurgy, Heat Treatment of Steels
+
+- 8 chapters, 37,900 words, 40 figures (12 of them moving 3D models beside a diagram), 50 worked chapter examples and 5 mixed ones. `check_book.py --ncert --render` OK. Checked by another thread: 24 points found, all fixed, passed.
+- Packet notes: no unit of this subject teaches diffusion, so the surface hardening chapter explains it briefly. One college list in this packet describes blast furnace extraction, which belongs to Ferrous and Non-Ferrous Alloys.
+- The page title says "Unit 3" only because the checker needs it.
+- Jominy cooling rates are interpolated from an open teaching table that starts at 3.2 mm, so the book gives no rate nearer to the quenched end. The TTT values are typical ones, and the CCT diagram and quench curves are calculated from them.
+- IS 1786:2008 is quoted as the fourth revision; a draft fifth revision went out for comments in 2025. Check it again before the next edition.
+- Nothing is held.
