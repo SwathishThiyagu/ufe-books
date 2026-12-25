@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ee-protect-u6 (Overvoltages and Insulation Coordination), 25 Dec 2026
+
+- 6 chapters, 27 figures, of which 6 pair a section drawing with a 3D model (tower, metal-oxide arrester, Ferranti surge absorber, transformer with rod gap and arrester, Petersen coil, pipe electrode). 46 chapter examples and 85 exercises, a mixed set of 5 examples and 12 exercises, 11 question bank answers in full. All numbers recomputed in Python and again by the checking thread.
+- Packet: no errors found.
+- Standards named: IS/IEC 60071-1:2019, 60071-2:2023 and 60071-4:2004; IS 2071 (Part 1):2016; IS 15086 Parts 4:2017, 5:2020, 8:2025 and 9:2019; IS 3043 (third revision, 2026). IS 3070 (Part 1) and IS 15086 (Part 1) are withdrawn.
+- Not confirmed on an open page: the volt-time formula V = CFO(0.58 + 1.39/sqrt(t)) for 2 to 11 microseconds (called "an approximate form" in the book), and the safety factors Ks = 1.15 and 1.05 in the 2023 edition of 60071-2 (read in the 1996 text; the free pages of the new edition stop before that clause). The 420 kV pairs 950/1300 and 1050/1425 kV were read from a scan with a disordered table.
+- Illustrative and labelled so in the book: the transformer volt-time curve and the proportions of the absorber, the Petersen coil and the pipe electrode.
