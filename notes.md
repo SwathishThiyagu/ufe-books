@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-water-u2 (Runoff, Hydrographs and Floods), 26 Dec 2026
+
+- Packet notes: the IIT Bombay `where` entry is the whole-course description. The instantaneous unit hydrograph, the flow-duration curve and the mass curve appear in the lists but not as subtopics: the first two are covered inside the unit hydrograph and stream flow chapters, the mass curve is left to Dams, Reservoirs and Hydropower.
+- Checked at the source: IS 11223:1985 with Amendments 1 and 2 (static head at FRL), SCS curve numbers (TR-55), Strange's tables, Snyder, Muskingum and modified Puls (HEC-1 manual), all-India drought years 1901-2015 (arXiv 1911.10013), SPI classes, IMD drought classes (Manual for Drought Management).
+- Snyder width constants are 2.14 and 1.22 for a 1 cm unit hydrograph; the often printed 5.87 and 3.35 belong to a 1 inch one.
+- Textbook values not confirmed from an open source, worded as such: Ia/S 0.1 to 0.3 for Indian soils; region of Barlow's tables; Snyder Ct 1.35 to 1.65 and Cp 0.56 to 0.69; Dickens, Ryves, Inglis and rational-method constants; unit hydrograph area limits; SPF as 40 to 60 % of PMF; drought prone at 20 to 40 % of years.
