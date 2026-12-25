@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-complex-u1 (Complex Numbers and Analytic Functions), new NCERT-style book, 25 Dec 2026
+
+- Written and checked on Opus 5.6 by two separate threads. 8 chapters, 71 worked examples (5 of them in the mixed set), 122 exercises with answers, 14 long questions answered in full, 20 figures, 4 of them with a 3D view. check_book.py --ncert --render: OK. 266 SymPy and numerical checks passed; the checker's 13 points were all fixed.
+- Every question kind marked "often" has a worked example. Kinds were taken from open question papers of 2023 and 2024, an older model paper, one open question bank and one open problem sheet.
+- No unit number, chapter number or figure number is shown in the page. "Unit 1" stays in the <title> only, because check_book.py requires it.
+- Packet audit: the 8 subtopics and their order are right. The IIT Bombay `where` entry is the whole-course description (with "Part A (60% of the course)" and Part B on function spaces), not this unit. The SRM list holds stray "Tutorial:" items. The Anna, NIT Calicut and Manipal lists also carry conformal mapping, integration or series, which belong to later units. IIT Madras, IIT Delhi and Christ are in `taught_at` but have no syllabus in `syllabi_compared`.
+- Syllabus gap: no unit of the subject has a subtopic for the elementary functions (exponential, trigonometric, hyperbolic, logarithm) or for branch points and branch cuts, though the IIT Bombay and NIT Calicut lists name them. This book gives only the basics (e^z, sin z, cos z, Log z and the cut of Arg z).
+- From memory, not opened: the full text of the five textbooks listed; the checker confirmed the entries.
