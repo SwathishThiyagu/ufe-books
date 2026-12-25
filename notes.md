@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-tech-u1 (Foundations: Chlor-Alkali and Sulfuric Acid), 25 Dec 2026
+- 7 chapters, 27 figures, 6 of them 3D models beside a section or flow diagram. `check_book.py --ncert --render` OK. Checked independently in two rounds (21 points, then 2 figures), all fixed. Nothing held.
+- Packet errors: one `where` list for this unit covers cement (it belongs to the unit on gases, cement, glass and paints); another lists ammonia, urea, refining, pulp, polymers and pollution control; "Natural, Fuel, Petrochemical and Pharmaceutical Industry" has no topic that matches this unit. `course_names` holds unrelated courses such as "VLSI Process Technology".
+- Standards: IS 3232:2024, IS 251:2024, IS 4263:2026 and IS 266:2025 are in force but could not be opened. The book names them and gives the values from the older editions (1999, 1998, 1967, 1993).
+- Not confirmed at a source: the heat of solution of HCl (61.5 kJ/mol at about 4 mol of water).
+- Left out because no source could be opened: the end date for mercury cells under the Minamata Convention, Indian limits for sulfur dioxide and acid mist, current Indian production figures.
