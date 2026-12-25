@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-flight-u2 (Steady Level, Climbing and Gliding Flight) written and checked, 25 Dec 2026
+
+- Packet: the unit has no `where` lists, so depth and wording follow the subtopics and standard textbooks. No other packet errors found.
+- One set of data runs through the whole book: a jet (W = 90 000 N, S = 30 m², C_D0 = 0.020, K = 0.045, T = 20σ kN), a light propeller aeroplane (W = 12 000 N, S = 17 m², C_D0 = 0.028, K = 0.055, P_A = 112σ kW) and a sailplane (W = 4500 N, S = 12 m², C_D0 = 0.010, K = 0.016). They are invented aircraft, not real types.
+- Gimli glider: the numbers come from the Canadian Board of Inquiry report. It says only "miles", so the example works both nautical and statute miles. Voyager: the take-off weight of about 9700 lb rests on Wikipedia; the distance of 40 212 km is the FAI record.
+- Not opened: ISO 2533:1975 itself (the values were recomputed from its constants).
