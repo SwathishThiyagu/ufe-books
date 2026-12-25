@@ -1183,3 +1183,19 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-materials-u1 (Crystal Structure and Imperfections), new book, 25 Dec 2026
+
+- Written on Opus 5.6. 8 chapters, 23 figures, 8 interactive 3D models beside matching diagrams (32 steps), 59 examples, 113 exercises, 11 long answers written out in full. A separate thread checked it, all of its points were fixed, and it passed. check_book.py --ncert --render prints OK.
+- Packet audit (first unit of the subject), `where` data to fix:
+  - ME25C08: the entry given for this unit is "Constitution of Alloys and Phase Diagrams", which belongs to unit 2. Its topic strings are also broken ("and peritectoid reactions", "Iron" / "Iron carbide equilibrium diagram", "cast-Iron microstructure").
+  - 21MEC203T unit 1 spans phase diagrams and heat treatment, so it belongs to units 2 and 3 as well.
+  - Entries whose topics are only phase diagrams do not support that university's tick for X-ray diffraction or microscopy.
+  - One course title has lost its apostrophe ("It s a materials world!").
+  - CE202N is a civil engineering materials course used for a mechanical subject.
+  - CHL2008 is a whole-course topic list, not one unit.
+  - Several universities ticked in `unis` have no `where` entry.
+- Not confirmed at a primary source: the solubility limits in copper of tin (about 15.8 wt%) and aluminium (about 9.4 wt%), given in the book as rounded atom per cent; the atomic radii were taken from the standard textbook table, not checked one by one; the two lattice parameters of iron at 912 °C only agree with the 1955 measurements after assuming their unit.
+- "Unit 1" appears only in the page title, because check_book.py requires it. The book itself carries no unit or chapter numbers, as the batch rules ask.
+- IS 4748:2021 is based on ISO 643:2019, which ISO 643:2024 has replaced; the book says so.
+- Photographs: three CC BY 4.0 micrographs, credited in the caption and in Sources.
