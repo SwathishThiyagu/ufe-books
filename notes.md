@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-aero-u2 (Airfoil Theory), new book, 25 Dec 2026
+
+- Written on Opus 5.6 from the packet: 7 chapters, 36 figures, 8 3D models beside drawings. Passed by a separate checking thread in round 2 (16 points in round 1, all fixed). Nothing held.
+- Packet: no errors found. The page title keeps "Unit 2" because check_book.py asks for it; no unit number appears in the text.
+- Data used: sea-level standard atmosphere (1.225 kg/m³, 1.789e-5 Pa s). NACA 0012 measurements from NASA TM 4074, Table IX (M = 0.15, transition fixed, 2 and 6 million).
+- Not independently confirmed: the TM 4074 rows were read by the writer from the scanned (OCR) text through the web fetch tool, although the network settings refuse ntrs.nasa.gov. The checker could confirm only the 4.04 and 10 degree values at 6 million from other pages. The page images were not seen.
+- Left out for want of a source: Kutta's 1902 circular-arc result, and the statement that Kutta and Joukowski worked independently.
