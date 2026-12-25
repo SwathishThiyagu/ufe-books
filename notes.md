@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ch-transport-u6 (Turbulence, Boundary Layers and Analogies), 25 Dec 2026
+
+- Packet unchanged, no errors found in it. Thermal and concentration boundary layers is tagged advanced, so that chapter is shorter.
+- 6 chapters, 25 figures (6 of them a 3D model beside its drawing), 44 chapter examples and 5 mixed ones, 95 exercises, 12 long bank questions. Checked by a separate thread; check_book.py --ncert --render prints OK.
+- Conventions: Fanning f; transition on a plate at Re_x = 5 x 10^5 with the correction 1742/Re_L; kappa 0.40 with C 5.5; Le = alpha/D_AB.
+- Not confirmed at a source that could be opened: the Re range of the wetted-wall formula (given as "roughly 4000 to 70 000") and the upper Pr or Sc limit of about 60 for the turbulent plate formulas.
+- "Unit 6" is only in the browser title, because check_book.py asks for it there.
