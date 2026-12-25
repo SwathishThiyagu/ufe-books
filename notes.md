@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u5 (Two-Dimensional and Isoparametric Elements), written 25 Dec 2026
+
+- Written by Opus 5.6 and passed by a separate checking thread. 9 chapters, 40 figures, 9 3D models. Nothing held.
+- Packet: `where` has rows for only two universities although the subtopics are marked for more. One row puts a whole course under one unit with an empty title. The other lists "1D heat conduction problems", which belongs to the applications unit (me-cad-u6).
+- Packet: several `course_used` entries are other courses (Simulation and Modelling, CAD of High Frequency Circuits, ROS Integrated Systems, CFD), and one is a CIM course, not a finite element course.
+- Packet: `out` differs from queue.json; the queue.json path was used.
+- check_book.py demands "Unit 5" in the page title, so it stays there. No unit number appears in the text.
+- Finite element results (cantilever, thick cylinder, plate with a hole) come from programs written for this book. The checker repeated them with its own program. Mesh, supports and Gauss points are stated beside each result.
+- Left out: who named the isoparametric element, and when. No source could be opened that says it.
+- Not opened by the checker: the COMSOL page on singularities (no answer to its reader); the writer had opened it.
