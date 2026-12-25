@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u6 (Geology for Civil Engineering Projects, 26 December 2026)
+- 8 chapters, 50 chapter examples and 6 mixed, 12 models that turn beside a drawing, one public domain photo (St. Francis Dam, H. T. Stearns, USGS). Checked by a second thread; all findings fixed.
+- Packet: two syllabi list "landslides, causes and mitigation" (one also earthquake zoning) in this unit, but the universal syllabus gives hazards to unit 2. The road chapter covers landslides beside roads; the rest is left to unit 2. Two `where` entries (IIT Delhi, NIT Surathkal) are whole-course descriptions, not this unit's list.
+- "Seismic and electrical resistivity methods" and "Coastal structures" are tagged advanced, though boring, seismic and electrical surveys are also asked under "site investigation" elsewhere.
+- Editions: values were read in older editions where the newer one could not be opened (IS 1892:2021, 11293:2018, 11315-11:2023, 13365-1:2025, 13365-2:2019, 13365-3:2025, 14680:2024, 15681:2026, IRC:SP:48-2023). The book names the edition used. IS 4880 (Part 5):1972 is quoted with 0.25 to 0.35(B + Ht) for moderately blocky rock as in the scanned text; other books print 0.25B as the lower value.
+- IRC:78 was not opened, so bridge scour follows IS 7784 (Part 1):1993.
