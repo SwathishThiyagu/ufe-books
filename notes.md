@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## m-complex-u5 (Residues and Contour Integration), new book, 25 Dec 2026
+
+- 5 chapters, 20 figures, no 3D models. 252 numeric checks (NumPy, SciPy, mpmath) agree; a separate thread checked the book and passed it.
+- Packet: no error in the five subtopics. In one `where` list "conical" contours is probably "sector" contours. Some `where` topics are cut short ("Evaluation of Integral of the type"). `main_course_at` is empty.
+- Syllabus gap: asymptotic methods (Laplace's method, stationary phase, steepest descent) are listed by one syllabus and have no universal subtopic. The book only names steepest descent under Beyond the syllabus.
+- Covered here although not named in the subtopics: branch-cut (keyhole and logarithm) integrals, poles on the real line, the residue at infinity, summing series with cot. The argument principle and Rouché's theorem are in the Taylor and Laurent series book.
+- check_book.py insists on "Unit 5" in the page title; it appears nowhere else in the text students read.
+- Grewal and Ponnusamy are listed by author and title without an edition, because no edition was opened.
