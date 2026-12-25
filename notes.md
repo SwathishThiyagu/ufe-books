@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-cad-u1 (Foundations: CAD, CAM and CIM), new book, 25 Dec 2026
+
+- Written new from the packet: 5 chapters, 23 figures (4 of them technical drawings paired with a 3D model: bracket, vertical machining centre, robot cell, guarded cell), 49 worked examples, 84 exercises, 12 long bank questions. A separate checker passed it after 18 corrections.
+- Packet, wrong courses: `course_used` and `course_names` hold courses that are not CAD/CAM (a CFD course, a simulation and modelling course, a high-frequency circuit CAD course, a ROS integrated-systems course, a VLSI CAD course and an environmental simulation course). They need replacing with the real CAD/CAM or CIM courses, or removing.
+- Packet, coverage: subtopic 1 is credited to anna, srm, nitt and nitk, but `where` holds only the anna list.
+- Packet, gaps: geometric modelling with transformations and NC part programming have no unit in this subject. Topics listed under `where` with no subtopic of their own (computers in CIM, networks, the future automated factory, management of CIM, safety, advances) were placed in the chapters on CIM hardware and software and on implementing CIM.
+- Question kinds were marked often or sometimes by judgement; no real papers were scored for this subject.
+- Checked at source: the 1984 National Research Council report on CIM (its own text: design cost 15 to 30 %, overall lead time 30 to 60 %, production productivity 40 to 70 %, work in process 30 to 60 %). Textbook titles, editions and publishers confirmed for every book listed.
+- Not verified in a published source: the pump maker case history (18, 6 and 1 weeks; stock turns 4, 8 and 48) was found only in teaching slides, and the book says it is used in teaching. The Fanuc unattended-factory facts come from an encyclopedia page that cites a 2003 report.
