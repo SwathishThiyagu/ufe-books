@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ei-ind-u2 (Temperature Measurement), new book, 26 Dec 2026
+
+- 8 chapters, 63 figures (11 of them 3D models beside a drawing), 61 chapter examples and 117 exercises, 5 mixed examples and 12 mixed exercises, 14 bank questions. Written on Opus 5.6 and checked by another thread (22 points fixed, then one label; passed). Nothing held.
+- Topics added from the course lists inside the given chapters: thermograph, installation and sensor choice, commercial cold junction circuits (AD595), suction and pulse cooled thermocouples for very hot gas, prototype on-off temperature controller, special fields of thermal imaging.
+- Syllabus data: SRM is marked for filled systems, RTD and thermistors, and NIT Trichy for filled and bimetallic thermometers, but their topic lists for this unit do not name them. Please check those marks. Anna's unit also holds pressure measurement (own unit here), and the NIT Calicut entry is a whole-course description.
+- Platinum equation, tolerance classes with their ranges: preview of IEC 60751:2022 (IS 2848:2023 is identical by the BIS list). Thermocouple voltages: NIST ITS-90 reference functions. Limits of bimetal and filled systems: Eckman, 1950.
+- Not confirmed: the texts of IS 2848:2023 and IS 16923; textbook editions at their publishers (Patranabis is listed without an edition); the 40% load rule for thermal inspection; the source of the class numbers of filled systems (SAMA).
