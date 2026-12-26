@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u3 (PLC Hardware and Architecture), batch 2, 26 Dec 2026
+
+- Book: 8 chapters, 37,081 words, 25 figures, 5 of them with a 3D model beside the drawing (rack, relay, 5/2 valve, panel, petrol tank), 56 examples, 105 exercises, 40 check-yourself questions, 12 long questions. Written and checked on Opus 5.6 by two different threads; 204 printed numbers recomputed in Python.
+- Editions used: IS 14254 (Part 2):2006 for all input, output and temperature limits (the current 2021 edition could not be opened); IS/IEC 61508-1:1998 and -6:2000, IS/IEC 61511-2:2003 and -3:2003 for SIL bands, voting formulas and layers (current: 2010 and 2016/2017). The book names each edition.
+- Not checked at a source: panel heat coefficient 5.5 W/(m2 K), the 27,648 count range, typical relay times and maintenance intervals. The book calls them typical or assumed. Buncefield follows Wikipedia, not the official report.
+- Packet notes: "Troubleshooting and maintenance" is marked for SRM and NIT Trichy and "PLC selection and installation" for NIT Trichy, but the topic lists in the packet do not contain them. The NIT Trichy entry has an empty unit title. "Input and output field devices" (SRM only) overlaps unit 2 of the same subject. Anna and Manipal have the same PLC topic list word for word; check one of them.
