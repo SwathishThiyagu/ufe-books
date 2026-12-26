@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ce-geology-u4 (Petrology: Rocks and Their Properties)
+
+- Written and corrected on Opus 5.6; checked by a separate thread (24 points, all settled). check_book.py --ncert --render: OK. 8 chapters, 60 figures, 12 3D models beside matching drawings, 17 credited photos.
+- Packet: no errors found.
+- Older editions used and named in the book, because the new ones could not be read: IS 13030:1991, IS 13365 (Part 1):1998, IS 1126:1974. The two amendments of IS 383:2016 were not read.
+- Not confirmed in an open source: the melting points and heats of melting of albite and anorthite (called typical laboratory values; the curve agrees within 4 degrees C with Bowen 1928), and the temperature limits of the metamorphic facies (marked approximate).
+- A Commons photo listed as CC0 carried another person's copyright mark, so it was replaced. Look at the picture itself, not only at its licence line.
