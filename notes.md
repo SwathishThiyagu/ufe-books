@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u2 (Field Devices and Data Acquisition), new book, 26 Dec 2026
+
+- Packet: all 7 subtopics written in packet order; no errors found in the packet data. 43 figures, 10 of them with a 3D model beside the drawing. 58 worked examples, 105 exercises and 14 long questions, all with full answers; every number computed in Python. A second thread checked the book and passed it in the third round.
+- Standards: the Indian editions (IS 2848:2023, IS 10189 (Part 2/Sec 1):2024, IS 14254 (Part 2):2021) come from the BIS list of committee ETD 18. The texts of the standards were not opened, and the book says so.
+- Typical values, not confirmed at a source: drive losses of about 3 %, and the speed and bit ranges in the table of converters. The book calls them typical.
+- Pages that could not be opened from here: NIST, TI, NAMUR, FieldComm Group, IEC and ISO. The NE 43 limits and the HART data come from Kuphaldt, Lessons in Industrial Instrumentation (CC BY 4.0).
