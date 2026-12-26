@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ei-ind-u6 (Viscosity, Humidity, Moisture and Density), batch 2, 26 Dec 2026
+
+- 7 chapters, 26 figures, 10 3D models, 55 worked examples, 112 exercises. Passed by a separate checking thread in round 2.
+- Packet: no errors that change the chapters. The third `where` entry is a general process instrumentation unit that only lists viscosity, moisture and humidity by name; two subtopics also name a syllabus that has no `where` entry.
+- Editions: values come from IS 1448 (Part 25), IS 4333 (Part 2), IS 12255:1988 and IS 14504 as named in the book; the newer editions (IS 1448 (Part 25/Sec 1 and 2):2025, IS 4333 (Part 2):2017, IS 12255:2025, IS 14504:2021) could not be opened and are named as not read.
+- The Saybolt bath level and the 1.0% correction limit come from the 1956 text of ASTM D88, the viscosity conversion from the 1966 text of ASTM D2161. The two-impeller and balance methods for gas come from the preview page of ASTM D1070-03 (2017); D1070-25 was not read.
+- The dew cell curve agrees with the WMO values within about 3 °C.
+- Open, not a fault: in the psychrometric chart the label "32 °C dry, 62% RH" sits on a dashed line; it can be read.
