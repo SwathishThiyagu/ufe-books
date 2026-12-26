@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ei-ind-u5 (Level Measurement, Transmitters and Control Valves), 26 Dec 2026
+
+- Packet: the nitk and iitb entries have no `where` topic list; the nitc list for this unit is a list for the whole measurement course. No subtopic seems to be in the wrong unit.
+- Written and checked on Opus 5.6, by two different threads; passed at the second check. 8 chapters, 46 figures, 11 models that can be turned.
+- Standards: IS 10189 (Part 2/Sec 1):2024 and (Part 4):2016 are quoted by number and year from the BIS list; their texts were not open. IS 7722:1975 and IS 7728:1984 were read, but neither is in the present list of BIS committee ETD 18.
+- Not confirmed at a source: the 0.5 mA amplitude of the HART tone (the book calls it a typical value).
+- Gamma ray absorption coefficients: NSRDS-NBS 29 (Hubbell, 1969), interpolated to 0.662 MeV.
