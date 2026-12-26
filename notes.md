@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u4 (PLC Programming and Instructions), 26 Dec 2026
+
+- 9 chapters, 77 figures (95 drawings), 7 3D models. Every ladder program, timing chart and SFC was run in a scan-by-scan simulator, and the oven curves come from the PID equations of the S7-200 manual with its bias clamp.
+- Packet: one syllabus list says "Sequential flow chart"; the standard name is sequential function chart, and the book gives both. Some listed topics belong to the units on hardware, SCADA and networks and are only linked, not taught here.
+- Standards: IEC 61131-3:2025, IEC 60848:2013, IEC 62682:2022, ISO 13850:2015, ISO 14119:2024 and IEC 60204-1 were read only as free samples or catalogue pages. Textbook data come from library records; the textbooks were not opened.
+- The browser-tab title keeps "Unit 4" because check_book.py requires it.
+- Separate check: 21 points in round 1, all fixed; passed in round 2.
