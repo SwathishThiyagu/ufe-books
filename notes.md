@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u1 (Foundations: Automation and System Architecture), new book, 26 Dec 2026
+
+- 6 chapters, 37 figures (6 with a 3D model beside the drawing), 48 worked examples, 86 exercises, 13 long questions with full answers. Checked by a separate thread; every correction made.
+- Packet audit: one syllabus's list for this unit names sensors, measurement characteristics, signal conditioning and data acquisition, which belong to unit 2 (field devices). Modbus and Profibus are listed here but belong to the networks unit; the book only introduces them. Transfer line analysis has no subtopic of its own and is placed under types of automation. Course names from robotic process automation, food process automation and cyber security are mixed into the subject's course list.
+- Not opened (refused by the network): isa.org, webstore.iec.ch, iso.org, ifr.org, modbus.org, profibus.com. ISA-95 (IEC 62264), IEC 62443, IEC 62541, IEC 61512, IEC 63278 and ISO 22400 are named by title and scope only. Robot installation figures and most history dates come from Wikipedia. The four textbooks were confirmed by search only.
+- Prices, failure rates and machine data in the examples are practice values, as the book says.
