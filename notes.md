@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-proc-u5 (Closed-Loop Stability and Controller Tuning), new book, 26 Dec 2026
+
+- Packet unchanged; all 9 subtopics are chapters. No packet error found.
+- 9 chapters, 39 figures (4 with a 3D model: oil heater, thermowell, heat exchanger, landscape of |G(s)|), 63 examples and 130 exercises including the mixed set, 14 long questions. Two running processes: oil heater 0.8/((6s + 1)(2s + 1)(s + 1)) in minutes and heat exchanger 1.6e^(−12s)/(40s + 1) in seconds.
+- Checked by a separate thread: 21 points in the first round, all corrected, passed in the second round. Every stability limit, margin and simulation was computed twice with separate code.
+- Not compared with a published table (the sites are refused by the network settings): the Cohen-Coon formulas, the ISE, IAE and ITAE constants with the papers of 1967 and 1969, the damped oscillation rule (P/1.5, P/6), the Tyreus-Luyben factors, the usual margin ranges, and the editions of the five textbooks. The Sources section tells students to compare the formulas and guide values with their prescribed book.
+- "Unit 5" stands only in the `<title>`, because check_book.py asks for it.
