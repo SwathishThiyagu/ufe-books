@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u5 (Distributed Control Systems and SCADA), new book, 26 Dec 2026
+
+- Written and checked on Opus 5.6 by two separate threads. 9 chapters, 24 figures (3 with a 3D model: controller rack, operator console, remote station), 64 worked examples, 117 exercises, 12 bank questions with full answers. Every number was recomputed in Python. check_book.py --ncert --render: OK.
+- Packet: the SRM entry in `where` (21ECC317T, "Data Link Layer Protocols and Multiple Access Schemes") belongs to a data communication unit, not to this one. Its topics were left out. The other lists fit. Two topics of the NIT Calicut list, evacuation processes and transport automation, are covered only by one sentence in the SCADA chapter, because no universal subtopic owns them.
+- Not confirmed at the source: about 150 and 300 alarms a day for one operator (read in open documents about IEC 62682; the standard's table and EEMUA 191 could not be opened). EEMUA 191 priority shares 80/15/5 % are from the third edition, 2013, as cited in arXiv:2110.04880; the fourth edition (November 2024) was not opened. Not checked: later amendments of IEC 60870-5-104:2006.
+- IS 15953:2011 was read in full text and is in force (reaffirmed October 2023, BIS list of LITD 10). IEC 62682:2022, 63303:2024, 62264-1:2013, 61131-3:2025 and 61512-1:2026 were read only in their public previews.
