@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ic-plc-u6 (Industrial Communication Networks and Protocols), 26 Dec 2026
+
+- Written on Opus 5.6, checked by a second thread (23 corrections made, passed in round 2). 9 chapters, 42 figures, 7 with a 3D model beside the drawing, 71 examples, 130 exercises, 13 bank questions with full answers; 298 numbers recomputed in Python. No chapter held.
+- Packet: no errors found in the subtopics. The checker script asks for "Unit 6" in the page title; students see it only there.
+- Editions and sources: CC-Link link scan time from the QJ61BT11N manual SH(NA)-080394E (constants 27 and 30, last station numbers); an older PC board manual has 29.4 and 32.4. CEA (Cyber Security in Power Sector) Regulations, 2026: notified 31 July 2026, in force from 1 April 2027 (PIB PRID 2352234). CERT-In directions 28 April 2022 (PIB PRID 1820904). IS/IEC 62443-4-2:2019 (BIS page opened).
+- Open point: the direction of the Manchester edge for 0 and 1 on Fieldbus H1. The opened sources disagree, so the figure says "as drawn here" and names the opposite convention.
+- Not opened (site refused by the network): the pages of the HART, PROFIBUS, OPC, CAN and EtherCAT organisations, CERT-In and CEA; the facts come from makers' manuals, textbooks, PIB and Wikipedia.
