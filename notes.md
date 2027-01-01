@@ -1191,3 +1191,11 @@
 - Brake test limits are quoted from IS 11852 Part 3:2001 and Part 9:2003, and the book marks them so. The text of the newer IS 11852:2019 and IS 15986:2015 could not be opened: compare the limits when it is available.
 - Left out because no official text could be opened: the superelevation and side friction limits of the IRC codes (used only as given values), the adhesion curves of UN R13-H, the table of CMVR rule 96, the dates of the ABS notifications.
 - Stopping distances on a slope neglect the slope during the short build-up of the brakes (stated in the book; the error is below 1.5 %).
+
+## Fact check: au-vd-u3, 1 Jan 2027
+
+- Recomputed in Python: 329 values.
+- Fixed: 0 to 100 km/h time of the book car 13.9 s, not 14.6 s. The old step-by-step calculation limited the engine force in first gear before the inertia of the engine was taken off, which did not agree with the acceleration figure. The speed-time curve, its marker and labels were drawn again; two gear changes, not three.
+- Fixed: best speed on a 4 percent climb 150 km/h (not 152); the tipping speed of 61 km/h on R = 50 m now says "the same superelevation"; label 0.622 in the 1/a figure; figure description of the wet slip curve (12 percent, 0.34).
+- Confirmed: titles and years of IS 11852:2019, IS 15986:2015, IS 14664:2010, IS 13988:2014, IS 14785:2000 (BIS list of committee TED 4, 1 Jan 2027); limits in IS 11852 Part 3:2001 and Part 9:2003; K = 1.035 in IS 14785; axle loads of July 2018 (PIB).
+- Stays unconfirmed: the limits in IS 11852:2019 and IS 15986:2015 (texts not open; the book says that its table is from the older edition). Revisions of IS 14785 and IS 14664 are finalized drafts.
