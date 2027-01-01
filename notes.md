@@ -1251,3 +1251,16 @@
 - Fixed: aluminium vacancy example: data changed to 2.2e-4 and 6.6e-4, so that it gives 9.0e-4 at the melting point like the next example on aluminium (it gave 3.3e-4); silver bar exercise: realistic practice values, answer 1.8e-4 (was 5.4e-4); notes that heats of fusion of Cu and Ni, the C + CO2 line and the standard potentials of the Pourbaix chapter differ slightly from the values in other units or chapters; note on AlO3(3-) in the Temkin example (0.137 instead of 0.140); slag constants are now called data; year of Upadhyaya and Dube.
 - Confirmed: IS 16714 is the Indian standard for GGBS, E0 of Cu 0.337 and Fe -0.440 V. Still given as data: oxygen in iron under FeO (-6320/T + 2.734), Mn constant (6440/T - 2.95), Si constant at 1873 K, phosphorus ratios, surface tension curve of iron, Cu-Ni interaction terms, dates of Thermo-Calc and FactSage.
 - Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u6 (Kinetics of Reactions and Transport), 1 Jan 2027
+
+- New book: 7 chapters, 28 figures, 8 models that turn, 47 chapter examples and 90 exercises, 5 mixed examples and 12 mixed exercises, 12 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet: `out` holds the old 03_Books path; the path in queue.json was used. Only one syllabus entry lists this unit; its title is empty and "First" is cut off from "First, second and third order reactions". The viscosity, boundary layer and heat and mass transfer topics come from a second course that the packet's `where` does not show.
+- Numbers computed in Python. Rate data marked "assumed" in the questions are practice values, not plant data.
+- Not confirmed at the source: the Ergun 1952 paper and the Ranz-Marshall paper (constants taken from teaching pages and textbooks), the exact aluminium values in Assael et al. 2006 (the book says "about"), and the edition of Upadhyaya and Dube (none is given).
+
+### Fact check of mm-thermo-u6, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (128 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: height of the steel in the RH vessel is nearly 1.5 m, as in the unit on solutions (was 1.45 m); year of Upadhyaya and Dube. No answer was wrong.
+- Confirmed: Ergun equation (1952, 150 and 1.75), Ranz-Marshall equation (1952, Re up to 200), the three hydrogen pilot projects with 347 crore rupees, dates of the Arrhenius, collision and transition state theories. Still not confirmed: the aluminium viscosity in Assael 2006 (the book says about).
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
