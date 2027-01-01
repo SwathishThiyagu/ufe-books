@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u3 (Orbital Maneuvers), 1 Jan 2027
+
+- New book: 7 chapters, 21 drawings, 7 models to turn. Example numbers were recomputed and the main transfers, phasing and rendezvous cases were also flown with a numerical integrator.
+- Packet data: several subtopics (in-plane changes, Hohmann, bi-elliptic, plane changes) are marked as covered by Anna Univ, but `where` lists only the SRM course for this unit. The packet's `out` still holds the old 03_Books path.
+- General knowledge in "Beyond the syllabus" boxes, not checked at a source: flights that reach a space station within hours, supersynchronous transfer orbits, electric thrusters above 1000 s of specific impulse. Chandrayaan-3 orbit heights come from newspaper reports of ISRO's announcements, not from an ISRO page.
