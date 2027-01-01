@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u6 (Statistical Quality Control), batch 3, 1 Jan 2027
+
+- Written on Opus 5.6. 9 chapters, 62 worked examples, 107 chapter exercises, mixed set of 5 examples and 12 exercises, 12 question bank questions with full answers, 32 figures, 6 of them with a 3D model. No chapter on hold.
+- Packet errors: one `where` list for this unit is a tolerance analysis unit (only process capability fits here), and another is a powder metallurgy and forming list that does not belong. No list covers the statistical quality control topics themselves, so the depth follows the standard textbooks.
+- Standards, from the lists of the Bureau of Indian Standards (MSD 3, MSD 2), December 2026: IS 397 (Part 10):2024 = ISO 7870-2:2023 for Shewhart charts, with IS 397 Parts 1 and 2 of 2003 withdrawn; IS 2500 (Part 1):2000 = ISO 2859-1:1999, 2 amendments; IS 10645 series = ISO 22514; IS 10708:2017; IS 4905:2015; IS 12801:1989 and SP 28:1994 withdrawn.
+- Not confirmed: the tables of ISO 2859-1:2026 (third edition, January 2026) could not be opened, so the plans follow the 1999 text and the book says so; the 2 amendments of IS 2500 (Part 1) were not read; the exact quality definition in ISO 9000:2026 was not seen (the book gives the sense of the 2015 wording and says so); IS 10708:2017 was seen by title only, its 1985 edition was read.
