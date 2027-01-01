@@ -1183,3 +1183,19 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-mech-u1 (Elasticity, Plasticity and Yielding), 1 Jan 2027
+
+Packet data of Mechanical Behaviour of Materials (first unit of the subject):
+- NIT Surathkal (nitk) is cited for subtopics of units 1 and 2 but has no `where` entry there, and unit 6 has none either. Unit 4 lacks `where` entries for NIT Trichy and NIT Calicut, unit 5 for NIT Calicut.
+- The IIT Delhi, IIT Bombay and NIT Calicut `where` entries are whole-course lists repeated in every unit, with empty titles and the unit number always 1.
+- IIT Madras is in `taught_at` with a course name but not in `syllabi_compared`.
+- The IIT Bombay list has run-together topics ("Torsional deformation Stress tensor Strain tensor Plane stress and strain").
+- The nitk entry for units 4 and 5 titled "Introduction to linear elastic fracture mechanics" mixes in fatigue topics.
+- Gaps: bending of beams (shear force and bending moment diagrams), axially loaded members and the theoretical cohesive strength are in one list each, but no subtopic of the subject covers them. Isostress and isostrain loading and non-linear elasticity have no subtopic of their own; they are in the chapter on anisotropic elasticity.
+- `out` in the packet still has the old 03_Books path.
+
+Book notes:
+- Elastic constants of Cu, Al, Fe and Nb, the KCl and NaCl data and the Johnson-Cook constants of copper are from the three arXiv papers named in the sources. Editions of Indian Standards are from the BIS MTD 3 list dated 1 Jan 2027. Limits for hardness dents were read in IS 1500:2005 and IS 1501:2002, not in the editions in force, and the book says so.
+- Typical ranges (E by bond type, strain rates by process, m by temperature range) are textbook values, not checked against one source. Taylor and Quinney 1931: only the title of the paper was confirmed.
+- No real exam papers were at hand, so question kinds come from the syllabus lists and standard textbook exercise types.
