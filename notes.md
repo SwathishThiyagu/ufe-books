@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-ceramic-u5 (Properties of Ceramics) new book, 1 Jan 2027
+
+- Written on Opus 5.6. 6 chapters, 35 figures, 3 models to turn, 51 chapter examples, 87 exercises, mixed set 5 + 11, 13 bank questions. No chapter on hold.
+- Every number recomputed in Python; figures are drawn from the same numbers.
+- Fixed while checking: the thermal stress factor for very fast cooling (1/ψ falls to 1, so ΔT_c falls to R, not 1.5R); two captions named the wrong example; multiple-choice answers were nearly all (b) and are now spread; labels touching lines in the polarization, expansion and Biot figures.
+- Not confirmed against an opened source: alumina k(T) fit 5.85 + 15360 e^(−0.002T)/(T + 516) (gives 33 W/(m·K) at 20 °C, which agrees with an opened source); BaTiO₃ ion shifts and Curie–Weiss constants; coefficient 0.22 of the transformation toughening formula; indentation constant 0.016; mirror constant 8 MPa√m; slow crack growth exponents; band gaps; typical property tables. The book marks property values as typical.
+- Packet note: two of the `where` lists are whole-course lists, and the third is a laboratory list ("List of Experiments") with stray numbers, not this unit's topics.
