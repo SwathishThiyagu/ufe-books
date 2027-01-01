@@ -1186,7 +1186,7 @@
 
 ## au-chassis-u4 (Steering Systems and Wheel Geometry), 1 Jan 2027
 
-- 8 chapters, 29 figures (12 of them a drawing beside a 3D model that can be turned), 53 chapter examples and 5 mixed ones, 12 long questions with full answers. Every number was computed in Python first.
+- 8 chapters, 29 figures (12 of them a drawing beside a 3D model that can be turned), 51 chapter examples and 5 mixed ones, 12 long questions with full answers. Every number was computed in Python first.
 - Read at the source: IS 12222:2011 and IS 11948:2010 (archive.org), IS 9435:2004, IS 12159:2007, rule 98 of the Central Motor Vehicles Rules 1989 as amended by G.S.R. 1463(E) of 27 Nov 2017. Editions in force checked on the BIS TED 4 list, 1 Jan 2027.
 - Not confirmed: the two amendments each of IS 11948 and IS 12222 and the text of IS 12159:2018 were not read, and the book says so. Left out for want of a source: a formula for parking torque and the fuel saved by EPS.
 - Packet: no wrong entry found. `out` in the packet names an old 03_Books path. Rule 98(2) of the CMVR names IS 12222 in the rule on steering gears, although that standard is about the turning circle.
