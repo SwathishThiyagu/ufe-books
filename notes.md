@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u5 (Structures, Materials and Aerospace Standards) written 1 Jan 2027
+
+- 8 chapters in packet order, 33 figures (12 with a 3D model beside the drawing), 49 chapter examples and 107 exercises, mixed set 5 and 12, question bank 12 with full answers.
+- Packet note: the first course entry for this unit lists only standards and organisations (need for standards, ASTM, ASME, ISO, FAA, EASA, AS91XX). The subtopic on tensile, fracture, fatigue and radiographic testing standards is not in any topic list given under `where`.
+- Packet note: three of the universities have no entry for this unit, so "advanced" on six of the eight chapters rests on few syllabi.
+- Recent changes used: E8/E8M-25, E399-24, E647-24, E466-21, E1742/E1742M-23, E94/E94M-22; ISO 12737 was withdrawn in 2019, so ISO 12135 is named; ISO 9001:2026 (September 2026); IA9100:2026 (December 2026) replaces the AS, EN and JISQ 9100 texts; Bharatiya Vayuyan Adhiniyam, 2024 and the Bharatiya Vayuyan Niyam, 2026 (in force 1 January 2027).
+- Airworthiness rules (25.303, 25.305, 25.337, 25.365, 25.473, 25.571, 25.613, 25.625, 25.723) were read in copies of 14 CFR, mostly the 2024 edition at govinfo.gov.
+- Kept but not checked against the standard itself: ISO 1099 and ASTM E1417, E1820 and E111 are named without a year. Material strengths, K_c, crack growth constants and the X-ray coefficient are rounded teaching values and are given as data.
