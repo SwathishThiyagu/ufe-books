@@ -1191,3 +1191,11 @@
 - Packet: one `where` entry lists topics of the whole course, not of this unit; it was used for depth only. No subtopic is missing or misplaced.
 - Not confirmed: passenger standard weights and fuel reserve rules of the DGCA (site refused, left out); the rule behind the limit load factor of 3.0 (given as an assumption); the aircraft data come from Wikipedia pages that quote the makers; the trend-line and segment constants were compared on secondary pages, not in the printed textbooks; year of the Torenbeek edition (left out of the book).
 - Not rechecked, because the sites are refused by the network settings, so cited without a link: 14 CFR 23.2005 (its 19-seat and 19,000 lb limits were confirmed on Wikipedia, Federal Aviation Regulations), 14 CFR 25.121 (2.4% climb gradient), Scholz's segment fractions, and the author's page for Raymer's textbook (link removed, book still listed).
+
+## Fact check: ae-design-u2, 1 Jan 2027
+
+- Recomputed 326 values in Python; data table of similar aircraft compared with the pages it cites.
+- Fixed: 50-seat turboprop iteration (18 212, 18 190, 18 192 kg; fuel 2820 kg); gain of the shorter hold 0.005; light aircraft C_L 0.568; take-off run at 1000 m about 550 m, 24 % longer (was 525 m, 18 %); exercise wording for the 25.7 m2 wing. The aircraft with 15 332 lb and 940 hp engines is the Jetstream 31, not the Super 31 (EASA data sheet: the Series 3200 has 1020 shp and 7350 kg); renamed in four places, data sheet added to the sources.
+- Confirmed on opened pages: 14 CFR 23.2005 and 25.121; trend-line constants in kg (NPTEL lecture after Raymer); data of Dornier 228, L 410, SkyCourier, Y-12, Jetstream 31; King Air length 43 ft 9 in (NASA). The limit load factor 3.0 agrees with the classic Part 23 formula (3.01 at 7440 kg).
+- Still unconfirmed: weight and wing area of the Twin Otter 400 (not in the page's column for that version); the friction coefficients C_fe and the segment fractions (textbook values); the year of Torenbeek's book (left out in the list).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
