@@ -1195,3 +1195,11 @@
 - Typical values without a single source: isolator frequency ranges, rebound to bump ratio of 2 to 3, monotube gas at 20 to 30 bar, some tens of watts for a semi-active damper.
 - The `<title>` holds "Unit 4" only because the checker asks for it.
 - Source links that the network refused on 1 Jan 2027 (one click each to test): iso.org, legislation.gov.uk, link.springer.com, stacks.cdc.gov, millikenresearch.com, ingveh.ulg.ac.be, patents.google.com, acs.psu.edu. archive.org and Wikipedia opened.
+
+## Fact check: au-vd-u4, 1 Jan 2027
+
+- Recomputed in Python: about 180 values. No wrong answers.
+- Fixed: W_k at 1.25 and 16 Hz is 0.484 and 0.768 in Table 3 of IS 13276 (Part 1):2000 (the book had 0.485 and 0.769 from the filter formula); the steps of two examples and one exercise changed in the last digit, the answers did not. Body resonance 4 to 6 Hz and 7 to 15 Hz, as in the source that could be read. Figure description: wheel hop near 12 Hz.
+- The eight source links that did not open: Directive 2002/44/EC now from EUR-Lex; seated body, Olley, Janeway and Frahm from other sources that were read; the ISO status page, the Springer paper and the absorber animation taken out.
+- Confirmed: comfort scale, crest factor 9, k factors, eVDV; 0.5 and 1.15 m/s²; ISO 8608:2016; Karnopp 1974; Active Body Control 1999; monotube gas about 18 to 25 bar in one trade source, which fits the "some 20 to 30 bar" of the book.
+- Stays typical values without one source: isolator ranges, rebound to bump ratio 2 to 3, some tens of watts for a semi-active damper. ISO 2631-1 is being revised (final draft at the end of 2026).
