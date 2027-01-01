@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-chassis-u2 (Clutch, Gearbox and Automatic Transmission), 1 Jan 2027
+
+- Packet: no errors found. Nine subtopics, two syllabi in `where`; the old `out` path in the packet was ignored.
+- 37 figures, 10 of them with a 3D model beside the drawing. The checker counts every drawing (74): each of the 27 wide figures has a second, 340 px drawing for phones.
+- Not confirmed: editions of Kirpal Singh Vol. 1 and Bhandari (listed without edition); text of IS 3649:2018 (seen only in the BIS listing); "stage" and "phase" against SAE J641 (only its title is open).
+- Powerglide tooth numbers are assumed to give the published low ratio of 1.82; the book says so.
