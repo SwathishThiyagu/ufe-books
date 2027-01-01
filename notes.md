@@ -1192,3 +1192,11 @@
 - Checked at source: BIS list of committee TED 2 (IS 6740:1985 gudgeon pins, IS 8422:1977 piston rings, IS 3649:2018 clutch facings in force, read January 2027); axle weights in S.O. 3467(E), 16 July 2018.
 - Not confirmed: the one amendment of IS 6740:1985 was not read. Allowable stresses and proportions are the usual textbook values, and the book says so.
 - The page title keeps "Unit 6", because the checker asks for it; nothing else a student reads has a unit or chapter number.
+
+## au-design-u6 (Design of Engine and Chassis Components) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 189 numerical answers (75 worked examples, 114 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: engine speed after the change to second gear 2,814 rpm, as in the figure (was 2,815 in the text); crankpin stress of the diesel version 85.7 MPa (was 85.8); the bending stiffness of a channel grows faster than the square of its depth (the book said almost the cube, which is true for a solid bar only).
+- Checked: turning moment curves, fluctuation of energy and cam curves computed again. At source: IS 6740:1985 (58 to 65 HRC), BIS list of committee TED 2 (IS 6740:1985, IS 8422:1977, IS 3649:2018 in force), safe axle weights in the press note on S.O. 3467(E).
+- Stays unconfirmed: the amendment of IS 6740:1985; allowable stresses and proportions (textbook values, marked as such); the joint angle limits of Spicer and the SAE paper (the network refuses both sites, so they could not be opened again).
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
