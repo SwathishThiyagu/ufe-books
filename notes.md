@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-power-u2 (Steam Boilers and Steam Turbines), 1 Jan 2027
+
+- Packet: one `where` list for this unit belongs to a plant instrumentation course (burner management, combustion control, air/fuel ratio of fluidised beds, cyclone furnaces), so it fits this subject only partly. The turbine topics come from one list only. `usual_sem` is empty, so the book shows no semester.
+- Steam and water values are computed from IAPWS-IF97. Every example is computed in Python.
+- Checked on BIS lists: IS 8753:2024 and IS 13979:2025 (boiler testing).
+- Not confirmed, and so not quoted as a rule: Indian Electricity Grid Code 2023 figures, Central Electricity Authority construction rules, NFPA 85 purge figures (the example says "assume that the rule book asks"). Typical ranges (gas speeds, excess air, droop) are common textbook values without an opened source.
+- Question kinds come from the syllabus topics and judgement, not from a count of exam papers.
