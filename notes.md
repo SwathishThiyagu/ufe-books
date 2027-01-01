@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-fuels-u4 (Flames, Ignition and Detonation), new book, 1 Jan 2027
+
+- Checker OK with --ncert --render: 9 chapters, 35 drawings in 27 figures, 8 models that turn. Examples / exercises: 7/12, 7/13, 7/14, 5/12, 6/12, 7/13, 7/13, 7/13, 9/14; mixed 5/13. No chapter on hold.
+- Packet: the nine subtopics and their order fit the unit. Only the `out` path in the packet is the old 03_Books path; queue.json has the right one.
+- Flame structure, equilibrium and detonation states, and the detonation (ZND) profile were computed for this book; the other worked numbers are in closed form. Flammability limits follow Bureau of Mines Bulletin 627; flame stabilization, detonation and instability chapters use NACA Report 1300, NACA TN 2227, GALCIT FM00-1 and NASA SP-194.
+- Not confirmed on a source this session: quenching distances, the hydrogen minimum ignition energy of 0.02 mJ, the spark plug gap of 0.7 to 1.1 mm, the measured range of droplet burning constants and flame radii, the dates of Burke-Schumann and Hottel-Hawthorne, the 2021 space test of a rotating detonation engine.
+- Layout: figures shrink to the phone width instead of scrolling; the contents lists carry no chapter numbers.
