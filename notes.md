@@ -1192,3 +1192,12 @@
 - Assumed values, and the book says so: diesel at Rs 92 a litre and the power-law exponents. The data of the 205/55 R16 tyre used all through are typical values, not those of one product.
 - Packet note: some `where` topic lists describe a whole course or mix in topics of other units (steering geometry, for example). These were left to their own units.
 - The self-aligning torque chapter has 4 examples, the minimum, because it is tagged advanced.
+
+## Fact check: au-vd-u2, 1 Jan 2027
+
+- Recomputed in Python: 235 values. No wrong answers.
+- Fixed: the dates of the Indian tyre rule. G.S.R. 453(E) of 20 June 2023 replaced "new designs from 1 October 2022" by 1 January 2024 (rolling resistance, wet grip) and 1 October 2024 (rolling noise), for new and existing designs.
+- Fixed: fuel saving by tyre pressure now from fueleconomy.gov (the energy.gov page is refused by the network). Ranges made equal with au-vd-u5: cornering stiffness 30 to 120 kN/rad, pneumatic trail 15 to 40 mm, relaxation length 0.3 to 0.7 m.
+- Sources: links refused by the network (Wiley, MDPI, energy.gov) replaced; ISO 28580:2026 named beside IS/ISO 28580:2018, which is still the Indian edition.
+- Confirmed: IS 15633:2022 (two amendments), IS 15636:2022, belt modes 51, 54, 73 and 85 Hz (Massaro and others 2023), NASA TN D-2056, rule changes of July 2020 and June 2022.
+- Stays unconfirmed: the limit tables in AIS-142 (the book gives UN R117), the text of AIS-154, the constants of the vertical stiffness formula at the original paper (only its abstract page opened).
