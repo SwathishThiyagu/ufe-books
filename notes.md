@@ -1225,3 +1225,16 @@
 - Fixed: two printed roundings (ln 1.0417; 151.3 g of scrap), so that the printed steps give the printed answers.
 - Confirmed: heat of formation and entropy of ZnO, 1944 for Ellingham. Still given as data: the lines of wustite and magnetite against the original assessment, the Cp equation of ZnO, the assumed Gibbs energy of Ca2SiO4.
 - Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u4 (Thermodynamics of Solutions), batch 3, 1 Jan 2027
+
+- Packet: the 7 subtopics are in a good order and belong to this unit. Three `where` entries (IIT Delhi, IIT Bombay, NIT Surathkal) are whole-course lists, not lists for this unit. The Anna University list also holds the phase rule, Ellingham diagrams and free-energy diagrams, which other units of this subject own. One syllabus lists polymers: Flory-Huggins is covered briefly in the regular solutions chapter.
+- Data read at their source: liquid Mn vapour pressure from NIST-JANAF gas data; Zn, Ag, Cu from the Alcock equations; K_N and the e_N and r_N values from ISIJ Int. 61 (2021); K_H from Tetsu-to-Hagane 52 (1966); hydrogen in aluminium from Metals 10 (2020) 368; e_S values from PMC7512372; Si from ISIJ Int. 54 (2014); C and O from ISIJ Int. 53 (2013).
+- Not confirmed: measured subregular parameters of Al-Zn (the database site could not be opened), so the subregular example uses a model alloy. K = 500 for [C] + [O] = CO at 1873 K is a rounded value given as data in the question. The remark that flat steels hold 40 to 80 ppm N is general knowledge without a source. Not used: the e_H values of the 1966 paper, which did not agree with each other.
+- All alloys called A and B are model alloys with made-up data.
+
+### Fact check of mm-thermo-u4, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (135 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: the unsourced remark that steels may hold only 40 to 80 ppm N is now an assumed order limit of 60 ppm; year of Upadhyaya and Dube.
+- Still given as data: K = 500 for [C] + [O] = CO. The subregular alloy is a model alloy.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
