@@ -1183,3 +1183,24 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-design-u1 (Foundations: Design Process and Configuration), 1 Jan 2027
+
+First unit of Aircraft Design, so the packets of all five units were read.
+
+Packet data:
+- IIT Bombay: one untitled `where` entry ("unit 1") holds the whole AE 332 course and is repeated in units 1, 2, 4 and 5. Its topics belong to all five units. Three of them have no subtopic anywhere: rubber and fixed engine sizing, range-payload diagram, and noise and emission levels. The last two are taught here in "Design requirements and factors affecting configuration"; engine sizing is open.
+- SRM is in `taught_at` but has no `where` entry in any unit.
+- Unit 2, Anna: "Choice of wind loading and thrust" should read "wing loading"; it belongs to unit 3, where "Choice of wing loading" is not marked for Anna. Unit 4, Anna: "Emphanage" should read "Empennage".
+- Unit 2, Manipal: turning, take-off distance and landing distance are listed, but the subtopic "Performance relations" names only climb, ceiling, range and endurance.
+- Unit 4, Anna: "check for nose wheel lift off" has no subtopic; it fits tail sizing or landing gear.
+- Unit 5, Anna: "Elements of Computer Aided and Design" is listed there; the universal syllabus puts it in this unit ("Computer-aided aircraft design methods"). "Centre of gravity" comes from Manipal only.
+- "Choice of engine" and "Location of power plants" (unit 3) overlap the IIT Bombay topic "power plant (types, numbers, locations)", which is covered briefly here under Layouts.
+- Packet `out` is the old 03_Books path; the book follows queue.json.
+
+Choices:
+- "Type of civil and military aircraft": the military group is only named in one paragraph. All examples, figures and models are civil (or airships).
+- The running example is an invented 70-seat turboprop; its data table is in "About this unit" and is marked as assumed.
+- No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
+
+Not confirmed: A320neo wing area (about 123 m2); ICAO Annex 16 volume numbers, 3.16 kg of CO2 per kg of fuel, Boeing 307 in service in 1940 and bypass ratios above 10 are stated from general knowledge; the links under Sources could not be status-checked from the shell (the network refused the sites), and addresses were confirmed by search only. Boeing 777 figures come from an IEEE Spectrum article of 1995, named without a link.
