@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u3 (Design of Sliding Contact Bearings), new book, 1 Jan 2027
+
+- Written in NCERT mode: 6 chapters, 25 figures (20 of them also have a narrow phone drawing, so the checker counts 50 drawings with the 3D models), 5 models in 3D, 53 examples, 91 exercises and 12 long questions, all with answers. Checker OK with `--ncert --render`. No chapter on hold.
+- Packet: the last topic of the syllabus list is cut off ("Design of"). The packet's `out` has the old 03_Books path; the path in queue.json was used. Bearing materials, and heat generated and given off, are in that list but have no chapter of their own; they are covered in the first and the last chapter.
+- Read: McKee and McKee (RP1295), NACA TR 1157, ISO 7902-1 page, SAE J300 page.
+- Not confirmed: the SAE J300 limits are the 2021 edition's; the 2024 edition was not opened. Allowable pressures (crank pin, piston pin, motors), the viscosity index table values L = 147.7 and H = 82.87, and the H7/f7 limits for 60 mm are the usual textbook values, not read in a standard. Check them against the prescribed data book.
