@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-vd-u3 (Longitudinal Dynamics and Braking), 1 Jan 2027
+
+- Packet: no errors found. Nine subtopics, nine chapters, in the packet's order.
+- One book car (1200 kg, L = 2.5 m, h = 0.55 m, 62 kW) runs through all chapters. Its engine curve is made up and the book says so. All numbers computed in Python and checked by a second route.
+- Brake test limits are quoted from IS 11852 Part 3:2001 and Part 9:2003, and the book marks them so. The text of the newer IS 11852:2019 and IS 15986:2015 could not be opened: compare the limits when it is available.
+- Left out because no official text could be opened: the superelevation and side friction limits of the IRC codes (used only as given values), the adhesion curves of UN R13-H, the table of CMVR rule 96, the dates of the ABS notifications.
+- Stopping distances on a slope neglect the slope during the short build-up of the brakes (stated in the book; the error is below 1.5 %).
