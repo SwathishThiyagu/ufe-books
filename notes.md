@@ -1190,3 +1190,11 @@
 - Steam properties computed with IAPWS-IF97. Every worked example and exercise recomputed in Python.
 - Not confirmed: nine of the 12 source links could not be tested from the writing environment (network settings): Ministry of Power, Central Electricity Authority (3), e-Gazette, electricity regulator's site (2), chimney height rule, Power magazine. The energy auditors' cooling tower chapter returned "not found", so it is named without a link. The 68 t wagon load is assumed; the split of auxiliary power and the feed-line and draught pressures are typical values, marked so; freight and line costs in the site example are given data.
 - Figures are drawn 400 units wide so they fit a 390 px phone; two-part figures stand side by side on a wide screen.
+
+## me-power-u1 (Thermal Power Plants and Steam Cycles), Fact check, 1 Jan 2027
+
+- Checked: all 44 worked examples and 81 questions; every numerical answer recomputed in Python from the question's numbers. Formulas, limits and standards checked against opened sources.
+- Fixed: precipitator lanes rounded up (141 and 193, not 140 and 192), with the gas speeds; bag filter fan power 1315 kW; three products printed with too few digits; condenser pressure added to the 47.9% cycle; load factor of coal stations "about 65%" in 2025-26; water figure of 2.5 m³/MWh called a target, because the legal limit for new plants is 3.0; design heat rates called typical values.
+- Sources: the nine links that did not open are replaced by pages that were opened, and the cooling tower chapter now has a working link.
+- Not confirmed: the design heat rates and the exact 2025-26 load factor of coal stations alone (65.2% found for all thermal stations). 65.6% stays as given data in examples.
+- Checker (`--ncert --render`): OK.
