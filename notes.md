@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-char-u2 (X-ray Diffraction), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. Topics in the `where` lists without a chapter of their own were put where they fit: stereographic projection in the Laue chapter, film thickness by reflectivity in the diffractometer chapter, order-disorder in the structure factor chapter, crystallinity of polymers in the phase analysis chapter. The IIT Delhi and IIT Bombay entries are whole-course lists (crystal structure, microscopy, thermal and electrical methods); those topics belong to other units. Typos in the lists: "Bravias lattices", "Anaysis", "Differentical", "Hall-Scherrer" (two methods run together).
+- Values used: K wavelengths from International Tables Vol. C; absorption coefficients and scattering factors from XrayDB (Elam, Ravel and Sieber 2002; Waasmaier and Kirfel 1995), because the NIST tables could not be opened here; silicon standard 640f, a = 0.5431144 nm.
+- Opened: ASTM E975-26, ASTM E915-21, EN 15305:2008 (listed as current, under review), AERB safety directive of 2011 (20 mSv a year), ICDD 2027 release.
+- Not confirmed at a source: RIR values 3.3 (anatase), 3.4 (rutile), 3.41 (quartz), 4.7 (silicon), given as data of the examples; the usual accuracy of about 20 MPa for X-ray stress in steel; the limits of 1 to 2 % for finding a phase.
+- Patterns, pole figures and peak shapes are calculated; measured-looking data in the examples are made up, and the book says so.
