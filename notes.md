@@ -1183,3 +1183,20 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+
+## mm-poly-u1 (Foundations: Polymer Structure and Classification), first unit of the subject, 1 Jan 2027
+
+Packet data of all six units:
+- IITD (MLL2003), IITB (MM 324, 40 topics), NITK (MT204N) and NITT (MTPC16) are whole-course lists given as "unit 1" with an empty title. The same list is repeated in every unit where the college is marked, so it does not show what that college teaches in that unit.
+- SRM (21NTC401J, unit 1) is one list repeated in units 1 to 5. It mixes classification with Tg and Tm, crystallinity, dielectric behaviour and lab experiments.
+- Anna Univ (OPT351, unit 1 "Introduction To Plastics Processing") is the row for units 1, 3 and 5. It is about processing, compounding and additives, which belong to unit 6.
+- NITC (CH2022E): its unit 1 is mostly polymerization kinetics (universal unit 2). Its unit 2, with natural and synthetic polymers, thermoplastics and PE, PP, PVC, fits this unit but is shown only in unit 3.
+- NITT: one topic is cut off ("electrical properties with").
+- Unit 1 has no "advanced" or "added" tag. Unit 5 has two "advanced" tags (rubber-like elasticity; HDT, weathering and stress cracking), which look right.
+- Packet `out` (03_Books/...) differs from queue.json `out`; the book follows queue.json.
+- Syllabus gaps: none for this unit. Bakelite, which exam papers often ask for, has no subtopic of its own; it is answered in the question bank.
+
+Textbooks used for facts: Callister and Rethwisch, Materials Science and Engineering (Tg, Tm, strengths, chain length and coil formulas; the two polymer chapters were opened); Odian, Principles of Polymerization; Young and Lovell, Introduction to Polymers; Billmeyer, Textbook of Polymer Science; Fried, Polymer Science and Technology; Gowariker, Polymer Science; Brydson's Plastics Materials. For all except Callister only the title, edition and publisher were confirmed online, not the page text (the edition of Gowariker is not confirmed).
+Opened sources: IUPAC Brief Guide and 2002 recommendations (names), Plastics Europe 2025 (430.9 Mt in 2024 and the shares), ASTM D4976 sample (density classes), NIST paper (3/1 helix, 6.50 angstrom), Ensinger manual (service temperatures), Victrex 450G data sheet (PEEK 143 and 343 °C), German Environment Agency report (LDPE 150 to 350 MPa), nobelprize.org (2000), castor crop report of the Indian agriculture ministry, Wikipedia on sulfur vulcanization (1839, allylic sites).
+Not confirmed at a source this session (standard values, from memory): LLDPE melting range 120 to 125 °C; gutta-percha softening near 65 °C; sulfur 1 to 3 parts for soft rubber and about 30 for ebonite; PP and PVC process temperatures; dichloroethane cracking near 500 °C; range of plasticizer 30 to 70 parts; "roughly 2.5 times" for a real polyethylene coil; boiling heptane test for atactic PP. Prices in examples are assumed and the text says so.
