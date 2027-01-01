@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u2 (Spur, Helical and Bevel Gear Design), new book, 1 Jan 2027
+
+- Written in NCERT mode: 9 chapters, 23 figures, 8 models in 3D, 65 examples, 126 exercises and 13 long questions with full answers. Checker OK with `--ncert --render`. No chapter on hold.
+- Syllabus gap: the packet's topic list names worm gears, but no subtopic (so no chapter) covers them.
+- Packet: only one syllabus is compared, and it numbers this unit 4 ("Design of Helical Gear"). The packet's `out` has the old 03_Books path; the path in queue.json was used.
+- Method: Lewis equation, Buckingham dynamic load (constant 21, N, mm, m/s), static strength and wear strength, as in Indian design textbooks. Form factor fit Y = π(0.154 − 0.912/z), kept to four decimals through the book.
+- Standards read: IS 2535 (Parts 1 and 2):2004, IS 5037 (Parts 1 and 2):2004, IS 2048:1983 (reaffirmed August 2023).
+- Not confirmed: IS 19153:2025 (identical to ISO 6336) was seen only in the BIS list of committee PGD 33; its text was not opened. It is named only in "Beyond the syllabus" and in the sources. Allowable stresses and service factors are the usual textbook values, not from a standard.
+- Sites refused or not answering: archive.nptel.ac.in, highered.mheducation.com, law.resource.org, khkgears.net, www.roymech.co.uk, gennonotes.github.io, vikramuniv.ac.in, www.formuladen.com, www.geartechnology.com, ntrs.nasa.gov (timed out). Other sources were used.
