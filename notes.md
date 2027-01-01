@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-fuels-u2 (Lubricants and Engine Friction) new book, 1 Jan 2027
+
+- All 7 subtopics written, none on hold. 7 examples-and-exercises chapters, 25 figures (18 have a second drawing for phones), 7 models to turn.
+- Packet: tests of greases and lubricants and the re-refining of used oil are course topics without a subtopic of their own; they are covered in the properties and base-stock chapters. The packet still has an old 03_Books output path.
+- Not confirmed on a primary source: the Barnes-Moss (1975) and direct-injection diesel fmep fits (taken as quoted in later texts); SAE J300 May 2024 was not read, so the limits are those of the 2021 edition; the text of IS 5759:2006 was not available; coolant change intervals are usual values.
