@@ -1191,3 +1191,11 @@
 - No chapter on hold.
 - Standards named, with the titles and years checked: IS 1135:2018, IS 15453:2004, IS 7001:2017, IS 3431:1982, IS 7906 (Part 1):1997, ISO 2631-1:1997 (IS 13276 (Part 1):2000). Axle load rule for pneumatic suspension (1 tonne more on an axle): Press Information Bureau, 18 July 2018.
 - Not confirmed: the text of IS 1135:2018 and IS 15453:2004 could not be read (only titles and dates; for IS 1135 the 1995 text was read). The band of 4 to 12 Hz for vertical shaking is worded as a general range, without a standard, because no source that gives it could be opened. Usual ranges (damping ratio 0.2 to 0.4 and nitrogen at 20 to 30 bar) are general textbook values. The damper curve is an example shape, and the text says so.
+
+## au-chassis-u5 (Suspension Systems): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 337 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the coil spring design (rate 21.87 N/mm, deflection 229 mm in both lines); the anti-roll bar stress (0.2856 rad, 224 N/mm² in both lines); the damper coefficient 3375 N s/m; the text description of the frequency graph (1.37 to 1.21 Hz); a remark that 766 N/mm² at rest is too close to the 800 N/mm² limit for a real spring; title of IS 7001:2017; Kirpal Singh Volume 1, 14th edition.
+- Confirmed: IS 1135:2018, IS 15453:2004, IS 7001:2017 and IS 7906 (Part 1):1997 on the BIS lists; title of IS 3431:1982. The graphs of the quarter-car model and of camber change were computed again and match.
+- Still not confirmed: the text of IS 1135:2018 and IS 15453:2004; the band of 4 to 12 Hz, the damping ratio of 0.2 to 0.4 and nitrogen at 20 to 30 bar stand as general values.
+- Checker with --ncert --render: OK. No chapter on hold.
