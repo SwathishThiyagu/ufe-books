@@ -1191,3 +1191,10 @@
 - Standards confirmed from the BIS lists and the sample pages: IS 15635 (Part 2):2014 = ISO 10360-2:2009, IS 15635 (Part 5):2024 = ISO 10360-5:2020, IS 2063 (Part 2):2016 = ISO 230-2:2014, IS 2063 (Part 3):2023 = ISO 230-3:2020, IS 2063 (Part 4):2023 = ISO 230-4:2022, IS 1878 (Part 1):1993, ISO 1708:1989.
 - Not confirmed against a full text: the detailed acceptance-test steps of ISO 10360-2 (only a general sentence is used), ISO 230-2:2014 (only a draft sample was read), IEC 60825-1 beyond class 2 up to 1 mW, newer editions of R. K. Jain's book, the 2023 approval of LIGO-India, the air correction values (computed with the modified Edlén equation of Birch and Downs, 1994; the NIST page that documents it could not be opened), and the suggested numbers of probing points (given as good practice, not as a rule). Machine data in the examples are typical or made up.
 - Sites the network refused: NIST, ISO, BIPM, ANSI store, Mitutoyo, Renishaw, Zeiss quality forum, PMC, Law Resource, and the OUP India and Routledge pages.
+
+## me-metro-u5: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 65 worked examples and 181 questions. No wrong answer found and no change made to the book.
+- Confirmed: the air correction values with an independent modified Edlen calculation; LIGO-India approved in 2023 near Aundha (LIGO Laboratory, 17 April 2023); IS 15635 (Part 2):2014, (Part 5):2024, (Part 12):2023 and (Part 13):2026 on the BIS list; five test lengths and the repeatability range R0 in the sample of ISO 10360-2:2009; the formulas for accuracy, repeatability and reversal in the sample of ISO 230-2:2014; ISO 1708:1989 limits.
+- Stays unconfirmed: the suggested numbers of probing points (named in the book as good practice), IEC 60825-1 beyond class 2 up to 1 mW; the two NPL guides could not be opened again from this session.
+- Checker with --ncert --render: OK.
