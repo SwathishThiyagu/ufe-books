@@ -1185,7 +1185,7 @@
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
 
 ## ae-intro-u3: Basic Aerodynamics: Lift and Drag (Jan 2027)
-- 9 chapters, 31,582 words, 54 worked examples, 119 exercises, 5 mixed examples and 13 mixed exercises, 12 bank questions with full answers, 25 graphs and drawings, 9 3D models. Checker with --ncert --render: OK. No chapter on hold.
+- 9 chapters, 31,582 words, 54 worked examples, 118 exercises, 5 mixed examples and 13 mixed exercises, 12 bank questions with full answers, 25 graphs and drawings, 9 3D models. Checker with --ncert --render: OK. No chapter on hold.
 - Packet errors: `out` in the packet still has the old 03_Books path (queue.json is right). `where` lists only two syllabi, and their topics also cover atmosphere, instruments, ballooning and aircraft anatomy, which belong to other units.
 - Given data not checked at a source: ball diameter 72 mm (called a rounded value), C_D 1.2 for a round rod, C_D 0.5 and 0.2 for a smooth ball below and above the critical Reynolds number.
 - The trainer, airliner and glider are invented. Section data: own vortex panel method, and NeuralFoil for NACA 2412 at Re 3 million.
