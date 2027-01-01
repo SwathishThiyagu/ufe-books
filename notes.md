@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u4 (Performance, Stability and Control Basics) new book, 1 Jan 2027
+
+- Packet: all 9 subtopics written. One syllabus list in `where` for this unit also holds airfoil, pressure coefficient and finite-wing topics; they belong to unit 3 (Basic Aerodynamics) and were not taught again here. The packet's `out` still uses the old `03_Books/...` path; queue.json has the right one.
+- Read at the source: 14 CFR 25.107, 25.113, 25.125 and 121.195; FAA Pilot's Handbook chapters on aerodynamics of flight, flight controls and performance; NASA page on the F-8 digital fly-by-wire flight of 25 May 1972; Airbus page on the A320 first flight of 22 Feb 1987; Leh airport height and runway (Wikipedia).
+- Not confirmed at a source: the page of ISO 2533:1975 and the site of Leishman's online textbook could not be opened, so both stand in the sources without a link. Friction coefficients, fuel consumption, tail data and the typical times of the aircraft motions are usual textbook values, marked as typical or as example data.
+- The trainer, the airliner, the glider and the turboprop are invented aircraft; every number, graph, drawing and 3D model was computed from their data.
