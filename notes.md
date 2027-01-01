@@ -1192,3 +1192,4 @@
 - Sources opened: NACA TR-824 (1945); 14 CFR 25.337 and 25.561 (2012 print), 25.801 to 25.819 (2010 print), Part 23 (2011 print, the edition with the numeric load factors and gust rules before Amendment 23-64); DGCA CAR-21 through the FAA-India agreement; D. Scholz lecture notes and tail sizing note (2013).
 - Not confirmed from a source: the 16 g dynamic seat test of 14 CFR 25.562 (the copy opened was cut off). Current eCFR, EASA and DGCA pages were refused by the network, so the book names the edition it used.
 - Left out because not confirmed: Raymer's fuselage length constants and the pitch-up boundary formula.
+- The checker insists on "Unit 4" in the page title (browser tab), so it stays there; no other unit or chapter number is shown.
