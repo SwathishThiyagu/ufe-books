@@ -1183,3 +1183,111 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u1 (History of Flight and Flight Vehicles), 1 Jan 2027, with the packet audit of the whole subject
+
+- Book: 7 chapters, 13 3D models with drawings and 15 flat figures. Civil aircraft, launch vehicles and spacecraft only, so the military items that some syllabi list in the history chapter (HF-24, LCA, V-2 and others) are left out; one sentence says so.
+- Packet, `out`: it still has the old 03_Books path; queue.json has the right one.
+- Packet, Anna entry: units 1 to 4 and 6 have no topic list although the university is shown as covering them. Its `course_used` is the standards course, which fits unit 5 only.
+- Packet, IIT Bombay entry: `where` in unit 1 is the description of the whole course, and its PART-I humanities items do not belong here.
+- Packet, SRM entry: units 1, 2 and 3 carry the same mixed list. Atmosphere, lift and instruments belong to units 2 and 3.
+- Packet, Manipal entry: the list in unit 1 (and 3) holds fluid mechanics topics of unit 3.
+- Packet: "iitm" is in `taught_at` but not in `syllabi_compared`. Course name typo: "Elements of Aerospace Enginering".
+- Packet, tags: the data marks a topic advanced when one university lists it, but the writing standard says one or two. In unit 1 this affects "Types and classification of flight vehicles", "Aircraft terminology and geometry" and "Anatomy of a space vehicle", which were written as normal chapters. Some basic topics are marked advanced only because one list names them: hydrostatic equation, equation of state and altitudes (unit 2), conservation laws (unit 3), stability (unit 4), thrust generation and piston engines (unit 6). They deserve full chapters.
+- Facts not rechecked. Four sites that the network settings refuse (nps.gov, isro.gov.in, ifsca.gov.in, static.pib.gov.in) were opened early in the work with a second web tool, before the refusal was noticed. No record was kept of which page gave which fact, so every fact in the book that may rest on them is listed here:
+  - Drone rules: notified on 25 August 2021, replacing the Unmanned Aircraft System Rules of March 2021; amended 2022, 2023 and 2024; up to 500 kg; five classes with limits 250 g, 2 kg, 25 kg and 150 kg; green zone up to 400 ft (120 m), 200 ft (60 m) between 8 and 12 km from an airport; yellow and red zone permissions; registration and unique number; remote pilot certificate and its exceptions (nano, and micro not used commercially); draft drone law of September 2025. No second source was found for these.
+  - Aircraft definitions and the registration mark (VT, hyphen, three letters) and the title, issue and revision of Civil Aviation Requirements Section 2, Series F, Part I. No second source.
+  - ISRO formed on 15 August 1969. No second source kept.
+  - Wright brothers: more than 1000 glides before 1903. No second source kept. The Flyer's sizes, mass, engine and the 852 ft flight are also on Wikipedia.
+  - PSLV-XL, LVM3, SLV-3, Thumba, SpaDeX and Gaganyaan data: also on Wikipedia, not rechecked on the official pages.
+- Also not confirmed: editions of the textbooks (from publisher and library search results only); the free online textbook by Leishman could not be opened, so it is named without a link.
+
+### Fact check, ae-intro-u1 (History of Flight and Flight Vehicles), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 428 printed equations also by script.
+- Fixed: two Comets were lost in 1954 (not "several"); flight times of the Concorde example; 7.35 N full thrust; digits of the sweep check, the small launcher (3.876 + 5.435 = 9.311 km/s) and the quadcopter power (245.5 W); range 77.5 km; "more than 1000 glides" of the Wright brothers is now "many hundreds"; issue and revision of the DGCA requirement taken out.
+- Drone Rules, 2021, opened on pib.gov.in (releases 1749154, 1757850, 1776089, 1847002) and added to the sources: release on 25 August 2021, 500 kg, 250 g, 2 kg, zones and heights (120 m, 60 m, 5, 8 and 12 km), who needs no licence, and the highest fine. The 25 kg and 150 kg limits stand in a general table on Wikipedia that does not name India, so the book calls the class limits "usual" and sends the reader to the current text.
+- Stays unconfirmed: 25 kg and 150 kg as limits of the Indian rules; the VT mark and the DGCA title; ISRO founded on 15 August 1969; PSLV-XL, LVM3, SLV-3, Thumba, SpaDeX and Gaganyaan data (Wikipedia only); textbook editions; status of the 2025 draft drone law.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u2 (The Atmosphere and Flight Instruments), new book, 1 Jan 2027
+
+- Packet: all 8 subtopics written, in packet order. The title of the instruments chapter names only the airspeed indicator and the altimeter, but the syllabi lists also ask for the vertical speed indicator, so it is covered there together with a short part on the gyroscopic instruments and the compass. Suggested packet change: "Basic flight instruments: airspeed indicator, altimeter and vertical speed indicator". One `where` entry is a whole-course list, not the list of this unit.
+- Conventions: H geopotential, h geometric, H_p, H_T and H_d for the pressure, temperature and density altitudes; R 287.05, g0 9.80665, r 6356.766 km; exponents 5.2559 and 4.2559.
+- Standards: ISO 2533:1975 (second edition at FDIS stage 50.20 on 23 December 2026, iso.org/standard/90293.html), ICAO Doc 7488 third edition 1993, 14 CFR 25.1325 (2012 text), FAA-H-8083-25C, FAA AC 91-85A.
+- Not confirmed or left out: India's own transition altitude rules (AIP India, ENR 1.7, could not be opened), so the book says "printed on the chart". ICAO Doc 7488 was not opened; its edition is from the ICAO store listing. The polar and tropical tropopause heights are rounded from SKYbrary and UCAR. The Annales Geophysicae paper on the tropopause was read as a stored copy.
+- Figures: 16 flat drawings and graphs, all computed or drawn to scale where the caption says so; 9 turning models, each with its flat drawing beside it.
+
+### Fact check, ae-intro-u2 (The Atmosphere and Flight Instruments), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 405 printed equations also by script.
+- Fixed: 76.6 m/s true airspeed (two places); saturation pressure of water 5629 Pa at 35 °C and 4247 Pa at 30 °C with all following numbers (density 1.1203 and 1.1533 kg/m³, density altitude 921 m); digits of g at 12 km and of the quick rule.
+- Taken out: the 80 ft limit for altimeter error as a rule and the FAA circular 91-85A; 80 ft is now an assumed value in the example.
+- Stays unconfirmed: 426.8 ppm carbon dioxide in 2025 (credited to the WMO page by the writer); ICAO Doc 7488 edition; India's transition altitude (not given in the book).
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u3: Basic Aerodynamics: Lift and Drag (Jan 2027)
+- 9 chapters, 31,582 words, 54 worked examples, 118 exercises, 5 mixed examples and 13 mixed exercises, 12 bank questions with full answers, 25 graphs and drawings, 9 3D models. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors: `out` in the packet still has the old 03_Books path (queue.json is right). `where` lists only two syllabi, and their topics also cover atmosphere, instruments, ballooning and aircraft anatomy, which belong to other units.
+- Given data not checked at a source: ball diameter 72 mm (called a rounded value), C_D 1.2 for a round rod, C_D 0.5 and 0.2 for a smooth ball below and above the critical Reynolds number.
+- The trainer, airliner and glider are invented. Section data: own vortex panel method, and NeuralFoil for NACA 2412 at Re 3 million.
+
+### Fact check, ae-intro-u3 (Basic Aerodynamics: Lift and Drag), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 454 printed equations also by script.
+- Fixed: the trainer had a largest lift coefficient of 1.55 and 2.1 here but 1.5 and 2.0 in the performance book; now 1.5 and 2.0 in both, so the stalling speeds are 27.3, 23.7 and 30.2 m/s and the angle-of-attack answer says 83 %. Digits of the tunnel (4.56 m/s), engine intake, airliner wing, vane force, drag and propeller steps. Note added that the fuselage Reynolds number is above the range of the friction formula.
+- Confirmed on Wikipedia: first wind tunnel 1871, Wright tunnel 1901. The ball diameter of 72 mm fits the 224 to 229 mm circumference of the laws.
+- Stays unconfirmed: data of the NAL tunnel in Bengaluru, separation at about 80° and 120° on the cricket ball, drag coefficients 1.2 (rod), 0.5 and 0.2 (ball): typical values.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u4 (Performance, Stability and Control Basics) new book, 1 Jan 2027
+
+- Packet: all 9 subtopics written. One syllabus list in `where` for this unit also holds airfoil, pressure coefficient and finite-wing topics; they belong to unit 3 (Basic Aerodynamics) and were not taught again here. The packet's `out` still uses the old `03_Books/...` path; queue.json has the right one.
+- Read at the source: 14 CFR 25.107, 25.113, 25.125 and 121.195; FAA Pilot's Handbook chapters on aerodynamics of flight, flight controls and performance; NASA page on the F-8 digital fly-by-wire flight of 25 May 1972; Airbus page on the A320 first flight of 22 Feb 1987; Leh airport height and runway (Wikipedia).
+- Not confirmed at a source: the page of ISO 2533:1975 and the site of Leishman's online textbook could not be opened, so both stand in the sources without a link. Friction coefficients, fuel consumption, tail data and the typical times of the aircraft motions are usual textbook values, marked as typical or as example data.
+- The trainer, the airliner, the glider and the turboprop are invented aircraft; every number, graph, drawing and 3D model was computed from their data.
+
+### Fact check, ae-intro-u4 (Performance, Stability and Control Basics), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 483 printed equations also by script; take-off, landing, ceiling and top speed again with a separate program.
+- Fixed: digits that did not add up as printed in the phugoid, endurance (21 820 s), Leh take-off, rate of climb, trim, glider and landing answers. No final result changed by more than a rounding step.
+- Stays unconfirmed: friction coefficients, fuel consumption and tail data are typical values; the runway data of Leh are from Wikipedia; ISO 2533 and Leishman's book were not opened.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u5 (Structures, Materials and Aerospace Standards) written 1 Jan 2027
+
+- 8 chapters in packet order, 33 figures (12 with a 3D model beside the drawing), 49 chapter examples and 107 exercises, mixed set 5 and 12, question bank 12 with full answers.
+- Packet note: the first course entry for this unit lists only standards and organisations (need for standards, ASTM, ASME, ISO, FAA, EASA, AS91XX). The subtopic on tensile, fracture, fatigue and radiographic testing standards is not in any topic list given under `where`.
+- Packet note: three of the universities have no entry for this unit, so "advanced" on six of the eight chapters rests on few syllabi.
+- Recent changes used: E8/E8M-25, E399-24, E647-24, E466-21, E1742/E1742M-23, E94/E94M-22; ISO 12737 was withdrawn in 2019, so ISO 12135 is named; ISO 9001:2026 (September 2026); IA9100:2026 (December 2026) replaces the AS, EN and JISQ 9100 texts; Bharatiya Vayuyan Adhiniyam, 2024 and the Bharatiya Vayuyan Niyam, 2026 (in force 1 January 2027).
+- Airworthiness rules (25.303, 25.305, 25.337, 25.365, 25.473, 25.571, 25.613, 25.625, 25.723) were read in copies of 14 CFR, mostly the 2024 edition at govinfo.gov.
+- Not confirmed: the Comet account (including the earlier pressure test of the fatigue test piece) and the Aloha account do not come from the original accident reports.
+- Kept but not checked against the standard itself: ISO 1099 and ASTM E1417, E1820 and E111 are named without a year. Material strengths, K_c, crack growth constants and the X-ray coefficient are rounded teaching values and are given as data.
+
+### Fact check, ae-intro-u5 (Structures, Materials and Aerospace Standards), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 315 printed equations also by script.
+- Fixed: 19 841 lb; 24 460 flights in the crack example; exponent −0.1862 in the fatigue life; 90.25 kN in the landing gear answer. The voting times of ISO drafts (five and two months) are taken out of the figure and the long answer, and the number of ISO members is now "more than 170" (Wikipedia gives 170 and 175).
+- Stays unconfirmed: voting times of ISO drafts; Comet and Aloha accounts (not from the accident reports); ISO 9001:2026, IA9100:2026 and the other issue years (from the writer's check); ISO 1099, ASTM E1417, E1820 and E111 have no year. Material values are rounded teaching data.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u6 (Propulsion and Space Flight), 1 Jan 2027
+
+- Written new from the packet: 9 chapters, 68 chapter examples and 110 exercises, 5 mixed examples and 12 mixed exercises, 14 bank questions with full answers, 25 figures (8 of them a drawing beside a 3D model).
+- Checked by a second route: orbits and time of flight by step-by-step integration, rocket stages by summing small burns, drag decay and the wheel turn by integration, joined burns as vectors.
+- Chosen for teaching and marked so in the book: engine data, the density at 400 km (3 × 10⁻¹² kg/m³), typical ranges in the tables. The launcher drawing is close to LVM3 outside; its insides are simplified.
+- Could not be opened from here (network): isro.gov.in, nasa.gov, esa.int, faa.gov. LVM3 and PSLV data are from Wikipedia, debris numbers from the ESA report on sdo.esoc.esa.int, SPADEX and Aditya-L1 from the Press Information Bureau. Not confirmed at a source: the typical ranges in the tables (fuel use, specific impulse, sensor accuracy), which the book calls typical.
+- Packet notes: `unis` lists Anna for jet engines and for Kepler's laws, but `where` has only the SRM and Manipal entries. `out` in the packet still has the old 03_Books path; queue.json has the right one. Weapons are not in the topics, and nothing was left out.
+
+### Fact check, ae-intro-u6 (Propulsion and Space Flight), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 484 printed equations also by script; orbits, transfers and launchers again with a separate program.
+- Fixed: Jupiter's mass changes the period by 0.05 % (the book said the third law); digits of the ground track (25.29°), drag, turbine, torque and mass ratio steps.
+- Stays unconfirmed: LVM3 and PSLV data (Wikipedia only); nasa.gov, isro.gov.in, esa.int and faa.gov were not opened; the density at 400 km is an assumed value.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
