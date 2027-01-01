@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u6 (Design of Engine and Chassis Components), 1 Jan 2027
+
+- Packet: all nine subtopics are tagged `added`, so no syllabus text was given; the packet has no `where` lists and `other_units` holds only names. No error found in the unit's order or names. "Design of clutch and sliding mesh gearbox" joins two long topics in one chapter; the book covers both.
+- One van (80 mm bore, 4 cylinders, 130 N·m, 2,500 kg) runs through all chapters, and a second exam engine or truck gives the last example of a chapter. All numbers were computed in Python.
+- Drawing beside 3D model in all nine chapters (11 models; flywheel, clutch, gearbox and both axles each have their own).
+- Checked at source: BIS list of committee TED 2 (IS 6740:1985 gudgeon pins, IS 8422:1977 piston rings, IS 3649:2018 clutch facings in force, read January 2027); axle weights in S.O. 3467(E), 16 July 2018.
+- Not confirmed: the one amendment of IS 6740:1985 was not read. Allowable stresses and proportions are the usual textbook values, and the book says so.
+- The page title keeps "Unit 6", because the checker asks for it; nothing else a student reads has a unit or chapter number.
