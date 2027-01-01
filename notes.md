@@ -1194,3 +1194,4 @@
 - Standards checked: IS 13276 (Part 1):2000 = ISO 2631-1:1997 (weightings, comfort scale, crest factor 9); a new ISO 2631-1 was in final ballot in December 2026, not published; IS/ISO 8608:2016; Directive 2002/44/EC Article 3 (0.5 and 1.15 m/s²).
 - Typical values without a single source: isolator frequency ranges, rebound to bump ratio of 2 to 3, monotube gas at 20 to 30 bar, some tens of watts for a semi-active damper.
 - The `<title>` holds "Unit 4" only because the checker asks for it.
+- Source links that the network refused on 1 Jan 2027 (one click each to test): iso.org, legislation.gov.uk, link.springer.com, stacks.cdc.gov, millikenresearch.com, ingveh.ulg.ac.be, patents.google.com, acs.psu.edu. archive.org and Wikipedia opened.
