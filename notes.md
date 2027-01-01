@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-mech-u5 Fatigue of Materials (Opus 5.6)
+- 9 chapters, 33 figures (7 of them 3D models beside the exam drawing), 62 worked examples, 124 exercises, 14 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Every number computed in Python. Many examples share one steel with assumed teaching data (E 207 GPa, yield 760, tensile 900, sigma_f' 1350, b -0.09, eps_f' 0.65, c -0.60, K' 1440, n' 0.15 MPa); the book says so.
+- Checked on the BIS MTD 3 list: IS 5075:2023, IS 5074:2023, IS 17143:2023, IS 18795:2024, IS 16842:2022, IS 17145 (Parts 1 and 2):2019, IS 17147:2019. Elber's U = 0.5 + 0.4R (2024-T3, R from -0.1 to 0.7) checked in DTIC ADA236760.
+- Not confirmed on an opened source: the fits for Peterson's and Neuber's notch constants; the typical Paris constants for three steel classes; the text of 14 CFR 25.571 (title only); the details of Aloha Airlines Flight 243 beyond date and aircraft type; the history dates of Goodman, Gerber, Soderberg, Basquin and Neuber. The Comet test figures are from Wikipedia.
+- Packet: no wrong subtopic found. Two of the college entries are whole-course lists, and one mixes in fracture mechanics topics that belong to the fracture unit.
