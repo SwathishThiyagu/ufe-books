@@ -1190,3 +1190,11 @@
 - Book: 8 chapters, 71 worked examples (5 mixed), 116 exercises (12 mixed), 12 long questions; 30 figures, 11 of them a drawing beside a 3D model.
 - Not confirmed at the original source: NFPA 85 was not opened (five air changes and five minutes from a POWER magazine article; 25 % minimum purge air flow from secondary pages only). The full texts of ISO 5167 and ISO 20816-2 were not read (only the public sample of ISO 20816-2), so no vibration zone limits are quoted. The October 2020 change of the NOx limit for older units was not opened, so limits for older units are not quoted. The acid dew point formula (Verhoff and Banchero) and the type K thermocouple values are standard data, not taken from an opened page.
 - Level and vibration trip values in the examples are assumed and marked so in the text.
+
+## me-power-u6 (Power Plant Instrumentation and Control), Fact check, 1 Jan 2027
+
+- Checked: all 71 worked examples and 116 questions; every numerical answer recomputed in Python. The construction standards of 2022 were compared with the gazette text.
+- Fixed: roundings in the chimney draft, steam moisture and drum level examples (436 mm, 86 mm too high).
+- Sources: the purge rule (25 % air flow, five volume changes, five minutes) is confirmed by FM data sheet 6-2, which replaces the link that did not open.
+- Not confirmed: NFPA 85 itself, the full texts of ISO 5167 and ISO 20816-2, and the source of the acid dew point formula.
+- Checker (`--ncert --render`): OK.
