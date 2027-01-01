@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u2 (Linear and Angular Measurements), written 1 Jan 2027
+
+- Packet: all 7 chapters written. One `where` row mixes thread and gear topics into this unit, and two others belong mostly to threads, gears or the introduction; those topics are left to Thread, Gear and Surface Metrology. Depth micrometer, clinometer, angle dekkor and alignment telescope are listed but have no subtopic of their own; they are covered inside the chapters on hand instruments, levels and the autocollimator.
+- Standards read in full: IS 2984:2003, 2967:1983, 5359:1987, 5979:1981, 6231:1971, 7599 (Part 1):1975, 12257 (Part 1):1987, 4440:1996. Newer editions on the BIS PGD 25 list, texts not read: IS 6231:2026, 19839:2026, 16491 (Part 1):2024, 4239:2023.
+- Not confirmed: R. K. Jain's textbook (left out); typical values for protector slips (2 mm), clinometers (1′ to 10″) and the angle dekkor (1′). No exam papers were at hand, so no question kind is marked often.
+- Mikrokator: 9.1 l/(w² n) holds for the whole strip length l and n turns in each half, with edges that do not stretch (checked numerically).
