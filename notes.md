@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-phys-u3 (Solid Solutions and Phase Diagrams), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. The `where` lists also name topics of other units (diffusion, nucleation, heat treatment, TTT and CCT curves, shape memory); they were not taught here. Typos in the lists: "Leaver rule", "face diagram", "Ooling curve", "cooling car". MLL2004 is listed under IIT Delhi; please check.
+- Values used: Fe-C 1493/1147/727 °C with 0.09, 0.17, 0.53, 2.14, 4.3, 0.76, 0.022 and 6.70% C, the same as in the other phase diagram books; Cu-Pb monotectic 955 °C and 37.4% Pb.
+- Not confirmed at a source: 87% Pb for the second liquid of the Cu-Pb monotectic; K-Zn and Na-Zn as syntectic examples; the solubility limits in copper of Zn, Al, Be, Sn and Pb in the Hume-Rothery figure.
+- Cu-Ni, Ag-Cu and Fe-C curves are calculated from published energy models; the ternary system is made up, and the book says so.
