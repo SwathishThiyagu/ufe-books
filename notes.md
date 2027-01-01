@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-thermo-u6 (Kinetics of Reactions and Transport), 1 Jan 2027
+
+- New book: 7 chapters, 28 figures, 8 models that turn, 47 chapter examples and 90 exercises, 5 mixed examples and 12 mixed exercises, 12 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet: `out` holds the old 03_Books path; the path in queue.json was used. Only one syllabus entry lists this unit; its title is empty and "First" is cut off from "First, second and third order reactions". The viscosity, boundary layer and heat and mass transfer topics come from a second course that the packet's `where` does not show.
+- Numbers computed in Python. Rate data marked "assumed" in the questions are practice values, not plant data.
+- Not confirmed at the source: the Ergun 1952 paper and the Ranz-Marshall paper (constants taken from teaching pages and textbooks), the exact aluminium values in Assael et al. 2006 (the book says "about"), and the edition of Upadhyaya and Dube (none is given).
