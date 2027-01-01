@@ -1190,3 +1190,11 @@
 - Syllabus names covered inside the nine chapters: single and double cam, radial mounted calipers, cross-drilled and slotted discs, air-assisted hydraulic brakes, bleeding, EBD, TCS, ESP, regenerative braking, balancing and alignment.
 - Checked: CMVR 1989 rule 94 (tread 1.6 mm; 0.8 mm for two- and three-wheelers) and the BIS lists of TED 4 and TED 7 for the editions named; FMVSS 116 boiling points; NASA TN D-2056 (hydroplaning); NHTSA DOT HS 811 182; PIB release of July 2020 (TPMS and spare wheel).
 - Not confirmed at an official source: the 1 April 2019 date of the Indian ABS rule for cars (press only); the stopping distances of CMVR rule 96 for cars, so the book does not quote them; the Type-0 table of UN R13-H, also not quoted; the table of CMVR rule 95 (rolling resistance, wet grip, sound) was read only in part; retread curing temperatures come from one trade journal (1996); Kirpal Singh's Automobile Engineering, Vol. 1, was only weakly confirmed, so it is listed without an edition.
+
+## au-chassis-u6 (Brakes, Wheels and Tyres): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 309 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: one rounding in the hot tyre pressure answer (920.2, result 819 kPa unchanged); retread curing temperatures (hot 140 to 160 °C, cold 100 to 125 °C, after a patent and the trade journal); Kirpal Singh Volume 1, 14th edition.
+- Confirmed: the standards named for brakes, wheels and tyres on the BIS TED 4 and TED 7 lists; CMVR rule 96 for tractors (10 m from 25 km/h); ABS on all new cars from 1 April 2019 and ABS or CBS on two-wheelers (press report of that date).
+- Still not confirmed: the official text of the ABS notification (site not reachable); the table of CMVR rule 95 was read only in part. UN R13-H and the car stopping distances of rule 96 are not quoted.
+- Checker with --ncert --render: OK. No chapter on hold.
