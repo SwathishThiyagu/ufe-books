@@ -1186,7 +1186,7 @@
 
 ## mm-mech-u3 (Strengthening Mechanisms), new book, 1 Jan 2027
 
-- Six chapters, 44 worked examples and 80 exercises in the chapters, 5 and 12 in the mixed set, 13 long answers written in full, 25 figures, seven 3D models (rolling pass, pile-up at a boundary, solute atoms in a cell, Orowan bowing and cutting, Bain change, fibre composite, Cottrell atmosphere).
+- Six chapters, 44 worked examples and 80 exercises in the chapters, 5 and 12 in the mixed set, 12 long answers written in full, 25 figures, seven 3D models (rolling pass, pile-up at a boundary, solute atoms in a cell, Orowan bowing and cutting, Bain change, fibre composite, Cottrell atmosphere).
 - Packet: the Manipal entry "Cyclic strain hardening and softening" comes from its fatigue topic and belongs to the fatigue unit, not to strain hardening. The IIT Delhi, IIT Bombay and NIT Trichy entries are whole-course lists. The packet's `out` path is the old 03_Books path; queue.json is right.
 - Symbols: the ASTM/ISO grain size number is written A, because G is the shear modulus; the book says so.
 - Sources opened: Hall-Petch constants and the limit near 10 to 20 nm (Cordero, Knight, Schuh, MIT DSpace); Al-4Cu ageing data (arXiv:1804.09634); strain ageing fit (arXiv:2207.11317); ferrite formula 35 + 58 Mn + 17.4/sqrt(d) (NIST IR 3992); martensite cell sizes (Roberts 1953, quoted in ISIJ Int. 64(2)); IS 513:2008 and IS 1786:2008 texts at archive.org; BIS MTD 3 list for IS 1608 (Part 1):2022 and IS 15756:2022.
