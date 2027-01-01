@@ -1183,3 +1183,73 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-mech-u1 (Elasticity, Plasticity and Yielding), 1 Jan 2027
+
+Packet data of Mechanical Behaviour of Materials (first unit of the subject):
+- NIT Surathkal (nitk) is cited for subtopics of units 1 and 2 but has no `where` entry there, and unit 6 has none either. Unit 4 lacks `where` entries for NIT Trichy and NIT Calicut, unit 5 for NIT Calicut.
+- The IIT Delhi, IIT Bombay and NIT Calicut `where` entries are whole-course lists repeated in every unit, with empty titles and the unit number always 1.
+- IIT Madras is in `taught_at` with a course name but not in `syllabi_compared`.
+- The IIT Bombay list has run-together topics ("Torsional deformation Stress tensor Strain tensor Plane stress and strain").
+- The nitk entry for units 4 and 5 titled "Introduction to linear elastic fracture mechanics" mixes in fatigue topics.
+- Gaps: bending of beams (shear force and bending moment diagrams), axially loaded members and the theoretical cohesive strength are in one list each, but no subtopic of the subject covers them. Isostress and isostrain loading and non-linear elasticity have no subtopic of their own; they are in the chapter on anisotropic elasticity.
+- `out` in the packet still has the old 03_Books path.
+
+Book notes:
+- Elastic constants of Cu, Al, Fe and Nb, the KCl and NaCl data and the Johnson-Cook constants of copper are from the three arXiv papers named in the sources. Editions of Indian Standards are from the BIS MTD 3 list dated 1 Jan 2027. Limits for hardness dents were read in IS 1500:2005 and IS 1501:2002, not in the editions in force, and the book says so.
+- Typical ranges (E by bond type, strain rates by process, m by temperature range) are textbook values, not checked against one source. Taylor and Quinney 1931: only the title of the paper was confirmed.
+- No real exam papers were at hand, so question kinds come from the syllabus lists and standard textbook exercise types.
+
+## mm-mech-u2 (Dislocations and Plastic Deformation), 1 Jan 2027
+
+- Packet: all 8 subtopics written in order; no error found in the chapter list. `where` entries of the IIT type are whole-course descriptions, and the Manipal and NITK "course_used" entries are fatigue courses that do not cover this unit.
+- Values: one table of G, nu and lattice parameters is used in every chapter. Elastic constants are rounded handbook values; lattice parameters agree with WebElements to about 0.02 %. Stacking fault energies: Cu 45, Ag 16, Ni 125 mJ/m2 (Hirth and Lothe values), Al 166 (Murr); other books give other values.
+- CRSS values from Schmid and Boas, Plasticity of Crystals, table of pure metals (kg/mm2 converted to MPa).
+- Computed figures: stress maps, edge-edge force, pile-up spacings, and the Frank-Read shapes (stages 4 and 5 by front tracking at 5 times the critical stress, equal speed in all directions; said in the caption).
+- Not confirmed on an opened page: the sizes quoted in "Beyond the syllabus" (TWIP steels about 20 to 40 mJ/m2, size effect below about 1 micrometre) and the grain size of 10 to 20 nm at which Hall-Petch fails.
+
+## mm-mech-u3 (Strengthening Mechanisms), new book, 1 Jan 2027
+
+- Six chapters, 44 worked examples and 80 exercises in the chapters, 5 and 12 in the mixed set, 12 long answers written in full, 25 figures, seven 3D models (rolling pass, pile-up at a boundary, solute atoms in a cell, Orowan bowing and cutting, Bain change, fibre composite, Cottrell atmosphere).
+- Packet: the Manipal entry "Cyclic strain hardening and softening" comes from its fatigue topic and belongs to the fatigue unit, not to strain hardening. The IIT Delhi, IIT Bombay and NIT Trichy entries are whole-course lists. The packet's `out` path is the old 03_Books path; queue.json is right.
+- Symbols: the ASTM/ISO grain size number is written A, because G is the shear modulus; the book says so.
+- Sources opened: Hall-Petch constants and the limit near 10 to 20 nm (Cordero, Knight, Schuh, MIT DSpace); Al-4Cu ageing data (arXiv:1804.09634); strain ageing fit (arXiv:2207.11317); ferrite formula 35 + 58 Mn + 17.4/sqrt(d) (NIST IR 3992); martensite cell sizes (Roberts 1953, quoted in ISIJ Int. 64(2)); IS 513:2008 and IS 1786:2008 texts at archive.org; BIS MTD 3 list for IS 1608 (Part 1):2022 and IS 15756:2022.
+- Kept as typical textbook values, not confirmed on a source: solvus points of Al-Cu below 300 C, hardening slopes G/300 and G/10 000, alpha 0.2 to 0.5, the brass constants 70 MPa and 0.31 MPa sqrt(m), the 700 in Fleischer's formula, solubility limits of carbon in iron. Strengths in the TMT bar, fibre and cutting examples are marked as given or assumed.
+
+## mm-mech-u4 (Fracture and Fracture Mechanics), written 1 Jan 2027, Opus 5.6
+
+- Packet: all 9 subtopics are chapters in packet order. The `out` path in the packet is the old 03_Books path; queue.json was used. One college list for this unit is a whole fatigue and fracture course, so its fatigue topics were left to the fatigue unit. R-curves, CTOD and the J-integral are taught in few syllabi but carry no "advanced" tag.
+- Checked at the source: IS 1757 (Part 1):2020, IS 1598:2024, IS 10180:1982 and IS 17151:2023 in the BIS list of committee MTD 3; the Charpy and Izod bar sizes in IS 1757:1988 and IS 1598:1977; the glass fibre table in Griffith (1921); the numbers on welded ships in the board report of 1946; the eyebar case in the NBS reports 9981. ISO 148-1:2016 is in force, with a new edition at the final draft stage.
+- Not confirmed at a primary source (sites closed to this machine): two eyebars in each link and no toughness test in the specification of the Point Pleasant bridge; the detailed rules of ASTM E399, E561 and E1820 (60 % limit in precracking, 10J/σ_Y, 0.2 mm offset) and the CTOD formula of BS 7448-1:1991, given from standard textbooks' content; typical K_Ic values are marked as typical. The edition years of ASTM E399-24, E1820 (2025) and the textbook editions come from search listings. The 1946 report prints both 15 and 16 January 1943 for the Schenectady, so the book says January 1943.
+- No chapter on hold. Figures: 33 drawings and 8 models, all original; no photos.
+
+## mm-mech-u5 Fatigue of Materials (Opus 5.6)
+- 9 chapters, 33 figures (7 of them 3D models beside the exam drawing), 62 worked examples, 124 exercises, 14 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Every number computed in Python. Many examples share one steel with assumed teaching data (E 207 GPa, yield 760, tensile 900, sigma_f' 1350, b -0.09, eps_f' 0.65, c -0.60, K' 1440, n' 0.15 MPa); the book says so.
+- Checked on the BIS MTD 3 list: IS 5075:2023, IS 5074:2023, IS 17143:2023, IS 18795:2024, IS 16842:2022, IS 17145 (Parts 1 and 2):2019, IS 17147:2019. Elber's U = 0.5 + 0.4R (2024-T3, R from -0.1 to 0.7) checked in DTIC ADA236760.
+- Not confirmed on an opened source: the fits for Peterson's and Neuber's notch constants; the typical Paris constants for three steel classes; the text of 14 CFR 25.571 (title only); the details of Aloha Airlines Flight 243 beyond date and aircraft type; the history dates of Goodman, Gerber, Soderberg, Basquin and Neuber. The Comet test figures are from Wikipedia.
+- Packet: no wrong subtopic found. Two of the college entries are whole-course lists, and one mixes in fracture mechanics topics that belong to the fracture unit.
+
+## mm-mech-u6 (Creep and High-Temperature Deformation), new book, 1 Jan 2027
+
+- Packet: all 8 subtopics written in packet order. Three `where` entries (the two IIT entries and NITT) list a whole course or half a course, not this unit, so they give the topics but not the depth. The packet's `out` path uses 03_Books; the book is at books/nano/mm-mech as in queue.json.
+- Question kinds: every kind listed for the chapters has a worked example. No syllabus gap found; stress relaxation (not a subtopic) is taught in the testing chapter and worked in the mixed examples.
+- Checked at the source: ISO 204:2023 temperature limits; IS 17795:2025 (first revision, replaces IS 17795:2022 and IS 3407 Parts 1 and 2:1983); ASTM E139-24 as current edition; Larson and Miller 1952; C above 40 for 2.25Cr-1Mo; Alloy 617 corner (0.1, 0.1); superplastic elongations of 1950 % and 7550 %; CMSX-4 about 70 % gamma prime, 3 % Re and rafting; the 800 MW AUSC demonstration plan.
+- Not confirmed at a source: nickel map constants other than A = 3.0e6 and the core diffusion Q of 170 kJ/mol (standard values; all are printed beside the map); the (0.3, 0.3) corner, stated as assumed; the "highest temperature" bar chart, stated as rounded guide values; textbook edition years. Master curve, Larson-Miller values of the cast alloys and test data in examples are made up for practice.
+- Figures, default and choice: creep curve alone -> strain and rate one above the other; list of mechanisms -> atom paths in one grain; copied Ashby map -> two nickel maps computed for 100 and 10 micrometres; box diagram of the machine -> turnable model beside a section drawing; one parameter plot -> Larson-Miller fan beside Sherby-Dorn parallel lines; photo of a blade -> turnable blade with three grain structures.
+- Network settings refused: defmech.engineering.dartmouth.edu (curl), osti.gov, nrc.gov, inldigitallibrary.inl.gov. The book does not depend on them.
+
+## Fact check: Mechanical Behaviour of Materials (mm-mech-u1 to mm-mech-u6)
+
+Checked on 1 January 2027 on Opus 5.6. Every book was read in full. The set-up and answer of every worked example, exercise and bank answer were worked again by hand from the question, and the printed calculation steps of all six books (2265 steps) were evaluated again in Python (the last third of mm-mech-u6 also from the question data, 107 results). Apart from the points below, no answer was wrong.
+
+- mm-mech-u1. Fixed: the two yield loci differ most in pure shear and also where one stress is half the other (the figure named pure shear only); the rolling answer now prints 131.8 and 152.2 MPa so that the printed steps give 9860 N per mm; claims about what examiners or universities ask were removed.
+- mm-mech-u2. Fixed: the greatest twinning strain of magnesium is 6.7 % everywhere (6.4 % was the small-strain value); theoretical shear strength has one symbol set, tau_th = Gb/(2 pi h), in chapter, summary and bank; tau_c and tau_CRSS are tied together; the reason why a[001] is sessile in BCC is stated correctly. Confirmed: TWIP steels at 20 to 40 mJ/m2 (from an encyclopedia article).
+- mm-mech-u3. Fixed: the description of the strain ageing figure said 4 %, the curve and caption 4.6 %; unsourced claims about universities removed.
+- mm-mech-u4. Fixed: Charpy energy in the summary uses R as in the chapter; the tie-rod answer spoke of a crane that is not in the question. Confirmed in the 1946 ship report: 4694 ships, 970 with fractures, 24 with the strength deck cracked through, eight broken in two (four of them lost), Schenectady in January 1943. Confirmed in an engineering magazine: two eyebars in each link at Point Pleasant.
+- mm-mech-u5. Fixed: critical length in the description of the inspection figure is 132 mm; one spelling of ratcheting; ISO 12106, 12107 and 12108 printed without a gap. Confirmed: Comet test figures and the Aloha accident (encyclopedia articles), Basquin 1910.
+- mm-mech-u6. Fixed: two unsourced exam claims. Confirmed: temperature limits in the sample of ISO 204:2023; IS 17795:2025 supersedes IS 17795:2022 and IS 3407 Parts 1 and 2:1983 (BIS record); Larson-Miller constant 41.5 in the open article the book links; corner (0.1, 0.1) for Alloy 617 in an open journal article.
+- Standards: all Indian Standards of the mechanical testing committee named in the books agree in number, year and ISO partner with the BIS list dated 1 January 2027. The committee list still shows IS 3407, although the BIS record of IS 17795:2025 names it as superseded.
+- Not confirmed, kept as typical, assumed or textbook values: u1 ranges of modulus, strain rate and m; u2 size effect below about 1 micrometre; u3 hardening slopes, alpha range, brass constants, the factor 700 and solvus points below 300 C; u4 the numbers taken from ASTM E399, E561, E1820 and BS 7448-1 (the texts are not free); u5 constants of Peterson and Neuber, Paris constants, the dates of Gerber, Goodman, Soderberg and Neuber, the text of 14 CFR 25.571 (title only); u6 nickel map constants, the corner (0.3, 0.3) and the guide temperatures of the alloy families.
+- Print: flat drawings beside the 3D models keep their arrowheads in all six books; no book needed the marker repair (u5 already has it).
+- Checker with --ncert --render: OK for all six.
