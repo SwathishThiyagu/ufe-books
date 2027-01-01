@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-thermo-u4 (Thermodynamics of Solutions), batch 3, 1 Jan 2027
+
+- Packet: the 7 subtopics are in a good order and belong to this unit. Three `where` entries (IIT Delhi, IIT Bombay, NIT Surathkal) are whole-course lists, not lists for this unit. The Anna University list also holds the phase rule, Ellingham diagrams and free-energy diagrams, which other units of this subject own. One syllabus lists polymers: Flory-Huggins is covered briefly in the regular solutions chapter.
+- Data read at their source: liquid Mn vapour pressure from NIST-JANAF gas data; Zn, Ag, Cu from the Alcock equations; K_N and the e_N and r_N values from ISIJ Int. 61 (2021); K_H from Tetsu-to-Hagane 52 (1966); hydrogen in aluminium from Metals 10 (2020) 368; e_S values from PMC7512372; Si from ISIJ Int. 54 (2014); C and O from ISIJ Int. 53 (2013).
+- Not confirmed: measured subregular parameters of Al-Zn (the database site could not be opened), so the subregular example uses a model alloy. K = 500 for [C] + [O] = CO at 1873 K is a rounded value given as data in the question. The remark that flat steels hold 40 to 80 ppm N is general knowledge without a source. Not used: the e_H values of the 1966 paper, which did not agree with each other.
+- All alloys called A and B are model alloys with made-up data.
