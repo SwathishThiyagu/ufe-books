@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-power-u3 (Diesel, Gas Turbine and Combined Cycles)
+
+- 6 chapters in packet order, 27 figures (21 drawings, each with its own phone version, and 6 drawings with a 3D model). Every number is computed; steam data are IAPWS-IF97.
+- Packet: the old `out` path in the packet file is from the 03_Books layout; the queue path was used. The Anna Univ `where` entry is an instrumentation course (CIC342) that hardly covers diesel plants. The NIT entry has an empty title. `usual_sem` is empty, so the book has no semester chip.
+- Syllabus gaps: none of weight. Gas turbine testing is not in the packet and is only touched through correction factors. IGCC and the air standard cycles sit inside the chapters that own them.
+- Not confirmed and left out: ISO 3046-1 reference values, ISO 15550, CPCB numeric limits, editions of El-Wakil, Horlock and Kehlhofer.
