@@ -1197,3 +1197,9 @@
 - All 7 subtopics written, none on hold. 7 examples-and-exercises chapters, 25 figures (18 have a second drawing for phones), 7 models to turn.
 - Packet: tests of greases and lubricants and the re-refining of used oil are course topics without a subtopic of their own; they are covered in the properties and base-stock chapters. The packet still has an old 03_Books output path.
 - Not confirmed on a primary source: the Barnes-Moss (1975) and direct-injection diesel fmep fits (taken as quoted in later texts); SAE J300 May 2024 was not read, so the limits are those of the 2021 edition; the text of IS 5759:2006 was not available; coolant change intervals are usual values.
+## au-fuels-u3 (Combustion Thermochemistry and Kinetics) new book, 1 Jan 2027
+
+- Packet note: the one college list for this unit also names fuel types, fuel production, coal characterization and propellants, which belong to other units, and mass transfer, which no subtopic of the packet has. Fick's law and the Stefan problem are taught in the chapter on property relations. Kinetics chapters have no college list behind them in the packet.
+- Numbers: every example is computed in Python first; gas properties from NASA polynomials (GRI-Mech 3.0 thermodynamic data), spot-checked against JANAF tables for three gases.
+- Not confirmed: the original Westbrook and Dryer paper was not opened, so A = 4.84 × 10⁹ for propane is given as data (exponents and activation energy were confirmed in a later article); Heywood and Mishra book details were seen in search results only; the hydrogen explosion-limit curve is the writer's own computation (GRI-Mech 3.0 rates with an assumed wall loss), and the caption says so.
+- No open exam papers were used for the question kinds; they come from standard textbooks and the syllabus list.
