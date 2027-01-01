@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u6 (Propulsion and Space Flight), 1 Jan 2027
+
+- Written new from the packet: 9 chapters, 68 chapter examples and 110 exercises, 5 mixed examples and 12 mixed exercises, 14 bank questions with full answers, 25 figures (8 of them a drawing beside a 3D model).
+- Checked by a second route: orbits and time of flight by step-by-step integration, rocket stages by summing small burns, drag decay and the wheel turn by integration, joined burns as vectors.
+- Chosen for teaching and marked so in the book: engine data, the density at 400 km (3 × 10⁻¹² kg/m³), typical ranges in the tables. The launcher drawing is close to LVM3 outside; its insides are simplified.
+- Could not be opened from here (network): isro.gov.in, nasa.gov, esa.int, faa.gov. LVM3 and PSLV data are from Wikipedia, debris numbers from the ESA report on sdo.esoc.esa.int, SPADEX and Aditya-L1 from the Press Information Bureau.
+- Packet notes: `unis` lists Anna for jet engines and for Kepler's laws, but `where` has only the SRM and Manipal entries. `out` in the packet still has the old 03_Books path; queue.json has the right one. Weapons are not in the topics, and nothing was left out.
