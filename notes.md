@@ -1190,3 +1190,11 @@
 - Packet: the old `out` path in the packet file is from the 03_Books layout; the queue path was used. The Anna Univ `where` entry is an instrumentation course (CIC342) that hardly covers diesel plants. The NIT entry has an empty title. `usual_sem` is empty, so the book has no semester chip.
 - Syllabus gaps: none of weight. Gas turbine testing is not in the packet and is only touched through correction factors. IGCC and the air standard cycles sit inside the chapters that own them.
 - Not confirmed and left out: ISO 3046-1 reference values, ISO 15550, CPCB numeric limits, editions of El-Wakil, Horlock and Kehlhofer.
+
+## me-power-u3 (Diesel, Gas Turbine and Combined Cycles), Fact check, 1 Jan 2027
+
+- Checked: all 58 worked examples and 91 questions; every numerical answer recomputed in Python.
+- Fixed: loss at 1000 m altitude 11.3 %; regenerator limit at pressure ratio 12.8; best-work pressure ratios 11 and 18; heat rate change for a 10 K hotter inlet −0.3 %; cogeneration rule of 45 % dated 2009; three sentences about examiners and syllabi without a source; outline of 710 figure labels, where a piece of template code had been left in the style.
+- Sources: links that did not open are replaced by pages that were opened.
+- Not confirmed: ISO 8528-1 and ISO 3977-2 full texts (title, edition and ratings only); later editions of the cogeneration rule.
+- Checker (`--ncert --render`): OK.
