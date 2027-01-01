@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-thermo-u1 · Thermodynamics and Kinetics of Materials, Foundations: Laws of Thermodynamics
+- 9 chapters, 37 figure blocks (27 drawings and graphs, 10 drawing-and-3D pairs), 10 3D models, 68 examples and 134 exercises with the mixed set. Checker with --ncert --render: OK.
+- Packet, Anna (ML3302): the `where` entry for units 1, 2 and 3 is always the college's unit 3 (auxiliary functions); its own units on the first and second laws are missing.
+- Packet, IIT Delhi, IIT Bombay and NIT Surathkal: the `where` entry is the whole-course topic list (40, 25 and 40 topics), repeated for every unit, unit number 1, empty title. Surathkal's free energy function tables and Ellingham diagrams therefore show up under unit 1.
+- Packet, unit 6: its subtopics are credited to IIT Bombay (Process Kinetics and Transport), but that course has no `where` entry there (only NIT Trichy has).
+- SRM and IIT Madras are in `taught_at` but have no comparable course listed; SRM's "Thermodynamics of Nanoscale Systems" is a different course.
+- "Adiabatic flame temperature" sits in unit 3 although it needs only Hess's and Kirchhoff's laws of unit 1.
+- Spelling in the packet: "Auxillary" (Auxiliary), "Clayperon" (Clapeyron), "Kirchoff" (Kirchhoff).
+- Not confirmed at an opened source, so given in the book as data ("Take ..."): heat capacity equations of Cu and O2; expansion coefficient and compressibility of Cu and Al; densities of Al at melting; Pt100 constants; heat of combustion of benzoic acid; some fusion and vaporisation heats in exercises; electronic heat capacity constants of Al and Ag.
