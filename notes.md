@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u5 (Laser Metrology and Coordinate Measuring Machines), 1 Jan 2027
+
+- New book: 8 chapters, 11 drawings paired with turnable 3D models and 16 more drawings. Every number was computed in code and checked by a second route. No chapter is on hold.
+- Packet: one `where` entry (NIT Trichy) lists comparator and surface-texture topics that mostly belong to other units of the subject. The subtopic list itself needed no change.
+- Standards confirmed from the BIS lists and the sample pages: IS 15635 (Part 2):2014 = ISO 10360-2:2009, IS 15635 (Part 5):2024 = ISO 10360-5:2020, IS 2063 (Part 2):2016 = ISO 230-2:2014, IS 2063 (Part 3):2023 = ISO 230-3:2020, IS 2063 (Part 4):2023 = ISO 230-4:2022, IS 1878 (Part 1):1993, ISO 1708:1989.
+- Not confirmed against a full text: the detailed acceptance-test steps of ISO 10360-2 (only a general sentence is used), ISO 230-2:2014 (only a draft sample was read), IEC 60825-1 beyond class 2 up to 1 mW, newer editions of R. K. Jain's book, the 2023 approval of LIGO-India, the air correction values (computed with the modified Edlén equation of Birch and Downs, 1994; the NIST page that documents it could not be opened), and the suggested numbers of probing points (given as good practice, not as a rule). Machine data in the examples are typical or made up.
+- Sites the network refused: NIST, ISO, BIPM, ANSI store, Mitutoyo, Renishaw, Zeiss quality forum, PMC, Law Resource, and the OUP India and Routledge pages.
