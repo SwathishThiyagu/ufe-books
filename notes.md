@@ -1190,3 +1190,11 @@
 - Packet errors: one `where` list for this unit is a tolerance analysis unit (only process capability fits here), and another is a powder metallurgy and forming list that does not belong. No list covers the statistical quality control topics themselves, so the depth follows the standard textbooks.
 - Standards, from the lists of the Bureau of Indian Standards (MSD 3, MSD 2), December 2026: IS 397 (Part 10):2024 = ISO 7870-2:2023 for Shewhart charts, with IS 397 Parts 1 and 2 of 2003 withdrawn; IS 2500 (Part 1):2000 = ISO 2859-1:1999, 2 amendments; IS 10645 series = ISO 22514; IS 10708:2017; IS 4905:2015; IS 12801:1989 and SP 28:1994 withdrawn.
 - Not confirmed: the tables of ISO 2859-1:2026 (third edition, January 2026) could not be opened, so the plans follow the 1999 text and the book says so; the 2 amendments of IS 2500 (Part 1) were not read; the exact quality definition in ISO 9000:2026 was not seen (the book gives the sense of the 2015 wording and says so); IS 10708:2017 was seen by title only, its 1985 edition was read.
+
+## me-metro-u6: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 67 worked examples and 176 questions; the chart constants for n = 2 to 10 by integration; the normal, Poisson and hypergeometric values, OC and AOQL points. No wrong answer found.
+- Fixed: the definition of quality is now quoted from ISO 9000:2026, which keeps the 2015 words; year of Montgomery's 8th edition is 2020. The constants table shows a scroll hint on a phone.
+- Confirmed: ISO 2859-1:2026, third edition, January 2026 (first pages); IS 10708:2017 and IS 18901:2024 on the BIS list.
+- Stays unconfirmed: the tables of ISO 2859-1:2026 and the two amendments of IS 2500 (Part 1) were not read, and IS 10708:2017 was seen by title only; the book says so. The BIS list of the statistics committee was not opened again.
+- Checker with --ncert --render: OK.
