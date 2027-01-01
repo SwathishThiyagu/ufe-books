@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u5 (Launch Vehicle Dynamics and Staging), 1 Jan 2027
+
+- All 9 chapters written, none on hold. 32 drawings and graphs plus 14 turnable 3D models, 70 to 80 worked examples in all, 13 exercises in each chapter, a mixed set and a question bank with full answers.
+- Packet: the first subtopic's heading names missiles. The book keeps the heading and treats civil launch vehicles, sounding rockets and spacecraft only. Suggested wording: "Classification of launch vehicles". The packet has no `where` lists, so the depth follows the subtopics and the standard textbooks. No other error found.
+- The teaching launcher and the sounding rocket are made up and said to be so. Their flights were computed by numerical integration with the equations of the book and the International Standard Atmosphere; the three-dimensional equations of motion were tested against an integration in Cartesian coordinates.
+- Facts on PSLV, GSLV, LVM3, SSLV, Rohini, Falcon 1 and Ariane flight V88 come from Wikipedia. The makers' and agencies' own pages could not be opened from this workspace, so these data are not confirmed at the primary source. Two textbooks (Hale; Cornelisse) could not be confirmed and are not listed.
