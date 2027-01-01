@@ -1190,3 +1190,10 @@
 - Packet errors: `out` says 03_Books/… while queue.json says books/…; one syllabus list mixes lab practices and case study items with the theory; "origin offered and moments" is a garble of "origin of forces and moments"; one list puts rolling resistance factors and central tyre inflation here, though they belong to Tyre Mechanics (both are covered briefly in this book).
 - Question kinds come from the packet's topic lists and standard exercises: no open exam papers for this unit were found.
 - Not confirmed at the original source: the blockage correction of a quarter of the area ratio (seen only in a search title of the wind tunnel handbook; the book calls it a simple estimate); SAE 840300 (Ahmed body), abstract seen in search results only; SAE J1594 on where the axes start, text not seen; ISO 20270, ISO 21448 and ISO 26262 named from knowledge in "Beyond the syllabus" boxes; the Indian rules for trucks, vehicle sound alerts (AVAS) and the Level 2 driver assistance draft read on news and compliance sites, not in the Gazette.
+
+## Fact check: au-vd-u6, 1 Jan 2027
+
+- Recomputed in Python: 330 values. No wrong answers.
+- Fixed: SAE J3016 has a new edition of September 2026 (six levels kept); the caption of the ABS stop now gives the smallest brake torque (520 N m) without which 35.1 m cannot be found again; the caption of the friction curves says why its dry peak is above the 0.85 of the other books.
+- Confirmed in the Gazette: vehicle sound alerts, G.S.R. 07(E) of 2 January 2026 (AIS-173, 1 October 2026 and 2027); emergency braking, lane departure, drowsiness and blind spot systems with their dates, G.S.R. 834(E). Links changed to the Gazette. Also confirmed: 40 CFR 1066.310, FMVSS 126 limits, ISO 15622:2018 time gaps, friction curve constants, 2.6 percent drag per foot of gap.
+- Stays unconfirmed: the blockage estimate of a quarter of the area ratio (the book calls it a simple estimate); text of the correction G.S.R. 862(E); drag values of the Ahmed body at the original paper (link taken out, title kept); SAE J1594; ISO 20270, 21448 and 26262 are only named. ISO 15622 is being revised (draft of May 2026).
