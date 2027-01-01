@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u2 (Orbits in Three Dimensions), written new on Opus 5.6, 1 Jan 2027
+
+- All 5 subtopics written, none on hold. 7 models to turn beside exam drawings (drawn by a small SVG viewer inside the page, no outside library) and 15 more drawings. Coast lines: Natural Earth, public domain.
+- All numbers computed in Python. The node and apse formulas were also tested by integrating the J2 motion step by step (600 x 2400 km, 50 deg: -3.15 and +2.61 deg/day against -3.14 and +2.60). Sidereal time was cross-checked with the IERS Earth rotation angle.
+- Recent changes in the book, read at the source: CGPM 2026 Resolution 5 (UTC continuous from 20 May 2027, no more leap seconds), IERS Bulletin C 72 (UTC - TAI = -37 s), Legal Metrology (Indian Standard Time) Rules, 2026.
+- Not opened at a source: general precession 50.3 arcsec a year, TDB - TT below 2 ms, solar radiation pressure 4.5e-6 N/m2, the 18.6-year turn of the Moon's node, and the 1 deg a year tilt of geostationary orbits. All are standard textbook values.
+- Packet: `out` still has the old 03_Books path. Every subtopic names at least one syllabus, but "Coordinate systems" and "Regression of nodes" rest on one only. The `where` list has one entry, although three subtopics name two syllabi. Kepler's equation, geographic and topocentric coordinates and the perturbations are in the listed topics but not in the subtopic names; they are covered inside the chapters.
