@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-vd-u2 (Tyre Mechanics), 1 Jan 2027
+
+- New book: 9 chapters, 26 figures (9 with a 3D model), 61 worked examples, 127 exercises, 13 question bank questions. Checker OK with --ncert --render. No chapter on hold.
+- Not confirmed: the limits in AIS-142 and the text of AIS-154 were not read (the book gives the UN R117 limits and only names the two Indian standards). The temperature factor of ISO 28580 (K = 0.008) is question data, not a quotation; a search result showed an ISO 28580:2026 that was not opened, and the book cites IS/ISO 28580:2018.
+- Links not opened in the final test: Wiley, MDPI and energy.gov (blocked by the network settings) and NASA (no response).
+- Assumed values, and the book says so: diesel at Rs 92 a litre and the power-law exponents. The data of the 205/55 R16 tyre used all through are typical values, not those of one product.
+- Packet note: some `where` topic lists describe a whole course or mix in topics of other units (steering geometry, for example). These were left to their own units.
+- The self-aligning torque chapter has 4 examples, the minimum, because it is tagged advanced.
