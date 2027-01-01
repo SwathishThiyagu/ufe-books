@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-mech-u3 (Strengthening Mechanisms), new book, 1 Jan 2027
+
+- Six chapters, 44 worked examples and 80 exercises in the chapters, 5 and 12 in the mixed set, 13 long answers written in full, 25 figures, seven 3D models (rolling pass, pile-up at a boundary, solute atoms in a cell, Orowan bowing and cutting, Bain change, fibre composite, Cottrell atmosphere).
+- Packet: the Manipal entry "Cyclic strain hardening and softening" comes from its fatigue topic and belongs to the fatigue unit, not to strain hardening. The IIT Delhi, IIT Bombay and NIT Trichy entries are whole-course lists. The packet's `out` path is the old 03_Books path; queue.json is right.
+- Symbols: the ASTM/ISO grain size number is written A, because G is the shear modulus; the book says so.
+- Sources opened: Hall-Petch constants and the limit near 10 to 20 nm (Cordero, Knight, Schuh, MIT DSpace); Al-4Cu ageing data (arXiv:1804.09634); strain ageing fit (arXiv:2207.11317); ferrite formula 35 + 58 Mn + 17.4/sqrt(d) (NIST IR 3992); martensite cell sizes (Roberts 1953, quoted in ISIJ Int. 64(2)); IS 513:2008 and IS 1786:2008 texts at archive.org; BIS MTD 3 list for IS 1608 (Part 1):2022 and IS 15756:2022.
+- Kept as typical textbook values, not confirmed on a source: solvus points of Al-Cu below 300 C, hardening slopes G/300 and G/10 000, alpha 0.2 to 0.5, the brass constants 70 MPa and 0.31 MPa sqrt(m), the 700 in Fleischer's formula, solubility limits of carbon in iron. Strengths in the TMT bar, fibre and cutting examples are marked as given or assumed.
