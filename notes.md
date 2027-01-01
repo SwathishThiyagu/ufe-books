@@ -1213,3 +1213,15 @@
 - Fixed: fixed the vapour pressure of zinc at 800 K in the mixed set (387 Pa contradicted the book's own equation: now 336 Pa, answer -38.7 kJ/mol, was -39.6); added one sentence that links the work sign here (work on the system) to the one in the unit on the laws (work by the system).
 - Confirmed: densities of grey and white tin, heats of fusion of Sn and Pb, liquid density of Pb; the van der Waals constant of CO2 was seen only as 3.6 L2 atm-type value, which fits 0.364 SI. Still given as data: heat of grey to white tin, alpha to gamma iron, expansion of lead on melting, solid densities of Al and Bi at melting.
 - Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u3 (Reaction Equilibria and Ellingham Diagrams), 1 Jan 2027
+
+- Packet: no errors found in the unit's topics; only its old output path (03_Books/...) differs from queue.json.
+- Data: the lines, heat contents and free energy functions are fits to or values from the NASA polynomials (NASA TM-4513, read through Cantera). FeO and Fe3O4 use assessed wüstite values, because the NASA entry for stoichiometric FeO gives wrong Fe-O-C equilibria. Flame temperatures of methane (2326 and 2224 K in air, 5166 and 3050 K in oxygen) agree with a published calculation (arXiv 2503.11826).
+- Not confirmed at a source: the year of Le Chatelier's rule (left out of the book); the wüstite and magnetite line coefficients against the original assessment; the ZnO heat capacity equation. The Gibbs energy of Ca2SiO4 formation in the Pidgeon example is marked "assume".
+
+### Fact check of mm-thermo-u3, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (126 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: two printed roundings (ln 1.0417; 151.3 g of scrap), so that the printed steps give the printed answers.
+- Confirmed: heat of formation and entropy of ZnO, 1944 for Ellingham. Still given as data: the lines of wustite and magnetite against the original assessment, the Cp equation of ZnO, the assumed Gibbs energy of Ca2SiO4.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
