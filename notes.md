@@ -1192,3 +1192,8 @@
 - Standards: IS 2796 has a seventh revision in draft, and not all its amendments were read. IS 1460 is dated 2024 in the document read and 2025 in the BIS list. Check both before a later edition.
 - Figures, default and choice: coal tests as a falling mass staircase, not a table; one coal on four bases as stacked bars, not four formulas; refining units as real vessels with the catalyst loop or the temperature profile, not a block diagram; the API and K charts with real compounds; the distillation curve shaded by cut; vapour pressure of a blend against plain averaging; flash point read from the vapour pressure curve and the flammability limit; self-ignition temperature against carbon number; the bracketing line for octane number; the unit map by making and testing, not a ring of boxes.
 - Seven figures have a turning 3D model beside the exam drawing: hydrocarbon molecules, the atmospheric column, alkylation, the bomb calorimeter, the Pensky-Martens cup, the self-ignition flask and the CFR engine.
+## au-fuels-u2 (Lubricants and Engine Friction) new book, 1 Jan 2027
+
+- All 7 subtopics written, none on hold. 7 examples-and-exercises chapters, 25 figures (18 have a second drawing for phones), 7 models to turn.
+- Packet: tests of greases and lubricants and the re-refining of used oil are course topics without a subtopic of their own; they are covered in the properties and base-stock chapters. The packet still has an old 03_Books output path.
+- Not confirmed on a primary source: the Barnes-Moss (1975) and direct-injection diesel fmep fits (taken as quoted in later texts); SAE J300 May 2024 was not read, so the limits are those of the 2021 edition; the text of IS 5759:2006 was not available; coolant change intervals are usual values.
