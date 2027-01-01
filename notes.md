@@ -1191,4 +1191,5 @@
 - Packet note: three of the universities have no entry for this unit, so "advanced" on six of the eight chapters rests on few syllabi.
 - Recent changes used: E8/E8M-25, E399-24, E647-24, E466-21, E1742/E1742M-23, E94/E94M-22; ISO 12737 was withdrawn in 2019, so ISO 12135 is named; ISO 9001:2026 (September 2026); IA9100:2026 (December 2026) replaces the AS, EN and JISQ 9100 texts; Bharatiya Vayuyan Adhiniyam, 2024 and the Bharatiya Vayuyan Niyam, 2026 (in force 1 January 2027).
 - Airworthiness rules (25.303, 25.305, 25.337, 25.365, 25.473, 25.571, 25.613, 25.625, 25.723) were read in copies of 14 CFR, mostly the 2024 edition at govinfo.gov.
+- Not confirmed: the Comet account (including the earlier pressure test of the fatigue test piece) and the Aloha account do not come from the original accident reports.
 - Kept but not checked against the standard itself: ISO 1099 and ASTM E1417, E1820 and E111 are named without a year. Material strengths, K_c, crack growth constants and the X-ray coefficient are rounded teaching values and are given as data.
