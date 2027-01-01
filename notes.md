@@ -1193,3 +1193,12 @@
 - Standards read: IS 2535 (Parts 1 and 2):2004, IS 5037 (Parts 1 and 2):2004, IS 2048:1983 (reaffirmed August 2023).
 - Not confirmed: IS 19153:2025 (identical to ISO 6336) was seen only in the BIS list of committee PGD 33; its text was not opened. It is named only in "Beyond the syllabus" and in the sources. Allowable stresses and service factors are the usual textbook values, not from a standard.
 - Sites refused or not answering: archive.nptel.ac.in, highered.mheducation.com, law.resource.org, khkgears.net, www.roymech.co.uk, gennonotes.github.io, vikramuniv.ac.in, www.formuladen.com, www.geartechnology.com, ntrs.nasa.gov (timed out). Other sources were used.
+
+## au-design-u2 (Spur, Helical and Bevel Gear Design) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 178 numerical answers (65 worked examples, 113 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: differential example, a bend of 12 m radius at 54 km/h is not possible on a road; now 18 km/h with 159.2, 149.9 and 168.4 rpm. Power 2,978 x 5.498 = 16.37 kW (was 16.38). Dynamic load in the comparison table 12,993 N, as in the example before it (was 12,991). Broken link to the BIS list of gear standards repaired.
+- Checked at source: IS 2535 (Parts 1 and 2):2004, IS 5037 (Parts 1 and 2):2004 and IS 2048:1983; the BIS list of committee PGD 33 (1 January 2027) has IS 19153 (Parts 1, 2, 3, 5 and 6):2025 = ISO 6336.
+- Stays unconfirmed: the text of IS 19153:2025; allowable stresses and service factors (usual textbook values).
+- Gap, not filled here: the packet's topic list names worm gears, but the book has no chapter on them.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
