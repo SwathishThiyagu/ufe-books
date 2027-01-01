@@ -1188,5 +1188,5 @@
 
 - Packet: 9 chapters, used as given. The `where` lists also name topics of other units (diffusion, nucleation, heat treatment, TTT and CCT curves, shape memory); they were not taught here. Typos in the lists: "Leaver rule", "face diagram", "Ooling curve", "cooling car". MLL2004 is listed under IIT Delhi; please check.
 - Values used: Fe-C 1493/1147/727 °C with 0.09, 0.17, 0.53, 2.14, 4.3, 0.76, 0.022 and 6.70% C, the same as in the other phase diagram books; Cu-Pb monotectic 955 °C and 37.4% Pb.
-- Not confirmed at a source: 87% Pb for the second liquid of the Cu-Pb monotectic; K-Zn and Na-Zn as syntectic examples; the solubility limits in copper of Zn, Al, Be, Sn and Pb in the Hume-Rothery figure.
+- Not confirmed at a source: 87% Pb for the second liquid of the Cu-Pb monotectic; K-Zn and Na-Zn as syntectic examples; the solubility limits in copper of Zn, Al, Be, Sn and Pb in the Hume-Rothery figure; the Cu-Al eutectoid (565 °C), Pt-Ag peritectic and Al-Zn monotectoid compositions, given in questions as data; the Cu-Au minimum near 910 °C. The NIST phase diagram pages could not be opened (network settings).
 - Cu-Ni, Ag-Cu and Fe-C curves are calculated from published energy models; the ternary system is made up, and the book says so.
