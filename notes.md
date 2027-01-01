@@ -1190,3 +1190,11 @@
 - Packet notes: one list calls IS 12222 and IS 11948 "homologation for steering system"; they are about turning circle and manoeuvrability, and steering effort. The same list holds shock absorber, quarter-car and LQR topics that belong to the ride unit. One list is the description of the whole course. Another includes the vertical dynamics models of the ride unit. `out` has the old 03_Books path.
 - Not confirmed at the source: the year of IS 17128 (Part 3), so the book gives none; ISO 13674-1:2023 and ISO 4138:2021 were seen in listings only; the text of IS 11948:2010 could not be opened; that the maker stopped the sales after the 1997 elk test (standard ESP is confirmed); typical ranges (steering ratio 12 to 20, tyre cornering stiffness 30 to 100 kN/rad, relaxation length 0.3 to 0.7 m, K 1 to 4 degrees per g, weave test near 0.2 Hz) are general engineering values.
 - ISO 3888-2:2011 was withdrawn and replaced by ISO 3888-2:2025; the book uses the new edition.
+
+## Fact check: au-vd-u5, 1 Jan 2027
+
+- Recomputed in Python: 454 values.
+- Fixed: natural frequency of the overloaded car 0.62 Hz (not 0.63) in the table and the long answer; error of the 18 degree linkage "about 0.4 degrees" (largest 0.42); figure description 31.1 degrees.
+- Fixed: year of IS 17128 (Part 3) is 2021; Part 5:2026 added. After the 1997 elk test the maker stopped the production until February 1998 (confirmed). Cornering stiffness range 30 to 120 kN/rad, as in au-vd-u2.
+- Confirmed: IS 12222:2011, IS 11948:2010, IS 12159:2018 (BIS list), ISO 3888-2:2025, ISO 13674-1:2023, sine with dwell limits (35 and 20 percent), rollover thresholds of cars and light trucks.
+- Stays unconfirmed: text of IS 11948:2010; the 95 percent share of tripped rollovers and the truck rollover table were not read again (sites refused by the network); typical ranges (steering ratio 12 to 20, K 1 to 4 degrees per g, weave test near 0.2 Hz).
