@@ -1183,3 +1183,74 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-phys-u1 (Crystal Structure and Crystallography), 1 Jan 2027, first unit of the subject: packet audit
+
+- Packet: the Anna `where` lists of this subject come from "Heat Treatment of Metals and Alloys" (steel transformations for unit 1, case hardening for unit 2), although Bravais lattices, voids, Miller indices and the stereographic projection are credited to it. Its Physical Metallurgy course is the one to compare. Unit 4 has Anna credits but no Anna `where` entry.
+- NIT Trichy is credited with all nine subtopics of this unit but has no `where` entry here. The IIT Bombay and IIT Delhi entries are whole-course descriptions repeated in several units. The NIT Surathkal unit 1 list mixes topics of units 1, 3 and 4.
+- SRM typing errors: "Leaver rule", "face diagram", "green structure", "cooling car", "Diffusion n in solid".
+- Topics that syllabi list but no subtopic names, covered inside the chapters: zone axes, ordered structures and Strukturbericht symbols, silicates and Pauling's rules, quasicrystals, liquid crystals and 2D materials, angles between planes, non-cubic spacings. Unit 5 "Strengthening mechanisms" overlaps mm-mech unit 3. The packet's `out` path is the old 03_Books path.
+- Facts checked at a source: change temperatures of Fe, Ti, Zr, Co, Sn, ZrO2, SiO2; lattice constants at 20 C; crystal definition (IUCr); quasicrystal date (Nobel press release); 230 and 73 space groups; 32 point groups.
+- Not confirmed at a source: a = 0.2904 nm for alpha iron at 912 C (estimated from mean expansion, given as question data); Shannon radii of Cs+ (CN 8), Si4+ (CN 4); the Wikipedia infobox was used for lattice constants because crystallography.net and janaf.nist.gov are refused by the network settings.
+- Also not confirmed at a source: most facts in the "Beyond the syllabus" boxes (dates, database sizes), written from general knowledge.
+
+## mm-phys-u2 (Crystal Defects and Diffusion), 1 Jan 2027
+
+- Packet: the `out` path starts with 03_Books (old layout); the book is in books/nano/mm-phys. The Anna `where` entry is the case hardening unit, so only its use of Fick's laws fits here. The SRM entry mixes in solidification topics. The IIT Delhi and IIT Bombay entries are whole-course lists.
+- Chapters: all 9 subtopics, none held. Kroger-Vink notation (point defects) and uphill diffusion (Kirkendall chapter) were added inside chapters because the lists ask for them.
+- Checked at a source: the Kirkendall experiment in Shewmon, Diffusion in Solids (1963, archive.org); Darken's weld experiments at 1050 C (AIME Transactions 180, 1949, archive.org); stacking fault energies in three arXiv papers.
+- Not confirmed at a source, given as typical textbook values: the critical resolved shear stresses, the D0 and Q table, the stacking fault energies of brass and austenitic steel. ASTM E112 (2025 edition) was seen only in search results; IS 4748:2021 and ISO 643:2024 come from the batch brief.
+- Left out because no source could be opened: temperature and total time of the 1947 Kirkendall run, and the vacancy energy measured by Simmons and Balluffi.
+
+## mm-phys-u3 (Solid Solutions and Phase Diagrams), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. The `where` lists also name topics of other units (diffusion, nucleation, heat treatment, TTT and CCT curves, shape memory); they were not taught here. Typos in the lists: "Leaver rule", "face diagram", "Ooling curve", "cooling car". MLL2004 is listed under IIT Delhi; please check.
+- Values used: Fe-C 1493/1147/727 °C with 0.09, 0.17, 0.53, 2.14, 4.3, 0.76, 0.022 and 6.70% C, the same as in the other phase diagram books; Cu-Pb monotectic 955 °C and 37.4% Pb.
+- Not confirmed at a source: 87% Pb for the second liquid of the Cu-Pb monotectic; K-Zn and Na-Zn as syntectic examples; the solubility limits in copper of Zn, Al, Be, Sn and Pb in the Hume-Rothery figure; the Cu-Al eutectoid (565 °C), Pt-Ag peritectic and Al-Zn monotectoid compositions, given in questions as data; the Cu-Au minimum near 910 °C. The NIST phase diagram pages could not be opened (network settings).
+- Cu-Ni, Ag-Cu and Fe-C curves are calculated from published energy models; the ternary system is made up, and the book says so.
+
+## mm-phys-u4 · Nucleation, Growth and Solidification (checker OK)
+- Packet: no errors found. It has no `where` lists, so depth and wording follow the standard textbooks and common Indian exam question kinds.
+- Books and standards checked: Porter/Easterling/Sherif 4th ed. 2021; Raghavan 3rd ed. 2015; Dantzig/Rappaz 2nd ed. 2017; IS 2763:1999 (reaffirmed 2024) and IS 12938:1990 opened; IS 4748:2021 rests on ISO 643:2019; silicon partition coefficients from a 1978 NASA report.
+- Not confirmed at the original source: Turnbull's 1950 interface energies and largest undercoolings (given as textbooks quote them); Ransley and Neufeld's 1948 hydrogen solubility equations (widely quoted); the dates of Ehrenfest 1933 and Buerger 1951 and the name of the Dash neck.
+- Chosen example values, said so in the text: diffusion data, interface constants, arm spacing law, eutectic spacing constant, chosen nucleation and growth rates of the TTT example.
+
+## mm-phys-u5 (Solid-State Transformations and Annealing), 2 Jan 2027
+
+- New book: 9 chapters, 37 figures (11 of them with a 3D model beside the drawing), 70 worked examples in the chapters and 5 mixed, 116 exercises in the chapters and 12 mixed. All numbers computed in Python. Checker: OK with --ncert --render.
+- Packet: titles, order and ids fit. Some topic lists in `where` belong to other units: one syllabus gives steel heat treatment here (Unit 6 in our split), another gives crystal defects and diffusion (Unit 2), and another solution thermodynamics and phase diagrams (Unit 3). No syllabus gap was found inside the nine chapters.
+- Figure choices: computed curves (solvus, cutting and looping, ageing at three temperatures, regular solution G-X with binodal and spinodal, growth rate, order parameter, Koistinen-Marburger, stress-temperature, cold work, Read-Shockley, JMAK, grain growth with Zener limit, Hall-Petch, Ashby-Orowan) give their input values in the caption. Sketches say that they are sketches.
+- Checked at an opened source: theta-series lattice parameters, Guinier 1938, copper solubility near the eutectic, massive transformation in Cu-Zn, Cu3Au ordering at 390 C, martensite shape strain and the Koistinen-Marburger equation, NiTi lattices, superelastic limits, the no-recrystallisation temperature formula, the Ashby-Orowan equation.
+- Not confirmed at a source: the M_s formula of Andrews, the lattice formulas of Fe-C martensite, solvus values below the eutectic (0.45 wt% at 300 C), CuZn ordering at about 460 C, Hall-Petch constants, factors for Mn and Si in solution, interface energy ranges, the 0.324 J/m2 boundary energy of aluminium, precipitation sequences of alloys other than Al-Cu, and the years of the Cahn and Hillert theories. The edition of Raghavan is not given for the same reason. No Indian Standard is quoted.
+
+## mm-phys-u6 (Heat Treatment of Steels and Alloys), new book, 1 Jan 2027
+
+- Packet: all 9 subtopics written, in packet order. Notes on the data: one syllabus list names "tempering" twice; the packet's `out` is the old 03_Books path (the queue path was used); one matched course is a phase-equilibria course that fits this book only through "TTT diagram of steel".
+- Standards, edition in force from the BIS MTD 22 list (1 Jan 2027), with the open copy actually read: IS 13417:2024 (read 1992), IS 3848:2024 (read 1981), IS 6416:2022 (read 1988), IS 13655:1993, IS 12366:1988 and IS 8860:1978 (all reaffirmed 2023), IS 14598:1998. The newest editions of IS 13417, 3848 and 6416 could not be read; the sources section says so.
+- TTT diagram: one teaching diagram for 0.8 % C steel, used by every example. It passes through the start and finish times at 704, 649 and 566 °C in NBS Monograph 88 (1966); the rest follows the usual shape. The CCT curves are computed from it with Scheil's rule (fully pearlitic below 37 °C/s, critical rate 133 °C/s).
+- Not confirmed at a source this session (standard literature values): Andrews M_s, Steven-Haynes B_s, the Ac1 and Ac3 formulas, Koistinen-Marburger 0.011, the ASTM A255 hardenability factors, pearlite spacing and strength relations (S ΔT = 8.0 µm K; 139 + 46.4/S MPa), the Zener growth data, Harris depth formula, carbon activity and CO/CO2 constant, diffusion coefficient of carbon in austenite, Hollomon-Jaffe C = 20, tool-steel, Cu-Be and nickel-alloy temperatures.
+- Numbers: all computed in Python; the printed sums were evaluated again from the finished page (397 sums; the one slip found, a last digit, was corrected).
+- Figures: 38, of which 7 are turning models (pearlite colony, quench tank, Jominy rig, BCT cell, induction coil, pit furnace, graphite shapes), each with its flat drawing beside it. All drawn for this book, no photographs.
+- Viewer: the print stills of the flat drawings lost their arrowheads. `el.printAll` copies the drawing with `dg.cloneNode(true)`; the copy's `url(#id)` then finds the marker in the original drawing, which print CSS hides, so no arrowhead is drawn. Fixed here by one added statement after `c.dataset.step=i+1;`: `c.innerHTML=c.innerHTML.replace(/( id="|url\((?:&quot;)?#)/g,'$1p'+i);`. Tested on the project drafts of 1 Jan 2027: ae-prop-u3, me-power-u5 and ch-model-u6 have the fault.
+
+## Fact check: Physical Metallurgy and Phase Transformations (mm-phys-u1 to u6), 1 Jan 2027
+
+How: every printed sum was evaluated again from the page text, and the worked examples, exercises, mixed questions and bank answers were recomputed in separate Python from the numbers in the questions (sums read / answers recomputed: u1 263/145, u2 405/94, u3 371/192, u4 363/234, u5 348/219, u6 408/167). The full text of all six books was read for definitions, formulas and contradictions. Checker with --ncert --render: OK for all six. Phone width 390 px: nothing runs out of the page. Print view: arrowheads are present in all six; only u6 makes printed copies of its flat drawings, and it already has the id fix.
+
+Fixed
+- u1: the 0.3647 nm of gamma iron is now marked as the value at 912 C; "BCC iron takes more volume for each atom" now says "at the same temperature".
+- u2: doubling of D near 1000 K with 200 kJ/mol needs about 30 K (was 29 K); the example with Q = 124 kJ/mol for aluminium now explains why the table has 144.
+- u3: solubility of silver in copper 4.9 at% (was 4.5; figure, question and answer); critical temperature for 25 kJ/mol 1503 K (was 1504); the peritectoid is written alpha + gamma -> beta in the summary and the bank, as in the chapter.
+- u4: solubility limit of copper in aluminium 5.65 % (was 5.64, four places), as in u5 and u6; the boundary carbon contents of the ferrite growth example are now given as assumed values.
+- u5: no change.
+- u6: bainite after 300 s is 70 % (was 71 %); eutectic temperature 1147 C (was 1148), as in u3; process annealing of a door panel 650 to 700 C (was 700 to 800, above the range in the chapter and above A1); carbon formula for D_I limited to 0.55 % C and the nickel factor to about 2 %; the Hall-Petch constant 17.4 explained against the 0.74 MPa root m of u5; the table of equivalent Jominy distances marked as an estimate; two lines about what is "often asked" taken out.
+
+Confirmed at a source that was opened: Andrews M_s and Koistinen-Marburger 0.011 (Cambridge MAP pages); Steven-Haynes B_s (Total Materia); D_I factors (Metallurgical Engineers Handbook page; the factors of the ASTM A255-10 sample example agree); S dT = 8.02 um K (abstract, Springer BF03161825); c/a = 1 + 0.045 C (arXiv 2002.01142); beta brass ordering 741 K (arXiv 0705.4382); Cu-Pb second liquid 87 % Pb (phase diagram textbook chapter); K-Zn syntectic (himikatus.ru); silver in copper 4.9 at% (Springer s11669-020-00781-w); interface energy ranges, 0.324 J/m2 for Al and 0.625 J/m2 for Cu (textbook table); Hall-Petch 70 MPa and 0.74 MPa root m for mild steel (Wikipedia); IS 210:2009, 1865:1991, 14329:1995, 3848:2024, 6416:2022, 4748:2021, 13417:2024, 12366:1988, 8860:1978, 13655:1993, 14598:1998 (BIS lists). ASTM E112-25 is listed in the ASTM store (search result).
+
+Still not confirmed at a source
+- u1: a = 0.2904 nm of alpha iron at 912 C; radii of Cs+ and Si4+; facts in the "Beyond the syllabus" boxes.
+- u2: critical resolved shear stresses, D0 and Q table, stacking fault energies (given as typical values).
+- u3: Na-Zn syntectic; limits in copper of Zn, Al, Be, Sn and Pb; Cu-Al eutectoid, Pt-Ag peritectic, Al-Zn monotectoid data; Cu-Au minimum.
+- u4: Turnbull's interface energies and undercoolings; Ransley and Neufeld's equations; dates of Ehrenfest and Buerger; IS 2763:1999 and IS 12938:1990 were not found in the lists opened.
+- u5: separate a and c formulas of martensite and the austenite one; solvus values below the eutectic; factors for Mn and Si in solution; sequences of alloys other than Al-Cu; years of the Cahn and Hillert theories.
+- u6: Ac1 and Ac3 formulas; 139 + 46.4/S; Harris depth; carbon activity (the CO/CO2 constant agrees with a standard free-energy equation); D of carbon in austenite; Hollomon-Jaffe C = 20 for all steels (one page gives 15 to 21); tool-steel, Cu-Be and nickel-alloy temperatures; the newest editions of IS 13417, 3848 and 6416 were not read.
