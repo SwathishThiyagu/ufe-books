@@ -1191,3 +1191,11 @@
 - 6 chapters, 22 figures, 7 of them with a 3D model beside the drawing; 53 worked examples, 107 exercises and 14 bank questions with full answers. Every number comes from Python scripts.
 - Checked on an opened source: 14 CFR 25.149, 25.237, 25.473, 25.479, 25.485, 25.493, 25.499, 25.561, 25.723, 25.733, 25.803 and others in a Part 25 reprint (amendments to 25-129); NASA landing gear integration report (1997); FAA-H-8083-1A (2007).
 - Not confirmed on an opened source: the approximate group weight factors, tyre statistics and shock absorber efficiency table (standard textbook values); gear load factor 4.5 in the statistical equation; the older 14 CFR 23.473 sink rate formula; 5° rotor burst angle; the 60 % landing factor; about 250 km/h as the border between fixed and retractable gear. The current eCFR text could not be opened.
+
+## Fact check: ae-design-u5, 1 Jan 2027
+
+- Recomputed 607 values in Python; weight and balance tables, loading loop and oleo figure rebuilt.
+- Fixed: nose load of the trainer now adds up as printed (10 791 x 0.40/2.10 = 2055 N); tyre of the 90 t airliner 108 cm; fixed or retractable gear: 280 to 370 km/h (150 to 200 knots, Kitplanes) in place of "about 250 km/h" in two places; spread angles of rotor pieces from FAA AC 20-128A (1997) added. Sources added for these and for the old 23.473.
+- Confirmed on opened pages: 14 CFR 25.149, 25.237, 25.473, 25.479, 25.485, 25.493, 25.499, 25.561, 25.631, 25.723, 25.733, 25.803 and the old 23.473; ACR-PCR from 28 November 2024 (ICAO; the EASA states apply it later); 60 % landing rule (121.195); Air Midwest 5481; gear load factor 0.7 to 1.5, overturn angle 63 degrees, tyre allowances 7 % and 25 % (NASA report).
+- Still unconfirmed: approximate group weight factors, tyre size statistics, absorber efficiencies and the ultimate gear load factor 4.5 (standard textbook values, credited to the textbook).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
