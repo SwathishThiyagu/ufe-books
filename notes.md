@@ -1183,3 +1183,22 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-func-u1 (Electrons in Solids: Band Theory), 1 Jan 2027, Opus 5.6
+
+- Checker: OK with --ncert --render. 7 chapters, 23 figures (48 drawings counted one by one), 4 models that turn (k-space and Fermi sphere; fcc, bcc and sc zones; a band as a surface; electron pockets of silicon). Examples / exercises per chapter: 7/12, 8/13, 7/12, 7/12, 7/12, 7/12, 8/13; mixed 5/14; question bank 12, all answers written out.
+- Every number computed in Python, then the printed chains (189 pairs) read back from the text and evaluated again. Curves are computed: finite well and barrier solved exactly, Kronig-Penney for every P, plane-wave bands for the three zone schemes, silicon and gallium arsenide with the 1966 pseudopotential values (computed Si gap 0.82 eV; the caption says that 1.12 eV is measured).
+- Fact check. Textbooks: Kittel; Ashcroft and Mermin; Hummel; Kasap; Yu and Cardona (titles and editions confirmed on the web, the texts themselves were not opened). Opened pages: Cohen and Bergstresser 1966; Ioffe data base for Si, Ge and GaAs (gaps, masses, N_c, n_i); OpenStax University Physics 3, free electron model and band theory; DoITPoMS Brillouin zones; a solid state problem sheet for fcc brass (limit 1.38 electrons per atom).
+- Not confirmed from a source this session: gaps of InSb (0.17 eV) and CdS (2.42 eV); hole conductivity mass of silicon 0.38 m; mobilities of Si and GaAs; the conductivity of copper, gold and aluminium; "about 2 micrometres of GaAs" and "100 to 200 micrometres of silicon" for solar cells; edition of Kasap (given without one). The Ioffe page lists 1.18 m for the density-of-states mass of silicon electrons at 300 K; the notes use 1.08 m from the two pocket masses and say so.
+- Title tag keeps "Unit 1" because the checker asks for it; no unit or chapter number is visible on the page.
+- Question kinds: no exam papers were at hand, so "often" is judged from the syllabus lists. Each often kind has an example or a fully written long answer; derivations have one example and a second version in the question bank, not two exercises.
+- Figures, default and choice: bands drawn by pseudopotential instead of two sketched parabolas; Fermi sphere as real k points instead of a plain ball; fcc zone as drawing and model from the same side; metals and insulators on one energy scale with true gaps instead of three equal boxes; the hole as a row of filled states that shifts in a field instead of a plus sign.
+
+Packet audit, all six units of mm-func (first unit of the subject):
+- U1 to U5: the entries of ELL2303 (31 topics) and MM 333 (40 topics) are whole-course lists, repeated in every unit as "unit 1".
+- U1: subtopics credit anna, but there is no anna entry in `where`. The nitt topic "specific materials used as conductors" belongs to unit 2.
+- OML352 unit 4 and MTPC24 unit 4 appear in no packet; Superconductivity (U2) is credited to nitt without a source list.
+- OML352 unit 1 (Dielectric Materials) says "Ferromagnetic / anti-ferromagnetic materials ... spontaneous polarization, curie point": almost certainly "ferroelectric / antiferroelectric".
+- U6: only manipal is in `where`, although anna, nitt and nitk are credited. The MET 4310 list is also a whole course, repeated in U3, U4 and U6.
+- nitc is in taught_at and main_course_at without a course name; the SRM code UPY23G05T looks like a science-degree course. Neither is in syllabi_compared.
+- Topics in the lists but in no subtopic: recombination and generation, drift and diffusion, MOS capacitor, Hall effect, plasma resonance, thermal properties. The Hall effect is now taught in U1, Effective mass and charge carriers. "Direct and indirect gap" (U2) overlaps the bands of U1.
