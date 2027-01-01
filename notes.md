@@ -1192,3 +1192,11 @@
 - Unit 5: electronically controlled air suspension is not named. Unit 6: EBD, ESP, TCS, parking and engine brakes and power-assisted brakes are not named.
 - Checked on a source that opens: axle limits S.O. 3467(E), 2018 and vehicle dimensions G.S.R. 414(E), 2020 (PIB press notes); categories M and N, IS 14272:2011 (archive.org); platforms (Wikipedia).
 - Left out because no source that opens confirms it: the legal 60% limit on rear overhang (in the book it is a design value given in the question), the legal width and rigid-truck length, the rule on automatic control of lift axles, and maker data for one truck frame and one 6 x 2 model. IS 5986:2017 is named from a search result, not read.
+
+## au-chassis-u1 (Vehicle Layout, Frames and Axles): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 320 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the rear-drive hill rule (tan θ larger than μ itself); one shear step (8.993 × 4.2, −23.67); 2 × 11 039 = 22 078 N m in two places; the lift-axle example (a bare "less than" sign, and 17.69 t now compared with the 21 t tandem limit); the effect of raising a pusher axle (front heavier) and a tag axle (front lighter); MQB dated 2012, first under the Audi A3; the front axle share of a loaded and an empty truck; the load case for the axle beam (hard braking or a heavy bump).
+- Confirmed: axle loads S.O. 3467(E) and dimensions G.S.R. 414(E) (Press Information Bureau), IS 5986:2017 (title).
+- Still not confirmed: a legal limit of 60% on rear overhang (the book uses it only as a design value given in the question). Ranges called typical are general textbook values.
+- Checker with --ncert --render: OK. No chapter on hold.
