@@ -1186,7 +1186,8 @@
 
 ## ae-design-u2 (Data Collection and Weight Estimation), 1 Jan 2027
 
-- Draft ready for its check: 7 chapters, 20 drawings and charts, 7 3D models, 47 chapter examples and 87 exercises, mixed set 5/13, 15 full long answers. Written with Opus 5.6.
+- Passed its check by the main chat on 1 Jan 2027: 7 chapters, 20 drawings and charts, 7 3D models, 47 chapter examples and 87 exercises, mixed set 5/13, 15 full long answers. Written with Opus 5.6.
 - One running design, a 19-seat twin turboprop, is carried through every chapter (take-off weight 7440 kg, wing 31.0 m²). Engine, propeller and nacelle weights, propeller efficiency and the power loss with height are assumed values and say so.
 - Packet: one `where` entry lists topics of the whole course, not of this unit; it was used for depth only. No subtopic is missing or misplaced.
-- Not confirmed: passenger standard weights and fuel reserve rules of the DGCA (site refused, left out); the rule behind the limit load factor of 3.0 (given as an assumption); the aircraft data come from Wikipedia pages that quote the makers; the trend-line and segment constants were compared on secondary pages, not in the printed textbooks; year of the Torenbeek edition. The pages at law.cornell.edu, aircraftdesign.com and haw-hamburg.de could not be reopened from the container at the last link check.
+- Not confirmed: passenger standard weights and fuel reserve rules of the DGCA (site refused, left out); the rule behind the limit load factor of 3.0 (given as an assumption); the aircraft data come from Wikipedia pages that quote the makers; the trend-line and segment constants were compared on secondary pages, not in the printed textbooks; year of the Torenbeek edition (left out of the book).
+- Not rechecked, because the sites are refused by the network settings, so cited without a link: 14 CFR 23.2005 (its 19-seat and 19,000 lb limits were confirmed on Wikipedia, Federal Aviation Regulations), 14 CFR 25.121 (2.4% climb gradient), Scholz's segment fractions, and the author's page for Raymer's textbook (link removed, book still listed).
