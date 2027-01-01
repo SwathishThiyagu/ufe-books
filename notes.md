@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u1 (Foundations: Measurement, Standards and Errors), new book, 1 Jan 2027
+
+- 7 chapters, 21 figures (7 with a 3D model), 56 worked examples, 108 exercises, 13 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors, whole subject: all seven `out` paths use the old 03_Books folder; IIT Bombay is in `taught_at` but not in `syllabi_compared`; `course_names` has "Software Quality Assurance" (a CSE subject) twice and the typo "Totalqualitymanagement".
+- Packet errors, unit 1: the NIT Trichy `where` entry is its unit 4 (instrumentation), but standards, precision and accuracy are in its unit 1. No subtopic names air gauging or measurement system analysis; both are covered (generalized system, uncertainty).
+- Packet errors, unit 6: the Manipal `where` entry is a powder metallurgy unit; SRM and NIT Trichy are missing. Unit 7: the only `where` entry (Anna, Basics of Metrology) is not about TQM.
+- Checked at source: ISO 1:2022, IS 2984:2003, IS 2967:1983, IS 7014:1973, the Legal Metrology (National Standards) Rules 2011, ISO 10012:2026, ISO/IEC Guide 98-3:2008, NIST SP 330, NASA's 1990 Hubble report, and the BIS programme of work for editions (IS 19839:2026 micrometers stands beside IS 2967:1983).
+- Not confirmed at a source: laser wavelength 0.632991 um ("assume" in the book); prototype metre 1020 mm long with a 20 mm section; the 10 % and 30 % gauge R&R limits; ISO/IEC 17025:2017 as the current edition; exam papers could not be opened.
+- The page title keeps "Unit 1" because the checker demands it.
