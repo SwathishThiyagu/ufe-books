@@ -1190,3 +1190,11 @@
 - Cross sections (0.025 eV) are the IAEA 2017 standards values: U-233 533/44.9/2.49, U-235 587/99.5/2.42, Pu-239 752/270/2.88. Turbine ranges follow IS 12837, draft tube proportions IS 5496.
 - Left out because not confirmed: AERB exclusion zone distances. Usual textbook values, not traced to one source: draft tube efficiencies, 8.5 kg natural uranium per kg of PWR fuel, coal plant comparison figures. PFBR and Rajasthan 8 are described only as critical. The NRC and AERB links could not be opened by direct download.
 - Figures: 9 drawing and 3D model pairs, 12 drawn figures; each of the 12 also has a narrow version for phones (stacked panels or a redrawn graph), and print uses the wide one.
+
+## me-power-u4 (Hydro-Electric and Nuclear Power Plants), Fact check, 1 Jan 2027
+
+- Checked: all 55 worked examples and 114 questions; every numerical answer recomputed in Python. IS 12800 Parts 1 and 3, IS 12837, IS 5496 and IS 4410 Part 10 values compared with the opened standards.
+- Fixed: Kaplan example takes 52 poles and 115.4 rpm (26 pairs, the nearest lower speed with an even number of pairs), and the exercise that uses it: specific speed 651, σ 0.817, setting −3.17 m; water power check 87 209; world reactor figures rounded (413 reactors, about 376 GWe) and the capacity factor example set on rounded values, 78.9 %.
+- Sources: NRC, AERB and IAEA links did not open and are replaced by pages that were opened.
+- Not confirmed: world nuclear energy made in 2025 and the number of reactors being built (sources differ); cross sections at the IAEA source itself; draft tube efficiencies, 8.5 kg of natural uranium per kg of fuel.
+- Checker (`--ncert --render`): OK.
