@@ -1186,7 +1186,7 @@
 
 ## au-vd-u4 (Vibrations and Vertical Ride Dynamics), new book, 1 Jan 2027
 
-- Nine chapters as in the packet; 11 drawings with a 3D model beside each, 26 computed graphs and diagrams, one unit map. Nothing on hold.
+- Nine chapters as in the packet; 11 drawings with a 3D model beside each, 27 computed graphs and diagrams, one unit map. Nothing on hold.
 - Packet data: the SRM row is a mixed unit ("Longitudinal Dynamics and Vertical Dynamics"); the NITK row is a description of the whole course; the NITT row has no unit title; Manipal is named in main_course_at but has no `where` row; the packet's `out` is an old 03_Books path (queue.json was followed).
 - Dunkerley, Rayleigh and Holzer are credited to NITT, but its topic list does not name them.
 - Roll centre and roll axis are listed here by one syllabus but belong to the lateral dynamics unit: only the basics are given, with a cross-reference.
