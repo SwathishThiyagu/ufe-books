@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-power-u6 (Power Plant Instrumentation and Control), 1 Jan 2027
+
+- Packet: no errors found. `where` is empty and there is no usual semester, so the header has no semester chip. All 8 subtopics written; no chapter on hold.
+- Book: 8 chapters, 71 worked examples (5 mixed), 116 exercises (12 mixed), 12 long questions; 30 figures, 11 of them a drawing beside a 3D model.
+- Not confirmed at the original source: NFPA 85 was not opened (five air changes and five minutes from a POWER magazine article; 25 % minimum purge air flow from secondary pages only). The full texts of ISO 5167 and ISO 20816-2 were not read (only the public sample of ISO 20816-2), so no vibration zone limits are quoted. The October 2020 change of the NOx limit for older units was not opened, so limits for older units are not quoted. The acid dew point formula (Verhoff and Banchero) and the type K thermocouple values are standard data, not taken from an opened page.
+- Level and vibration trip values in the examples are assumed and marked so in the text.
