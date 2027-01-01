@@ -1183,3 +1183,114 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-char-u1 (Optical Microscopy and Metallography) new book, 1 Jan 2027; packet audit for Materials Characterization
+
+- 9 chapters, all from the packet. Checker with `--ncert --render`: OK. No chapter on hold.
+- Packet errors, whole subject:
+  - IITM is in `taught_at` and `main_course_at` but has no `where` row and is not in `syllabi_compared`.
+  - The `where` rows of IITD, IITB and NITC are whole-course lists placed under unit 1 with empty titles, so they look like unit lists.
+  - NITK: its unit 2 mixes X-ray diffraction and microscopy and lists no specimen preparation, though the specimen-preparation subtopic is marked for it.
+  - NITC: its list says only "Different modes of operation" and "Sample preparation for SEM and TEM", which is weak support for the phase-contrast and optical specimen-preparation subtopics.
+  - `course_names` holds courses of other subjects: SRM "Geosynthetic Behaviour…", NITT "Pavement Material Characterisation", NITC "Characterisation of Construction Materials", NITK "Surface Modification…".
+  - `aka` "Electron Microscopy" is too broad; it names only part of this subject.
+  - Anna list: "Field ion microscopy (FIB)" is a slip; FIB is focused ion beam, field ion microscopy is FIM.
+  - SRM: LEED and RHEED sit in its TEM unit, and the `where` row of unit 5 does not show this.
+- Syllabus gaps (listed by Anna or SRM, no subtopic of their own): macro examination, high temperature microscopy, light and matter with Rayleigh scattering, light sources, shape analysis, modulation contrast, breaking the diffraction limit. The book covers them inside the nearest chapter.
+- Not confirmed: the 2026 editions of the IS 7739 parts and ISO 643:2024 were not opened (etchant recipes are quoted from the 1975 and 1976 editions, and the book gives the year); the Nobel Prize pages were not opened; no photographs, because Wikimedia Commons refused the downloads (HTTP 429).
+
+### Fact check of mm-char-u1, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 145 worked examples and calculation exercises, 478 printed sums evaluated again in Python.
+- Fixed: intercept counting rule (a test line that only touches a boundary counts 1, not ½; ASTM E112); tungsten carbide example now says that touching grains count as one particle; rounded middle steps that did not give the printed result (confidence interval, Airy disc on the specimen, STED, plating error, DIC facet); dates of the new IS 7739 parts.
+- Checked: ASTM E112 (text and preview of the 2010 edition), IS 11371:2022, IS 12037:2023, IS 18715:2024, IS 4748:2021 and IS 15426:2004 on BIS pages, ISO 643:2024 on iso.org; IS 7739 Parts 2 to 5 and 8 to 11 of 2026 in a copy of the gazette notice of September 2026 (the old parts are withdrawn on 15 March 2027).
+- Unconfirmed: the text of the 2026 parts of IS 7739 and of ISO 643:2024 was not read, so the etchant recipes still follow the 1975 and 1976 editions; Nobel Prize pages not opened.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u2 (X-ray Diffraction), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. Topics in the `where` lists without a chapter of their own were put where they fit: stereographic projection in the Laue chapter, film thickness by reflectivity in the diffractometer chapter, order-disorder in the structure factor chapter, crystallinity of polymers in the phase analysis chapter. The IIT Delhi and IIT Bombay entries are whole-course lists (crystal structure, microscopy, thermal and electrical methods); those topics belong to other units. Typos in the lists: "Bravias lattices", "Anaysis", "Differentical", "Hall-Scherrer" (two methods run together).
+- Values used: K wavelengths from International Tables Vol. C; absorption coefficients and scattering factors from XrayDB (Elam, Ravel and Sieber 2002; Waasmaier and Kirfel 1995), because the NIST tables could not be opened here; silicon standard 640f, a = 0.5431144 nm.
+- Opened: ASTM E975-26, ASTM E915-21, EN 15305:2008 (listed as current, under review), AERB safety directive of 2011 (20 mSv a year), ICDD 2027 release.
+- Not confirmed at a source: RIR values 3.3 (anatase), 3.4 (rutile), 3.41 (quartz), 4.7 (silicon), given as data of the examples; the usual accuracy of about 20 MPa for X-ray stress in steel; the limits of 1 to 2 % for finding a phase.
+- Patterns, pole figures and peak shapes are calculated; measured-looking data in the examples are made up, and the book says so.
+
+### Fact check of mm-char-u2, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 146 worked examples and calculation exercises, 413 printed sums evaluated again in Python.
+- Fixed: line separation of Cu Kα₁ and Kα₂ on film (dλ/λ 0.00247, 1.60 mm at 80°, exact 1.67 mm, and the exercise, 60.5°); one value for iron everywhere (μ/ρ 301.8 cm²/g, μ 2372 cm⁻¹, ρ 7.86 g/cm³); least-squares sum and slope (1.96 × 10⁻⁴); d values of the ground-steel question printed with the digits that give its slope; cobalt line of aluminium at 162.1°; wrong wording of the focusing circle; picture label P B + B Q; rounded middle steps.
+- Checked: ASTM E975-26 and E915-21 on astm.org, EN 15305:2008 listed.
+- Unconfirmed: RIR values (given data of the examples); ±20 MPa accuracy of stress measurement (called typical in the book).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u3 · Scanning Electron Microscopy and Microanalysis
+- Packet data: one topic list writes "Field ion microscopy (FIB)". FIB is the focused ion beam; field ion microscopy is another method (FIM). The book uses FIB in the correct sense.
+- Packet data: several course lists for this unit mix in topics of other units (XRF, optical emission spectroscopy, Raman, DSC, TEM, electrical measurements). XRF and OES are compared with the electron microprobe in one question bank answer; the rest is left to its own unit.
+- Packet data: fractography is listed by one university only, so the chapter says that few universities teach it here.
+- Not confirmed from an opened primary source: gun brightness, source size and energy spread (given as typical values), the water vapour cross section, the gas gain and the sputter coater speed (stated as assumed for the examples). ISO standards were read only as free previews and in the publisher's list: ISO 22493:2014, 16700:2016, 22309:2011, 15632:2021, 22489:2016, 24173:2024 and ISO/TS 24597:2011.
+- Shell: no unit or chapter numbers are shown to the reader. The printed book opens all answers and sets each 3D model back to its first view.
+
+### Fact check of mm-char-u3, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 138 worked examples and calculation exercises, 494 printed sums evaluated again in Python; main formulas also recomputed from the data.
+- Fixed: error of the simple wavelength formula; sin θ of S Kα on PET (0.6147); Pb Mα 2.346 keV (was 2.342) and its distance from S Kα (39 eV, was 35); a remark that exact tables give 3.65 eV per electron-hole pair, the value of the X-ray Diffraction book.
+- Checked: ISO 15632:2021 in a list of TC 202.
+- Unconfirmed: gun table, water vapour cross section, gas gain and sputter speed (the book calls them typical or assumed); the other ISO titles were seen by the writer as previews only.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u4 (Transmission Electron Microscopy), 1 Jan 2027
+
+- Packet: all 8 subtopics written in order; the last two (EELS, crystal defects) are tagged advanced and are kept shorter in the teaching text.
+- 8 chapters, 25 figures, 10 of them with a 3D model beside the drawing; 58 worked examples, 103 exercises and 14 bank questions with full answers. All numbers come from Python. No photos: the lattice images, the HAADF image (abTEM), the dislocation, wedge and stacking fault images were calculated and the captions say so.
+- Packet remarks: the IIT Delhi, IIT Bombay and NIT Calicut `where` entries are whole-course lists, not this unit. The Anna list mixes SEM, STM and AFM topics and writes "Field ion microscopy (FIB)"; FIM is the field ion microscope and FIB the focused ion beam. The SRM list also holds RHEED, LEED, XRD and lab lines of other units, and its title is misspelt ("Anaysis"). NIT Karnataka has no `where` entry. `out` in the packet is the old 03_Books path; queue.json is right.
+- Checked on an opened source: history and vacuum, Scherzer defocus, FIB, EELS resolution and log-ratio thickness, threshold displacement energy, first dislocation images (Wikipedia pages); HAADF exponent 1.5 to 2, Cliff-Lorimer (Brydson and others 2014); 22 eV for carbon in graphene (arXiv 1203.2372); title, edition and year of the four textbooks (publishers' pages).
+- Not confirmed on an opened source (standard textbook values): the table of electron sources (temperature, brightness, energy spread, vacuum, life); displacement energies taken in examples (Al 16 eV, Cu 19 eV, Fe 17 eV); FIB rate for silicon 0.27 µm³/nC and the sputter yields, which are given data of the examples; the beam spreading formula with its constant 8 × 10⁻¹²; typical dislocation densities; mean inner potential 9 V for carbon; 30 and 100 electrons per Å² as dose limits.
+- Extinction distances were calculated from atomic scattering factors for atoms at rest. Tables in other books can differ by 10 to 20 %; the book says so.
+- No past papers were opened for this unit, so the kinds marked "often" follow the syllabus lists.
+
+### Fact check of mm-char-u4, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 106 worked examples and calculation exercises, 337 printed sums evaluated again in Python; all indexed patterns and g·b tables checked.
+- Fixed: the phase of the wave behind an atom (two sentences said that it runs ahead, the figure shows a lag); error of a fringe thickness 7 % (was 6); last digits in the 120 kV wavelength.
+- Unconfirmed: table of electron sources, displacement energies, FIB rate and the beam spreading constant (the book calls them typical or about).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u5 (Scanning Probe and Surface Analysis), 1 Jan 2027
+
+Packet data:
+- Anna list for this unit: "X-ray emission spectroscopy", "Energy Dispersive Spectroscopy" and "Wave Dispersive Spectroscopy" are not surface methods; they belong to the unit on scanning electron microscopy. Here EDS appears only in the comparison with AES.
+- Anna: "Ultraviolet Photo Electron Spectroscopy (UPS)" and "Electron Energy Analysers" have no subtopic of their own. Both are taught in "X-ray photoelectron spectroscopy" and in "Auger electron spectroscopy and depth profiling".
+- SRM: scanning capacitance, scanning thermal and piezoelectric force microscopy are taught in the chapter on advanced SPM, and atom manipulation in the STM chapter, although the titles do not name them.
+- NIT Calicut: the `where` entry (its unit 1) is a list for the whole subject (optical microscope, SEM, TEM and more); only its scanning probe and XPS parts belong here.
+- NIT Trichy: "Field ion microscopy" is listed, atom probe is not.
+- Packet `out` is the old 03_Books path; the book follows queue.json.
+
+Choices:
+- All drawings, graphs and 3D models are original; no photographs are used. Graphs are computed from the formulas or data printed beside them, unless the caption says that they are drawn for teaching.
+- No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
+
+Not confirmed at a source: XPS sensitivity factors (O 1s 2.93, N 1s 1.80, Al 2p 0.537, Ti 2p 7.81); Auger line energies (C 272, O 510, Fe 598/651/703 eV); detection efficiency of atom probes; evaporation field of aluminium (19 V/nm); the Davisson-Germer pair 54 V and 50 degrees (textbook value). ISO 15472, ISO 14606, ISO 21920-2:2021, ISO 25178-2 and ISO 18115 were seen in search results only; the standards were not opened.
+
+### Fact check of mm-char-u5, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 121 worked examples and calculation exercises, 374 printed sums evaluated again in Python.
+- Fixed: the layer b₁ = 2a₁, b₂ = a₁ + 2a₂ on a square net does have a Wood name, c(2 × 4); slope of a force curve gives stiffness, not hardness; helium lamp lines are narrower than 0.02 eV (was 0.03); number of gas molecules that hit a surface at 10⁻⁶ torr (4 × 10¹⁴ for nitrogen to 1.4 × 10¹⁵ for hydrogen); picture label +0.77 V; value of ħ in a check; years of the ISO standards.
+- Checked: ISO 15472:2010, ISO 14606:2022 and ISO 25178-2:2021 on iso.org, ISO 18115-1:2023 and 18115-2:2021 on avs.org, NIST XPS database 5.0 (over 22 000 entries), Scofield cross sections for O 1s and N 1s at 1.5 keV (2.93 and 1.80 times C 1s).
+- Unconfirmed: sensitivity factors of Al 2p and Ti 2p, Auger line energies, atom probe efficiency, evaporation field of aluminium (19 V/nm); ISO 21920-2:2021 seen in a list only.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u6 (Spectroscopic and Thermal Techniques), new book, 1 Jan 2027
+
+- 8 chapters, about 32,500 words, 40 figures, 14 3D models (each beside a drawing made from the same geometry), 63 worked examples, 116 exercises with answers. Checker with `--ncert --render`: OK. No chapter on hold.
+- Packet data: the `where` entries of IIT Bombay and NIT Calicut are whole-course lists filed as unit 1; the NIT Karnataka entry is its scanning electron microscopy unit, which also lists XRF, OES and bond spectroscopy. Anna University is named in a subtopic's `unis` but has no `where` entry. `course_names` holds courses that do not belong to this subject (geosynthetics, pavement materials, construction materials). `out` still gives the old 03_Books path.
+- Impedance spectroscopy, contact resistance and laser flash are listed by syllabi but have no subtopic; they are taught inside the electrical and thermal chapters.
+- Checked at a source: IUPAC 2015 physisorption report, IS 17144 (Part 1):2019 (ISO 14577-1:2015), IS 11578:1986 (reviewed 2021), IS 8811:1998, IS 9879:1998, Kα energies, infrared band table, NMR data, calcium oxalate and PET curves, indium melting point and heat.
+- Not checked at a source: melting heats of fully crystalline PET (140 J/g) and PE (293 J/g); silicon stress factor −434 MPa per cm⁻¹ and the 2.4 × 10⁻¹⁰ λ⁴ crystallite formula (both given as data in questions); typical detection limits and method ranges; ²⁹Si and ²⁷Al shift ranges; Raman lines of anatase, rutile, haematite and magnetite; the quartz-crystal factor 17.7; β = 1.05 and ε = 0.75 as usual indentation values. ISO 9277:2022, ISO 11357 and ISO 11358 were seen only in search listings; reaffirmation years of IS 8811 and IS 9879 were not shown. No editions are stated for Skoog and Banwell.
+
+### Fact check of mm-char-u6, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 124 worked examples and calculation exercises, 313 printed sums evaluated again in Python.
+- Fixed: correction factor of the four-point probe at t/s = 0.5 is 0.997 (was 0.957; computed with image sources), so the wafer has 2.80 Ω cm (was 2.69); the conducting film on glass is now read from the maxima of the transmitted light, where 2nt = mλ holds.
+- Checked: melting heats of crystalline PET (140 J/g) and polyethylene (293 J/g) in a TA Instruments note; silicon stress factor (−435 MPa per cm⁻¹ in Spectroscopy Europe, the book uses −434); IS 8811:1998 and IS 9879:1998 on BIS pages.
+- Unconfirmed: crystallite size formula of graphene, detection limits, shifts of ²⁹Si and ²⁷Al, Raman lines of the iron oxides, quartz-crystal factor; whether IS 8811 and IS 9879 were reaffirmed (the BIS pages leave it blank).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
