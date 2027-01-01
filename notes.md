@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-vd-u1 · Vehicle Dynamics · Foundations: Vehicle Modelling and Coordinates (batch 3 core, first unit of its subject)
+
+- 6 chapters, 19 figures (6 with a 3D model), 46 examples and 85 exercises; checker OK with --ncert --render. No chapter on hold. ISO 8855:2011 axes (x forward, y left, z up) throughout, with the older SAE style shown beside them.
+- Not confirmed at a source: Olley's test cars with movable weights; the details of the older SAE z-down convention (only the listing of SAE J670, June 2022, was seen, not the text); the amendment to IS 9435 was not read.
+- Packet data for the subject: au-vd-u2 to au-vd-u6 have no `where` lists; only au-vd-u1 has them. `out` in all six packets still points to the old 03_Books folder; queue.json has the right path.
+- Packet data for this unit: the `srm` entry is that course's second unit (longitudinal and vertical dynamics), the `nitk` entry lists the whole course, and `nitt` is in `taught_at` but has no `where` entry.
