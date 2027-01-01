@@ -1186,7 +1186,7 @@
 
 ## au-vd-u5 (Lateral Dynamics and Handling), 1 Jan 2027
 
-- New book: 9 chapters, 64 chapter examples and 5 mixed, 128 exercises and 14 mixed, 33 figures (12 of them drawing and 3D model side by side). The 21 single figures have a second, narrow drawing for phones; print and desktop use the wide one. All numbers computed in Python for one car (1500 kg, a 1.20 m, b 1.50 m, C_f 80 and C_r 90 kN/rad per axle).
+- New book: 9 chapters, 64 chapter examples and 5 mixed, 130 exercises and 14 mixed, 33 figures (12 of them drawing and 3D model side by side). The 21 single figures have a second, narrow drawing for phones; print and desktop use the wide one. All numbers computed in Python for one car (1500 kg, a 1.20 m, b 1.50 m, C_f 80 and C_r 90 kN/rad per axle).
 - Packet notes: one list calls IS 12222 and IS 11948 "homologation for steering system"; they are about turning circle and manoeuvrability, and steering effort. The same list holds shock absorber, quarter-car and LQR topics that belong to the ride unit. One list is the description of the whole course. Another includes the vertical dynamics models of the ride unit. `out` has the old 03_Books path.
 - Not confirmed at the source: the year of IS 17128 (Part 3), so the book gives none; ISO 13674-1:2023 and ISO 4138:2021 were seen in listings only; the text of IS 11948:2010 could not be opened; that the maker stopped the sales after the 1997 elk test (standard ESP is confirmed); typical ranges (steering ratio 12 to 20, tyre cornering stiffness 30 to 100 kN/rad, relaxation length 0.3 to 0.7 m, K 1 to 4 degrees per g, weave test near 0.2 Hz) are general engineering values.
 - ISO 3888-2:2011 was withdrawn and replaced by ISO 3888-2:2025; the book uses the new edition.
