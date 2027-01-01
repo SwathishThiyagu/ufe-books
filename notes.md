@@ -1191,3 +1191,10 @@
 - Checked on BIS lists: IS 8753:2024 and IS 13979:2025 (boiler testing).
 - Not confirmed, and so not quoted as a rule: Indian Electricity Grid Code 2023 figures, Central Electricity Authority construction rules, NFPA 85 purge figures (the example says "assume that the rule book asks"). Typical ranges (gas speeds, excess air, droop) are common textbook values without an opened source.
 - Question kinds come from the syllabus topics and judgement, not from a count of exam papers.
+
+## me-power-u2 (Steam Boilers and Steam Turbines), Fact check, 1 Jan 2027
+
+- Checked: all 57 worked examples and 104 questions; every numerical answer recomputed in Python. Khargone, Parsons, Benson and Philo dates and data confirmed.
+- Fixed: no wrong answer found. A double full stop, and a sentence about what "most syllabi" stress that had no source.
+- Not confirmed: typical ranges (gas speeds, excess air, droop) have no single opened source; the book calls them typical.
+- Checker (`--ncert --render`): OK.
