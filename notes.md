@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-chassis-u1 (Vehicle Layout, Frames and Axles), new book and packet audit of the subject, 1 Jan 2027
+
+- Unit 1: the Anna list is its own unit 3 "Rear Axle and Tyres": it has no layouts or frames, brings wheel and tyre topics that belong to unit 6, and carries residue ("Page 89", "Full" and "Floating" split). The SRM list has lab text merged in; its multi-link rear axles and roll cage have no subtopic. The NITT entry "Comfort and Safety Automobiles" is garbled. The Manipal list stops at "layout of an automobile with" and is tagged for topics it does not show. The packet's `out` path is the old 03_Books path.
+- Unit 2: Anna and Manipal are tagged but missing from `where`. Unit 3: Manipal is tagged but missing.
+- Unit 4: slip angle, over- and understeer, wheel wobble, centre point steering and turning radius have no subtopic. Manipal is tagged on "Ackermann and Davis" but lists only Ackermann.
+- Unit 5: electronically controlled air suspension is not named. Unit 6: EBD, ESP, TCS, parking and engine brakes and power-assisted brakes are not named.
+- Checked on a source that opens: axle limits S.O. 3467(E), 2018 and vehicle dimensions G.S.R. 414(E), 2020 (PIB press notes); categories M and N, IS 14272:2011 (archive.org); platforms (Wikipedia).
+- Left out because no source that opens confirms it: the legal 60% limit on rear overhang (in the book it is a design value given in the question), the legal width and rigid-truck length, the rule on automatic control of lift axles, and maker data for one truck frame and one 6 x 2 model. IS 5986:2017 is named from a search result, not read.
