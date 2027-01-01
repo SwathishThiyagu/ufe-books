@@ -1185,7 +1185,7 @@
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
 
 ## mm-thermo-u1 · Thermodynamics and Kinetics of Materials, Foundations: Laws of Thermodynamics
-- 9 chapters, 37 figure blocks (27 drawings and graphs, 10 drawing-and-3D pairs), 10 3D models, 68 examples and 134 exercises with the mixed set. Checker with --ncert --render: OK.
+- 9 chapters, 37 figure blocks (27 drawings and graphs, 10 drawing-and-3D pairs), 10 3D models, 67 examples and 133 exercises with the mixed set. Checker with --ncert --render: OK.
 - Packet, Anna (ML3302): the `where` entry for units 1, 2 and 3 is always the college's unit 3 (auxiliary functions); its own units on the first and second laws are missing.
 - Packet, IIT Delhi, IIT Bombay and NIT Surathkal: the `where` entry is the whole-course topic list (40, 25 and 40 topics), repeated for every unit, unit number 1, empty title. Surathkal's free energy function tables and Ellingham diagrams therefore show up under unit 1.
 - Packet, unit 6: its subtopics are credited to IIT Bombay (Process Kinetics and Transport), but that course has no `where` entry there (only NIT Trichy has).
