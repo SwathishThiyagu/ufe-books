@@ -1190,3 +1190,11 @@
 - Packet: the last topic of the syllabus list is cut off ("Design of"). The packet's `out` has the old 03_Books path; the path in queue.json was used. Bearing materials, and heat generated and given off, are in that list but have no chapter of their own; they are covered in the first and the last chapter.
 - Read: McKee and McKee (RP1295), NACA TR 1157, ISO 7902-1 page, SAE J300 page.
 - Not confirmed: the SAE J300 limits are the 2021 edition's; the 2024 edition was not opened. Allowable pressures (crank pin, piston pin, motors), the viscosity index table values L = 147.7 and H = 82.87, and the H7/f7 limits for 60 mm are the usual textbook values, not read in a standard. Check them against the prescribed data book.
+
+## au-design-u3 (Design of Sliding Contact Bearings) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 117 numerical answers (49 worked examples, 68 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: short bearing example. Reynolds' equation solved again by finite differences gives S = 0.407 and W = 0.92 kN (was 0.88), so the short bearing formula is about 14 % too high (was 20 %).
+- Checked: the table of bearing characteristics against the same solver, and every design example from the book's own tables. BIS list of committee PGD 13 (1 January 2027): IS 4774 (Part 1):2023, (Part 2):2022, (Part 3):2022 and IS 15620:2019 in force. SAE J300 limits as in the 2021 edition; the May 2024 edition exists and was not opened.
+- Stays unconfirmed: allowable pressures, the viscosity index values L = 147.7 and H = 82.87, H7/f7 limits for 60 mm (usual textbook values). ISO 7902-1:2026 seen in search results only, since iso.org is refused.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
