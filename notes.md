@@ -1190,3 +1190,11 @@
 - Standards read: IS 919 Parts 1 and 2:1993, IS 3455:1971, IS 7859:1975, IS 7876:1975, IS 7018 (Part 1):1983, IS 3179:1990, IS 2102 (Part 1):1993 (archive.org copies), and an open copy of ISO 286-1:2010 for the newer terms.
 - Not confirmed: the textbook rule of gauge tolerance = 10 % of work tolerance and wear allowance = 10 % of gauge tolerance (left out below about 0.09 mm); the values in IS 3455:2026 and IS 3179:2024, which could not be opened; the text of IS 919:2014; whether IS 7018 (Part 1):1983 is still in force.
 - 8 chapters, 21 figures, 5 3D models (three.js r170, MIT notice kept), 52 examples, 107 exercises, 12 long questions with full answers. Checker: OK with --ncert --render.
+
+## me-metro-u3: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 52 worked examples and 154 questions, with the IS 919 deviations and tolerances. No wrong answer found.
+- Fixed: eight "A favourite question" lines and one "Most syllabi ask" line had no source; they now say what to be ready for.
+- Confirmed on the BIS lists of 1 January 2027: IS 919 (Parts 1 and 2):2014, IS 7018 (Part 1):1983 still in force (reaffirmed February 2019), IS 7859 and IS 7876 reaffirmed February 2025, IS 3455:2026, IS 3179:2024, IS 8000 (Part 1):2019 and (Part 2):2024, IS 10721:2023, IS 18229 (Part 1):2023.
+- Stays unconfirmed: the values in IS 3455:2026 and IS 3179:2024 and the text of IS 919:2014 could not be read; the book says so. The 10 % gauge tolerance rule is a teaching rule and is named as one.
+- Checker with --ncert --render: OK.
