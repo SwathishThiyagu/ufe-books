@@ -1190,3 +1190,10 @@
 - Not confirmed at a source: Olley's test cars with movable weights; the details of the older SAE z-down convention (only the listing of SAE J670, June 2022, was seen, not the text); the amendment to IS 9435 was not read.
 - Packet data for the subject: au-vd-u2 to au-vd-u6 have no `where` lists; only au-vd-u1 has them. `out` in all six packets still points to the old 03_Books folder; queue.json has the right path.
 - Packet data for this unit: the `srm` entry is that course's second unit (longitudinal and vertical dynamics), the `nitk` entry lists the whole course, and `nitt` is in `taught_at` but has no `where` entry.
+
+## Fact check: au-vd-u1, 1 Jan 2027
+
+- Recomputed in Python from the questions' own numbers: 229 values (examples, exercises, long answers, figure labels). No errors; the book is unchanged.
+- Confirmed: ISO 8855:2011 (axes, intermediate axes; harmonised with SAE J670 of January 2008), SAE J670 edition June 2022, IS 9435:2004 (reaffirmed March 2025) and IS 9211:2003 (reaffirmed May 2024, kerb weight with 90 percent fuel), NATRAX 11.3 km (29 June 2021), vehicle data of the Swift, Nexon and Ace, titles and years of the papers of Becker, Olley (1946), Riekert, Segel, Bekker, Crolla and Bakker.
+- Confirmed from the old "not confirmed" list: Olley's test car with movable weights (the "K² rig", a changed Cadillac; macsmotorcitygarage.com).
+- Stays unconfirmed: the text of the older SAE z-down standard; the one amendment to IS 9435.
