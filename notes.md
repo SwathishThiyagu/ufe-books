@@ -1204,3 +1204,11 @@ Choices:
 - No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
 
 Not confirmed: A320neo wing area (about 123 m2); ICAO Annex 16 volume numbers, 3.16 kg of CO2 per kg of fuel, Boeing 307 in service in 1940 and bypass ratios above 10 are stated from general knowledge; the links under Sources could not be status-checked from the shell (the network refused the sites), and addresses were confirmed by search only. Boeing 777 figures come from an IEEE Spectrum article of 1995, named without a link.
+
+## Fact check: ae-design-u1, 1 Jan 2027
+
+- Recomputed 198 worked-example, exercise and long-answer values in Python from the numbers in the questions; figures compared with the text.
+- Fixed: cabin of three seats in a row is about 4.6 m longer, not "nearly 5 m" body; Boeing 777 change, error and rework fell by about 65 % (IEEE Spectrum 1995), not "more than 65 %" (three places). Added the US National Park Service page for the airspeed of the 1903 Flyer.
+- Confirmed on opened pages: 14 CFR 23.2005, 25.121, 25.803, 25.925; NASA handbook 15 % spent and 75 % committed; A350 up to 54 % composite; Flyer weight, sizes, elevator 4.6 m2; 3.16 kg CO2 per kg of fuel (ICAO CORSIA leaflet); ICAO Annex 16 volume numbers (ICAO publications page); Boeing 307 in service July 1940; A320neo 79 t and January 2016; 2200 workstations and 238 teams; PW1100G bypass ratio 12; HANSA-3 certified February 2000; years of Raymer 7th edition (2024) and Sadraey 2nd edition (2024).
+- Still unconfirmed: wing area of the A320neo (about 123 m2; the A320-200 has 122.4 m2).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
