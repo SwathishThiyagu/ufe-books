@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u2 (The Atmosphere and Flight Instruments), new book, 1 Jan 2027
+
+- Packet: all 8 subtopics written, in packet order. The title of the instruments chapter names only the airspeed indicator and the altimeter, but the syllabi lists also ask for the vertical speed indicator, so it is covered there together with a short part on the gyroscopic instruments and the compass. Suggested packet change: "Basic flight instruments: airspeed indicator, altimeter and vertical speed indicator". One `where` entry is a whole-course list, not the list of this unit.
+- Conventions: H geopotential, h geometric, H_p, H_T and H_d for the pressure, temperature and density altitudes; R 287.05, g0 9.80665, r 6356.766 km; exponents 5.2559 and 4.2559.
+- Standards: ISO 2533:1975 (second edition at FDIS stage 50.20 on 23 December 2026, iso.org/standard/90293.html), ICAO Doc 7488 third edition 1993, 14 CFR 25.1325 (2012 text), FAA-H-8083-25C, FAA AC 91-85A.
+- Not confirmed or left out: India's own transition altitude rules (AIP India, ENR 1.7, could not be opened), so the book says "printed on the chart". ICAO Doc 7488 was not opened; its edition is from the ICAO store listing. The polar and tropical tropopause heights are rounded from SKYbrary and UCAR. The Annales Geophysicae paper on the tropopause was read as a stored copy.
+- Figures: 16 flat drawings and graphs, all computed or drawn to scale where the caption says so; 9 turning models, each with its flat drawing beside it.
