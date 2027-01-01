@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-fuels-u6 (Alternative Fuels and Fuel Cells), new book, 1 Jan 2027
+
+- All 7 subtopics of the packet written in order, with 47 chapter examples, 98 chapter exercises, 5 mixed examples, 12 mixed exercises and 12 question-bank answers. Seven 3D models, each beside a drawing in the same view. No chapter on hold.
+- Packet: `out` still names the old 03_Books folder; only one topic list is given in `where` although the subtopics name more universities; "Green Hydrogen and Gaseous" is a heading mixed into the topics. Straight vegetable oil, green hydrogen, electrolysis, biomass reforming, solar-thermal hydrogen, storage methods and safety from that list are all covered.
+- Standards with year: IS 2796:2017, IS 17021:2018, IS 19850:2026, IS 16634:2023, IS 15464:2022, IS 17076:2019, IS 15607:2022, IS 16531:2022, IS 15958:2023, IS 16087:2025, IS 14861:2000, AIS-028, AIS-157. The B100 limits in the book were read in the 2016 edition of IS 15607, and the book says so; the 2022 edition was not seen.
+- Typical values from general knowledge, marked as typical in the book: cylinder masses per litre, step efficiencies of the power-to-wheel chains, constants of the polarization curve, Wiebe shares for dual fuel.
