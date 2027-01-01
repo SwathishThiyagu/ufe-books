@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-chassis-u3 (Driveline, Final Drive and Differential), 1 Jan 2027
+
+- 8 chapters, 56 chapter examples and 112 exercises, 5 mixed examples and 11 mixed exercises, 14 long questions with full answers, 27 figures, 14 models that can be turned (each beside a matching drawing).
+- Packet: no errors found. Side thrust, radius rods, stabilizers, multi-axled vehicles, differential housings, limited slip differential and the workshop questions (dismantling, finding the ratio) have no subtopic of their own in the packet; they are taught in the nearest chapter.
+- Gear teeth of the spiral bevel, hypoid, worm and differential models are computed as meshing surfaces (10/41 teeth, hypoid offset, 4-start worm with 31 teeth).
+- Checked at a source: balance grades G 16 and G 40 (ISO 21940-11), ISO 23509:2016, IS 1118:2019, ball and tripod joint angles and plunge, Spicer angle rules for truck shafts, torque bias ratio 2.5 to 6, two-speed axle locking, history of the Hotchkiss drive (1905) and of the differential (Pecqueur, 1827).
+- Not checked at a source: backlash of 0.1 to 0.2 mm as typical for cars; final ratios below 2.5 in some new highway trucks; usual ranges of final drive ratios (3 to 5 in cars, about 7 as the limit of one pair).
