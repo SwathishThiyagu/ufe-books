@@ -1192,3 +1192,11 @@
 - Not confirmed: the V-belt rating tables of IS 2494 (Part 1):1994 could not be read, so the book uses its own rating formula with stated constants and says so. The V-flat arc factors and the added pitch diameters of V-flat wheels are marked in the book as assumed textbook values (the makers' pages are blocked by the network settings). The arc factors for two grooved pulleys are from IS 2494 (Part 1):1994, Table 8.
 - Not confirmed (usual textbook values): power ranges of the belt sections A to D, mass of chain per metre, sag factor k, chain factor of safety 8 to 15, rope modulus 83 kN/mm2, wire diameter 0.063d and 0.045d, metal area 0.359d2 and 0.356d2.
 - The Factories Act, 1948 (sections 21 and 29) is quoted in the past tense: the labour codes replaced it from 21 November 2025 (PIB, PRID 2192463).
+
+## au-design-u5 (Belt, Rope and Chain Drives) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 140 numerical answers (54 worked examples, 86 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: creep is about 1 to 2 % everywhere (one place said 1 %); a second, repeated sketch note in the answer on belt layouts is gone. IS/ISO 10823:2004: now marked as missing from the BIS list for chains (committee PGD 33, 1 January 2027); it said "not checked".
+- Checked at source: IS 2494 (Part 1):1994, IS 3142:1993, IS 1691:1980, IS 2122 (Parts 1 and 2), IS 2266:2002, IS 3973:1984, IS/ISO 10823:2004 (texts); BIS lists of committees PGD 40, PGD 33 and MED 10: IS 2266:2024, IS 3973:2022, IS 2403:2024, IS 11740:2026 and IS 15149:2025 as the book says.
+- Stays unconfirmed: the rope safety factor 5.5 for medium duty. The text copy of IS 3973:1984 has the table as loose numbers, and they can also be read as 5.0; the page picture could not be opened. 5.5 is on the safe side. Chain breaking loads of 06B, 08A, 08B and 16A agree with IS 2403:1991; those of 10A, 12A and 20A are hard to read in the text copy. V-belt rating constants, V-flat factors, chain masses, rope modulus and metal areas are assumed or textbook values, as the book says.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
