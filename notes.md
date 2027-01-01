@@ -1210,3 +1210,10 @@
 - Flame structure, equilibrium and detonation states, and the detonation (ZND) profile were computed for this book; the other worked numbers are in closed form. Flammability limits follow Bureau of Mines Bulletin 627; flame stabilization, detonation and instability chapters use NACA Report 1300, NACA TN 2227, GALCIT FM00-1 and NASA SP-194.
 - Not confirmed on a source this session: quenching distances, the hydrogen minimum ignition energy of 0.02 mJ, the spark plug gap of 0.7 to 1.1 mm, the measured range of droplet burning constants and flame radii, the dates of Burke-Schumann and Hottel-Hawthorne, the 2021 space test of a rotating detonation engine.
 - Layout: figures shrink to the phone width instead of scrolling; the contents lists carry no chapter numbers.
+## au-fuels-u5 (Emission Formation and Control) new book, 1 Jan 2027
+
+- Packet unchanged; all 6 subtopics written in packet order. The packet's `out` still shows the old 03_Books path; queue.json's path was used. No topic looked wrong.
+- Syllabus gaps (not added as chapters): evaporative and crankcase emissions, and two-wheeler emission limits, have no subtopic of their own; the first two are covered briefly in the legislation chapter and the HC section.
+- Checked against sources: humidity correction k_H (ARAI CMVR manual, Part 3), modified Indian driving cycle 1180 s, 10.65 km, 90 km/h (ARAI, Part 14), Indian fuel sulphur limits (DieselNet, TransportPolicy.net), filter smoke number relation (Christian 1993, quoted in a 2020 paper), Nagle and Strickland-Constable soot oxidation constants (sootlib).
+- Not confirmed: the Gazette texts of G.S.R. 889(E) and G.S.R. 112(E) could not be opened and were read only in reports. The BS VI diesel PUC smoke value and the BS VI two-wheeler limits were not confirmed and are left out. Values marked "typical" are general engineering knowledge.
+- Drawn for illustration and said so in the captions: the HC curve against mixture, the catalyst window curves and the soot region of the soot and NO map. All other graphs are computed.
