@@ -1183,3 +1183,98 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u1 (Two-Body Orbital Mechanics), 1 Jan 2027
+
+- Written new: 6 chapters, 19 figures (8 of them a drawing beside a 3D model), 52 worked examples, 91 exercises, 12 long bank questions with full answers. All numbers computed in Python. Convention: a is negative for a hyperbola; the flight path angle is measured from the local horizontal.
+- Packet audit, first unit of the subject: `out` still has the old 03_Books path; the path in queue.json is right.
+- Gap: Kepler's equation (position as a function of time) is in no unit of the subject. It is added as a short section of the Kepler chapter. The N-body problem is in the syllabus unit's list but in no subtopic; it is covered in the first chapter.
+- `where` lists only one course for this unit, although another university is tagged on most subtopics; the Anna "course_used" is a launch vehicle course.
+- "Spacecraft attitude dynamics basics" stands in the unit on launch vehicle systems and testing and fits poorly there.
+- Units 4 and 5 hold ballistic missile topics (trajectory and free-flight range, missile classification, range errors) that conflict with the civil-only rule for this series.
+- Not checked on an opened source (well known): Mercury's 43 seconds of arc a century, the mass of Sagittarius A*, Aditya-L1 at L1, the 21 km difference of Earth's radii, comet Borisov 2019, SpaDeX docking January 2025, 3I/ATLAS 2025 (the last two seen in search results only).
+
+### Fact check of ae-space-u1, 1 Jan 2027
+
+- 503 answers and intermediate values recomputed in Python from the questions' own numbers; 384 printed calculation lines checked.
+- Fixed: Sun's pull on Earth 5.930 to 5.929 mm/s²; h at 2° 53 392 to 53 391 km²/s; brackets in 420 000/(5.972 × 10²⁴); two energy lines that did not add up as printed (68.842 − 61.965 = 6.877 and 733.445 − 739.193 = −5.748). Three statements reworded: the life of an orbit with a 168 km perigee (months, not days), of one with a 98 km perigee, and the effect of planets on a comet's energy (tenths of a km²/s²).
+- Not confirmed: the 2026 date of the fifth edition of Curtis at an allowed source; Mercury's 43″, the mass of the Milky Way's central black hole, 2I/Borisov and 3I/ATLAS are general knowledge, not looked up again.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u2 (Orbits in Three Dimensions), written new on Opus 5.6, 1 Jan 2027
+
+- All 5 subtopics written, none on hold. 7 models to turn beside exam drawings (drawn by a small SVG viewer inside the page, no outside library) and 15 more drawings. Coast lines: Natural Earth, public domain.
+- All numbers computed in Python. The node and apse formulas were also tested by integrating the J2 motion step by step (600 x 2400 km, 50 deg: -3.15 and +2.61 deg/day against -3.14 and +2.60). Sidereal time was cross-checked with the IERS Earth rotation angle.
+- Recent changes in the book, read at the source: CGPM 2026 Resolution 5 (UTC continuous from 20 May 2027, no more leap seconds), IERS Bulletin C 72 (UTC - TAI = -37 s), Legal Metrology (Indian Standard Time) Rules, 2026.
+- Not opened at a source: general precession 50.3 arcsec a year, TDB - TT below 2 ms, solar radiation pressure 4.5e-6 N/m2, the 18.6-year turn of the Moon's node, and the 1 deg a year tilt of geostationary orbits. All are standard textbook values.
+- Packet: `out` still has the old 03_Books path. Every subtopic names at least one syllabus, but "Coordinate systems" and "Regression of nodes" rest on one only. The `where` list has one entry, although three subtopics name two syllabi. Kepler's equation, geographic and topocentric coordinates and the perturbations are in the listed topics but not in the subtopic names; they are covered inside the chapters.
+
+### Fact check of ae-space-u2, 1 Jan 2027
+
+- 307 values recomputed; 235 printed calculation lines checked.
+- Leap seconds: kept. Wikipedia (Coordinated Universal Time, and General Conference on Weights and Measures) states that Resolution 5 of the 28th CGPM, October 2026, makes UTC continuous from 20 May 2027 and cites the BIPM text.
+- Fixed: the matrix Q was announced as listed in an earlier chapter but was not there, so its nine elements are now printed; sidereal time at 0 h UT on 1 January 2027 6.694809 to 6.694807 h.
+- Not confirmed: height and inclination of Cartosat-3 (505 km, 97.42°, from the NRSC brochure the writer used); Wikipedia gives 450 km and 97.5°. The pair in the book does satisfy the sun-synchronous formula.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u3 (Orbital Maneuvers), 1 Jan 2027
+
+- New book: 7 chapters, 22 drawings, 7 models to turn. Example numbers were recomputed and the main transfers, phasing and rendezvous cases were also flown with a numerical integrator.
+- Packet data: several subtopics (in-plane changes, Hohmann, bi-elliptic, plane changes) are marked as covered by Anna Univ, but `where` lists only the SRM course for this unit. The packet's `out` still holds the old 03_Books path.
+- General knowledge in "Beyond the syllabus" boxes, not checked at a source: flights that reach a space station within hours, supersynchronous transfer orbits, electric thrusters above 1000 s of specific impulse. Chandrayaan-3 orbit heights come from newspaper reports of ISRO's announcements, not from an ISRO page.
+
+### Fact check of ae-space-u3, 1 Jan 2027
+
+- 457 values recomputed; 442 printed calculation lines checked.
+- Fixed: 0.00397 to 0.00398 km/s; the phasing burn 2 × 0.28 is 0.56 m/s, not 0.57, in the step and in the answer. Added a short note on symbols: true anomaly ν or θ, flight path angle φ or γ, and φ as phase angle.
+- Confirmed: planned injection orbit of NVS-02, 170 × 36 577 km at 20.79° (Wikipedia, GSLV-F15).
+- Not confirmed again: SpaDeX orbit and dates (the page did not load); they rest on the writer's sources.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u4 (Interplanetary and Ballistic Trajectories), new book, 1 Jan 2027
+
+- All 9 subtopics written, in packet order; no chapter on hold. 23 figures, 9 turning models.
+- Packet: the topic "Ballistic missile trajectory and free-flight range equation" has a weapon name. The chapter title is kept because the packet fixes it; the teaching uses sounding rockets, suborbital capsules and spent stages only. Suggested new title: "Ballistic trajectory and free-flight range equation".
+- Packet: "Mission analysis using open-source tools" stands in a topic list but is no subtopic. It is covered at the end of "Non-Hohmann interplanetary trajectories" (GMAT, Orekit, a Python Lambert program).
+- Data: NASA planetary fact sheet, JPL GM values and approximate orbits, circular coplanar orbits unless stated. The Mars 2028-29 launch chart is our own Lambert run.
+- Not confirmed, left out: velocity change of the Mars Orbiter Mission's capture burn; the present state of the poliastro library.
+
+### Fact check of ae-space-u4, 1 Jan 2027
+
+- 508 values recomputed, and the Mars transfers checked with an independent Lambert solution and JPL elements; 463 printed calculation lines checked. The chapters stay civil (sounding rockets, capsules).
+- Fixed: 8.008 to 8.007 km/s; 300 km orbit 90.4 to 90.5 minutes, so 2,530 km and not 2,520; period of Ceres 1,681.5 to 1,681.6 days. "earth" is now "Earth" in text, drawings, labels and models.
+- Not confirmed: the Rohini heights (80, 160 and 470 km) at an allowed source; Wikipedia gives 548 km for the RH-560 Mk II.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u5 (Launch Vehicle Dynamics and Staging), 1 Jan 2027
+
+- All 9 chapters written, none on hold. 34 drawings and graphs, 14 of them with a turnable 3D model, 77 worked examples in all, 13 exercises in each chapter, a mixed set and a question bank with full answers.
+- Packet: the first subtopic's heading names missiles. The book keeps the heading and treats civil launch vehicles, sounding rockets and spacecraft only. Suggested wording: "Classification of launch vehicles". The packet has no `where` lists, so the depth follows the subtopics and the standard textbooks. No other error found.
+- The teaching launcher and the sounding rocket are made up and said to be so. Their flights were computed by numerical integration with the equations of the book and the International Standard Atmosphere; the three-dimensional equations of motion were tested against an integration in Cartesian coordinates.
+- Facts on PSLV, GSLV, LVM3, SSLV, Rohini, Falcon 1 and Ariane flight V88 come from Wikipedia. The makers' and agencies' own pages could not be opened from this workspace, so these data are not confirmed at the primary source. Two textbooks (Hale; Cornelisse) could not be confirmed and are not listed.
+
+### Fact check of ae-space-u5, 1 Jan 2027
+
+- 384 values recomputed; 573 printed calculation lines checked.
+- Fixed: 1.212 + 2.353 = 3.565 MN (did not add up as printed); 7462 to 7461 m/s and 130 to 129 m/s, to agree with the frames chapter; figure description 306 to 307 m; what happened at 37 s on the first Ariane 5 flight; RH-560 height "about 500 km, depending on version and payload", since the two books disagreed.
+- Not confirmed at the agencies' own pages: data of PSLV, GSLV, LVM3, SSLV, Falcon 1 (Wikipedia only).
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u6 (Launch Vehicle Systems and Testing), new book, 1 Jan 2027
+
+- Written with Opus 5.6. 9 chapters, all from the packet, none on hold. 12 drawings have a 3D model beside them. The turbopump and the cooled thrust chamber figures are reused from ae-prop-u5.
+- Packet note: the unit mixes topics of several courses. The `where` list has only the liquid-propulsion unit of one syllabus and a whole-course aircraft and spacecraft list of another; solid motors, pyrotechnics, materials and testing have no `where` entry, so their source units should be added. Spacecraft attitude dynamics would fit better in a spacecraft or orbital mechanics unit; it is kept here as the packet says. The packet's old `03_Books` output path was not used.
+- Checked on open pages: LVM3, CE-20, PSLV and Explorer 1 data (Wikipedia), ASTM E595-15 (2021) limits, alloy 718 bulletin, ESA pages on debris, shields and radiation belts, pogo history, slosh on the second Falcon 1 flight.
+- Not confirmed at the official source, because the sites were refused or did not open: the ISRO figures (isro.gov.in), and the test levels of GSFC-STD-7000, SMC-S-016 and NASA-STD-7001 (taken from secondary pages; the book says so). The static-load factor 1.25 and the proof and burst factors are given in the examples as data, not as rules. Typical material strengths and sensor accuracies are rounded handbook-type values.
+
+### Fact check of ae-space-u6, 1 Jan 2027
+
+- 509 values recomputed; 438 printed calculation lines checked. No wrong number found.
+- Confirmed on Wikipedia: S200, C25, CE-20 and PSLV second stage data and the test dates of the CE-20.
+- Changed: the sentence on NASA-STD-7001 names edition A as one edition and tells the reader to look for the latest one.
+- Not confirmed: test levels of GSFC-STD-7000, SMC-S-016 and NASA-STD-7001 at the standard itself; the 2026 date of the tenth edition of Sutton; proof, burst and load factors are data of the examples.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+### Sources in the fact check of Space Mechanics
+
+- The network of this workspace refuses isro.gov.in, standards.nasa.gov, bipm.org, nrsc.gov.in, elsevier.com and wiley-vch.de. Some of these pages were opened with the web reader before the refusal was noticed. Nothing read there is used: each point above rests on Wikipedia or is listed as not confirmed.
