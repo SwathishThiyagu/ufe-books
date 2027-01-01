@@ -1190,3 +1190,12 @@
 - Standards read in full: IS 2984:2003, 2967:1983, 5359:1987, 5979:1981, 6231:1971, 7599 (Part 1):1975, 12257 (Part 1):1987, 4440:1996. Newer editions on the BIS PGD 25 list, texts not read: IS 6231:2026, 19839:2026, 16491 (Part 1):2024, 4239:2023.
 - Not confirmed: R. K. Jain's textbook (left out); typical values for protector slips (2 mm), clinometers (1′ to 10″) and the angle dekkor (1′). No exam papers were at hand, so no question kind is marked often.
 - Mikrokator: 9.1 l/(w² n) holds for the whole strip length l and n turns in each half, with edges that do not stretch (checked numerically).
+
+## me-metro-u2: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 46 worked examples and 156 questions. No wrong final answer found.
+- Fixed: the sign rule in the autocollimator squareness example contradicted its own subtraction; the sine-centre error in the taper-plug long answer was for the half angle but was compared with a full angle; four printed roundings that did not reproduce (66.18 rad per mm, 0.002909 rad, 41 254 mm); typical values of clinometer and angle dekkor are now called typical; the title and edition of Dotson's book.
+- Phone: every table that scrolls sideways, the slip-gauge table first, now shows a hint above it at small width.
+- Confirmed: Johansson's 102 blocks, 1896 and 1899 (Linda Hall Library); sets and limits of IS 6231:1971 and IS 5359:1987 read again; IS 6231:2026, 19592:2026, 19839:2026, 16491 (Part 1):2024 and 4239:2023 on the BIS list.
+- Stays unconfirmed: 2 mm protector slips, clinometer 1 minute to 10 seconds and angle dekkor 1 minute are textbook values; the new 2026 editions were not read.
+- Checker with --ncert --render: OK.
