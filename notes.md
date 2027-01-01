@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u7 (Total Quality Management), 1 Jan 2027
+
+- Written on Opus 5.6. 9 chapters, 24 figures (20 of them also in a narrow phone version), 3 models to turn (drill fixture, insulated bottle, syringe), 60 worked examples, 108 exercises, 12 full question-bank answers.
+- Packet data: `out` has an old folder path; `where` lists one course only, "Basics of Metrology", which belongs to unit 1 of this subject, so there is no syllabus list behind this unit.
+- Syllabus gaps: FMEA, TPM and OEE, supplier partnership and rating, cost of quality and 5S are common in TQM papers but have no subtopic; they are covered briefly inside the nine chapters. ISO 13485 is unusual in a mechanical TQM unit.
+- Editions used: ISO 9000:2026, ISO 9001:2026 (IS/ISO 9001:2026), ISO 13485:2016, IS/ISO 10002:2018, Medical Devices Rules 2017.
+- Not confirmed at an official source: the ISO 13485 clause details in the comparison table, the text of the Fifth Schedule of the Medical Devices Rules, and 30 September 2029 as the end of certificates to ISO 9001:2015 (taken from certifiers' pages). No example depends on them.
