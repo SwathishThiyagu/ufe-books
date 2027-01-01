@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-chassis-u5 (Suspension Systems), 1 Jan 2027
+
+- Packet: no error found. All eight subtopics are in the book, in the packet's order. The packet's `out` still gives the old `03_Books/...` path; the book follows queue.json.
+- Book: 8 chapters, 38 figures (15 of them pairs of a technical drawing and a matching 3D model), 65 worked examples, 122 exercises with answers, 13 long questions with full answers. Every number was computed in Python.
+- No chapter on hold.
+- Standards named, with the titles and years checked: IS 1135:2018, IS 15453:2004, IS 7001:2017, IS 3431:1982, IS 7906 (Part 1):1997, ISO 2631-1:1997 (IS 13276 (Part 1):2000). Axle load rule for pneumatic suspension (1 tonne more on an axle): Press Information Bureau, 18 July 2018.
+- Not confirmed: the text of IS 1135:2018 and IS 15453:2004 could not be read (only titles and dates; for IS 1135 the 1995 text was read). The band of 4 to 12 Hz for vertical shaking is from memory of the ISO 2631-1 weighting curve. Usual ranges (damping ratio 0.2 to 0.4 and nitrogen at 20 to 30 bar) are general textbook values. The damper curve is an example shape, and the text says so.
