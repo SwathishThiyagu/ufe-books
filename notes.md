@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-chassis-u6 (Brakes, Wheels and Tyres), 1 Jan 2027
+
+- Packet: the third `where` entry (Automobile Engineering) has an empty title, and its list mixes steering, wheel alignment and suspension topics with brakes; those belong to the steering and suspension units and were only cross-referenced. Packet `out` is the old 03_Books path; the book follows queue.json.
+- Syllabus names covered inside the nine chapters: single and double cam, radial mounted calipers, cross-drilled and slotted discs, air-assisted hydraulic brakes, bleeding, EBD, TCS, ESP, regenerative braking, balancing and alignment.
+- Checked: CMVR 1989 rule 94 (tread 1.6 mm; 0.8 mm for two- and three-wheelers) and the BIS lists of TED 4 and TED 7 for the editions named; FMVSS 116 boiling points; NASA TN D-2056 (hydroplaning); NHTSA DOT HS 811 182; PIB release of July 2020 (TPMS and spare wheel).
+- Not confirmed at an official source: the 1 April 2019 date of the Indian ABS rule for cars (press only); the stopping distances of CMVR rule 96 for cars, so the book does not quote them; the Type-0 table of UN R13-H, also not quoted; the table of CMVR rule 95 (rolling resistance, wet grip, sound) was read only in part; retread curing temperatures come from one trade journal (1996).
