@@ -1190,3 +1190,11 @@
 - Packet: one `where` entry is a thermal plant instrumentation course; its topics mostly belong to other books of the subject. Neither `where` list names fuel cells, although the packet has a chapter on them. The packet's `out` still has the old 03_Books path; the book is at the queue.json path.
 - Not confirmed, so left out: the 85 % availability norm and the heat rate norms of the 2024 tariff regulations (the regulator's site was blocked). Collector ranges such as the concentration ratio of a dish are typical textbook values. Prices in the economics examples are made up, and the book says so.
 - Source links not reopened in the last check: solarpaces.nrel.gov, energy.gov and osti.gov (blocked by the network) and the Wikipedia page on Betz's law (rate limit).
+
+## me-power-u5 (Renewable Power and Plant Economics), Fact check, 1 Jan 2027
+
+- Checked: all 41 worked examples and 79 questions; every numerical answer recomputed in Python.
+- Fixed: no wrong answer found. The check of the trough plant example now uses arithmetic, because the mirror area and energy of the Godawari plant could not be confirmed.
+- Sources: NREL, US Department of Energy and OSTI links did not open and are replaced by pages that were opened; links added for the wind potential and the cost figures.
+- Not confirmed: final text of the 2024 tariff regulations (70:30 and 15.5 %; the draft gives 15.5 %); grid factor 0.710 for 2024-25 at the authority's own site.
+- Checker (`--ncert --render`): OK.
