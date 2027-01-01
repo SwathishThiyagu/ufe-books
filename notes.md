@@ -1193,3 +1193,11 @@
 - Not confirmed from a source: the 16 g dynamic seat test of 14 CFR 25.562 (the copy opened was cut off). Current eCFR, EASA and DGCA pages were refused by the network, so the book names the edition it used.
 - Left out because not confirmed: Raymer's fuselage length constants and the pitch-up boundary formula.
 - The checker insists on "Unit 4" in the page title (browser tab), so it stays there; no other unit or chapter number is shown.
+
+## Fact check: ae-design-u4, 1 Jan 2027
+
+- Recomputed 563 values in Python; lifting-line, Schrenk, fineness ratio, scissor diagram and shear values checked with an own calculation.
+- Fixed: low-wing dihedral loss 1.8 degrees (was 1.9); propeller clearance now also gives the 7 inches of the rule; a label of the dihedral figure was cut off at 390 px and was moved. Links added for 14 CFR 25.341, 25.365, 25.562 and 25.841.
+- Confirmed on opened pages: 14 CFR 25.337, 25.341, 25.365, 25.561, 25.562 (16 g, 44 ft/s), 25.803, 25.807, 25.815, 25.817, 25.841; DGCA statement on CAR-21 (FAA-DGCA implementation procedures).
+- Still unconfirmed: nothing that carries a result; the classic Part 23 values of the V-n diagram come from the 2011 edition cited in the book, which was not opened again.
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
