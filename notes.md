@@ -1203,3 +1203,10 @@
 - Numbers: every example is computed in Python first; gas properties from NASA polynomials (GRI-Mech 3.0 thermodynamic data), spot-checked against JANAF tables for three gases.
 - Not confirmed: the original Westbrook and Dryer paper was not opened, so A = 4.84 × 10⁹ for propane is given as data (exponents and activation energy were confirmed in a later article); Heywood and Mishra book details were seen in search results only; the hydrogen explosion-limit curve is the writer's own computation (GRI-Mech 3.0 rates with an assumed wall loss), and the caption says so.
 - No open exam papers were used for the question kinds; they come from standard textbooks and the syllabus list.
+## au-fuels-u4 (Flames, Ignition and Detonation), new book, 1 Jan 2027
+
+- Checker OK with --ncert --render: 9 chapters, 35 drawings in 27 figures, 8 models that turn. Examples / exercises: 7/12, 7/13, 7/14, 5/12, 6/12, 7/13, 7/13, 7/13, 9/14; mixed 5/13. No chapter on hold.
+- Packet: the nine subtopics and their order fit the unit. Only the `out` path in the packet is the old 03_Books path; queue.json has the right one.
+- Flame structure, equilibrium and detonation states, and the detonation (ZND) profile were computed for this book; the other worked numbers are in closed form. Flammability limits follow Bureau of Mines Bulletin 627; flame stabilization, detonation and instability chapters use NACA Report 1300, NACA TN 2227, GALCIT FM00-1 and NASA SP-194.
+- Not confirmed on a source this session: quenching distances, the hydrogen minimum ignition energy of 0.02 mJ, the spark plug gap of 0.7 to 1.1 mm, the measured range of droplet burning constants and flame radii, the dates of Burke-Schumann and Hottel-Hawthorne, the 2021 space test of a rotating detonation engine.
+- Layout: figures shrink to the phone width instead of scrolling; the contents lists carry no chapter numbers.
