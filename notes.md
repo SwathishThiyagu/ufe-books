@@ -1183,3 +1183,15 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-intro-u1 (History of Flight and Flight Vehicles), 1 Jan 2027, with the packet audit of the whole subject
+
+- Book: 7 chapters, 13 3D models with drawings and 15 flat figures. Civil aircraft, launch vehicles and spacecraft only, so the military items that some syllabi list in the history chapter (HF-24, LCA, V-2 and others) are left out; one sentence says so.
+- Packet, `out`: it still has the old 03_Books path; queue.json has the right one.
+- Packet, Anna entry: units 1 to 4 and 6 have no topic list although the university is shown as covering them. Its `course_used` is the standards course, which fits unit 5 only.
+- Packet, IIT Bombay entry: `where` in unit 1 is the description of the whole course, and its PART-I humanities items do not belong here.
+- Packet, SRM entry: units 1, 2 and 3 carry the same mixed list. Atmosphere, lift and instruments belong to units 2 and 3.
+- Packet, Manipal entry: the list in unit 1 (and 3) holds fluid mechanics topics of unit 3.
+- Packet: "iitm" is in `taught_at` but not in `syllabi_compared`. Course name typo: "Elements of Aerospace Enginering".
+- Packet, tags: "Types and classification of flight vehicles", "Aircraft terminology and geometry" and "Anatomy of a space vehicle" are each covered by only two universities but are not tagged advanced, while other topics with the same cover are.
+- Not confirmed on an official page in this book's own links: the Drone Rules, 2021 limits and the PSLV, LVM3 and Gaganyaan data (taken from Wikipedia and from search results, because the official sites were refused by the network settings); textbook editions come from publisher and library search results.
