@@ -1162,6 +1162,1192 @@
 - Bank: full model answers for all 14 long questions; the calibration item worked by least squares (11.79 nA per mmol/L, intercept 2.3 nA, LOD 0.15 mmol/L by 3σ/S, or 0.21 mmol/L by blank + 3σ).
 - Kept but not checked against a source this session (no web access): glucose oxidase Km of 20–40 mmol/L (from the reviewer note); Si₃N₄ ISFET slopes of 45–56 mV per pH; the troponin numbers in the lateral-flow answer (24 kDa, an assumed Kd of 0.1 nmol/L, labelled illustrative); the selectivity table in the biosensor-versus-chemical-sensor answer (labelled illustrative). Sources: NPTEL, MIT OpenCourseWare and the Open Textbook Library (university-hosted) dropped; NIBIB, LibreTexts and the IUPAC Gold Book kept; Wikipedia list unchanged, not reopened (blocked here).
 
+## me-metro-u1 (Foundations: Measurement, Standards and Errors), new book, 1 Jan 2027
+
+- 7 chapters, 21 figures (7 with a 3D model), 56 worked examples, 108 exercises, 13 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors, whole subject: all seven `out` paths use the old 03_Books folder; IIT Bombay is in `taught_at` but not in `syllabi_compared`; `course_names` has "Software Quality Assurance" (a CSE subject) twice and the typo "Totalqualitymanagement".
+- Packet errors, unit 1: the NIT Trichy `where` entry is its unit 4 (instrumentation), but standards, precision and accuracy are in its unit 1. No subtopic names air gauging or measurement system analysis; both are covered (generalized system, uncertainty).
+- Packet errors, unit 6: the Manipal `where` entry is a powder metallurgy unit; SRM and NIT Trichy are missing. Unit 7: the only `where` entry (Anna, Basics of Metrology) is not about TQM.
+- Checked at source: ISO 1:2022, IS 2984:2003, IS 2967:1983, IS 7014:1973, the Legal Metrology (National Standards) Rules 2011, ISO 10012:2026, ISO/IEC Guide 98-3:2008, NIST SP 330, NASA's 1990 Hubble report, and the BIS programme of work for editions (IS 19839:2026 micrometers stands beside IS 2967:1983).
+- Not confirmed at a source: laser wavelength 0.632991 um ("assume" in the book); prototype metre 1020 mm long with a 20 mm section; the 10 % and 30 % gauge R&R limits; ISO/IEC 17025:2017 as the current edition; exam papers could not be opened.
+- The page title keeps "Unit 1" because the checker demands it.
+
+## me-metro-u1: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed from the question's own numbers: all 56 worked examples and 162 questions (exercises, check-yourself and long answers). No wrong answer found.
+- Fixed: the LVDT chain no longer calls an externally powered transducer "active" (many textbooks call it passive); the unconfirmed 20 mm section of the prototype metre was taken out.
+- Confirmed: bar of about 102 cm with X section and 571 mm supports (UK Weights and Measures Act, Schedule 2, on the British copy); the 10 % and 30 % limits for gauge R&R (Minitab, quoting AIAG); ISO 10012:2026; IS 15371 (Part 1):2023 and IS 19839:2026 (BIS list PGD 25, 1 January 2027).
+- Stays unconfirmed: ISO/IEC 17025:2017 as current edition rests on a page of the Swiss standards body updated in April 2026; the laser wavelength 0.632991 um is an assumed value in the book.
+- Checker with --ncert --render: OK.
+
+## me-metro-u2 (Linear and Angular Measurements), written 1 Jan 2027
+
+- Packet: all 7 chapters written. One `where` row mixes thread and gear topics into this unit, and two others belong mostly to threads, gears or the introduction; those topics are left to Thread, Gear and Surface Metrology. Depth micrometer, clinometer, angle dekkor and alignment telescope are listed but have no subtopic of their own; they are covered inside the chapters on hand instruments, levels and the autocollimator.
+- Standards read in full: IS 2984:2003, 2967:1983, 5359:1987, 5979:1981, 6231:1971, 7599 (Part 1):1975, 12257 (Part 1):1987, 4440:1996. Newer editions on the BIS PGD 25 list, texts not read: IS 6231:2026, 19839:2026, 16491 (Part 1):2024, 4239:2023.
+- Not confirmed: R. K. Jain's textbook (left out); typical values for protector slips (2 mm), clinometers (1′ to 10″) and the angle dekkor (1′). No exam papers were at hand, so no question kind is marked often.
+- Mikrokator: 9.1 l/(w² n) holds for the whole strip length l and n turns in each half, with edges that do not stretch (checked numerically).
+
+## me-metro-u2: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 46 worked examples and 156 questions. No wrong final answer found.
+- Fixed: the sign rule in the autocollimator squareness example contradicted its own subtraction; the sine-centre error in the taper-plug long answer was for the half angle but was compared with a full angle; four printed roundings that did not reproduce (66.18 rad per mm, 0.002909 rad, 41 254 mm); typical values of clinometer and angle dekkor are now called typical; the title and edition of Dotson's book.
+- Phone: every table that scrolls sideways, the slip-gauge table first, now shows a hint above it at small width.
+- Confirmed: Johansson's 102 blocks, 1896 and 1899 (Linda Hall Library); sets and limits of IS 6231:1971 and IS 5359:1987 read again; IS 6231:2026, 19592:2026, 19839:2026, 16491 (Part 1):2024 and 4239:2023 on the BIS list.
+- Stays unconfirmed: 2 mm protector slips, clinometer 1 minute to 10 seconds and angle dekkor 1 minute are textbook values; the new 2026 editions were not read.
+- Checker with --ncert --render: OK.
+
+## me-metro-u3 (Limits, Fits, Tolerances and Gauges), new book, 1 Jan 2027
+
+- Packet: one syllabus's topic list for this unit is a broad modern-manufacturing unit, and most of its topics belong to other subjects. "Filler gauge" should be "feeler gauge". Process capability is listed here by one syllabus, but it belongs to Statistical Quality Control (used here only to choose a grade). Tolerance charting is covered in the advanced stack-up chapter.
+- Standards read: IS 919 Parts 1 and 2:1993, IS 3455:1971, IS 7859:1975, IS 7876:1975, IS 7018 (Part 1):1983, IS 3179:1990, IS 2102 (Part 1):1993 (archive.org copies), and an open copy of ISO 286-1:2010 for the newer terms.
+- Not confirmed: the textbook rule of gauge tolerance = 10 % of work tolerance and wear allowance = 10 % of gauge tolerance (left out below about 0.09 mm); the values in IS 3455:2026 and IS 3179:2024, which could not be opened; the text of IS 919:2014; whether IS 7018 (Part 1):1983 is still in force.
+- 8 chapters, 21 figures, 5 3D models (three.js r170, MIT notice kept), 52 examples, 107 exercises, 12 long questions with full answers. Checker: OK with --ncert --render.
+
+## me-metro-u3: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 52 worked examples and 154 questions, with the IS 919 deviations and tolerances. No wrong answer found.
+- Fixed: eight "A favourite question" lines and one "Most syllabi ask" line had no source; they now say what to be ready for.
+- Confirmed on the BIS lists of 1 January 2027: IS 919 (Parts 1 and 2):2014, IS 7018 (Part 1):1983 still in force (reaffirmed February 2019), IS 7859 and IS 7876 reaffirmed February 2025, IS 3455:2026, IS 3179:2024, IS 8000 (Part 1):2019 and (Part 2):2024, IS 10721:2023, IS 18229 (Part 1):2023.
+- Stays unconfirmed: the values in IS 3455:2026 and IS 3179:2024 and the text of IS 919:2014 could not be read; the book says so. The 10 % gauge tolerance rule is a teaching rule and is named as one.
+- Checker with --ncert --render: OK.
+
+## me-metro-u4 (Thread, Gear and Surface Metrology), new book, 1 Jan 2027
+
+- 8 chapters, 50 figures, 12 turnable 3D models beside matching drawings. All 26 single drawings are 430 units wide, so labels stay at 11 px or more on a 390 px phone and no figure scrolls.
+- Packet data: `out` still holds an old 03_Books path. The `where` row of a modern manufacturing course lists mostly manufacturing topics; only surface roughness belongs here. One unit title is cut off ("Measurement Of Linear, Angular Dimensions, Assembly And") and "TRANSMISSION ELEMENTS" is fused into its first topic. One university marked as covering 5 subtopics has no `where` row, and one in `taught_at` is missing from `syllabi_compared`. `course_names` holds an unrelated course (Software Quality Assurance). Some two-wire and three-wire lists also name 3D coordinate measuring machines, which belong to unit 5. Some gear and thread topics stand under other units.
+- Standards read on the Bureau of Indian Standards lists on 1 Jan 2027: IS 4218 (Part 1):2025, IS 4211:2026, IS 7504:1995, IS 3681:1995, IS 4071:1986, IS 6311:1978, IS 6150:1971, IS 5440:1969, IS 18432 (Part 1):2024, (Part 2):2023 and (Part 3):2023. IS 15263:2002 and IS 10719:1983 are no longer listed and the book says so or uses them as older editions.
+- Not confirmed: the websites of NPL (UK), ISO and NIST were refused by the network, so no fact is credited to them. The edition and year of Galyer and Shotbolt are not given. R. K. Jain's book was left out of the sources because it could not be confirmed.
+
+## me-metro-u4: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 57 worked examples and 198 questions, the nine flatness heights and the roundness circles. No wrong answer found.
+- Fixed: the caption of the gear pitch figure pointed to Example 7; its data are those of Example 6. Tables that scroll sideways on a phone now show a hint.
+- Confirmed on the BIS lists of 1 January 2027: IS 4211:2026, IS 6311:1978, IS 6150:1971, IS 5440:1969, IS 12937:1990, IS 10275:1982, IS 2334:2001, IS 3073:1967, IS 7504:1995, IS 3681:1995, IS 4071:1986, IS 18432 (Parts 2 and 3):2023.
+- Stays unconfirmed: edition and year of Galyer and Shotbolt (not given in the book).
+- Checker with --ncert --render: OK.
+
+## me-metro-u5 (Laser Metrology and Coordinate Measuring Machines), 1 Jan 2027
+
+- New book: 8 chapters, 11 drawings paired with turnable 3D models and 16 more drawings. Every number was computed in code and checked by a second route. No chapter is on hold.
+- Packet: one `where` entry (NIT Trichy) lists comparator and surface-texture topics that mostly belong to other units of the subject. The subtopic list itself needed no change.
+- Standards confirmed from the BIS lists and the sample pages: IS 15635 (Part 2):2014 = ISO 10360-2:2009, IS 15635 (Part 5):2024 = ISO 10360-5:2020, IS 2063 (Part 2):2016 = ISO 230-2:2014, IS 2063 (Part 3):2023 = ISO 230-3:2020, IS 2063 (Part 4):2023 = ISO 230-4:2022, IS 1878 (Part 1):1993, ISO 1708:1989.
+- Not confirmed against a full text: the detailed acceptance-test steps of ISO 10360-2 (only a general sentence is used), ISO 230-2:2014 (only a draft sample was read), IEC 60825-1 beyond class 2 up to 1 mW, newer editions of R. K. Jain's book, the 2023 approval of LIGO-India, the air correction values (computed with the modified Edlén equation of Birch and Downs, 1994; the NIST page that documents it could not be opened), and the suggested numbers of probing points (given as good practice, not as a rule). Machine data in the examples are typical or made up.
+- Sites the network refused: NIST, ISO, BIPM, ANSI store, Mitutoyo, Renishaw, Zeiss quality forum, PMC, Law Resource, and the OUP India and Routledge pages.
+
+## me-metro-u5: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 65 worked examples and 181 questions. No wrong answer found and no change made to the book.
+- Confirmed: the air correction values with an independent modified Edlen calculation; LIGO-India approved in 2023 near Aundha (LIGO Laboratory, 17 April 2023); IS 15635 (Part 2):2014, (Part 5):2024, (Part 12):2023 and (Part 13):2026 on the BIS list; five test lengths and the repeatability range R0 in the sample of ISO 10360-2:2009; the formulas for accuracy, repeatability and reversal in the sample of ISO 230-2:2014; ISO 1708:1989 limits.
+- Stays unconfirmed: the suggested numbers of probing points (named in the book as good practice), IEC 60825-1 beyond class 2 up to 1 mW; the two NPL guides could not be opened again from this session.
+- Checker with --ncert --render: OK.
+
+## me-metro-u6 (Statistical Quality Control), batch 3, 1 Jan 2027
+
+- Written on Opus 5.6. 9 chapters, 62 worked examples, 107 chapter exercises, mixed set of 5 examples and 12 exercises, 12 question bank questions with full answers, 32 figures, 6 of them with a 3D model. No chapter on hold.
+- Packet errors: one `where` list for this unit is a tolerance analysis unit (only process capability fits here), and another is a powder metallurgy and forming list that does not belong. No list covers the statistical quality control topics themselves, so the depth follows the standard textbooks.
+- Standards, from the lists of the Bureau of Indian Standards (MSD 3, MSD 2), December 2026: IS 397 (Part 10):2024 = ISO 7870-2:2023 for Shewhart charts, with IS 397 Parts 1 and 2 of 2003 withdrawn; IS 2500 (Part 1):2000 = ISO 2859-1:1999, 2 amendments; IS 10645 series = ISO 22514; IS 10708:2017; IS 4905:2015; IS 12801:1989 and SP 28:1994 withdrawn.
+- Not confirmed: the tables of ISO 2859-1:2026 (third edition, January 2026) could not be opened, so the plans follow the 1999 text and the book says so; the 2 amendments of IS 2500 (Part 1) were not read; the exact quality definition in ISO 9000:2026 was not seen (the book gives the sense of the 2015 wording and says so); IS 10708:2017 was seen by title only, its 1985 edition was read.
+
+## me-metro-u6: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 67 worked examples and 176 questions; the chart constants for n = 2 to 10 by integration; the normal, Poisson and hypergeometric values, OC and AOQL points. No wrong answer found.
+- Fixed: the definition of quality is now quoted from ISO 9000:2026, which keeps the 2015 words; year of Montgomery's 8th edition is 2020. The constants table shows a scroll hint on a phone.
+- Confirmed: ISO 2859-1:2026, third edition, January 2026 (first pages); IS 10708:2017 and IS 18901:2024 on the BIS list.
+- Stays unconfirmed: the tables of ISO 2859-1:2026 and the two amendments of IS 2500 (Part 1) were not read, and IS 10708:2017 was seen by title only; the book says so. The BIS list of the statistics committee was not opened again.
+- Checker with --ncert --render: OK.
+
+## me-metro-u7 (Total Quality Management), 1 Jan 2027
+
+- Written on Opus 5.6. 9 chapters, 24 figures (20 of them also in a narrow phone version), 3 models to turn (drill fixture, insulated bottle, syringe), 60 worked examples, 108 exercises, 12 full question-bank answers.
+- Packet data: `out` has an old folder path; `where` lists one course only, "Basics of Metrology", which belongs to unit 1 of this subject, so there is no syllabus list behind this unit.
+- Syllabus gaps: FMEA, TPM and OEE, supplier partnership and rating, cost of quality and 5S are common in TQM papers but have no subtopic; they are covered briefly inside the nine chapters. ISO 13485 is unusual in a mechanical TQM unit.
+- Editions used: ISO 9000:2026, ISO 9001:2026 (IS/ISO 9001:2026), ISO 13485:2016, IS/ISO 10002:2018, Medical Devices Rules 2017.
+- Not confirmed at an official source: the ISO 13485 clause details in the comparison table, the text of the Fifth Schedule of the Medical Devices Rules, and 30 September 2029 as the end of certificates to ISO 9001:2015 (taken from certifiers' pages). No example depends on them.
+
+## me-metro-u7: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 60 worked examples and 166 questions, with the networks, houses of quality, loss functions and sigma table. No wrong final result.
+- Fixed: the normal table gives z = 2.93 for 0.99833, not 2.94, so the sigma level after the change is 4.43 (rounded answer 4.4 is the same); "Two theories are asked most often" had no source; the link to the Medical Devices Rules now goes to the copy of CDSCO that was read.
+- Confirmed: clause titles of ISO 13485:2016 used in the comparison (contents pages) and its review in 2025; definitions in ISO 9000:2026; 31 March 2028 and 30 September 2029 (LRQA and an auditor training body); risk classes, licensing authorities and the Fifth Schedule as quality system in rules 3, 4 and 8 of the Medical Devices Rules; IA9100:2026 (December 2026); IS/ISO 9001:2026 on the BIS list; BHEL Hyderabad and QCFI 1982.
+- Stays unconfirmed: the text of the Fifth Schedule itself was not read; the sites with the PDSA history, the 14 points and the 85 % OEE figure could not be opened again from this session.
+- Checker with --ncert --render: OK.
+
+## me-power-u1 (Thermal Power Plants and Steam Cycles), first unit of Power Plant Engineering, 1 Jan 2027
+
+- Packet audit, whole subject: one university's entries come from a Thermal Power Plant Instrumentation course although its Power Plant Engineering course is in `course_names`; `main_course_at` names a third university whose syllabus is not in `syllabi_compared`; "Importance of instrumentation in power generation" and "building blocks" are in the topic lists but have no subtopic (covered in the survey and layout chapters); the unit 1 lists include combined cycle, cogeneration, sub- and supercritical boilers, boiler types, circulation and fluidised beds, which belong to other units; the unit 2 list of one university holds boiler control topics that belong to unit 6; fuel cells are listed under unit 4 by one university but placed in unit 5; "Plant auxiliaries" is taught at one university but has no `advanced` tag; `usual_sem` is empty; the packet's `out` is a 03_Books path.
+- Steam properties computed with IAPWS-IF97. Every worked example and exercise recomputed in Python.
+- Not confirmed: nine of the 12 source links could not be tested from the writing environment (network settings): Ministry of Power, Central Electricity Authority (3), e-Gazette, electricity regulator's site (2), chimney height rule, Power magazine. The energy auditors' cooling tower chapter returned "not found", so it is named without a link. The 68 t wagon load is assumed; the split of auxiliary power and the feed-line and draught pressures are typical values, marked so; freight and line costs in the site example are given data.
+- Figures are drawn 400 units wide so they fit a 390 px phone; two-part figures stand side by side on a wide screen.
+
+## me-power-u1 (Thermal Power Plants and Steam Cycles), Fact check, 1 Jan 2027
+
+- Checked: all 44 worked examples and 81 questions; every numerical answer recomputed in Python from the question's numbers. Formulas, limits and standards checked against opened sources.
+- Fixed: precipitator lanes rounded up (141 and 193, not 140 and 192), with the gas speeds; bag filter fan power 1315 kW; three products printed with too few digits; condenser pressure added to the 47.9% cycle; load factor of coal stations "about 65%" in 2025-26; water figure of 2.5 m³/MWh called a target, because the legal limit for new plants is 3.0; design heat rates called typical values.
+- Sources: the nine links that did not open are replaced by pages that were opened, and the cooling tower chapter now has a working link.
+- Not confirmed: the design heat rates and the exact 2025-26 load factor of coal stations alone (65.2% found for all thermal stations). 65.6% stays as given data in examples.
+- Checker (`--ncert --render`): OK.
+
+## me-power-u2 (Steam Boilers and Steam Turbines), 1 Jan 2027
+
+- Packet: one `where` list for this unit belongs to a plant instrumentation course (burner management, combustion control, air/fuel ratio of fluidised beds, cyclone furnaces), so it fits this subject only partly. The turbine topics come from one list only. `usual_sem` is empty, so the book shows no semester.
+- Steam and water values are computed from IAPWS-IF97. Every example is computed in Python.
+- Checked on BIS lists: IS 8753:2024 and IS 13979:2025 (boiler testing).
+- Not confirmed, and so not quoted as a rule: Indian Electricity Grid Code 2023 figures, Central Electricity Authority construction rules, NFPA 85 purge figures (the example says "assume that the rule book asks"). Typical ranges (gas speeds, excess air, droop) are common textbook values without an opened source.
+- Question kinds come from the syllabus topics and judgement, not from a count of exam papers.
+
+## me-power-u2 (Steam Boilers and Steam Turbines), Fact check, 1 Jan 2027
+
+- Checked: all 57 worked examples and 104 questions; every numerical answer recomputed in Python. Khargone, Parsons, Benson and Philo dates and data confirmed.
+- Fixed: no wrong answer found. A double full stop, and a sentence about what "most syllabi" stress that had no source.
+- Not confirmed: typical ranges (gas speeds, excess air, droop) have no single opened source; the book calls them typical.
+- Checker (`--ncert --render`): OK.
+
+## me-power-u3 (Diesel, Gas Turbine and Combined Cycles)
+
+- 6 chapters in packet order, 27 figures (21 drawings, each with its own phone version, and 6 drawings with a 3D model). Every number is computed; steam data are IAPWS-IF97.
+- Packet: the old `out` path in the packet file is from the 03_Books layout; the queue path was used. The Anna Univ `where` entry is an instrumentation course (CIC342) that hardly covers diesel plants. The NIT entry has an empty title. `usual_sem` is empty, so the book has no semester chip.
+- Syllabus gaps: none of weight. Gas turbine testing is not in the packet and is only touched through correction factors. IGCC and the air standard cycles sit inside the chapters that own them.
+- Not confirmed and left out: ISO 3046-1 reference values, ISO 15550, CPCB numeric limits, editions of El-Wakil, Horlock and Kehlhofer.
+
+## me-power-u3 (Diesel, Gas Turbine and Combined Cycles), Fact check, 1 Jan 2027
+
+- Checked: all 58 worked examples and 91 questions; every numerical answer recomputed in Python.
+- Fixed: loss at 1000 m altitude 11.3 %; regenerator limit at pressure ratio 12.8; best-work pressure ratios 11 and 18; heat rate change for a 10 K hotter inlet −0.3 %; cogeneration rule of 45 % dated 2009; three sentences about examiners and syllabi without a source; outline of 710 figure labels, where a piece of template code had been left in the style.
+- Sources: links that did not open are replaced by pages that were opened.
+- Not confirmed: ISO 8528-1 and ISO 3977-2 full texts (title, edition and ratings only); later editions of the cogeneration rule.
+- Checker (`--ncert --render`): OK.
+
+## me-power-u4 (Hydro-Electric and Nuclear Power Plants), new book, 1 Jan 2027
+
+- Packet: `where` lists "Fuel cells" in one entry, which belongs to the renewable power unit; another entry comes from an instrumentation overview course and does not describe this unit; `usual_sem` is empty; `out` still has the old 03_Books path.
+- Cross sections (0.025 eV) are the IAEA 2017 standards values: U-233 533/44.9/2.49, U-235 587/99.5/2.42, Pu-239 752/270/2.88. Turbine ranges follow IS 12837, draft tube proportions IS 5496.
+- Left out because not confirmed: AERB exclusion zone distances. Usual textbook values, not traced to one source: draft tube efficiencies, 8.5 kg natural uranium per kg of PWR fuel, coal plant comparison figures. PFBR and Rajasthan 8 are described only as critical. The NRC and AERB links could not be opened by direct download.
+- Figures: 9 drawing and 3D model pairs, 12 drawn figures; each of the 12 also has a narrow version for phones (stacked panels or a redrawn graph), and print uses the wide one.
+
+## me-power-u4 (Hydro-Electric and Nuclear Power Plants), Fact check, 1 Jan 2027
+
+- Checked: all 55 worked examples and 114 questions; every numerical answer recomputed in Python. IS 12800 Parts 1 and 3, IS 12837, IS 5496 and IS 4410 Part 10 values compared with the opened standards.
+- Fixed: Kaplan example takes 52 poles and 115.4 rpm (26 pairs, the nearest lower speed with an even number of pairs), and the exercise that uses it: specific speed 651, σ 0.817, setting −3.17 m; water power check 87 209; world reactor figures rounded (413 reactors, about 376 GWe) and the capacity factor example set on rounded values, 78.9 %.
+- Sources: NRC, AERB and IAEA links did not open and are replaced by pages that were opened.
+- Not confirmed: world nuclear energy made in 2025 and the number of reactors being built (sources differ); cross sections at the IAEA source itself; draft tube efficiencies, 8.5 kg of natural uranium per kg of fuel.
+- Checker (`--ncert --render`): OK.
+
+## me-power-u5 (Renewable Power and Plant Economics), 1 Jan 2027
+
+- 4 chapters, 24 figures (5 of them 3D models: trough, tower, four wind rotors, nacelle, PEM cell and stack), 41 worked examples, 79 exercises, 14 question bank answers written in full. Every kind of question marked often has an example.
+- Packet: one `where` entry is a thermal plant instrumentation course; its topics mostly belong to other books of the subject. Neither `where` list names fuel cells, although the packet has a chapter on them. The packet's `out` still has the old 03_Books path; the book is at the queue.json path.
+- Not confirmed, so left out: the 85 % availability norm and the heat rate norms of the 2024 tariff regulations (the regulator's site was blocked). Collector ranges such as the concentration ratio of a dish are typical textbook values. Prices in the economics examples are made up, and the book says so.
+- Source links not reopened in the last check: solarpaces.nrel.gov, energy.gov and osti.gov (blocked by the network) and the Wikipedia page on Betz's law (rate limit).
+
+## me-power-u5 (Renewable Power and Plant Economics), Fact check, 1 Jan 2027
+
+- Checked: all 41 worked examples and 79 questions; every numerical answer recomputed in Python.
+- Fixed: no wrong answer found. The check of the trough plant example now uses arithmetic, because the mirror area and energy of the Godawari plant could not be confirmed.
+- Sources: NREL, US Department of Energy and OSTI links did not open and are replaced by pages that were opened; links added for the wind potential and the cost figures.
+- Not confirmed: final text of the 2024 tariff regulations (70:30 and 15.5 %; the draft gives 15.5 %); grid factor 0.710 for 2024-25 at the authority's own site.
+- Print repair: the print copies of the flat drawings had lost their arrowheads, because the copied markers kept the ids of the hidden original. Each copy now gets its own ids (same line as in mm-phys-u6). Seen in print media: arrowheads back.
+- Checker (`--ncert --render`): OK.
+
+## me-power-u6 (Power Plant Instrumentation and Control), 1 Jan 2027
+
+- Packet: no errors found. `where` is empty and there is no usual semester, so the header has no semester chip. All 8 subtopics written; no chapter on hold.
+- Book: 8 chapters, 71 worked examples (5 mixed), 116 exercises (12 mixed), 12 long questions; 30 figures, 11 of them a drawing beside a 3D model.
+- Not confirmed at the original source: NFPA 85 was not opened (five air changes and five minutes from a POWER magazine article; 25 % minimum purge air flow from secondary pages only). The full texts of ISO 5167 and ISO 20816-2 were not read (only the public sample of ISO 20816-2), so no vibration zone limits are quoted. The October 2020 change of the NOx limit for older units was not opened, so limits for older units are not quoted. The acid dew point formula (Verhoff and Banchero) and the type K thermocouple values are standard data, not taken from an opened page.
+- Level and vibration trip values in the examples are assumed and marked so in the text.
+
+## me-power-u6 (Power Plant Instrumentation and Control), Fact check, 1 Jan 2027
+
+- Checked: all 71 worked examples and 116 questions; every numerical answer recomputed in Python. The construction standards of 2022 were compared with the gazette text.
+- Fixed: roundings in the chimney draft, steam moisture and drum level examples (436 mm, 86 mm too high).
+- Sources: the purge rule (25 % air flow, five volume changes, five minutes) is confirmed by FM data sheet 6-2, which replaces the link that did not open.
+- Not confirmed: NFPA 85 itself, the full texts of ISO 5167 and ISO 20816-2, and the source of the acid dew point formula.
+- Checker (`--ncert --render`): OK.
+
+## au-chassis-u1 (Vehicle Layout, Frames and Axles), new book and packet audit of the subject, 1 Jan 2027
+
+- Unit 1: the Anna list is its own unit 3 "Rear Axle and Tyres": it has no layouts or frames, brings wheel and tyre topics that belong to unit 6, and carries residue ("Page 89", "Full" and "Floating" split). The SRM list has lab text merged in; its multi-link rear axles and roll cage have no subtopic. The NITT entry "Comfort and Safety Automobiles" is garbled. The Manipal list stops at "layout of an automobile with" and is tagged for topics it does not show. The packet's `out` path is the old 03_Books path.
+- Unit 2: Anna and Manipal are tagged but missing from `where`. Unit 3: Manipal is tagged but missing.
+- Unit 4: slip angle, over- and understeer, wheel wobble, centre point steering and turning radius have no subtopic. Manipal is tagged on "Ackermann and Davis" but lists only Ackermann.
+- Unit 5: electronically controlled air suspension is not named. Unit 6: EBD, ESP, TCS, parking and engine brakes and power-assisted brakes are not named.
+- Checked on a source that opens: axle limits S.O. 3467(E), 2018 and vehicle dimensions G.S.R. 414(E), 2020 (PIB press notes); categories M and N, IS 14272:2011 (archive.org); platforms (Wikipedia).
+- Left out because no source that opens confirms it: the legal 60% limit on rear overhang (in the book it is a design value given in the question), the legal width and rigid-truck length, the rule on automatic control of lift axles, and maker data for one truck frame and one 6 x 2 model. IS 5986:2017 is named from a search result, not read.
+
+## au-chassis-u1 (Vehicle Layout, Frames and Axles): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 320 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the rear-drive hill rule (tan θ larger than μ itself); one shear step (8.993 × 4.2, −23.67); 2 × 11 039 = 22 078 N m in two places; the lift-axle example (a bare "less than" sign, and 17.69 t now compared with the 21 t tandem limit); the effect of raising a pusher axle (front heavier) and a tag axle (front lighter); MQB dated 2012, first under the Audi A3; the front axle share of a loaded and an empty truck; the load case for the axle beam (hard braking or a heavy bump).
+- Confirmed: axle loads S.O. 3467(E) and dimensions G.S.R. 414(E) (Press Information Bureau), IS 5986:2017 (title).
+- Still not confirmed: a legal limit of 60% on rear overhang (the book uses it only as a design value given in the question). Ranges called typical are general textbook values.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-chassis-u2 (Clutch, Gearbox and Automatic Transmission), 1 Jan 2027
+
+- Packet: no errors found. Nine subtopics, two syllabi in `where`; the old `out` path in the packet was ignored.
+- 37 figures, 10 of them with a 3D model beside the drawing. The checker counts every drawing (74): each of the 27 wide figures has a second, 340 px drawing for phones.
+- Not confirmed: editions of Kirpal Singh Vol. 1 and Bhandari (listed without edition); text of IS 3649:2018 (seen only in the BIS listing); "stage" and "phase" against SAE J641 (only its title is open).
+- Powerglide tooth numbers are assumed to give the published low ratio of 1.82; the book says so.
+
+## au-chassis-u2 (Clutch, Gearbox and Automatic Transmission): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 353 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the brake band example (e^0.6702 = 1.9546, T₂ = 4310 N, T₁ = 8424 N); the CVT loss in the comparison table (belt slip, high-pressure oil pump). Editions added: Kirpal Singh Volume 1, 14th; Bhandari, 5th. Author order of The Motor Vehicle as on the 13th edition.
+- Confirmed: title of IS 3649:2018 on the BIS TED 2 list.
+- Still not confirmed: the text of IS 3649:2018, and "stage" and "phase" against the text of SAE J641. The Powerglide tooth numbers are assumed, and the book says so.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-chassis-u3 (Driveline, Final Drive and Differential), 1 Jan 2027
+
+- 8 chapters, 56 chapter examples and 112 exercises, 5 mixed examples and 11 mixed exercises, 14 long questions with full answers, 27 figures, 14 models that can be turned (each beside a matching drawing).
+- Packet: no errors found. Side thrust, radius rods, stabilizers, multi-axled vehicles, differential housings, limited slip differential and the workshop questions (dismantling, finding the ratio) have no subtopic of their own in the packet; they are taught in the nearest chapter.
+- Gear teeth of the spiral bevel, hypoid, worm and differential models are computed as meshing surfaces (10/41 teeth, hypoid offset, 4-start worm with 31 teeth).
+- Checked at a source: balance grades G 16 and G 40 (ISO 21940-11), ISO 23509:2016, IS 1118:2019, ball and tripod joint angles and plunge, Spicer angle rules for truck shafts, torque bias ratio 2.5 to 6, two-speed axle locking, history of the Hotchkiss drive (1905) and of the differential (Pecqueur, 1827).
+- Not checked at a source: backlash of 0.1 to 0.2 mm as typical for cars; final ratios below 2.5 in some new highway trucks; usual ranges of final drive ratios (3 to 5 in cars, about 7 as the limit of one pair).
+
+## au-chassis-u3 (Driveline, Final Drive and Differential): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 291 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- No wrong number or definition found. Changed: edition of Kirpal Singh Volume 1 (14th) added.
+- Confirmed: the Hotchkiss drive of 1905.
+- Still not confirmed: backlash of 0.1 to 0.2 mm, final ratios below 2.5 in some new trucks and the usual ranges of ratios; all stand as typical values.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-chassis-u4 (Steering Systems and Wheel Geometry), 1 Jan 2027
+
+- 8 chapters, 29 figures (12 of them a drawing beside a 3D model that can be turned), 51 chapter examples and 5 mixed ones, 12 long questions with full answers. Every number was computed in Python first.
+- Read at the source: IS 12222:2011 and IS 11948:2010 (archive.org), IS 9435:2004, IS 12159:2007, rule 98 of the Central Motor Vehicles Rules 1989 as amended by G.S.R. 1463(E) of 27 Nov 2017. Editions in force checked on the BIS TED 4 list, 1 Jan 2027.
+- Not confirmed: the two amendments each of IS 11948 and IS 12222 and the text of IS 12159:2018 were not read, and the book says so. Left out for want of a source: a formula for parking torque and the fuel saved by EPS.
+- Packet: no wrong entry found. `out` in the packet names an old 03_Books path. Rule 98(2) of the CMVR names IS 12222 in the rule on steering gears, although that standard is about the turning circle.
+- No chapter on hold.
+
+## au-chassis-u4 (Steering Systems and Wheel Geometry): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 356 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the bus rule of IS 12222:2011 (a single-deck bus for more than 22 passengers and wider than 2.3 m must stay inside a ring 7.2 m wide, 12.5 m and 5.3 m radius, in place of the general rule). Author order of The Motor Vehicle as on the 13th edition.
+- Confirmed: IS 12222:2011, IS 11948:2010, IS 12159:2018, IS 14269:2024, IS 9435:2004 and CMVR rule 98.
+- Still not confirmed: the amendments of IS 11948 and IS 12222 and the text of IS 12159:2018, as the book says.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-chassis-u5 (Suspension Systems), 1 Jan 2027
+
+- Packet: no error found. All eight subtopics are in the book, in the packet's order. The packet's `out` still gives the old `03_Books/...` path; the book follows queue.json.
+- Book: 8 chapters, 38 figures (15 of them pairs of a technical drawing and a matching 3D model), 65 worked examples, 122 exercises with answers, 13 long questions with full answers. Every number was computed in Python.
+- No chapter on hold.
+- Standards named, with the titles and years checked: IS 1135:2018, IS 15453:2004, IS 7001:2017, IS 3431:1982, IS 7906 (Part 1):1997, ISO 2631-1:1997 (IS 13276 (Part 1):2000). Axle load rule for pneumatic suspension (1 tonne more on an axle): Press Information Bureau, 18 July 2018.
+- Not confirmed: the text of IS 1135:2018 and IS 15453:2004 could not be read (only titles and dates; for IS 1135 the 1995 text was read). The band of 4 to 12 Hz for vertical shaking is worded as a general range, without a standard, because no source that gives it could be opened. Usual ranges (damping ratio 0.2 to 0.4 and nitrogen at 20 to 30 bar) are general textbook values. The damper curve is an example shape, and the text says so.
+
+## au-chassis-u5 (Suspension Systems): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 337 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the coil spring design (rate 21.87 N/mm, deflection 229 mm in both lines); the anti-roll bar stress (0.2856 rad, 224 N/mm² in both lines); the damper coefficient 3375 N s/m; the text description of the frequency graph (1.37 to 1.21 Hz); a remark that 766 N/mm² at rest is too close to the 800 N/mm² limit for a real spring; title of IS 7001:2017; Kirpal Singh Volume 1, 14th edition.
+- Confirmed: IS 1135:2018, IS 15453:2004, IS 7001:2017 and IS 7906 (Part 1):1997 on the BIS lists; title of IS 3431:1982. The graphs of the quarter-car model and of camber change were computed again and match.
+- Still not confirmed: the text of IS 1135:2018 and IS 15453:2004; the band of 4 to 12 Hz, the damping ratio of 0.2 to 0.4 and nitrogen at 20 to 30 bar stand as general values.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-chassis-u6 (Brakes, Wheels and Tyres), 1 Jan 2027
+
+- Packet: the third `where` entry (Automobile Engineering) has an empty title, and its list mixes steering, wheel alignment and suspension topics with brakes; those belong to the steering and suspension units and were only cross-referenced. Packet `out` is the old 03_Books path; the book follows queue.json.
+- Syllabus names covered inside the nine chapters: single and double cam, radial mounted calipers, cross-drilled and slotted discs, air-assisted hydraulic brakes, bleeding, EBD, TCS, ESP, regenerative braking, balancing and alignment.
+- Checked: CMVR 1989 rule 94 (tread 1.6 mm; 0.8 mm for two- and three-wheelers) and the BIS lists of TED 4 and TED 7 for the editions named; FMVSS 116 boiling points; NASA TN D-2056 (hydroplaning); NHTSA DOT HS 811 182; PIB release of July 2020 (TPMS and spare wheel).
+- Not confirmed at an official source: the 1 April 2019 date of the Indian ABS rule for cars (press only); the stopping distances of CMVR rule 96 for cars, so the book does not quote them; the Type-0 table of UN R13-H, also not quoted; the table of CMVR rule 95 (rolling resistance, wet grip, sound) was read only in part; retread curing temperatures come from one trade journal (1996); Kirpal Singh's Automobile Engineering, Vol. 1, was only weakly confirmed, so it is listed without an edition.
+
+## au-chassis-u6 (Brakes, Wheels and Tyres): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 309 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: one rounding in the hot tyre pressure answer (920.2, result 819 kPa unchanged); retread curing temperatures (hot 140 to 160 °C, cold 100 to 125 °C, after a patent and the trade journal); Kirpal Singh Volume 1, 14th edition.
+- Confirmed: the standards named for brakes, wheels and tyres on the BIS TED 4 and TED 7 lists; CMVR rule 96 for tractors (10 m from 25 km/h); ABS on all new cars from 1 April 2019 and ABS or CBS on two-wheelers (press report of that date).
+- Still not confirmed: the official text of the ABS notification (site not reachable); the table of CMVR rule 95 was read only in part. UN R13-H and the car stopping distances of rule 96 are not quoted.
+- Checker with --ncert --render: OK. No chapter on hold.
+
+## au-vd-u1 · Vehicle Dynamics · Foundations: Vehicle Modelling and Coordinates (batch 3 core, first unit of its subject)
+
+- 6 chapters, 19 figures (6 with a 3D model), 46 examples and 85 exercises; checker OK with --ncert --render. No chapter on hold. ISO 8855:2011 axes (x forward, y left, z up) throughout, with the older SAE style shown beside them.
+- Not confirmed at a source: Olley's test cars with movable weights; the details of the older SAE z-down convention (only the listing of SAE J670, June 2022, was seen, not the text); the amendment to IS 9435 was not read.
+- Packet data for the subject: au-vd-u2 to au-vd-u6 have no `where` lists; only au-vd-u1 has them. `out` in all six packets still points to the old 03_Books folder; queue.json has the right path.
+- Packet data for this unit: the `srm` entry is that course's second unit (longitudinal and vertical dynamics), the `nitk` entry lists the whole course, and `nitt` is in `taught_at` but has no `where` entry.
+
+## Fact check: au-vd-u1, 1 Jan 2027
+
+- Recomputed in Python from the questions' own numbers: 229 values (examples, exercises, long answers, figure labels). No errors; the book is unchanged.
+- Confirmed: ISO 8855:2011 (axes, intermediate axes; harmonised with SAE J670 of January 2008), SAE J670 edition June 2022, IS 9435:2004 (reaffirmed March 2025) and IS 9211:2003 (reaffirmed May 2024, kerb weight with 90 percent fuel), NATRAX 11.3 km (29 June 2021), vehicle data of the Swift, Nexon and Ace, titles and years of the papers of Becker, Olley (1946), Riekert, Segel, Bekker, Crolla and Bakker.
+- Confirmed from the old "not confirmed" list: Olley's test car with movable weights (the "K² rig", a changed Cadillac; macsmotorcitygarage.com).
+- Stays unconfirmed: the text of the older SAE z-down standard; the one amendment to IS 9435.
+
+## au-vd-u2 (Tyre Mechanics), 1 Jan 2027
+
+- New book: 9 chapters, 26 figures (9 with a 3D model), 61 worked examples, 127 exercises, 13 question bank questions. Checker OK with --ncert --render. No chapter on hold.
+- Not confirmed: the limits in AIS-142 and the text of AIS-154 were not read (the book gives the UN R117 limits and only names the two Indian standards). The temperature factor of ISO 28580 (K = 0.008) is question data, not a quotation; a search result showed an ISO 28580:2026 that was not opened, and the book cites IS/ISO 28580:2018.
+- Links not opened in the final test: Wiley, MDPI and energy.gov (blocked by the network settings) and NASA (no response).
+- Assumed values, and the book says so: diesel at Rs 92 a litre and the power-law exponents. The data of the 205/55 R16 tyre used all through are typical values, not those of one product.
+- Packet note: some `where` topic lists describe a whole course or mix in topics of other units (steering geometry, for example). These were left to their own units.
+- The self-aligning torque chapter has 4 examples, the minimum, because it is tagged advanced.
+
+## Fact check: au-vd-u2, 1 Jan 2027
+
+- Recomputed in Python: 235 values. No wrong answers.
+- Fixed: the dates of the Indian tyre rule. G.S.R. 453(E) of 20 June 2023 replaced "new designs from 1 October 2022" by 1 January 2024 (rolling resistance, wet grip) and 1 October 2024 (rolling noise), for new and existing designs.
+- Fixed: fuel saving by tyre pressure now from fueleconomy.gov (the energy.gov page is refused by the network). Ranges made equal with au-vd-u5: cornering stiffness 30 to 120 kN/rad, pneumatic trail 15 to 40 mm, relaxation length 0.3 to 0.7 m.
+- Sources: links refused by the network (Wiley, MDPI, energy.gov) replaced; ISO 28580:2026 named beside IS/ISO 28580:2018, which is still the Indian edition.
+- Confirmed: IS 15633:2022 (two amendments), IS 15636:2022, belt modes 51, 54, 73 and 85 Hz (Massaro and others 2023), NASA TN D-2056, rule changes of July 2020 and June 2022.
+- Stays unconfirmed: the limit tables in AIS-142 (the book gives UN R117), the text of AIS-154, the constants of the vertical stiffness formula at the original paper (only its abstract page opened).
+
+## au-vd-u3 (Longitudinal Dynamics and Braking), 1 Jan 2027
+
+- Packet: no errors found. Nine subtopics, nine chapters, in the packet's order.
+- One book car (1200 kg, L = 2.5 m, h = 0.55 m, 62 kW) runs through all chapters. Its engine curve is made up and the book says so. All numbers computed in Python and checked by a second route.
+- Brake test limits are quoted from IS 11852 Part 3:2001 and Part 9:2003, and the book marks them so. The text of the newer IS 11852:2019 and IS 15986:2015 could not be opened: compare the limits when it is available.
+- Left out because no official text could be opened: the superelevation and side friction limits of the IRC codes (used only as given values), the adhesion curves of UN R13-H, the table of CMVR rule 96, the dates of the ABS notifications.
+- Stopping distances on a slope neglect the slope during the short build-up of the brakes (stated in the book; the error is below 1.5 %).
+
+## Fact check: au-vd-u3, 1 Jan 2027
+
+- Recomputed in Python: 329 values.
+- Fixed: 0 to 100 km/h time of the book car 13.9 s, not 14.6 s. The old step-by-step calculation limited the engine force in first gear before the inertia of the engine was taken off, which did not agree with the acceleration figure. The speed-time curve, its marker and labels were drawn again; two gear changes, not three.
+- Fixed: best speed on a 4 percent climb 150 km/h (not 152); the tipping speed of 61 km/h on R = 50 m now says "the same superelevation"; label 0.622 in the 1/a figure; figure description of the wet slip curve (12 percent, 0.34).
+- Confirmed: titles and years of IS 11852:2019, IS 15986:2015, IS 14664:2010, IS 13988:2014, IS 14785:2000 (BIS list of committee TED 4, 1 Jan 2027); limits in IS 11852 Part 3:2001 and Part 9:2003; K = 1.035 in IS 14785; axle loads of July 2018 (PIB).
+- Stays unconfirmed: the limits in IS 11852:2019 and IS 15986:2015 (texts not open; the book says that its table is from the older edition). Revisions of IS 14785 and IS 14664 are finalized drafts.
+
+## au-vd-u4 (Vibrations and Vertical Ride Dynamics), new book, 1 Jan 2027
+
+- Nine chapters as in the packet; 11 drawings with a 3D model beside each, 27 computed graphs and diagrams, one unit map. Nothing on hold.
+- Packet data: the SRM row is a mixed unit ("Longitudinal Dynamics and Vertical Dynamics"); the NITK row is a description of the whole course; the NITT row has no unit title; Manipal is named in main_course_at but has no `where` row; the packet's `out` is an old 03_Books path (queue.json was followed).
+- Dunkerley, Rayleigh and Holzer are credited to NITT, but its topic list does not name them.
+- Roll centre and roll axis are listed here by one syllabus but belong to the lateral dynamics unit: only the basics are given, with a cross-reference.
+- Asked by one syllabus without a subtopic of their own: random vibration and road roughness, rms acceleration, suspension bushes, suspension travel and road holding. They are covered in the human response, car model and suspension chapters.
+- Standards checked: IS 13276 (Part 1):2000 = ISO 2631-1:1997 (weightings, comfort scale, crest factor 9); a new ISO 2631-1 was in final ballot in December 2026, not published; IS/ISO 8608:2016; Directive 2002/44/EC Article 3 (0.5 and 1.15 m/s²).
+- Typical values without a single source: isolator frequency ranges, rebound to bump ratio of 2 to 3, monotube gas at 20 to 30 bar, some tens of watts for a semi-active damper.
+- The `<title>` holds "Unit 4" only because the checker asks for it.
+- Source links that the network refused on 1 Jan 2027 (one click each to test): iso.org, legislation.gov.uk, link.springer.com, stacks.cdc.gov, millikenresearch.com, ingveh.ulg.ac.be, patents.google.com, acs.psu.edu. archive.org and Wikipedia opened.
+
+## Fact check: au-vd-u4, 1 Jan 2027
+
+- Recomputed in Python: about 180 values. No wrong answers.
+- Fixed: W_k at 1.25 and 16 Hz is 0.484 and 0.768 in Table 3 of IS 13276 (Part 1):2000 (the book had 0.485 and 0.769 from the filter formula); the steps of two examples and one exercise changed in the last digit, the answers did not. Body resonance 4 to 6 Hz and 7 to 15 Hz, as in the source that could be read. Figure description: wheel hop near 12 Hz.
+- The eight source links that did not open: Directive 2002/44/EC now from EUR-Lex; seated body, Olley, Janeway and Frahm from other sources that were read; the ISO status page, the Springer paper and the absorber animation taken out.
+- Confirmed: comfort scale, crest factor 9, k factors, eVDV; 0.5 and 1.15 m/s²; ISO 8608:2016; Karnopp 1974; Active Body Control 1999; monotube gas about 18 to 25 bar in one trade source, which fits the "some 20 to 30 bar" of the book.
+- Stays typical values without one source: isolator ranges, rebound to bump ratio 2 to 3, some tens of watts for a semi-active damper. ISO 2631-1 is being revised (final draft at the end of 2026).
+
+## au-vd-u5 (Lateral Dynamics and Handling), 1 Jan 2027
+
+- New book: 9 chapters, 64 chapter examples and 5 mixed, 130 exercises and 14 mixed, 33 figures (12 of them drawing and 3D model side by side). The 21 single figures have a second, narrow drawing for phones; print and desktop use the wide one. All numbers computed in Python for one car (1500 kg, a 1.20 m, b 1.50 m, C_f 80 and C_r 90 kN/rad per axle).
+- Packet notes: one list calls IS 12222 and IS 11948 "homologation for steering system"; they are about turning circle and manoeuvrability, and steering effort. The same list holds shock absorber, quarter-car and LQR topics that belong to the ride unit. One list is the description of the whole course. Another includes the vertical dynamics models of the ride unit. `out` has the old 03_Books path.
+- Not confirmed at the source: the year of IS 17128 (Part 3), so the book gives none; ISO 13674-1:2023 and ISO 4138:2021 were seen in listings only; the text of IS 11948:2010 could not be opened; that the maker stopped the sales after the 1997 elk test (standard ESP is confirmed); typical ranges (steering ratio 12 to 20, tyre cornering stiffness 30 to 100 kN/rad, relaxation length 0.3 to 0.7 m, K 1 to 4 degrees per g, weave test near 0.2 Hz) are general engineering values.
+- ISO 3888-2:2011 was withdrawn and replaced by ISO 3888-2:2025; the book uses the new edition.
+
+## Fact check: au-vd-u5, 1 Jan 2027
+
+- Recomputed in Python: 454 values.
+- Fixed: natural frequency of the overloaded car 0.62 Hz (not 0.63) in the table and the long answer; error of the 18 degree linkage "about 0.4 degrees" (largest 0.42); figure description 31.1 degrees.
+- Fixed: year of IS 17128 (Part 3) is 2021; Part 5:2026 added. After the 1997 elk test the maker stopped the production until February 1998 (confirmed). Cornering stiffness range 30 to 120 kN/rad, as in au-vd-u2.
+- Confirmed: IS 12222:2011, IS 11948:2010, IS 12159:2018 (BIS list), ISO 3888-2:2025, ISO 13674-1:2023, sine with dwell limits (35 and 20 percent), rollover thresholds of cars and light trucks.
+- Stays unconfirmed: text of IS 11948:2010; the 95 percent share of tripped rollovers and the truck rollover table were not read again (sites refused by the network); typical ranges (steering ratio 12 to 20, K 1 to 4 degrees per g, weave test near 0.2 Hz).
+
+## au-vd-u6 (Vehicle Aerodynamics and Dynamic Control), 1 Jan 2027
+
+- New book: 8 chapters, 31 figures (8 with a 3D model beside the drawing), 47 worked examples and 5 mixed, 107 exercises and 11 mixed, 13 bank questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors: `out` says 03_Books/… while queue.json says books/…; one syllabus list mixes lab practices and case study items with the theory; "origin offered and moments" is a garble of "origin of forces and moments"; one list puts rolling resistance factors and central tyre inflation here, though they belong to Tyre Mechanics (both are covered briefly in this book).
+- Question kinds come from the packet's topic lists and standard exercises: no open exam papers for this unit were found.
+- Not confirmed at the original source: the blockage correction of a quarter of the area ratio (seen only in a search title of the wind tunnel handbook; the book calls it a simple estimate); SAE 840300 (Ahmed body), abstract seen in search results only; SAE J1594 on where the axes start, text not seen; ISO 20270, ISO 21448 and ISO 26262 named from knowledge in "Beyond the syllabus" boxes; the Indian rules for trucks, vehicle sound alerts (AVAS) and the Level 2 driver assistance draft read on news and compliance sites, not in the Gazette.
+
+## Fact check: au-vd-u6, 1 Jan 2027
+
+- Recomputed in Python: 330 values. No wrong answers.
+- Fixed: SAE J3016 has a new edition of September 2026 (six levels kept); the caption of the ABS stop now gives the smallest brake torque (520 N m) without which 35.1 m cannot be found again; the caption of the friction curves says why its dry peak is above the 0.85 of the other books.
+- Confirmed in the Gazette: vehicle sound alerts, G.S.R. 07(E) of 2 January 2026 (AIS-173, 1 October 2026 and 2027); emergency braking, lane departure, drowsiness and blind spot systems with their dates, G.S.R. 834(E). Links changed to the Gazette. Also confirmed: 40 CFR 1066.310, FMVSS 126 limits, ISO 15622:2018 time gaps, friction curve constants, 2.6 percent drag per foot of gap.
+- Stays unconfirmed: the blockage estimate of a quarter of the area ratio (the book calls it a simple estimate); text of the correction G.S.R. 862(E); drag values of the Ahmed body at the original paper (link taken out, title kept); SAE J1594; ISO 20270, 21448 and 26262 are only named. ISO 15622 is being revised (draft of May 2026).
+
+## au-design-u1 (Design of Helical and Leaf Springs), written 1 Jan 2027
+
+- First unit of the subject, so the packet data of the whole subject was checked.
+- Unit 1: the two leaf-spring subtopics are credited to one syllabus whose topic list has no leaf springs (its `where` title is "Design of Helical Springs"). `taught_at` lists three universities, but only one syllabus was compared, and the first has no course name.
+- Unit 2: the course list includes worm gears, but no subtopic covers them (syllabus gap); the `where` entry for the spur-gear unit is missing.
+- Units 3 and 5: the `where` topic lists are cut off at "Design of", so the ropes and chains lists are lost.
+- Unit 6: every subtopic is tagged "added", with no syllabus.
+- The packet's `out` still has the old 03_Books path; the book is at the path in queue.json.
+- Standards read: IS 7906 (Part 1):1997, IS 7906 (Part 2):1975, IS 7906 (Part 5):2004 (since revised), IS 4454 (Part 1):2001, IS 3431:1982, IS 1135:1995. The smallest-gap formula of IS 7906 (Part 1) prints 0.015 in the archive text; only 0.0015 fits the worked example of the standard, so the book uses 0.0015 and says so in Sources.
+- Not confirmed: the rule that endurance and yield strength in shear are 0.21 and 0.42 of the tensile strength (the book calls it a rough rule); the 15 to 20 times rule for surge and the 15 % clash allowance (usual textbook rules); the text of IS 1135:2018 (not opened).
+
+## au-design-u1 (Design of Helical and Leaf Springs) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 171 numerical answers (61 worked examples, 110 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: the long question on a concentric valve spring for 5 kN allowed 450 MPa, but the chosen 12 mm wire gave 460 MPa. The question now allows 470 MPa: d1 = 11.87 mm, take 12 mm, 460 MPa, safe.
+- Checked at source: IS 4454 (Part 1):2001 (all strengths in the table), IS 7906 (Part 1):1997 (elastic constants, 0.56 rule, inactive coils, smallest gap, buckling, impact), IS 7906 (Part 5):2004 (alternate hands in nests), IS 3431:1982 (50Cr4V2), IS 1135:1995 (scragging, endurance test). BIS pages: IS 4454-1:2001, IS 7906-1:1997, IS 3431:1982 and IS 1135:2018 are in force; IS 1135:1995 is withdrawn, as the book says.
+- Stays unconfirmed: 0.21 and 0.42 of the tensile strength, the 15 to 20 times surge rule and the 15 % clash allowance (usual textbook rules, marked as such); the text of IS 1135:2018 and the three amendments of IS 3431 were not opened.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-design-u2 (Spur, Helical and Bevel Gear Design), new book, 1 Jan 2027
+
+- Written in NCERT mode: 9 chapters, 23 figures, 8 models in 3D, 65 examples, 126 exercises and 13 long questions with full answers. Checker OK with `--ncert --render`. No chapter on hold.
+- Syllabus gap: the packet's topic list names worm gears, but no subtopic (so no chapter) covers them.
+- Packet: only one syllabus is compared, and it numbers this unit 4 ("Design of Helical Gear"). The packet's `out` has the old 03_Books path; the path in queue.json was used.
+- Method: Lewis equation, Buckingham dynamic load (constant 21, N, mm, m/s), static strength and wear strength, as in Indian design textbooks. Form factor fit Y = π(0.154 − 0.912/z), kept to four decimals through the book.
+- Standards read: IS 2535 (Parts 1 and 2):2004, IS 5037 (Parts 1 and 2):2004, IS 2048:1983 (reaffirmed August 2023).
+- Not confirmed: IS 19153:2025 (identical to ISO 6336) was seen only in the BIS list of committee PGD 33; its text was not opened. It is named only in "Beyond the syllabus" and in the sources. Allowable stresses and service factors are the usual textbook values, not from a standard.
+- Sites refused or not answering: archive.nptel.ac.in, highered.mheducation.com, law.resource.org, khkgears.net, www.roymech.co.uk, gennonotes.github.io, vikramuniv.ac.in, www.formuladen.com, www.geartechnology.com, ntrs.nasa.gov (timed out). Other sources were used.
+
+## au-design-u2 (Spur, Helical and Bevel Gear Design) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 178 numerical answers (65 worked examples, 113 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: differential example, a bend of 12 m radius at 54 km/h is not possible on a road; now 18 km/h with 159.2, 149.9 and 168.4 rpm. Power 2,978 x 5.498 = 16.37 kW (was 16.38). Dynamic load in the comparison table 12,993 N, as in the example before it (was 12,991). Broken link to the BIS list of gear standards repaired.
+- Checked at source: IS 2535 (Parts 1 and 2):2004, IS 5037 (Parts 1 and 2):2004 and IS 2048:1983; the BIS list of committee PGD 33 (1 January 2027) has IS 19153 (Parts 1, 2, 3, 5 and 6):2025 = ISO 6336.
+- Stays unconfirmed: the text of IS 19153:2025; allowable stresses and service factors (usual textbook values).
+- Gap, not filled here: the packet's topic list names worm gears, but the book has no chapter on them.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-design-u3 (Design of Sliding Contact Bearings), new book, 1 Jan 2027
+
+- Written in NCERT mode: 6 chapters, 25 figures (20 of them also have a narrow phone drawing, so the checker counts 50 drawings with the 3D models), 5 models in 3D, 53 examples, 91 exercises and 12 long questions, all with answers. Checker OK with `--ncert --render`. No chapter on hold.
+- Packet: the last topic of the syllabus list is cut off ("Design of"). The packet's `out` has the old 03_Books path; the path in queue.json was used. Bearing materials, and heat generated and given off, are in that list but have no chapter of their own; they are covered in the first and the last chapter.
+- Read: McKee and McKee (RP1295), NACA TR 1157, ISO 7902-1 page, SAE J300 page.
+- Not confirmed: the SAE J300 limits are the 2021 edition's; the 2024 edition was not opened. Allowable pressures (crank pin, piston pin, motors), the viscosity index table values L = 147.7 and H = 82.87, and the H7/f7 limits for 60 mm are the usual textbook values, not read in a standard. Check them against the prescribed data book.
+
+## au-design-u3 (Design of Sliding Contact Bearings) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 117 numerical answers (49 worked examples, 68 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: short bearing example. Reynolds' equation solved again by finite differences gives S = 0.407 and W = 0.92 kN (was 0.88), so the short bearing formula is about 14 % too high (was 20 %).
+- Checked: the table of bearing characteristics against the same solver, and every design example from the book's own tables. BIS list of committee PGD 13 (1 January 2027): IS 4774 (Part 1):2023, (Part 2):2022, (Part 3):2022 and IS 15620:2019 in force. SAE J300 limits as in the 2021 edition; the May 2024 edition exists and was not opened.
+- Stays unconfirmed: allowable pressures, the viscosity index values L = 147.7 and H = 82.87, H7/f7 limits for 60 mm (usual textbook values). ISO 7902-1:2026 seen in search results only, since iso.org is refused.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-design-u4 (Selection of Rolling Contact Bearings), 1 Jan 2027
+
+- Packet: no errors found. No chapter on hold. Six chapters, 46 worked examples, 92 exercises, 10 full answers in the question bank, 21 figures (28 by the checker's count), 7 of them with a 3D model.
+- Not rechecked: every number taken from the maker's catalogue NSK E1103c. It was read through a web reader before it was noticed that the network settings refuse www.nsk.com, and it was not opened again. The book calls these "typical values from one maker's catalogue" and gives no link. They are:
+  - the table of 19 deep groove bearings from 6204 to 6310: sizes, C, C0, f0 and grease speed limit;
+  - roller bearing NU208: C 68.5 kN, C0 55.5 kN, grease limit 7500 rev/min;
+  - taper roller bearings: 30205 (C 39.5, C0 35.0 kN), 30207 (C 66.5, C0 59.5 kN, Y0 0.88), e 0.38 and Y 1.6 for 30205 to 30208, and for 30208 a 16.6 mm and T 19.75 mm;
+  - angular contact bearing 7208 with 40 degrees (C 35.5 kN), with X 0.35, Y 0.57 and e 1.14;
+  - minimum static safety factors (ball 2.0, 1.5, 1.0; roller 3.0, 2.0, 1.5) and load factors f_d (1.0 to 1.2, 1.2 to 1.5, 1.5 to 3.0);
+  - size 6005 in the question bank (C 11.1 kN, 25 x 47 x 12 mm).
+- Also not rechecked, because they too follow makers' data: the recommended shaft and housing fits, the normal clearance of 6 to 20 um for 6308, and the hoop stress limit of about 100 MPa.
+- iso.org is refused as well. The links for ISO 281:2007 and ISO 76:2006 were confirmed in search results only. The amendments to IS 4398 and ISO 76 were not read.
+- The chromium range in the scan of IS 4398:1994 is unreadable; the book says "about 1.5 %".
+- Left out: the usual table of recommended bearing life in hours, because its sources are makers' sites that the network refuses.
+
+## au-design-u4 (Selection of Rolling Contact Bearings) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 121 numerical answers (43 worked examples, 78 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: life of bearing B is about 35 % longer (was 34 %). Editions: IS 17267:2026 replaces the 2019 edition; IS 3090:2026 replaces the 1965 edition, which is now named as the one read, with 80 °C as the upper limit for the oil bath; IS 4398:1994 is withdrawn, and bearing steels are in IS 17111:2025 (ISO 683-17).
+- Checked at source: IS 3090:1965, IS 4398:1994 and IS 3824:2002 (texts), BIS lists of committees PGD 13 and MTD 16 (1 January 2027): IS 3823:2014, IS 3824:2014 and IS 5669:2019 in force. The contact stress of 6308 at its static rating was computed again: 4,190 MPa against the definition of 4,200 MPa.
+- Stays unconfirmed: all bearing data from one maker's catalogue (ratings, factors f0, X, Y, e, Y0, speed limits, static safety and load factors), which the network refuses; fits, normal clearance of 6308 and the hoop stress limit of 100 MPa; ISO 281, ISO 76 and its amendment were seen in search results only; the new editions named above were not opened.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-design-u5 (Belt, Rope and Chain Drives), new book, 1 Jan 2027
+
+- 8 chapters, 30 figures, 9 of them with a 3D model; 59 worked examples, 117 exercises, 11 long exam questions. Checker with --ncert --render: OK. No chapter on hold.
+- Packet: one syllabus list for this unit ends with an unfinished entry, "Design of". No other error found.
+- Editions: values come from IS 2266:2002, IS 3973:1984 and IS 2403:1991. Newer editions are in force (IS 2266:2024, IS 3973:2022, IS 2403:2024) and could not be opened; the book says so. Not checked: whether IS/ISO 10823:2004 is still the current edition.
+- Not confirmed: the V-belt rating tables of IS 2494 (Part 1):1994 could not be read, so the book uses its own rating formula with stated constants and says so. The V-flat arc factors and the added pitch diameters of V-flat wheels are marked in the book as assumed textbook values (the makers' pages are blocked by the network settings). The arc factors for two grooved pulleys are from IS 2494 (Part 1):1994, Table 8.
+- Not confirmed (usual textbook values): power ranges of the belt sections A to D, mass of chain per metre, sag factor k, chain factor of safety 8 to 15, rope modulus 83 kN/mm2, wire diameter 0.063d and 0.045d, metal area 0.359d2 and 0.356d2.
+- The Factories Act, 1948 (sections 21 and 29) is quoted in the past tense: the labour codes replaced it from 21 November 2025 (PIB, PRID 2192463).
+
+## au-design-u5 (Belt, Rope and Chain Drives) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 140 numerical answers (54 worked examples, 86 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: creep is about 1 to 2 % everywhere (one place said 1 %); a second, repeated sketch note in the answer on belt layouts is gone. IS/ISO 10823:2004: now marked as missing from the BIS list for chains (committee PGD 33, 1 January 2027); it said "not checked".
+- Checked at source: IS 2494 (Part 1):1994, IS 3142:1993, IS 1691:1980, IS 2122 (Parts 1 and 2), IS 2266:2002, IS 3973:1984, IS/ISO 10823:2004 (texts); BIS lists of committees PGD 40, PGD 33 and MED 10: IS 2266:2024, IS 3973:2022, IS 2403:2024, IS 11740:2026 and IS 15149:2025 as the book says.
+- Stays unconfirmed: the rope safety factor 5.5 for medium duty. The text copy of IS 3973:1984 has the table as loose numbers, and they can also be read as 5.0; the page picture could not be opened. 5.5 is on the safe side. Chain breaking loads of 06B, 08A, 08B and 16A agree with IS 2403:1991; those of 10A, 12A and 20A are hard to read in the text copy. V-belt rating constants, V-flat factors, chain masses, rope modulus and metal areas are assumed or textbook values, as the book says.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-design-u6 (Design of Engine and Chassis Components), 1 Jan 2027
+
+- Packet: all nine subtopics are tagged `added`, so no syllabus text was given; the packet has no `where` lists and `other_units` holds only names. No error found in the unit's order or names. "Design of clutch and sliding mesh gearbox" joins two long topics in one chapter; the book covers both.
+- One van (80 mm bore, 4 cylinders, 130 N·m, 2,500 kg) runs through all chapters, and a second exam engine or truck gives the last example of a chapter. All numbers were computed in Python.
+- Drawing beside 3D model in all nine chapters (11 models; flywheel, clutch, gearbox and both axles each have their own).
+- Checked at source: BIS list of committee TED 2 (IS 6740:1985 gudgeon pins, IS 8422:1977 piston rings, IS 3649:2018 clutch facings in force, read January 2027); axle weights in S.O. 3467(E), 16 July 2018.
+- Not confirmed: the one amendment of IS 6740:1985 was not read. Allowable stresses and proportions are the usual textbook values, and the book says so.
+- The page title keeps "Unit 6", because the checker asks for it; nothing else a student reads has a unit or chapter number.
+
+## au-design-u6 (Design of Engine and Chassis Components) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 189 numerical answers (75 worked examples, 114 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: engine speed after the change to second gear 2,814 rpm, as in the figure (was 2,815 in the text); crankpin stress of the diesel version 85.7 MPa (was 85.8); the bending stiffness of a channel grows faster than the square of its depth (the book said almost the cube, which is true for a solid bar only).
+- Checked: turning moment curves, fluctuation of energy and cam curves computed again. At source: IS 6740:1985 (58 to 65 HRC), BIS list of committee TED 2 (IS 6740:1985, IS 8422:1977, IS 3649:2018 in force), safe axle weights in the press note on S.O. 3467(E).
+- Stays unconfirmed: the amendment of IS 6740:1985; allowable stresses and proportions (textbook values, marked as such); the joint angle limits of Spicer and the SAE paper (the network refuses both sites, so they could not be opened again).
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
+
+## au-fuels-u1 · Fuels, Combustion and Emissions · Petroleum Fuels: Refining and Properties (batch 3 core, first unit of its subject)
+
+- Packet data, whole subject: the packets of au-fuels-u2 to u6 have no `where` lists; only u1 has them. Every packet's `out` points to the old 03_Books folder; the path in queue.json is the right one.
+- Packet data, u1: several subtopics are marked as taught at manipal, but `where` has no manipal entry. The nitt entry lists a whole course (thermochemistry, stoichiometry, equilibrium, mass transfer, propellants), which belongs to Units 3 and 4. The anna entry is that course's unit 3 and includes biofuels (Unit 6) and lubricant additives (Unit 2).
+- Not confirmed at a source: the relation CN = 0.72 DI + 10 (given as question data); the ignition delay constants (labelled "assume"); the heats of formation of methylcyclohexane and toluene (standard values); isopentane RON 92 and the blending octane number 120 of ethanol (question data); the title of SAE J313; carbon ranges of the coal ranks and the usual composition of crude oil (textbook ranges).
+- Standards: IS 2796 has a seventh revision in draft, and not all its amendments were read. IS 1460 is dated 2024 in the document read and 2025 in the BIS list. Check both before a later edition.
+- Figures, default and choice: coal tests as a falling mass staircase, not a table; one coal on four bases as stacked bars, not four formulas; refining units as real vessels with the catalyst loop or the temperature profile, not a block diagram; the API and K charts with real compounds; the distillation curve shaded by cut; vapour pressure of a blend against plain averaging; flash point read from the vapour pressure curve and the flammability limit; self-ignition temperature against carbon number; the bracketing line for octane number; the unit map by making and testing, not a ring of boxes.
+- Seven figures have a turning 3D model beside the exam drawing: hydrocarbon molecules, the atmospheric column, alkylation, the bomb calorimeter, the Pensky-Martens cup, the self-ignition flask and the CFR engine.
+## au-fuels-u2 (Lubricants and Engine Friction) new book, 1 Jan 2027
+
+- All 7 subtopics written, none on hold. 7 examples-and-exercises chapters, 25 figures (18 have a second drawing for phones), 7 models to turn.
+- Packet: tests of greases and lubricants and the re-refining of used oil are course topics without a subtopic of their own; they are covered in the properties and base-stock chapters. The packet still has an old 03_Books output path.
+- Not confirmed on a primary source: the Barnes-Moss (1975) and direct-injection diesel fmep fits (taken as quoted in later texts); SAE J300 May 2024 was not read, so the limits are those of the 2021 edition; the text of IS 5759:2006 was not available; coolant change intervals are usual values.
+## au-fuels-u3 (Combustion Thermochemistry and Kinetics) new book, 1 Jan 2027
+
+- Packet note: the one college list for this unit also names fuel types, fuel production, coal characterization and propellants, which belong to other units, and mass transfer, which no subtopic of the packet has. Fick's law and the Stefan problem are taught in the chapter on property relations. Kinetics chapters have no college list behind them in the packet.
+- Numbers: every example is computed in Python first; gas properties from NASA polynomials (GRI-Mech 3.0 thermodynamic data), spot-checked against JANAF tables for three gases.
+- Not confirmed: the original Westbrook and Dryer paper was not opened, so A = 4.84 × 10⁹ for propane is given as data (exponents and activation energy were confirmed in a later article); Heywood and Mishra book details were seen in search results only; the hydrogen explosion-limit curve is the writer's own computation (GRI-Mech 3.0 rates with an assumed wall loss), and the caption says so.
+- No open exam papers were used for the question kinds; they come from standard textbooks and the syllabus list.
+## au-fuels-u4 (Flames, Ignition and Detonation), new book, 1 Jan 2027
+
+- Checker OK with --ncert --render: 9 chapters, 35 drawings in 27 figures, 8 models that turn. Examples / exercises: 7/12, 7/13, 7/14, 5/12, 6/12, 7/13, 7/13, 7/13, 9/14; mixed 5/13. No chapter on hold.
+- Packet: the nine subtopics and their order fit the unit. Only the `out` path in the packet is the old 03_Books path; queue.json has the right one.
+- Flame structure, equilibrium and detonation states, and the detonation (ZND) profile were computed for this book; the other worked numbers are in closed form. Flammability limits follow Bureau of Mines Bulletin 627; flame stabilization, detonation and instability chapters use NACA Report 1300, NACA TN 2227, GALCIT FM00-1 and NASA SP-194.
+- Not confirmed on a source this session: quenching distances, the hydrogen minimum ignition energy of 0.02 mJ, the spark plug gap of 0.7 to 1.1 mm, the measured range of droplet burning constants and flame radii, the dates of Burke-Schumann and Hottel-Hawthorne, the 2021 space test of a rotating detonation engine.
+- Layout: figures shrink to the phone width instead of scrolling; the contents lists carry no chapter numbers.
+## au-fuels-u5 (Emission Formation and Control) new book, 1 Jan 2027
+
+- Packet unchanged; all 6 subtopics written in packet order. The packet's `out` still shows the old 03_Books path; queue.json's path was used. No topic looked wrong.
+- Syllabus gaps (not added as chapters): evaporative and crankcase emissions, and two-wheeler emission limits, have no subtopic of their own; the first two are covered briefly in the legislation chapter and the HC section.
+- Checked against sources: humidity correction k_H (ARAI CMVR manual, Part 3), modified Indian driving cycle 1180 s, 10.65 km, 90 km/h (ARAI, Part 14), Indian fuel sulphur limits (DieselNet, TransportPolicy.net), filter smoke number relation (Christian 1993, quoted in a 2020 paper), Nagle and Strickland-Constable soot oxidation constants (sootlib).
+- Not confirmed: the Gazette texts of G.S.R. 889(E) and G.S.R. 112(E) could not be opened and were read only in reports. The BS VI diesel PUC smoke value and the BS VI two-wheeler limits were not confirmed and are left out. Values marked "typical" are general engineering knowledge.
+- Drawn for illustration and said so in the captions: the HC curve against mixture, the catalyst window curves and the soot region of the soot and NO map. All other graphs are computed.
+## au-fuels-u6 (Alternative Fuels and Fuel Cells), new book, 1 Jan 2027
+
+- All 7 subtopics of the packet written in order, with 47 chapter examples, 98 chapter exercises, 5 mixed examples, 12 mixed exercises and 12 question-bank answers. Seven 3D models, each beside a drawing in the same view. No chapter on hold.
+- Packet: `out` still names the old 03_Books folder; only one topic list is given in `where` although the subtopics name more universities; "Green Hydrogen and Gaseous" is a heading mixed into the topics. Straight vegetable oil, green hydrogen, electrolysis, biomass reforming, solar-thermal hydrogen, storage methods and safety from that list are all covered.
+- Standards with year: IS 2796:2017, IS 17021:2018, IS 19850:2026, IS 16634:2023, IS 15464:2022, IS 17076:2019, IS 15607:2022, IS 16531:2022, IS 15958:2023, IS 16087:2025, IS 14861:2000, AIS-028, AIS-157. The B100 limits in the book were read in the 2016 edition of IS 15607, and the book says so; the 2022 edition was not seen.
+- Typical values from general knowledge, marked as typical in the book: cylinder masses per litre, step efficiencies of the power-to-wheel chains, constants of the polarization curve, Wiebe shares for dual fuel.
+- Not rechecked: the US energy data, energy.gov, Frontiers, FSSAI and PubMed Central sites are refused by the network here, so they are not cited. Heating values, octane numbers of the alcohols and methane, flammability limits, self-ignition temperatures, fuel cell types, hydrogen and ammonia safety values were compared with open Wikipedia pages instead. These stay as typical values and were not rechecked: octane number 96 of n-butanol, heats of vaporisation and flash points of the alcohols, LHV of LPG (46.1 MJ/kg) and biodiesel (37.8 MJ/kg), burning velocity of ammonia (about 7 cm/s) and petrol (35 to 40 cm/s).
+## Fact check · Fuels, Combustion and Emissions (au-fuels-u1 to u6), 1 Jan 2027
+
+Every worked example, exercise answer and long answer was recomputed in Python from its given data, and every printed line of arithmetic was matched. All figures were looked at on a wide page and at 390 px. Checker OK with --ncert --render for all six books.
+
+- **au-fuels-u1**: 474 lines of arithmetic recomputed. Fixed: a rounding in the refining example on coke and air (38.6 t/h, 166 t/h, not 38.5); SAE J312 and J313 are documents, not papers. Added: a note that heating values differ between tables, and that older upright-tube tests give 5 to 15 % for methane. Confirmed: the numbers and years of the IS 1448 parts (BIS list of committee PCD 1), IS 2796:2017, the IS 1460 limits in the revision text, RON 95 from 1 April 2026. Not confirmed: heats of formation of methylcyclohexane and toluene, isopentane RON 92, ethanol blending number 120 and CN = 0.72 DI + 10 (all given as question data); ignition delay constants (assumed); the petrol gum limit; composition ranges of coal and crude (usual values).
+- **au-fuels-u2**: 291 lines of arithmetic recomputed. Fixed: viscosity at 140 °C is about 60 % of that at 110 °C, not half; the sentence on ten times the load now names its bearing and its films (12.6 to 3.7 µm); lowest friction in the text description of the Stribeck curve is 0.0033; "imported used oil". IS 1448 Part 65:2018 added to the sources. Confirmed: used-oil producer targets, the viscosity loss index, SAE J300-2024 as the newer edition. Not confirmed: the Barnes-Moss and diesel fmep fits; the limits of SAE J300 May 2024 (the book gives 2021 and says so); the text of IS 5759:2006; coolant change intervals.
+- **au-fuels-u3**: 415 lines of arithmetic recomputed, no error found, book unchanged. Confirmed: A = 4.84 × 10⁹ for propane, in a later source. Not confirmed: the original Westbrook and Dryer paper and two book details.
+- **au-fuels-u4**: 363 lines of arithmetic recomputed. Fixed: a wrong power of ten in the check of the first laminar flame example (476 × 10⁻⁶); added that newer tests give 4.4 to 16.4 % for methane. Confirmed: quenching distances, least ignition energy of hydrogen 0.02 mJ, Burke-Schumann 1928, the space test of 27 July 2021. Not confirmed: spark plug gap 0.7 to 1.1 mm, the range of droplet burning constants, the date of Hottel-Hawthorne.
+- **au-fuels-u5**: 381 lines of arithmetic recomputed, NO curves repeated with a separate calculation (within 1 to 2 %), no error found, book unchanged. Confirmed: G.S.R. 112(E) of 4 Feb 2026 in a copy of its text, the CAFE targets for 2027 to 2032 (PIB), smoke points. Not confirmed: the Gazette text of G.S.R. 889(E); values marked "typical".
+- **au-fuels-u6**: 288 lines of arithmetic recomputed. Fixed: the biogas plant in the mixed examples needs 4500 kg of dung a day and about 375 cattle, not 4490 and 370. Confirmed: ethanol shares and CBG shares (PIB), IS and AIS numbers with years, AIS-157 warning at 2 % and shut-off at 3 %. Not confirmed: crude import dependence 88.1 % and the grid factor 0.675 (the official pages did not open); the limits of IS 15607:2022 (the book gives 2016 and says so); typical heating values of LPG and biodiesel.
+- Between the units: methane limits (two test methods) and heating values of petrol, LPG and ethanol (two tables) differed; the books now say why. No other contradiction.
+- Sites that refused or did not open and were not reached another way: cpcb.nic.in, ppac.gov.in, cea.nic.in, www.bis.gov.in, law.resource.org, transportpolicy.net and some news pages.
+
+## ae-intro-u1 (History of Flight and Flight Vehicles), 1 Jan 2027, with the packet audit of the whole subject
+
+- Book: 7 chapters, 13 3D models with drawings and 15 flat figures. Civil aircraft, launch vehicles and spacecraft only, so the military items that some syllabi list in the history chapter (HF-24, LCA, V-2 and others) are left out; one sentence says so.
+- Packet, `out`: it still has the old 03_Books path; queue.json has the right one.
+- Packet, Anna entry: units 1 to 4 and 6 have no topic list although the university is shown as covering them. Its `course_used` is the standards course, which fits unit 5 only.
+- Packet, IIT Bombay entry: `where` in unit 1 is the description of the whole course, and its PART-I humanities items do not belong here.
+- Packet, SRM entry: units 1, 2 and 3 carry the same mixed list. Atmosphere, lift and instruments belong to units 2 and 3.
+- Packet, Manipal entry: the list in unit 1 (and 3) holds fluid mechanics topics of unit 3.
+- Packet: "iitm" is in `taught_at` but not in `syllabi_compared`. Course name typo: "Elements of Aerospace Enginering".
+- Packet, tags: the data marks a topic advanced when one university lists it, but the writing standard says one or two. In unit 1 this affects "Types and classification of flight vehicles", "Aircraft terminology and geometry" and "Anatomy of a space vehicle", which were written as normal chapters. Some basic topics are marked advanced only because one list names them: hydrostatic equation, equation of state and altitudes (unit 2), conservation laws (unit 3), stability (unit 4), thrust generation and piston engines (unit 6). They deserve full chapters.
+- Facts not rechecked. Four sites that the network settings refuse (nps.gov, isro.gov.in, ifsca.gov.in, static.pib.gov.in) were opened early in the work with a second web tool, before the refusal was noticed. No record was kept of which page gave which fact, so every fact in the book that may rest on them is listed here:
+  - Drone rules: notified on 25 August 2021, replacing the Unmanned Aircraft System Rules of March 2021; amended 2022, 2023 and 2024; up to 500 kg; five classes with limits 250 g, 2 kg, 25 kg and 150 kg; green zone up to 400 ft (120 m), 200 ft (60 m) between 8 and 12 km from an airport; yellow and red zone permissions; registration and unique number; remote pilot certificate and its exceptions (nano, and micro not used commercially); draft drone law of September 2025. No second source was found for these.
+  - Aircraft definitions and the registration mark (VT, hyphen, three letters) and the title, issue and revision of Civil Aviation Requirements Section 2, Series F, Part I. No second source.
+  - ISRO formed on 15 August 1969. No second source kept.
+  - Wright brothers: more than 1000 glides before 1903. No second source kept. The Flyer's sizes, mass, engine and the 852 ft flight are also on Wikipedia.
+  - PSLV-XL, LVM3, SLV-3, Thumba, SpaDeX and Gaganyaan data: also on Wikipedia, not rechecked on the official pages.
+- Also not confirmed: editions of the textbooks (from publisher and library search results only); the free online textbook by Leishman could not be opened, so it is named without a link.
+
+### Fact check, ae-intro-u1 (History of Flight and Flight Vehicles), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 428 printed equations also by script.
+- Fixed: two Comets were lost in 1954 (not "several"); flight times of the Concorde example; 7.35 N full thrust; digits of the sweep check, the small launcher (3.876 + 5.435 = 9.311 km/s) and the quadcopter power (245.5 W); range 77.5 km; "more than 1000 glides" of the Wright brothers is now "many hundreds"; issue and revision of the DGCA requirement taken out.
+- Drone Rules, 2021, opened on pib.gov.in (releases 1749154, 1757850, 1776089, 1847002) and added to the sources: release on 25 August 2021, 500 kg, 250 g, 2 kg, zones and heights (120 m, 60 m, 5, 8 and 12 km), who needs no licence, and the highest fine. The 25 kg and 150 kg limits stand in a general table on Wikipedia that does not name India, so the book calls the class limits "usual" and sends the reader to the current text.
+- Stays unconfirmed: 25 kg and 150 kg as limits of the Indian rules; the VT mark and the DGCA title; ISRO founded on 15 August 1969; PSLV-XL, LVM3, SLV-3, Thumba, SpaDeX and Gaganyaan data (Wikipedia only); textbook editions; status of the 2025 draft drone law.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u2 (The Atmosphere and Flight Instruments), new book, 1 Jan 2027
+
+- Packet: all 8 subtopics written, in packet order. The title of the instruments chapter names only the airspeed indicator and the altimeter, but the syllabi lists also ask for the vertical speed indicator, so it is covered there together with a short part on the gyroscopic instruments and the compass. Suggested packet change: "Basic flight instruments: airspeed indicator, altimeter and vertical speed indicator". One `where` entry is a whole-course list, not the list of this unit.
+- Conventions: H geopotential, h geometric, H_p, H_T and H_d for the pressure, temperature and density altitudes; R 287.05, g0 9.80665, r 6356.766 km; exponents 5.2559 and 4.2559.
+- Standards: ISO 2533:1975 (second edition at FDIS stage 50.20 on 23 December 2026, iso.org/standard/90293.html), ICAO Doc 7488 third edition 1993, 14 CFR 25.1325 (2012 text), FAA-H-8083-25C, FAA AC 91-85A.
+- Not confirmed or left out: India's own transition altitude rules (AIP India, ENR 1.7, could not be opened), so the book says "printed on the chart". ICAO Doc 7488 was not opened; its edition is from the ICAO store listing. The polar and tropical tropopause heights are rounded from SKYbrary and UCAR. The Annales Geophysicae paper on the tropopause was read as a stored copy.
+- Figures: 16 flat drawings and graphs, all computed or drawn to scale where the caption says so; 9 turning models, each with its flat drawing beside it.
+
+### Fact check, ae-intro-u2 (The Atmosphere and Flight Instruments), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 405 printed equations also by script.
+- Fixed: 76.6 m/s true airspeed (two places); saturation pressure of water 5629 Pa at 35 °C and 4247 Pa at 30 °C with all following numbers (density 1.1203 and 1.1533 kg/m³, density altitude 921 m); digits of g at 12 km and of the quick rule.
+- Taken out: the 80 ft limit for altimeter error as a rule and the FAA circular 91-85A; 80 ft is now an assumed value in the example.
+- Stays unconfirmed: 426.8 ppm carbon dioxide in 2025 (credited to the WMO page by the writer); ICAO Doc 7488 edition; India's transition altitude (not given in the book).
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u3: Basic Aerodynamics: Lift and Drag (Jan 2027)
+- 9 chapters, 31,582 words, 54 worked examples, 118 exercises, 5 mixed examples and 13 mixed exercises, 12 bank questions with full answers, 25 graphs and drawings, 9 3D models. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors: `out` in the packet still has the old 03_Books path (queue.json is right). `where` lists only two syllabi, and their topics also cover atmosphere, instruments, ballooning and aircraft anatomy, which belong to other units.
+- Given data not checked at a source: ball diameter 72 mm (called a rounded value), C_D 1.2 for a round rod, C_D 0.5 and 0.2 for a smooth ball below and above the critical Reynolds number.
+- The trainer, airliner and glider are invented. Section data: own vortex panel method, and NeuralFoil for NACA 2412 at Re 3 million.
+
+### Fact check, ae-intro-u3 (Basic Aerodynamics: Lift and Drag), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 454 printed equations also by script.
+- Fixed: the trainer had a largest lift coefficient of 1.55 and 2.1 here but 1.5 and 2.0 in the performance book; now 1.5 and 2.0 in both, so the stalling speeds are 27.3, 23.7 and 30.2 m/s and the angle-of-attack answer says 83 %. Digits of the tunnel (4.56 m/s), engine intake, airliner wing, vane force, drag and propeller steps. Note added that the fuselage Reynolds number is above the range of the friction formula.
+- Confirmed on Wikipedia: first wind tunnel 1871, Wright tunnel 1901. The ball diameter of 72 mm fits the 224 to 229 mm circumference of the laws.
+- Stays unconfirmed: data of the NAL tunnel in Bengaluru, separation at about 80° and 120° on the cricket ball, drag coefficients 1.2 (rod), 0.5 and 0.2 (ball): typical values.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u4 (Performance, Stability and Control Basics) new book, 1 Jan 2027
+
+- Packet: all 9 subtopics written. One syllabus list in `where` for this unit also holds airfoil, pressure coefficient and finite-wing topics; they belong to unit 3 (Basic Aerodynamics) and were not taught again here. The packet's `out` still uses the old `03_Books/...` path; queue.json has the right one.
+- Read at the source: 14 CFR 25.107, 25.113, 25.125 and 121.195; FAA Pilot's Handbook chapters on aerodynamics of flight, flight controls and performance; NASA page on the F-8 digital fly-by-wire flight of 25 May 1972; Airbus page on the A320 first flight of 22 Feb 1987; Leh airport height and runway (Wikipedia).
+- Not confirmed at a source: the page of ISO 2533:1975 and the site of Leishman's online textbook could not be opened, so both stand in the sources without a link. Friction coefficients, fuel consumption, tail data and the typical times of the aircraft motions are usual textbook values, marked as typical or as example data.
+- The trainer, the airliner, the glider and the turboprop are invented aircraft; every number, graph, drawing and 3D model was computed from their data.
+
+### Fact check, ae-intro-u4 (Performance, Stability and Control Basics), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 483 printed equations also by script; take-off, landing, ceiling and top speed again with a separate program.
+- Fixed: digits that did not add up as printed in the phugoid, endurance (21 820 s), Leh take-off, rate of climb, trim, glider and landing answers. No final result changed by more than a rounding step.
+- Stays unconfirmed: friction coefficients, fuel consumption and tail data are typical values; the runway data of Leh are from Wikipedia; ISO 2533 and Leishman's book were not opened.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u5 (Structures, Materials and Aerospace Standards) written 1 Jan 2027
+
+- 8 chapters in packet order, 33 figures (12 with a 3D model beside the drawing), 49 chapter examples and 107 exercises, mixed set 5 and 12, question bank 12 with full answers.
+- Packet note: the first course entry for this unit lists only standards and organisations (need for standards, ASTM, ASME, ISO, FAA, EASA, AS91XX). The subtopic on tensile, fracture, fatigue and radiographic testing standards is not in any topic list given under `where`.
+- Packet note: three of the universities have no entry for this unit, so "advanced" on six of the eight chapters rests on few syllabi.
+- Recent changes used: E8/E8M-25, E399-24, E647-24, E466-21, E1742/E1742M-23, E94/E94M-22; ISO 12737 was withdrawn in 2019, so ISO 12135 is named; ISO 9001:2026 (September 2026); IA9100:2026 (December 2026) replaces the AS, EN and JISQ 9100 texts; Bharatiya Vayuyan Adhiniyam, 2024 and the Bharatiya Vayuyan Niyam, 2026 (in force 1 January 2027).
+- Airworthiness rules (25.303, 25.305, 25.337, 25.365, 25.473, 25.571, 25.613, 25.625, 25.723) were read in copies of 14 CFR, mostly the 2024 edition at govinfo.gov.
+- Not confirmed: the Comet account (including the earlier pressure test of the fatigue test piece) and the Aloha account do not come from the original accident reports.
+- Kept but not checked against the standard itself: ISO 1099 and ASTM E1417, E1820 and E111 are named without a year. Material strengths, K_c, crack growth constants and the X-ray coefficient are rounded teaching values and are given as data.
+
+### Fact check, ae-intro-u5 (Structures, Materials and Aerospace Standards), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 315 printed equations also by script.
+- Fixed: 19 841 lb; 24 460 flights in the crack example; exponent −0.1862 in the fatigue life; 90.25 kN in the landing gear answer. The voting times of ISO drafts (five and two months) are taken out of the figure and the long answer, and the number of ISO members is now "more than 170" (Wikipedia gives 170 and 175).
+- Stays unconfirmed: voting times of ISO drafts; Comet and Aloha accounts (not from the accident reports); ISO 9001:2026, IA9100:2026 and the other issue years (from the writer's check); ISO 1099, ASTM E1417, E1820 and E111 have no year. Material values are rounded teaching data.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-intro-u6 (Propulsion and Space Flight), 1 Jan 2027
+
+- Written new from the packet: 9 chapters, 68 chapter examples and 110 exercises, 5 mixed examples and 12 mixed exercises, 14 bank questions with full answers, 25 figures (8 of them a drawing beside a 3D model).
+- Checked by a second route: orbits and time of flight by step-by-step integration, rocket stages by summing small burns, drag decay and the wheel turn by integration, joined burns as vectors.
+- Chosen for teaching and marked so in the book: engine data, the density at 400 km (3 × 10⁻¹² kg/m³), typical ranges in the tables. The launcher drawing is close to LVM3 outside; its insides are simplified.
+- Could not be opened from here (network): isro.gov.in, nasa.gov, esa.int, faa.gov. LVM3 and PSLV data are from Wikipedia, debris numbers from the ESA report on sdo.esoc.esa.int, SPADEX and Aditya-L1 from the Press Information Bureau. Not confirmed at a source: the typical ranges in the tables (fuel use, specific impulse, sensor accuracy), which the book calls typical.
+- Packet notes: `unis` lists Anna for jet engines and for Kepler's laws, but `where` has only the SRM and Manipal entries. `out` in the packet still has the old 03_Books path; queue.json has the right one. Weapons are not in the topics, and nothing was left out.
+
+### Fact check, ae-intro-u6 (Propulsion and Space Flight), 1 Jan 2027
+
+- Recomputed: all worked examples, exercises, long answers and bank questions; 484 printed equations also by script; orbits, transfers and launchers again with a separate program.
+- Fixed: Jupiter's mass changes the period by 0.05 % (the book said the third law); digits of the ground track (25.29°), drag, turbine, torque and mass ratio steps.
+- Stays unconfirmed: LVM3 and PSLV data (Wikipedia only); nasa.gov, isro.gov.in, esa.int and faa.gov were not opened; the density at 400 km is an assumed value.
+- Sites: the network settings of the workspace refuse many sites. Some pages on refused sites were opened with a second web tool before this was noticed (iso.org, law.cornell.edu, thenextnews.com, nasa.gov, nps.gov, nal.res.in, cambridge.org, finance.yahoo.com, mondaq.com, legal500.com, blog.ipleaders.in, xboom.in, agmay.in and possibly a few more). Nothing in the book was kept or changed on the strength of those pages, and they do not count as confirmation.
+- Checker with --ncert --render: OK.
+
+## ae-design-u1 (Foundations: Design Process and Configuration), 1 Jan 2027
+
+First unit of Aircraft Design, so the packets of all five units were read.
+
+Packet data:
+- IIT Bombay: one untitled `where` entry ("unit 1") holds the whole AE 332 course and is repeated in units 1, 2, 4 and 5. Its topics belong to all five units. Three of them have no subtopic anywhere: rubber and fixed engine sizing, range-payload diagram, and noise and emission levels. The last two are taught here in "Design requirements and factors affecting configuration"; engine sizing is open.
+- SRM is in `taught_at` but has no `where` entry in any unit.
+- Unit 2, Anna: "Choice of wind loading and thrust" should read "wing loading"; it belongs to unit 3, where "Choice of wing loading" is not marked for Anna. Unit 4, Anna: "Emphanage" should read "Empennage".
+- Unit 2, Manipal: turning, take-off distance and landing distance are listed, but the subtopic "Performance relations" names only climb, ceiling, range and endurance.
+- Unit 4, Anna: "check for nose wheel lift off" has no subtopic; it fits tail sizing or landing gear.
+- Unit 5, Anna: "Elements of Computer Aided and Design" is listed there; the universal syllabus puts it in this unit ("Computer-aided aircraft design methods"). "Centre of gravity" comes from Manipal only.
+- "Choice of engine" and "Location of power plants" (unit 3) overlap the IIT Bombay topic "power plant (types, numbers, locations)", which is covered briefly here under Layouts.
+- Packet `out` is the old 03_Books path; the book follows queue.json.
+
+Choices:
+- "Type of civil and military aircraft": the military group is only named in one paragraph. All examples, figures and models are civil (or airships).
+- The running example is an invented 70-seat turboprop; its data table is in "About this unit" and is marked as assumed.
+- No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
+
+Not confirmed: A320neo wing area (about 123 m2); ICAO Annex 16 volume numbers, 3.16 kg of CO2 per kg of fuel, Boeing 307 in service in 1940 and bypass ratios above 10 are stated from general knowledge; the links under Sources could not be status-checked from the shell (the network refused the sites), and addresses were confirmed by search only. Boeing 777 figures come from an IEEE Spectrum article of 1995, named without a link.
+
+## Fact check: ae-design-u1, 1 Jan 2027
+
+- Recomputed 198 worked-example, exercise and long-answer values in Python from the numbers in the questions; figures compared with the text.
+- Fixed: cabin of three seats in a row is about 4.6 m longer, not "nearly 5 m" body; Boeing 777 change, error and rework fell by about 65 % (IEEE Spectrum 1995), not "more than 65 %" (three places). Added the US National Park Service page for the airspeed of the 1903 Flyer.
+- Confirmed on opened pages: 14 CFR 23.2005, 25.121, 25.803, 25.925; NASA handbook 15 % spent and 75 % committed; A350 up to 54 % composite; Flyer weight, sizes, elevator 4.6 m2; 3.16 kg CO2 per kg of fuel (ICAO CORSIA leaflet); ICAO Annex 16 volume numbers (ICAO publications page); Boeing 307 in service July 1940; A320neo 79 t and January 2016; 2200 workstations and 238 teams; PW1100G bypass ratio 12; HANSA-3 certified February 2000; years of Raymer 7th edition (2024) and Sadraey 2nd edition (2024).
+- Still unconfirmed: wing area of the A320neo (about 123 m2; the A320-200 has 122.4 m2).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
+
+## ae-design-u2 (Data Collection and Weight Estimation), 1 Jan 2027
+
+- Passed its check by the main chat on 1 Jan 2027: 7 chapters, 20 drawings and charts, 7 3D models, 47 chapter examples and 87 exercises, mixed set 5/13, 15 full long answers. Written with Opus 5.6.
+- One running design, a 19-seat twin turboprop, is carried through every chapter (take-off weight 7440 kg, wing 31.0 m²). Engine, propeller and nacelle weights, propeller efficiency and the power loss with height are assumed values and say so.
+- Packet: one `where` entry lists topics of the whole course, not of this unit; it was used for depth only. No subtopic is missing or misplaced.
+- Not confirmed: passenger standard weights and fuel reserve rules of the DGCA (site refused, left out); the rule behind the limit load factor of 3.0 (given as an assumption); the aircraft data come from Wikipedia pages that quote the makers; the trend-line and segment constants were compared on secondary pages, not in the printed textbooks; year of the Torenbeek edition (left out of the book).
+- Not rechecked, because the sites are refused by the network settings, so cited without a link: 14 CFR 23.2005 (its 19-seat and 19,000 lb limits were confirmed on Wikipedia, Federal Aviation Regulations), 14 CFR 25.121 (2.4% climb gradient), Scholz's segment fractions, and the author's page for Raymer's textbook (link removed, book still listed).
+
+## Fact check: ae-design-u2, 1 Jan 2027
+
+- Recomputed 326 values in Python; data table of similar aircraft compared with the pages it cites.
+- Fixed: 50-seat turboprop iteration (18 212, 18 190, 18 192 kg; fuel 2820 kg); gain of the shorter hold 0.005; light aircraft C_L 0.568; take-off run at 1000 m about 550 m, 24 % longer (was 525 m, 18 %); exercise wording for the 25.7 m2 wing. The aircraft with 15 332 lb and 940 hp engines is the Jetstream 31, not the Super 31 (EASA data sheet: the Series 3200 has 1020 shp and 7350 kg); renamed in four places, data sheet added to the sources.
+- Confirmed on opened pages: 14 CFR 23.2005 and 25.121; trend-line constants in kg (NPTEL lecture after Raymer); data of Dornier 228, L 410, SkyCourier, Y-12, Jetstream 31; King Air length 43 ft 9 in (NASA). The limit load factor 3.0 agrees with the classic Part 23 formula (3.01 at 7440 kg).
+- Still unconfirmed: weight and wing area of the Twin Otter 400 (not in the page's column for that version); the friction coefficients C_fe and the segment fractions (textbook values); the year of Torenbeek's book (left out in the list).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
+
+## ae-design-u3: Wing Loading, Thrust Loading and Powerplant (Jan 2027)
+- 6 chapters, 34,092 words, 41 worked examples, 80 exercises, 5 mixed examples and 12 mixed exercises, 12 bank questions with full answers, 14 graphs and charts, 9 3D models. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors: `out` in the packet still has the old 03_Books path (queue.json is right). One of the two syllabi lists wing loading, thrust loading and engines under "Estimation of Wing ..." as its fourth unit, so wing and weight topics next to them belong to other units.
+- Rules opened at govinfo.gov, edition year in the text: 14 CFR 25.121 (2026), part 25 (2025), 121.195 (2022), 25.903 and 23.925 (2012), 25.925 (2010), 23.341 (2016). Only the editions named were opened; EASA and DGCA texts were not.
+- Statistical factors (take-off 0.2387, landing 0.3455) are from D. Scholz, Preliminary Sizing, which quotes Loftin, NASA RP-1060. The PDF of RP-1060 itself could not be read.
+- Not confirmed at a source: Gagg and Ferrar power formula (1.132 sigma - 0.132), the propeller diameter rule 0.56/0.52/0.49 P^(1/4) (it gives 1.91 m for the 1.93 m propeller of the Cessna 172S), tip Mach limit 0.8 to 0.85, airliner bank 25 to 30 degrees, usual centre of gravity range 20 to 30% of the chord, year of Raymer's 7th edition and of Gudmundsson's book (left out in the list).
+- Invented or assumed: the trainer, the turboprop and the airliner; the thrust lapse fit of the turbofan (0.212 at Mach 0.78 and 11 km; the published statistics give 0.213); fuel consumption 0.28 kg/(kW h) and 0.070 kg/(N h); inputs of the balanced field calculation. Propeller curves: own blade element momentum calculation.
+
+## Fact check: ae-design-u3, 1 Jan 2027
+
+- Recomputed 440 values in Python. The balanced field lengths (1842 m and 1759 m, step-by-step simulation) and the propeller curves were only judged for plausibility.
+- Fixed: data table W/P of the Hansa-NG 98.6 and Cessna 172S 84.6 N/kW; engine thrust for two engines 102.6 kN; the trainer example now uses the climb efficiency 0.70 of the data table (3033 N, T/W 0.281; was 0.62). "Span efficiency" renamed Oswald factor, as in the other books. One line added: some books call P/W the power loading.
+- Confirmed on opened pages: 14 CFR 25.107, 25.113, 25.121, 25.125, 25.149, 25.925, 121.195; Gagg and Ferrar formula (same as (sigma - 0.117)/0.883); tip Mach 0.85 (Scholz after Dubs) and about 0.8 for wood (Kitplanes); Hansa-NG brochure, ATR 72-600 factsheet, A320-200 and 737-800 data.
+- Still unconfirmed: propeller diameter rule 0.56/0.52/0.49 P^(1/4) (called a textbook statistic; fits the Cessna 172S); airliner bank 25 to 30 degrees and centre of gravity 20 to 30 % of the chord (given as usual values).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
+
+## ae-design-u4 (Wing, Fuselage and Tail Design), 1 Jan 2027
+
+- Packet: no errors found. The IIT Bombay `where` entry is the whole-course list, not one unit; only its V-n diagram and design loads belong here.
+- One airliner (50 t, 110 seats) and one trainer (1000 kg) run through all chapters. Both are made up for teaching; every number was computed in Python.
+- Sources opened: NACA TR-824 (1945); 14 CFR 25.337 and 25.561 (2012 print), 25.801 to 25.819 (2010 print), Part 23 (2011 print, the edition with the numeric load factors and gust rules before Amendment 23-64); DGCA CAR-21 through the FAA-India agreement; D. Scholz lecture notes and tail sizing note (2013).
+- Not confirmed from a source: the 16 g dynamic seat test of 14 CFR 25.562 (the copy opened was cut off). Current eCFR, EASA and DGCA pages were refused by the network, so the book names the edition it used.
+- Left out because not confirmed: Raymer's fuselage length constants and the pitch-up boundary formula.
+- The checker insists on "Unit 4" in the page title (browser tab), so it stays there; no other unit or chapter number is shown.
+
+## Fact check: ae-design-u4, 1 Jan 2027
+
+- Recomputed 563 values in Python; lifting-line, Schrenk, fineness ratio, scissor diagram and shear values checked with an own calculation.
+- Fixed: low-wing dihedral loss 1.8 degrees (was 1.9); propeller clearance now also gives the 7 inches of the rule; a label of the dihedral figure was cut off at 390 px and was moved. Links added for 14 CFR 25.341, 25.365, 25.562 and 25.841.
+- Confirmed on opened pages: 14 CFR 25.337, 25.341, 25.365, 25.561, 25.562 (16 g, 44 ft/s), 25.803, 25.807, 25.815, 25.817, 25.841; DGCA statement on CAR-21 (FAA-DGCA implementation procedures).
+- Still unconfirmed: nothing that carries a result; the classic Part 23 values of the V-n diagram come from the 2011 edition cited in the book, which was not opened again.
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
+
+## ae-design-u5 (Landing Gear, Balance and Control Surfaces), 1 Jan 2027
+
+- Packet: all 6 subtopics written in order, no tags. The IIT Bombay `where` entry is a whole-course description listed as unit 1, not this unit, as for the other ae-design units.
+- Civil aircraft only. Military topics that design textbooks put under special layout considerations (radar and infrared detectability, vulnerability, fighter weight factors) are left out.
+- 6 chapters, 22 figures, 7 of them with a 3D model beside the drawing; 53 worked examples, 107 exercises and 14 bank questions with full answers. Every number comes from Python scripts.
+- Checked on an opened source: 14 CFR 25.149, 25.237, 25.473, 25.479, 25.485, 25.493, 25.499, 25.561, 25.723, 25.733, 25.803 and others in a Part 25 reprint (amendments to 25-129); NASA landing gear integration report (1997); FAA-H-8083-1A (2007).
+- Not confirmed on an opened source: the approximate group weight factors, tyre statistics and shock absorber efficiency table (standard textbook values); gear load factor 4.5 in the statistical equation; the older 14 CFR 23.473 sink rate formula; 5° rotor burst angle; the 60 % landing factor; about 250 km/h as the border between fixed and retractable gear. The current eCFR text could not be opened.
+
+## Fact check: ae-design-u5, 1 Jan 2027
+
+- Recomputed 607 values in Python; weight and balance tables, loading loop and oleo figure rebuilt.
+- Fixed: nose load of the trainer now adds up as printed (10 791 x 0.40/2.10 = 2055 N); tyre of the 90 t airliner 108 cm; fixed or retractable gear: 280 to 370 km/h (150 to 200 knots, Kitplanes) in place of "about 250 km/h" in two places; spread angles of rotor pieces from FAA AC 20-128A (1997) added. Sources added for these and for the old 23.473.
+- Confirmed on opened pages: 14 CFR 25.149, 25.237, 25.473, 25.479, 25.485, 25.493, 25.499, 25.561, 25.631, 25.723, 25.733, 25.803 and the old 23.473; ACR-PCR from 28 November 2024 (ICAO; the EASA states apply it later); 60 % landing rule (121.195); Air Midwest 5481; gear load factor 0.7 to 1.5, overturn angle 63 degrees, tyre allowances 7 % and 25 % (NASA report).
+- Still unconfirmed: approximate group weight factors, tyre size statistics, absorber efficiencies and the ultimate gear load factor 4.5 (standard textbook values, credited to the textbook).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
+
+## mm-phys-u1 (Crystal Structure and Crystallography), 1 Jan 2027, first unit of the subject: packet audit
+
+- Packet: the Anna `where` lists of this subject come from "Heat Treatment of Metals and Alloys" (steel transformations for unit 1, case hardening for unit 2), although Bravais lattices, voids, Miller indices and the stereographic projection are credited to it. Its Physical Metallurgy course is the one to compare. Unit 4 has Anna credits but no Anna `where` entry.
+- NIT Trichy is credited with all nine subtopics of this unit but has no `where` entry here. The IIT Bombay and IIT Delhi entries are whole-course descriptions repeated in several units. The NIT Surathkal unit 1 list mixes topics of units 1, 3 and 4.
+- SRM typing errors: "Leaver rule", "face diagram", "green structure", "cooling car", "Diffusion n in solid".
+- Topics that syllabi list but no subtopic names, covered inside the chapters: zone axes, ordered structures and Strukturbericht symbols, silicates and Pauling's rules, quasicrystals, liquid crystals and 2D materials, angles between planes, non-cubic spacings. Unit 5 "Strengthening mechanisms" overlaps mm-mech unit 3. The packet's `out` path is the old 03_Books path.
+- Facts checked at a source: change temperatures of Fe, Ti, Zr, Co, Sn, ZrO2, SiO2; lattice constants at 20 C; crystal definition (IUCr); quasicrystal date (Nobel press release); 230 and 73 space groups; 32 point groups.
+- Not confirmed at a source: a = 0.2904 nm for alpha iron at 912 C (estimated from mean expansion, given as question data); Shannon radii of Cs+ (CN 8), Si4+ (CN 4); the Wikipedia infobox was used for lattice constants because crystallography.net and janaf.nist.gov are refused by the network settings.
+- Also not confirmed at a source: most facts in the "Beyond the syllabus" boxes (dates, database sizes), written from general knowledge.
+
+## mm-phys-u2 (Crystal Defects and Diffusion), 1 Jan 2027
+
+- Packet: the `out` path starts with 03_Books (old layout); the book is in books/nano/mm-phys. The Anna `where` entry is the case hardening unit, so only its use of Fick's laws fits here. The SRM entry mixes in solidification topics. The IIT Delhi and IIT Bombay entries are whole-course lists.
+- Chapters: all 9 subtopics, none held. Kroger-Vink notation (point defects) and uphill diffusion (Kirkendall chapter) were added inside chapters because the lists ask for them.
+- Checked at a source: the Kirkendall experiment in Shewmon, Diffusion in Solids (1963, archive.org); Darken's weld experiments at 1050 C (AIME Transactions 180, 1949, archive.org); stacking fault energies in three arXiv papers.
+- Not confirmed at a source, given as typical textbook values: the critical resolved shear stresses, the D0 and Q table, the stacking fault energies of brass and austenitic steel. ASTM E112 (2025 edition) was seen only in search results; IS 4748:2021 and ISO 643:2024 come from the batch brief.
+- Left out because no source could be opened: temperature and total time of the 1947 Kirkendall run, and the vacancy energy measured by Simmons and Balluffi.
+
+## mm-phys-u3 (Solid Solutions and Phase Diagrams), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. The `where` lists also name topics of other units (diffusion, nucleation, heat treatment, TTT and CCT curves, shape memory); they were not taught here. Typos in the lists: "Leaver rule", "face diagram", "Ooling curve", "cooling car". MLL2004 is listed under IIT Delhi; please check.
+- Values used: Fe-C 1493/1147/727 °C with 0.09, 0.17, 0.53, 2.14, 4.3, 0.76, 0.022 and 6.70% C, the same as in the other phase diagram books; Cu-Pb monotectic 955 °C and 37.4% Pb.
+- Not confirmed at a source: 87% Pb for the second liquid of the Cu-Pb monotectic; K-Zn and Na-Zn as syntectic examples; the solubility limits in copper of Zn, Al, Be, Sn and Pb in the Hume-Rothery figure; the Cu-Al eutectoid (565 °C), Pt-Ag peritectic and Al-Zn monotectoid compositions, given in questions as data; the Cu-Au minimum near 910 °C. The NIST phase diagram pages could not be opened (network settings).
+- Cu-Ni, Ag-Cu and Fe-C curves are calculated from published energy models; the ternary system is made up, and the book says so.
+
+## mm-phys-u4 · Nucleation, Growth and Solidification (checker OK)
+- Packet: no errors found. It has no `where` lists, so depth and wording follow the standard textbooks and common Indian exam question kinds.
+- Books and standards checked: Porter/Easterling/Sherif 4th ed. 2021; Raghavan 3rd ed. 2015; Dantzig/Rappaz 2nd ed. 2017; IS 2763:1999 (reaffirmed 2024) and IS 12938:1990 opened; IS 4748:2021 rests on ISO 643:2019; silicon partition coefficients from a 1978 NASA report.
+- Not confirmed at the original source: Turnbull's 1950 interface energies and largest undercoolings (given as textbooks quote them); Ransley and Neufeld's 1948 hydrogen solubility equations (widely quoted); the dates of Ehrenfest 1933 and Buerger 1951 and the name of the Dash neck.
+- Chosen example values, said so in the text: diffusion data, interface constants, arm spacing law, eutectic spacing constant, chosen nucleation and growth rates of the TTT example.
+
+## mm-phys-u5 (Solid-State Transformations and Annealing), 2 Jan 2027
+
+- New book: 9 chapters, 37 figures (11 of them with a 3D model beside the drawing), 70 worked examples in the chapters and 5 mixed, 116 exercises in the chapters and 12 mixed. All numbers computed in Python. Checker: OK with --ncert --render.
+- Packet: titles, order and ids fit. Some topic lists in `where` belong to other units: one syllabus gives steel heat treatment here (Unit 6 in our split), another gives crystal defects and diffusion (Unit 2), and another solution thermodynamics and phase diagrams (Unit 3). No syllabus gap was found inside the nine chapters.
+- Figure choices: computed curves (solvus, cutting and looping, ageing at three temperatures, regular solution G-X with binodal and spinodal, growth rate, order parameter, Koistinen-Marburger, stress-temperature, cold work, Read-Shockley, JMAK, grain growth with Zener limit, Hall-Petch, Ashby-Orowan) give their input values in the caption. Sketches say that they are sketches.
+- Checked at an opened source: theta-series lattice parameters, Guinier 1938, copper solubility near the eutectic, massive transformation in Cu-Zn, Cu3Au ordering at 390 C, martensite shape strain and the Koistinen-Marburger equation, NiTi lattices, superelastic limits, the no-recrystallisation temperature formula, the Ashby-Orowan equation.
+- Not confirmed at a source: the M_s formula of Andrews, the lattice formulas of Fe-C martensite, solvus values below the eutectic (0.45 wt% at 300 C), CuZn ordering at about 460 C, Hall-Petch constants, factors for Mn and Si in solution, interface energy ranges, the 0.324 J/m2 boundary energy of aluminium, precipitation sequences of alloys other than Al-Cu, and the years of the Cahn and Hillert theories. The edition of Raghavan is not given for the same reason. No Indian Standard is quoted.
+
+## mm-phys-u6 (Heat Treatment of Steels and Alloys), new book, 1 Jan 2027
+
+- Packet: all 9 subtopics written, in packet order. Notes on the data: one syllabus list names "tempering" twice; the packet's `out` is the old 03_Books path (the queue path was used); one matched course is a phase-equilibria course that fits this book only through "TTT diagram of steel".
+- Standards, edition in force from the BIS MTD 22 list (1 Jan 2027), with the open copy actually read: IS 13417:2024 (read 1992), IS 3848:2024 (read 1981), IS 6416:2022 (read 1988), IS 13655:1993, IS 12366:1988 and IS 8860:1978 (all reaffirmed 2023), IS 14598:1998. The newest editions of IS 13417, 3848 and 6416 could not be read; the sources section says so.
+- TTT diagram: one teaching diagram for 0.8 % C steel, used by every example. It passes through the start and finish times at 704, 649 and 566 °C in NBS Monograph 88 (1966); the rest follows the usual shape. The CCT curves are computed from it with Scheil's rule (fully pearlitic below 37 °C/s, critical rate 133 °C/s).
+- Not confirmed at a source this session (standard literature values): Andrews M_s, Steven-Haynes B_s, the Ac1 and Ac3 formulas, Koistinen-Marburger 0.011, the ASTM A255 hardenability factors, pearlite spacing and strength relations (S ΔT = 8.0 µm K; 139 + 46.4/S MPa), the Zener growth data, Harris depth formula, carbon activity and CO/CO2 constant, diffusion coefficient of carbon in austenite, Hollomon-Jaffe C = 20, tool-steel, Cu-Be and nickel-alloy temperatures.
+- Numbers: all computed in Python; the printed sums were evaluated again from the finished page (397 sums; the one slip found, a last digit, was corrected).
+- Figures: 38, of which 7 are turning models (pearlite colony, quench tank, Jominy rig, BCT cell, induction coil, pit furnace, graphite shapes), each with its flat drawing beside it. All drawn for this book, no photographs.
+- Viewer: the print stills of the flat drawings lost their arrowheads. `el.printAll` copies the drawing with `dg.cloneNode(true)`; the copy's `url(#id)` then finds the marker in the original drawing, which print CSS hides, so no arrowhead is drawn. Fixed here by one added statement after `c.dataset.step=i+1;`: `c.innerHTML=c.innerHTML.replace(/( id="|url\((?:&quot;)?#)/g,'$1p'+i);`. Tested on the project drafts of 1 Jan 2027: ae-prop-u3, me-power-u5 and ch-model-u6 have the fault.
+
+## Fact check: Physical Metallurgy and Phase Transformations (mm-phys-u1 to u6), 1 Jan 2027
+
+How: every printed sum was evaluated again from the page text, and the worked examples, exercises, mixed questions and bank answers were recomputed in separate Python from the numbers in the questions (sums read / answers recomputed: u1 263/145, u2 405/94, u3 371/192, u4 363/234, u5 348/219, u6 408/167). The full text of all six books was read for definitions, formulas and contradictions. Checker with --ncert --render: OK for all six. Phone width 390 px: nothing runs out of the page. Print view: arrowheads are present in all six; only u6 makes printed copies of its flat drawings, and it already has the id fix.
+
+Fixed
+- u1: the 0.3647 nm of gamma iron is now marked as the value at 912 C; "BCC iron takes more volume for each atom" now says "at the same temperature".
+- u2: doubling of D near 1000 K with 200 kJ/mol needs about 30 K (was 29 K); the example with Q = 124 kJ/mol for aluminium now explains why the table has 144.
+- u3: solubility of silver in copper 4.9 at% (was 4.5; figure, question and answer); critical temperature for 25 kJ/mol 1503 K (was 1504); the peritectoid is written alpha + gamma -> beta in the summary and the bank, as in the chapter.
+- u4: solubility limit of copper in aluminium 5.65 % (was 5.64, four places), as in u5 and u6; the boundary carbon contents of the ferrite growth example are now given as assumed values.
+- u5: no change.
+- u6: bainite after 300 s is 70 % (was 71 %); eutectic temperature 1147 C (was 1148), as in u3; process annealing of a door panel 650 to 700 C (was 700 to 800, above the range in the chapter and above A1); carbon formula for D_I limited to 0.55 % C and the nickel factor to about 2 %; the Hall-Petch constant 17.4 explained against the 0.74 MPa root m of u5; the table of equivalent Jominy distances marked as an estimate; two lines about what is "often asked" taken out.
+
+Confirmed at a source that was opened: Andrews M_s and Koistinen-Marburger 0.011 (Cambridge MAP pages); Steven-Haynes B_s (Total Materia); D_I factors (Metallurgical Engineers Handbook page; the factors of the ASTM A255-10 sample example agree); S dT = 8.02 um K (abstract, Springer BF03161825); c/a = 1 + 0.045 C (arXiv 2002.01142); beta brass ordering 741 K (arXiv 0705.4382); Cu-Pb second liquid 87 % Pb (phase diagram textbook chapter); K-Zn syntectic (himikatus.ru); silver in copper 4.9 at% (Springer s11669-020-00781-w); interface energy ranges, 0.324 J/m2 for Al and 0.625 J/m2 for Cu (textbook table); Hall-Petch 70 MPa and 0.74 MPa root m for mild steel (Wikipedia); IS 210:2009, 1865:1991, 14329:1995, 3848:2024, 6416:2022, 4748:2021, 13417:2024, 12366:1988, 8860:1978, 13655:1993, 14598:1998 (BIS lists). ASTM E112-25 is listed in the ASTM store (search result).
+
+Still not confirmed at a source
+- u1: a = 0.2904 nm of alpha iron at 912 C; radii of Cs+ and Si4+; facts in the "Beyond the syllabus" boxes.
+- u2: critical resolved shear stresses, D0 and Q table, stacking fault energies (given as typical values).
+- u3: Na-Zn syntectic; limits in copper of Zn, Al, Be, Sn and Pb; Cu-Al eutectoid, Pt-Ag peritectic, Al-Zn monotectoid data; Cu-Au minimum.
+- u4: Turnbull's interface energies and undercoolings; Ransley and Neufeld's equations; dates of Ehrenfest and Buerger; IS 2763:1999 and IS 12938:1990 were not found in the lists opened.
+- u5: separate a and c formulas of martensite and the austenite one; solvus values below the eutectic; factors for Mn and Si in solution; sequences of alloys other than Al-Cu; years of the Cahn and Hillert theories.
+- u6: Ac1 and Ac3 formulas; 139 + 46.4/S; Harris depth; carbon activity (the CO/CO2 constant agrees with a standard free-energy equation); D of carbon in austenite; Hollomon-Jaffe C = 20 for all steels (one page gives 15 to 21); tool-steel, Cu-Be and nickel-alloy temperatures; the newest editions of IS 13417, 3848 and 6416 were not read.
+
+## mm-thermo-u1 · Thermodynamics and Kinetics of Materials, Foundations: Laws of Thermodynamics
+- 9 chapters, 37 figure blocks (27 drawings and graphs, 10 drawing-and-3D pairs), 10 3D models, 67 examples and 133 exercises with the mixed set. Checker with --ncert --render: OK.
+- Packet, Anna (ML3302): the `where` entry for units 1, 2 and 3 is always the college's unit 3 (auxiliary functions); its own units on the first and second laws are missing.
+- Packet, IIT Delhi, IIT Bombay and NIT Surathkal: the `where` entry is the whole-course topic list (40, 25 and 40 topics), repeated for every unit, unit number 1, empty title. Surathkal's free energy function tables and Ellingham diagrams therefore show up under unit 1.
+- Packet, unit 6: its subtopics are credited to IIT Bombay (Process Kinetics and Transport), but that course has no `where` entry there (only NIT Trichy has).
+- SRM and IIT Madras are in `taught_at` but have no comparable course listed; SRM's "Thermodynamics of Nanoscale Systems" is a different course.
+- "Adiabatic flame temperature" sits in unit 3 although it needs only Hess's and Kirchhoff's laws of unit 1.
+- Spelling in the packet: "Auxillary" (Auxiliary), "Clayperon" (Clapeyron), "Kirchoff" (Kirchhoff).
+- Not confirmed at an opened source, so given in the book as data ("Take ..."): heat capacity equations of Cu and O2; expansion coefficient and compressibility of Cu and Al; densities of Al at melting; Pt100 constants; heat of combustion of benzoic acid; mean heat capacities and some fusion and vaporisation heats in exercises; electronic heat capacity constants of Al and Ag.
+
+### Fact check of mm-thermo-u1, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (178 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: fixed the limestone kiln exercise (heat was given for a tonne of limestone, not of CaO: now 3182 MJ and 235 kg of coke, was 1783 MJ and 132 kg); the sentence that called the heat of formation "almost the bond strength"; copper Debye temperature now 344 K everywhere; two printed roundings (262.65 K, 1.938 mJ); the Helmholtz function is A, as in the next unit; the entropy loss of oxides is given as 130 to 220 J/K per mole of O2, in line with the Ellingham unit (was "always near 200"); year of Upadhyaya and Dube.
+- Confirmed: Pt100 constants, electronic heat capacity constants of Al, Ag and Cu, liquid density of Al (about 2.37). Still given as data, not confirmed: Cp equations of Cu and O2, expansion and compressibility of Cu and Al, solid density of Al at melting, heat of combustion of benzoic acid.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u2 (Free Energy and Phase Equilibria), 1 Jan 2027
+
+- New book: 6 chapters, 24 figures in the page (20 drawings and 4 models you can turn: two vessels, the three G sheets of CO₂, graphite and diamond, G–X–T of copper–nickel), 43 chapter examples and 72 exercises, mixed set 5 and 11, question bank of 12 with full answers.
+- Syllabus data: in the packet, IIT Delhi, IIT Bombay and NIT Surathkal list their whole course as unit 1, so most of their topics belong to other units. The Anna list mixes in third law, Hess's law, heat capacity models and equilibrium constant topics, which belong to the units on the laws and on reaction equilibria. Fugacity and activity are only named here.
+- The phase rule is written F = C − φ + 2, so that P stays free for pressure; the book says that most books print P.
+- Not confirmed at a source (the sites with the tables were refused by the network: janaf.nist.gov, webbook.nist.gov, srd.nist.gov, nvlpubs.nist.gov, pubs.usgs.gov, iapws.org, nptel, ocw.mit.edu, doitpoms.ac.uk, chem.libretexts.org, andrew.cmu.edu): heat of grey → white tin 2.09 kJ/mol and densities 5.77 and 7.29 g/cm³; α → γ iron 900 J/mol and −0.075 cm³/mol; expansion of lead on melting 3.5 %; densities of solid Al (2.55) and Bi (9.70) at the melting point; expansivity, compressibility and heat capacity of Cu, Al, Fe, Sn, Pb and Hg; van der Waals a of CO₂ 0.364. They are given as data in the questions.
+- Chosen for teaching: the heats of CO₂ (25.6 and 16.6 kJ/mol, lines within about 4 % of reference equations), the ideal Cu–Ni and Bi–Cd models, and Ω = 29 and 14 kJ/mol in the eutectic figure.
+
+### Fact check of mm-thermo-u2, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (113 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: fixed the vapour pressure of zinc at 800 K in the mixed set (387 Pa contradicted the book's own equation: now 336 Pa, answer -38.7 kJ/mol, was -39.6); added one sentence that links the work sign here (work on the system) to the one in the unit on the laws (work by the system).
+- Confirmed: densities of grey and white tin, heats of fusion of Sn and Pb, liquid density of Pb; the van der Waals constant of CO2 was seen only as 3.6 L2 atm-type value, which fits 0.364 SI. Still given as data: heat of grey to white tin, alpha to gamma iron, expansion of lead on melting, solid densities of Al and Bi at melting.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u3 (Reaction Equilibria and Ellingham Diagrams), 1 Jan 2027
+
+- Packet: no errors found in the unit's topics; only its old output path (03_Books/...) differs from queue.json.
+- Data: the lines, heat contents and free energy functions are fits to or values from the NASA polynomials (NASA TM-4513, read through Cantera). FeO and Fe3O4 use assessed wüstite values, because the NASA entry for stoichiometric FeO gives wrong Fe-O-C equilibria. Flame temperatures of methane (2326 and 2224 K in air, 5166 and 3050 K in oxygen) agree with a published calculation (arXiv 2503.11826).
+- Not confirmed at a source: the year of Le Chatelier's rule (left out of the book); the wüstite and magnetite line coefficients against the original assessment; the ZnO heat capacity equation. The Gibbs energy of Ca2SiO4 formation in the Pidgeon example is marked "assume".
+
+### Fact check of mm-thermo-u3, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (126 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: two printed roundings (ln 1.0417; 151.3 g of scrap), so that the printed steps give the printed answers.
+- Confirmed: heat of formation and entropy of ZnO, 1944 for Ellingham. Still given as data: the lines of wustite and magnetite against the original assessment, the Cp equation of ZnO, the assumed Gibbs energy of Ca2SiO4.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u4 (Thermodynamics of Solutions), batch 3, 1 Jan 2027
+
+- Packet: the 7 subtopics are in a good order and belong to this unit. Three `where` entries (IIT Delhi, IIT Bombay, NIT Surathkal) are whole-course lists, not lists for this unit. The Anna University list also holds the phase rule, Ellingham diagrams and free-energy diagrams, which other units of this subject own. One syllabus lists polymers: Flory-Huggins is covered briefly in the regular solutions chapter.
+- Data read at their source: liquid Mn vapour pressure from NIST-JANAF gas data; Zn, Ag, Cu from the Alcock equations; K_N and the e_N and r_N values from ISIJ Int. 61 (2021); K_H from Tetsu-to-Hagane 52 (1966); hydrogen in aluminium from Metals 10 (2020) 368; e_S values from PMC7512372; Si from ISIJ Int. 54 (2014); C and O from ISIJ Int. 53 (2013).
+- Not confirmed: measured subregular parameters of Al-Zn (the database site could not be opened), so the subregular example uses a model alloy. K = 500 for [C] + [O] = CO at 1873 K is a rounded value given as data in the question. The remark that flat steels hold 40 to 80 ppm N is general knowledge without a source. Not used: the e_H values of the 1966 paper, which did not agree with each other.
+- All alloys called A and B are model alloys with made-up data.
+
+### Fact check of mm-thermo-u4, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (135 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: the unsourced remark that steels may hold only 40 to 80 ppm N is now an assumed order limit of 60 ppm; year of Upadhyaya and Dube.
+- Still given as data: K = 500 for [C] + [O] = CO. The subregular alloy is a model alloy.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u5 (Electrochemical Cells, Surfaces and Slags), 1 Jan 2027
+- 7 chapters, 27 figures, 5 of them with a 3D model (oxygen probe, surface atoms, fcc cell with defects, silicate network, ladle). Every example computed in Python.
+- Packet: `out` still has the old 03_Books path. Two `where` lists are whole-course lists, so they also name topics of other units. Sieverts' law and residual gases belong to the Thermodynamics of Solutions unit; this book only points to it.
+- Given as question data, not confirmed at a source: oxygen in iron under pure FeO (log = -6320/T + 2.734), the Mn constant (6440/T - 2.95), the Si constant at 1873 K, the phosphorus ratios 90 and 45, the surface tension fit of iron with oxygen, the interaction terms of Cu-Ni.
+- Sulphur: the constant in log L_S depends on the data set; the book uses -408/T + 1.117 and says so.
+- AlO2(-) is used as the alumina anion in the Temkin example. Some textbooks use AlO3(3-), which changes the answer a little.
+
+### Fact check of mm-thermo-u5, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (135 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: aluminium vacancy example: data changed to 2.2e-4 and 6.6e-4, so that it gives 9.0e-4 at the melting point like the next example on aluminium (it gave 3.3e-4); silver bar exercise: realistic practice values, answer 1.8e-4 (was 5.4e-4); notes that heats of fusion of Cu and Ni, the C + CO2 line and the standard potentials of the Pourbaix chapter differ slightly from the values in other units or chapters; note on AlO3(3-) in the Temkin example (0.137 instead of 0.140); slag constants are now called data; year of Upadhyaya and Dube.
+- Confirmed: IS 16714 is the Indian standard for GGBS, E0 of Cu 0.337 and Fe -0.440 V. Still given as data: oxygen in iron under FeO (-6320/T + 2.734), Mn constant (6440/T - 2.95), Si constant at 1873 K, phosphorus ratios, surface tension curve of iron, Cu-Ni interaction terms, dates of Thermo-Calc and FactSage.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u6 (Kinetics of Reactions and Transport), 1 Jan 2027
+
+- New book: 7 chapters, 28 figures, 8 models that turn, 47 chapter examples and 90 exercises, 5 mixed examples and 12 mixed exercises, 12 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet: `out` holds the old 03_Books path; the path in queue.json was used. Only one syllabus entry lists this unit; its title is empty and "First" is cut off from "First, second and third order reactions". The viscosity, boundary layer and heat and mass transfer topics come from a second course that the packet's `where` does not show.
+- Numbers computed in Python. Rate data marked "assumed" in the questions are practice values, not plant data.
+- Not confirmed at the source: the Ergun 1952 paper and the Ranz-Marshall paper (constants taken from teaching pages and textbooks), the exact aluminium values in Assael et al. 2006 (the book says "about"), and the edition of Upadhyaya and Dube (none is given).
+
+### Fact check of mm-thermo-u6, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (128 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: height of the steel in the RH vessel is nearly 1.5 m, as in the unit on solutions (was 1.45 m); year of Upadhyaya and Dube. No answer was wrong.
+- Confirmed: Ergun equation (1952, 150 and 1.75), Ranz-Marshall equation (1952, Re up to 200), the three hydrogen pilot projects with 347 crore rupees, dates of the Arrhenius, collision and transition state theories. Still not confirmed: the aluminium viscosity in Assael 2006 (the book says about).
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-mech-u1 (Elasticity, Plasticity and Yielding), 1 Jan 2027
+
+Packet data of Mechanical Behaviour of Materials (first unit of the subject):
+- NIT Surathkal (nitk) is cited for subtopics of units 1 and 2 but has no `where` entry there, and unit 6 has none either. Unit 4 lacks `where` entries for NIT Trichy and NIT Calicut, unit 5 for NIT Calicut.
+- The IIT Delhi, IIT Bombay and NIT Calicut `where` entries are whole-course lists repeated in every unit, with empty titles and the unit number always 1.
+- IIT Madras is in `taught_at` with a course name but not in `syllabi_compared`.
+- The IIT Bombay list has run-together topics ("Torsional deformation Stress tensor Strain tensor Plane stress and strain").
+- The nitk entry for units 4 and 5 titled "Introduction to linear elastic fracture mechanics" mixes in fatigue topics.
+- Gaps: bending of beams (shear force and bending moment diagrams), axially loaded members and the theoretical cohesive strength are in one list each, but no subtopic of the subject covers them. Isostress and isostrain loading and non-linear elasticity have no subtopic of their own; they are in the chapter on anisotropic elasticity.
+- `out` in the packet still has the old 03_Books path.
+
+Book notes:
+- Elastic constants of Cu, Al, Fe and Nb, the KCl and NaCl data and the Johnson-Cook constants of copper are from the three arXiv papers named in the sources. Editions of Indian Standards are from the BIS MTD 3 list dated 1 Jan 2027. Limits for hardness dents were read in IS 1500:2005 and IS 1501:2002, not in the editions in force, and the book says so.
+- Typical ranges (E by bond type, strain rates by process, m by temperature range) are textbook values, not checked against one source. Taylor and Quinney 1931: only the title of the paper was confirmed.
+- No real exam papers were at hand, so question kinds come from the syllabus lists and standard textbook exercise types.
+
+## mm-mech-u2 (Dislocations and Plastic Deformation), 1 Jan 2027
+
+- Packet: all 8 subtopics written in order; no error found in the chapter list. `where` entries of the IIT type are whole-course descriptions, and the Manipal and NITK "course_used" entries are fatigue courses that do not cover this unit.
+- Values: one table of G, nu and lattice parameters is used in every chapter. Elastic constants are rounded handbook values; lattice parameters agree with WebElements to about 0.02 %. Stacking fault energies: Cu 45, Ag 16, Ni 125 mJ/m2 (Hirth and Lothe values), Al 166 (Murr); other books give other values.
+- CRSS values from Schmid and Boas, Plasticity of Crystals, table of pure metals (kg/mm2 converted to MPa).
+- Computed figures: stress maps, edge-edge force, pile-up spacings, and the Frank-Read shapes (stages 4 and 5 by front tracking at 5 times the critical stress, equal speed in all directions; said in the caption).
+- Not confirmed on an opened page: the sizes quoted in "Beyond the syllabus" (TWIP steels about 20 to 40 mJ/m2, size effect below about 1 micrometre) and the grain size of 10 to 20 nm at which Hall-Petch fails.
+
+## mm-mech-u3 (Strengthening Mechanisms), new book, 1 Jan 2027
+
+- Six chapters, 44 worked examples and 80 exercises in the chapters, 5 and 12 in the mixed set, 12 long answers written in full, 25 figures, seven 3D models (rolling pass, pile-up at a boundary, solute atoms in a cell, Orowan bowing and cutting, Bain change, fibre composite, Cottrell atmosphere).
+- Packet: the Manipal entry "Cyclic strain hardening and softening" comes from its fatigue topic and belongs to the fatigue unit, not to strain hardening. The IIT Delhi, IIT Bombay and NIT Trichy entries are whole-course lists. The packet's `out` path is the old 03_Books path; queue.json is right.
+- Symbols: the ASTM/ISO grain size number is written A, because G is the shear modulus; the book says so.
+- Sources opened: Hall-Petch constants and the limit near 10 to 20 nm (Cordero, Knight, Schuh, MIT DSpace); Al-4Cu ageing data (arXiv:1804.09634); strain ageing fit (arXiv:2207.11317); ferrite formula 35 + 58 Mn + 17.4/sqrt(d) (NIST IR 3992); martensite cell sizes (Roberts 1953, quoted in ISIJ Int. 64(2)); IS 513:2008 and IS 1786:2008 texts at archive.org; BIS MTD 3 list for IS 1608 (Part 1):2022 and IS 15756:2022.
+- Kept as typical textbook values, not confirmed on a source: solvus points of Al-Cu below 300 C, hardening slopes G/300 and G/10 000, alpha 0.2 to 0.5, the brass constants 70 MPa and 0.31 MPa sqrt(m), the 700 in Fleischer's formula, solubility limits of carbon in iron. Strengths in the TMT bar, fibre and cutting examples are marked as given or assumed.
+
+## mm-mech-u4 (Fracture and Fracture Mechanics), written 1 Jan 2027, Opus 5.6
+
+- Packet: all 9 subtopics are chapters in packet order. The `out` path in the packet is the old 03_Books path; queue.json was used. One college list for this unit is a whole fatigue and fracture course, so its fatigue topics were left to the fatigue unit. R-curves, CTOD and the J-integral are taught in few syllabi but carry no "advanced" tag.
+- Checked at the source: IS 1757 (Part 1):2020, IS 1598:2024, IS 10180:1982 and IS 17151:2023 in the BIS list of committee MTD 3; the Charpy and Izod bar sizes in IS 1757:1988 and IS 1598:1977; the glass fibre table in Griffith (1921); the numbers on welded ships in the board report of 1946; the eyebar case in the NBS reports 9981. ISO 148-1:2016 is in force, with a new edition at the final draft stage.
+- Not confirmed at a primary source (sites closed to this machine): two eyebars in each link and no toughness test in the specification of the Point Pleasant bridge; the detailed rules of ASTM E399, E561 and E1820 (60 % limit in precracking, 10J/σ_Y, 0.2 mm offset) and the CTOD formula of BS 7448-1:1991, given from standard textbooks' content; typical K_Ic values are marked as typical. The edition years of ASTM E399-24, E1820 (2025) and the textbook editions come from search listings. The 1946 report prints both 15 and 16 January 1943 for the Schenectady, so the book says January 1943.
+- No chapter on hold. Figures: 33 drawings and 8 models, all original; no photos.
+
+## mm-mech-u5 Fatigue of Materials (Opus 5.6)
+- 9 chapters, 33 figures (7 of them 3D models beside the exam drawing), 62 worked examples, 124 exercises, 14 long questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Every number computed in Python. Many examples share one steel with assumed teaching data (E 207 GPa, yield 760, tensile 900, sigma_f' 1350, b -0.09, eps_f' 0.65, c -0.60, K' 1440, n' 0.15 MPa); the book says so.
+- Checked on the BIS MTD 3 list: IS 5075:2023, IS 5074:2023, IS 17143:2023, IS 18795:2024, IS 16842:2022, IS 17145 (Parts 1 and 2):2019, IS 17147:2019. Elber's U = 0.5 + 0.4R (2024-T3, R from -0.1 to 0.7) checked in DTIC ADA236760.
+- Not confirmed on an opened source: the fits for Peterson's and Neuber's notch constants; the typical Paris constants for three steel classes; the text of 14 CFR 25.571 (title only); the details of Aloha Airlines Flight 243 beyond date and aircraft type; the history dates of Goodman, Gerber, Soderberg, Basquin and Neuber. The Comet test figures are from Wikipedia.
+- Packet: no wrong subtopic found. Two of the college entries are whole-course lists, and one mixes in fracture mechanics topics that belong to the fracture unit.
+
+## mm-mech-u6 (Creep and High-Temperature Deformation), new book, 1 Jan 2027
+
+- Packet: all 8 subtopics written in packet order. Three `where` entries (the two IIT entries and NITT) list a whole course or half a course, not this unit, so they give the topics but not the depth. The packet's `out` path uses 03_Books; the book is at books/nano/mm-mech as in queue.json.
+- Question kinds: every kind listed for the chapters has a worked example. No syllabus gap found; stress relaxation (not a subtopic) is taught in the testing chapter and worked in the mixed examples.
+- Checked at the source: ISO 204:2023 temperature limits; IS 17795:2025 (first revision, replaces IS 17795:2022 and IS 3407 Parts 1 and 2:1983); ASTM E139-24 as current edition; Larson and Miller 1952; C above 40 for 2.25Cr-1Mo; Alloy 617 corner (0.1, 0.1); superplastic elongations of 1950 % and 7550 %; CMSX-4 about 70 % gamma prime, 3 % Re and rafting; the 800 MW AUSC demonstration plan.
+- Not confirmed at a source: nickel map constants other than A = 3.0e6 and the core diffusion Q of 170 kJ/mol (standard values; all are printed beside the map); the (0.3, 0.3) corner, stated as assumed; the "highest temperature" bar chart, stated as rounded guide values; textbook edition years. Master curve, Larson-Miller values of the cast alloys and test data in examples are made up for practice.
+- Figures, default and choice: creep curve alone -> strain and rate one above the other; list of mechanisms -> atom paths in one grain; copied Ashby map -> two nickel maps computed for 100 and 10 micrometres; box diagram of the machine -> turnable model beside a section drawing; one parameter plot -> Larson-Miller fan beside Sherby-Dorn parallel lines; photo of a blade -> turnable blade with three grain structures.
+- Network settings refused: defmech.engineering.dartmouth.edu (curl), osti.gov, nrc.gov, inldigitallibrary.inl.gov. The book does not depend on them.
+
+## Fact check: Mechanical Behaviour of Materials (mm-mech-u1 to mm-mech-u6)
+
+Checked on 1 January 2027 on Opus 5.6. Every book was read in full. The set-up and answer of every worked example, exercise and bank answer were worked again by hand from the question, and the printed calculation steps of all six books (2265 steps) were evaluated again in Python (the last third of mm-mech-u6 also from the question data, 107 results). Apart from the points below, no answer was wrong.
+
+- mm-mech-u1. Fixed: the two yield loci differ most in pure shear and also where one stress is half the other (the figure named pure shear only); the rolling answer now prints 131.8 and 152.2 MPa so that the printed steps give 9860 N per mm; claims about what examiners or universities ask were removed.
+- mm-mech-u2. Fixed: the greatest twinning strain of magnesium is 6.7 % everywhere (6.4 % was the small-strain value); theoretical shear strength has one symbol set, tau_th = Gb/(2 pi h), in chapter, summary and bank; tau_c and tau_CRSS are tied together; the reason why a[001] is sessile in BCC is stated correctly. Confirmed: TWIP steels at 20 to 40 mJ/m2 (from an encyclopedia article).
+- mm-mech-u3. Fixed: the description of the strain ageing figure said 4 %, the curve and caption 4.6 %; unsourced claims about universities removed.
+- mm-mech-u4. Fixed: Charpy energy in the summary uses R as in the chapter; the tie-rod answer spoke of a crane that is not in the question. Confirmed in the 1946 ship report: 4694 ships, 970 with fractures, 24 with the strength deck cracked through, eight broken in two (four of them lost), Schenectady in January 1943. Confirmed in an engineering magazine: two eyebars in each link at Point Pleasant.
+- mm-mech-u5. Fixed: critical length in the description of the inspection figure is 132 mm; one spelling of ratcheting; ISO 12106, 12107 and 12108 printed without a gap. Confirmed: Comet test figures and the Aloha accident (encyclopedia articles), Basquin 1910.
+- mm-mech-u6. Fixed: two unsourced exam claims. Confirmed: temperature limits in the sample of ISO 204:2023; IS 17795:2025 supersedes IS 17795:2022 and IS 3407 Parts 1 and 2:1983 (BIS record); Larson-Miller constant 41.5 in the open article the book links; corner (0.1, 0.1) for Alloy 617 in an open journal article.
+- Standards: all Indian Standards of the mechanical testing committee named in the books agree in number, year and ISO partner with the BIS list dated 1 January 2027. The committee list still shows IS 3407, although the BIS record of IS 17795:2025 names it as superseded.
+- Not confirmed, kept as typical, assumed or textbook values: u1 ranges of modulus, strain rate and m; u2 size effect below about 1 micrometre; u3 hardening slopes, alpha range, brass constants, the factor 700 and solvus points below 300 C; u4 the numbers taken from ASTM E399, E561, E1820 and BS 7448-1 (the texts are not free); u5 constants of Peterson and Neuber, Paris constants, the dates of Gerber, Goodman, Soderberg and Neuber, the text of 14 CFR 25.571 (title only); u6 nickel map constants, the corner (0.3, 0.3) and the guide temperatures of the alloy families.
+- Print: flat drawings beside the 3D models keep their arrowheads in all six books; no book needed the marker repair (u5 already has it).
+- Checker with --ncert --render: OK for all six.
+
+## mm-char-u1 (Optical Microscopy and Metallography) new book, 1 Jan 2027; packet audit for Materials Characterization
+
+- 9 chapters, all from the packet. Checker with `--ncert --render`: OK. No chapter on hold.
+- Packet errors, whole subject:
+  - IITM is in `taught_at` and `main_course_at` but has no `where` row and is not in `syllabi_compared`.
+  - The `where` rows of IITD, IITB and NITC are whole-course lists placed under unit 1 with empty titles, so they look like unit lists.
+  - NITK: its unit 2 mixes X-ray diffraction and microscopy and lists no specimen preparation, though the specimen-preparation subtopic is marked for it.
+  - NITC: its list says only "Different modes of operation" and "Sample preparation for SEM and TEM", which is weak support for the phase-contrast and optical specimen-preparation subtopics.
+  - `course_names` holds courses of other subjects: SRM "Geosynthetic Behaviour…", NITT "Pavement Material Characterisation", NITC "Characterisation of Construction Materials", NITK "Surface Modification…".
+  - `aka` "Electron Microscopy" is too broad; it names only part of this subject.
+  - Anna list: "Field ion microscopy (FIB)" is a slip; FIB is focused ion beam, field ion microscopy is FIM.
+  - SRM: LEED and RHEED sit in its TEM unit, and the `where` row of unit 5 does not show this.
+- Syllabus gaps (listed by Anna or SRM, no subtopic of their own): macro examination, high temperature microscopy, light and matter with Rayleigh scattering, light sources, shape analysis, modulation contrast, breaking the diffraction limit. The book covers them inside the nearest chapter.
+- Not confirmed: the 2026 editions of the IS 7739 parts and ISO 643:2024 were not opened (etchant recipes are quoted from the 1975 and 1976 editions, and the book gives the year); the Nobel Prize pages were not opened; no photographs, because Wikimedia Commons refused the downloads (HTTP 429).
+
+### Fact check of mm-char-u1, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 145 worked examples and calculation exercises, 478 printed sums evaluated again in Python.
+- Fixed: intercept counting rule (a test line that only touches a boundary counts 1, not ½; ASTM E112); tungsten carbide example now says that touching grains count as one particle; rounded middle steps that did not give the printed result (confidence interval, Airy disc on the specimen, STED, plating error, DIC facet); dates of the new IS 7739 parts.
+- Checked: ASTM E112 (text and preview of the 2010 edition), IS 11371:2022, IS 12037:2023, IS 18715:2024, IS 4748:2021 and IS 15426:2004 on BIS pages, ISO 643:2024 on iso.org; IS 7739 Parts 2 to 5 and 8 to 11 of 2026 in a copy of the gazette notice of September 2026 (the old parts are withdrawn on 15 March 2027).
+- Unconfirmed: the text of the 2026 parts of IS 7739 and of ISO 643:2024 was not read, so the etchant recipes still follow the 1975 and 1976 editions; Nobel Prize pages not opened.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u2 (X-ray Diffraction), written 1 Jan 2027
+
+- Packet: 9 chapters, used as given. Topics in the `where` lists without a chapter of their own were put where they fit: stereographic projection in the Laue chapter, film thickness by reflectivity in the diffractometer chapter, order-disorder in the structure factor chapter, crystallinity of polymers in the phase analysis chapter. The IIT Delhi and IIT Bombay entries are whole-course lists (crystal structure, microscopy, thermal and electrical methods); those topics belong to other units. Typos in the lists: "Bravias lattices", "Anaysis", "Differentical", "Hall-Scherrer" (two methods run together).
+- Values used: K wavelengths from International Tables Vol. C; absorption coefficients and scattering factors from XrayDB (Elam, Ravel and Sieber 2002; Waasmaier and Kirfel 1995), because the NIST tables could not be opened here; silicon standard 640f, a = 0.5431144 nm.
+- Opened: ASTM E975-26, ASTM E915-21, EN 15305:2008 (listed as current, under review), AERB safety directive of 2011 (20 mSv a year), ICDD 2027 release.
+- Not confirmed at a source: RIR values 3.3 (anatase), 3.4 (rutile), 3.41 (quartz), 4.7 (silicon), given as data of the examples; the usual accuracy of about 20 MPa for X-ray stress in steel; the limits of 1 to 2 % for finding a phase.
+- Patterns, pole figures and peak shapes are calculated; measured-looking data in the examples are made up, and the book says so.
+
+### Fact check of mm-char-u2, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 146 worked examples and calculation exercises, 413 printed sums evaluated again in Python.
+- Fixed: line separation of Cu Kα₁ and Kα₂ on film (dλ/λ 0.00247, 1.60 mm at 80°, exact 1.67 mm, and the exercise, 60.5°); one value for iron everywhere (μ/ρ 301.8 cm²/g, μ 2372 cm⁻¹, ρ 7.86 g/cm³); least-squares sum and slope (1.96 × 10⁻⁴); d values of the ground-steel question printed with the digits that give its slope; cobalt line of aluminium at 162.1°; wrong wording of the focusing circle; picture label P B + B Q; rounded middle steps.
+- Checked: ASTM E975-26 and E915-21 on astm.org, EN 15305:2008 listed.
+- Unconfirmed: RIR values (given data of the examples); ±20 MPa accuracy of stress measurement (called typical in the book).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u3 · Scanning Electron Microscopy and Microanalysis
+- Packet data: one topic list writes "Field ion microscopy (FIB)". FIB is the focused ion beam; field ion microscopy is another method (FIM). The book uses FIB in the correct sense.
+- Packet data: several course lists for this unit mix in topics of other units (XRF, optical emission spectroscopy, Raman, DSC, TEM, electrical measurements). XRF and OES are compared with the electron microprobe in one question bank answer; the rest is left to its own unit.
+- Packet data: fractography is listed by one university only, so the chapter says that few universities teach it here.
+- Not confirmed from an opened primary source: gun brightness, source size and energy spread (given as typical values), the water vapour cross section, the gas gain and the sputter coater speed (stated as assumed for the examples). ISO standards were read only as free previews and in the publisher's list: ISO 22493:2014, 16700:2016, 22309:2011, 15632:2021, 22489:2016, 24173:2024 and ISO/TS 24597:2011.
+- Shell: no unit or chapter numbers are shown to the reader. The printed book opens all answers and sets each 3D model back to its first view.
+
+### Fact check of mm-char-u3, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 138 worked examples and calculation exercises, 494 printed sums evaluated again in Python; main formulas also recomputed from the data.
+- Fixed: error of the simple wavelength formula; sin θ of S Kα on PET (0.6147); Pb Mα 2.346 keV (was 2.342) and its distance from S Kα (39 eV, was 35); a remark that exact tables give 3.65 eV per electron-hole pair, the value of the X-ray Diffraction book.
+- Checked: ISO 15632:2021 in a list of TC 202.
+- Unconfirmed: gun table, water vapour cross section, gas gain and sputter speed (the book calls them typical or assumed); the other ISO titles were seen by the writer as previews only.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u4 (Transmission Electron Microscopy), 1 Jan 2027
+
+- Packet: all 8 subtopics written in order; the last two (EELS, crystal defects) are tagged advanced and are kept shorter in the teaching text.
+- 8 chapters, 25 figures, 10 of them with a 3D model beside the drawing; 58 worked examples, 103 exercises and 14 bank questions with full answers. All numbers come from Python. No photos: the lattice images, the HAADF image (abTEM), the dislocation, wedge and stacking fault images were calculated and the captions say so.
+- Packet remarks: the IIT Delhi, IIT Bombay and NIT Calicut `where` entries are whole-course lists, not this unit. The Anna list mixes SEM, STM and AFM topics and writes "Field ion microscopy (FIB)"; FIM is the field ion microscope and FIB the focused ion beam. The SRM list also holds RHEED, LEED, XRD and lab lines of other units, and its title is misspelt ("Anaysis"). NIT Karnataka has no `where` entry. `out` in the packet is the old 03_Books path; queue.json is right.
+- Checked on an opened source: history and vacuum, Scherzer defocus, FIB, EELS resolution and log-ratio thickness, threshold displacement energy, first dislocation images (Wikipedia pages); HAADF exponent 1.5 to 2, Cliff-Lorimer (Brydson and others 2014); 22 eV for carbon in graphene (arXiv 1203.2372); title, edition and year of the four textbooks (publishers' pages).
+- Not confirmed on an opened source (standard textbook values): the table of electron sources (temperature, brightness, energy spread, vacuum, life); displacement energies taken in examples (Al 16 eV, Cu 19 eV, Fe 17 eV); FIB rate for silicon 0.27 µm³/nC and the sputter yields, which are given data of the examples; the beam spreading formula with its constant 8 × 10⁻¹²; typical dislocation densities; mean inner potential 9 V for carbon; 30 and 100 electrons per Å² as dose limits.
+- Extinction distances were calculated from atomic scattering factors for atoms at rest. Tables in other books can differ by 10 to 20 %; the book says so.
+- No past papers were opened for this unit, so the kinds marked "often" follow the syllabus lists.
+
+### Fact check of mm-char-u4, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 106 worked examples and calculation exercises, 337 printed sums evaluated again in Python; all indexed patterns and g·b tables checked.
+- Fixed: the phase of the wave behind an atom (two sentences said that it runs ahead, the figure shows a lag); error of a fringe thickness 7 % (was 6); last digits in the 120 kV wavelength.
+- Unconfirmed: table of electron sources, displacement energies, FIB rate and the beam spreading constant (the book calls them typical or about).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u5 (Scanning Probe and Surface Analysis), 1 Jan 2027
+
+Packet data:
+- Anna list for this unit: "X-ray emission spectroscopy", "Energy Dispersive Spectroscopy" and "Wave Dispersive Spectroscopy" are not surface methods; they belong to the unit on scanning electron microscopy. Here EDS appears only in the comparison with AES.
+- Anna: "Ultraviolet Photo Electron Spectroscopy (UPS)" and "Electron Energy Analysers" have no subtopic of their own. Both are taught in "X-ray photoelectron spectroscopy" and in "Auger electron spectroscopy and depth profiling".
+- SRM: scanning capacitance, scanning thermal and piezoelectric force microscopy are taught in the chapter on advanced SPM, and atom manipulation in the STM chapter, although the titles do not name them.
+- NIT Calicut: the `where` entry (its unit 1) is a list for the whole subject (optical microscope, SEM, TEM and more); only its scanning probe and XPS parts belong here.
+- NIT Trichy: "Field ion microscopy" is listed, atom probe is not.
+- Packet `out` is the old 03_Books path; the book follows queue.json.
+
+Choices:
+- All drawings, graphs and 3D models are original; no photographs are used. Graphs are computed from the formulas or data printed beside them, unless the caption says that they are drawn for teaching.
+- No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
+
+Not confirmed at a source: XPS sensitivity factors (O 1s 2.93, N 1s 1.80, Al 2p 0.537, Ti 2p 7.81); Auger line energies (C 272, O 510, Fe 598/651/703 eV); detection efficiency of atom probes; evaporation field of aluminium (19 V/nm); the Davisson-Germer pair 54 V and 50 degrees (textbook value). ISO 15472, ISO 14606, ISO 21920-2:2021, ISO 25178-2 and ISO 18115 were seen in search results only; the standards were not opened.
+
+### Fact check of mm-char-u5, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 121 worked examples and calculation exercises, 374 printed sums evaluated again in Python.
+- Fixed: the layer b₁ = 2a₁, b₂ = a₁ + 2a₂ on a square net does have a Wood name, c(2 × 4); slope of a force curve gives stiffness, not hardness; helium lamp lines are narrower than 0.02 eV (was 0.03); number of gas molecules that hit a surface at 10⁻⁶ torr (4 × 10¹⁴ for nitrogen to 1.4 × 10¹⁵ for hydrogen); picture label +0.77 V; value of ħ in a check; years of the ISO standards.
+- Checked: ISO 15472:2010, ISO 14606:2022 and ISO 25178-2:2021 on iso.org, ISO 18115-1:2023 and 18115-2:2021 on avs.org, NIST XPS database 5.0 (over 22 000 entries), Scofield cross sections for O 1s and N 1s at 1.5 keV (2.93 and 1.80 times C 1s).
+- Unconfirmed: sensitivity factors of Al 2p and Ti 2p, Auger line energies, atom probe efficiency, evaporation field of aluminium (19 V/nm); ISO 21920-2:2021 seen in a list only.
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## mm-char-u6 (Spectroscopic and Thermal Techniques), new book, 1 Jan 2027
+
+- 8 chapters, about 32,500 words, 40 figures, 14 3D models (each beside a drawing made from the same geometry), 63 worked examples, 116 exercises with answers. Checker with `--ncert --render`: OK. No chapter on hold.
+- Packet data: the `where` entries of IIT Bombay and NIT Calicut are whole-course lists filed as unit 1; the NIT Karnataka entry is its scanning electron microscopy unit, which also lists XRF, OES and bond spectroscopy. Anna University is named in a subtopic's `unis` but has no `where` entry. `course_names` holds courses that do not belong to this subject (geosynthetics, pavement materials, construction materials). `out` still gives the old 03_Books path.
+- Impedance spectroscopy, contact resistance and laser flash are listed by syllabi but have no subtopic; they are taught inside the electrical and thermal chapters.
+- Checked at a source: IUPAC 2015 physisorption report, IS 17144 (Part 1):2019 (ISO 14577-1:2015), IS 11578:1986 (reviewed 2021), IS 8811:1998, IS 9879:1998, Kα energies, infrared band table, NMR data, calcium oxalate and PET curves, indium melting point and heat.
+- Not checked at a source: melting heats of fully crystalline PET (140 J/g) and PE (293 J/g); silicon stress factor −434 MPa per cm⁻¹ and the 2.4 × 10⁻¹⁰ λ⁴ crystallite formula (both given as data in questions); typical detection limits and method ranges; ²⁹Si and ²⁷Al shift ranges; Raman lines of anatase, rutile, haematite and magnetite; the quartz-crystal factor 17.7; β = 1.05 and ε = 0.75 as usual indentation values. ISO 9277:2022, ISO 11357 and ISO 11358 were seen only in search listings; reaffirmation years of IS 8811 and IS 9879 were not shown. No editions are stated for Skoog and Banwell.
+
+### Fact check of mm-char-u6, 2 Jan 2027 (Opus 5.6)
+
+- Recomputed: 124 worked examples and calculation exercises, 313 printed sums evaluated again in Python.
+- Fixed: correction factor of the four-point probe at t/s = 0.5 is 0.997 (was 0.957; computed with image sources), so the wafer has 2.80 Ω cm (was 2.69); the conducting film on glass is now read from the maxima of the transmitted light, where 2nt = mλ holds.
+- Checked: melting heats of crystalline PET (140 J/g) and polyethylene (293 J/g) in a TA Instruments note; silicon stress factor (−435 MPa per cm⁻¹ in Spectroscopy Europe, the book uses −434); IS 8811:1998 and IS 9879:1998 on BIS pages.
+- Unconfirmed: crystallite size formula of graphene, detection limits, shifts of ²⁹Si and ²⁷Al, Raman lines of the iron oxides, quartz-crystal factor; whether IS 8811 and IS 9879 were reaffirmed (the BIS pages leave it blank).
+- Print view: arrowheads present. Checker `--ncert --render`: OK, nothing skipped.
+
+## ae-space-u1 (Two-Body Orbital Mechanics), 1 Jan 2027
+
+- Written new: 6 chapters, 19 figures (8 of them a drawing beside a 3D model), 52 worked examples, 91 exercises, 12 long bank questions with full answers. All numbers computed in Python. Convention: a is negative for a hyperbola; the flight path angle is measured from the local horizontal.
+- Packet audit, first unit of the subject: `out` still has the old 03_Books path; the path in queue.json is right.
+- Gap: Kepler's equation (position as a function of time) is in no unit of the subject. It is added as a short section of the Kepler chapter. The N-body problem is in the syllabus unit's list but in no subtopic; it is covered in the first chapter.
+- `where` lists only one course for this unit, although another university is tagged on most subtopics; the Anna "course_used" is a launch vehicle course.
+- "Spacecraft attitude dynamics basics" stands in the unit on launch vehicle systems and testing and fits poorly there.
+- Units 4 and 5 hold ballistic missile topics (trajectory and free-flight range, missile classification, range errors) that conflict with the civil-only rule for this series.
+- Not checked on an opened source (well known): Mercury's 43 seconds of arc a century, the mass of Sagittarius A*, Aditya-L1 at L1, the 21 km difference of Earth's radii, comet Borisov 2019, SpaDeX docking January 2025, 3I/ATLAS 2025 (the last two seen in search results only).
+
+### Fact check of ae-space-u1, 1 Jan 2027
+
+- 503 answers and intermediate values recomputed in Python from the questions' own numbers; 384 printed calculation lines checked.
+- Fixed: Sun's pull on Earth 5.930 to 5.929 mm/s²; h at 2° 53 392 to 53 391 km²/s; brackets in 420 000/(5.972 × 10²⁴); two energy lines that did not add up as printed (68.842 − 61.965 = 6.877 and 733.445 − 739.193 = −5.748). Three statements reworded: the life of an orbit with a 168 km perigee (months, not days), of one with a 98 km perigee, and the effect of planets on a comet's energy (tenths of a km²/s²).
+- Not confirmed: the 2026 date of the fifth edition of Curtis at an allowed source; Mercury's 43″, the mass of the Milky Way's central black hole, 2I/Borisov and 3I/ATLAS are general knowledge, not looked up again.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u2 (Orbits in Three Dimensions), written new on Opus 5.6, 1 Jan 2027
+
+- All 5 subtopics written, none on hold. 7 models to turn beside exam drawings (drawn by a small SVG viewer inside the page, no outside library) and 15 more drawings. Coast lines: Natural Earth, public domain.
+- All numbers computed in Python. The node and apse formulas were also tested by integrating the J2 motion step by step (600 x 2400 km, 50 deg: -3.15 and +2.61 deg/day against -3.14 and +2.60). Sidereal time was cross-checked with the IERS Earth rotation angle.
+- Recent changes in the book, read at the source: CGPM 2026 Resolution 5 (UTC continuous from 20 May 2027, no more leap seconds), IERS Bulletin C 72 (UTC - TAI = -37 s), Legal Metrology (Indian Standard Time) Rules, 2026.
+- Not opened at a source: general precession 50.3 arcsec a year, TDB - TT below 2 ms, solar radiation pressure 4.5e-6 N/m2, the 18.6-year turn of the Moon's node, and the 1 deg a year tilt of geostationary orbits. All are standard textbook values.
+- Packet: `out` still has the old 03_Books path. Every subtopic names at least one syllabus, but "Coordinate systems" and "Regression of nodes" rest on one only. The `where` list has one entry, although three subtopics name two syllabi. Kepler's equation, geographic and topocentric coordinates and the perturbations are in the listed topics but not in the subtopic names; they are covered inside the chapters.
+
+### Fact check of ae-space-u2, 1 Jan 2027
+
+- 307 values recomputed; 235 printed calculation lines checked.
+- Leap seconds: kept. Wikipedia (Coordinated Universal Time, and General Conference on Weights and Measures) states that Resolution 5 of the 28th CGPM, October 2026, makes UTC continuous from 20 May 2027 and cites the BIPM text.
+- Fixed: the matrix Q was announced as listed in an earlier chapter but was not there, so its nine elements are now printed; sidereal time at 0 h UT on 1 January 2027 6.694809 to 6.694807 h.
+- Not confirmed: height and inclination of Cartosat-3 (505 km, 97.42°, from the NRSC brochure the writer used); Wikipedia gives 450 km and 97.5°. The pair in the book does satisfy the sun-synchronous formula.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u3 (Orbital Maneuvers), 1 Jan 2027
+
+- New book: 7 chapters, 22 drawings, 7 models to turn. Example numbers were recomputed and the main transfers, phasing and rendezvous cases were also flown with a numerical integrator.
+- Packet data: several subtopics (in-plane changes, Hohmann, bi-elliptic, plane changes) are marked as covered by Anna Univ, but `where` lists only the SRM course for this unit. The packet's `out` still holds the old 03_Books path.
+- General knowledge in "Beyond the syllabus" boxes, not checked at a source: flights that reach a space station within hours, supersynchronous transfer orbits, electric thrusters above 1000 s of specific impulse. Chandrayaan-3 orbit heights come from newspaper reports of ISRO's announcements, not from an ISRO page.
+
+### Fact check of ae-space-u3, 1 Jan 2027
+
+- 457 values recomputed; 442 printed calculation lines checked.
+- Fixed: 0.00397 to 0.00398 km/s; the phasing burn 2 × 0.28 is 0.56 m/s, not 0.57, in the step and in the answer. Added a short note on symbols: true anomaly ν or θ, flight path angle φ or γ, and φ as phase angle.
+- Confirmed: planned injection orbit of NVS-02, 170 × 36 577 km at 20.79° (Wikipedia, GSLV-F15).
+- Not confirmed again: SpaDeX orbit and dates (the page did not load); they rest on the writer's sources.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u4 (Interplanetary and Ballistic Trajectories), new book, 1 Jan 2027
+
+- All 9 subtopics written, in packet order; no chapter on hold. 23 figures, 9 turning models.
+- Packet: the topic "Ballistic missile trajectory and free-flight range equation" has a weapon name. The chapter title is kept because the packet fixes it; the teaching uses sounding rockets, suborbital capsules and spent stages only. Suggested new title: "Ballistic trajectory and free-flight range equation".
+- Packet: "Mission analysis using open-source tools" stands in a topic list but is no subtopic. It is covered at the end of "Non-Hohmann interplanetary trajectories" (GMAT, Orekit, a Python Lambert program).
+- Data: NASA planetary fact sheet, JPL GM values and approximate orbits, circular coplanar orbits unless stated. The Mars 2028-29 launch chart is our own Lambert run.
+- Not confirmed, left out: velocity change of the Mars Orbiter Mission's capture burn; the present state of the poliastro library.
+
+### Fact check of ae-space-u4, 1 Jan 2027
+
+- 508 values recomputed, and the Mars transfers checked with an independent Lambert solution and JPL elements; 463 printed calculation lines checked. The chapters stay civil (sounding rockets, capsules).
+- Fixed: 8.008 to 8.007 km/s; 300 km orbit 90.4 to 90.5 minutes, so 2,530 km and not 2,520; period of Ceres 1,681.5 to 1,681.6 days. "earth" is now "Earth" in text, drawings, labels and models.
+- Not confirmed: the Rohini heights (80, 160 and 470 km) at an allowed source; Wikipedia gives 548 km for the RH-560 Mk II.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u5 (Launch Vehicle Dynamics and Staging), 1 Jan 2027
+
+- All 9 chapters written, none on hold. 34 drawings and graphs, 14 of them with a turnable 3D model, 77 worked examples in all, 13 exercises in each chapter, a mixed set and a question bank with full answers.
+- Packet: the first subtopic's heading names missiles. The book keeps the heading and treats civil launch vehicles, sounding rockets and spacecraft only. Suggested wording: "Classification of launch vehicles". The packet has no `where` lists, so the depth follows the subtopics and the standard textbooks. No other error found.
+- The teaching launcher and the sounding rocket are made up and said to be so. Their flights were computed by numerical integration with the equations of the book and the International Standard Atmosphere; the three-dimensional equations of motion were tested against an integration in Cartesian coordinates.
+- Facts on PSLV, GSLV, LVM3, SSLV, Rohini, Falcon 1 and Ariane flight V88 come from Wikipedia. The makers' and agencies' own pages could not be opened from this workspace, so these data are not confirmed at the primary source. Two textbooks (Hale; Cornelisse) could not be confirmed and are not listed.
+
+### Fact check of ae-space-u5, 1 Jan 2027
+
+- 384 values recomputed; 573 printed calculation lines checked.
+- Fixed: 1.212 + 2.353 = 3.565 MN (did not add up as printed); 7462 to 7461 m/s and 130 to 129 m/s, to agree with the frames chapter; figure description 306 to 307 m; what happened at 37 s on the first Ariane 5 flight; RH-560 height "about 500 km, depending on version and payload", since the two books disagreed.
+- Not confirmed at the agencies' own pages: data of PSLV, GSLV, LVM3, SSLV, Falcon 1 (Wikipedia only).
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+## ae-space-u6 (Launch Vehicle Systems and Testing), new book, 1 Jan 2027
+
+- Written with Opus 5.6. 9 chapters, all from the packet, none on hold. 12 drawings have a 3D model beside them. The turbopump and the cooled thrust chamber figures are reused from ae-prop-u5.
+- Packet note: the unit mixes topics of several courses. The `where` list has only the liquid-propulsion unit of one syllabus and a whole-course aircraft and spacecraft list of another; solid motors, pyrotechnics, materials and testing have no `where` entry, so their source units should be added. Spacecraft attitude dynamics would fit better in a spacecraft or orbital mechanics unit; it is kept here as the packet says. The packet's old `03_Books` output path was not used.
+- Checked on open pages: LVM3, CE-20, PSLV and Explorer 1 data (Wikipedia), ASTM E595-15 (2021) limits, alloy 718 bulletin, ESA pages on debris, shields and radiation belts, pogo history, slosh on the second Falcon 1 flight.
+- Not confirmed at the official source, because the sites were refused or did not open: the ISRO figures (isro.gov.in), and the test levels of GSFC-STD-7000, SMC-S-016 and NASA-STD-7001 (taken from secondary pages; the book says so). The static-load factor 1.25 and the proof and burst factors are given in the examples as data, not as rules. Typical material strengths and sensor accuracies are rounded handbook-type values.
+
+### Fact check of ae-space-u6, 1 Jan 2027
+
+- 509 values recomputed; 438 printed calculation lines checked. No wrong number found.
+- Confirmed on Wikipedia: S200, C25, CE-20 and PSLV second stage data and the test dates of the CE-20.
+- Changed: the sentence on NASA-STD-7001 names edition A as one edition and tells the reader to look for the latest one.
+- Not confirmed: test levels of GSFC-STD-7000, SMC-S-016 and NASA-STD-7001 at the standard itself; the 2026 date of the tenth edition of Sutton; proof, burst and load factors are data of the examples.
+- Checker with --ncert --render: OK. Print view: arrowheads are all there; these viewers make no copies of the drawings, so the lost-arrowhead fault cannot occur.
+
+### Sources in the fact check of Space Mechanics
+
+- The network of this workspace refuses isro.gov.in, standards.nasa.gov, bipm.org, nrsc.gov.in, elsevier.com and wiley-vch.de. Some of these pages were opened with the web reader before the refusal was noticed. Nothing read there is used: each point above rests on Wikipedia or is listed as not confirmed.
+
 ## ch-thermo-u7 (Chemical Reaction Equilibria) correction pass, 21 Nov 2026
 
 - Packet unchanged; all 8 subtopics were in the draft, so no chapter was added. The exam course CH25301 (Thermodynamics I) does not cover this unit (it is Thermodynamics II), so coverage was checked against the other syllabi's lists: extent of reaction and mole tables, the minimum-G criterion, ΔG° and K with activities, van't Hoff with and without ΔCp°, K to composition, Q against K with conversion, yield and selectivity, pressure and inert effects, heterogeneous and multireaction equilibria with the reacting phase rule.
