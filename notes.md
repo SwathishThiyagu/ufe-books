@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u1 (Design of Helical and Leaf Springs), written 1 Jan 2027
+
+- First unit of the subject, so the packet data of the whole subject was checked.
+- Unit 1: the two leaf-spring subtopics are credited to one syllabus whose topic list has no leaf springs (its `where` title is "Design of Helical Springs"). `taught_at` lists three universities, but only one syllabus was compared, and the first has no course name.
+- Unit 2: the course list includes worm gears, but no subtopic covers them (syllabus gap); the `where` entry for the spur-gear unit is missing.
+- Units 3 and 5: the `where` topic lists are cut off at "Design of", so the ropes and chains lists are lost.
+- Unit 6: every subtopic is tagged "added", with no syllabus.
+- The packet's `out` still has the old 03_Books path; the book is at the path in queue.json.
+- Standards read: IS 7906 (Part 1):1997, IS 7906 (Part 2):1975, IS 7906 (Part 5):2004 (since revised), IS 4454 (Part 1):2001, IS 3431:1982, IS 1135:1995. The smallest-gap formula of IS 7906 (Part 1) prints 0.015 in the archive text; only 0.0015 fits the worked example of the standard, so the book uses 0.0015 and says so in Sources.
+- Not confirmed: the rule that endurance and yield strength in shear are 0.21 and 0.42 of the tensile strength (the book calls it a rough rule); the 15 to 20 times rule for surge and the 15 % clash allowance (usual textbook rules); the text of IS 1135:2018 (not opened).
