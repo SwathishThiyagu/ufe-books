@@ -1198,3 +1198,11 @@
 - iso.org is refused as well. The links for ISO 281:2007 and ISO 76:2006 were confirmed in search results only. The amendments to IS 4398 and ISO 76 were not read.
 - The chromium range in the scan of IS 4398:1994 is unreadable; the book says "about 1.5 %".
 - Left out: the usual table of recommended bearing life in hours, because its sources are makers' sites that the network refuses.
+
+## au-design-u4 (Selection of Rolling Contact Bearings) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 121 numerical answers (43 worked examples, 78 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: life of bearing B is about 35 % longer (was 34 %). Editions: IS 17267:2026 replaces the 2019 edition; IS 3090:2026 replaces the 1965 edition, which is now named as the one read, with 80 °C as the upper limit for the oil bath; IS 4398:1994 is withdrawn, and bearing steels are in IS 17111:2025 (ISO 683-17).
+- Checked at source: IS 3090:1965, IS 4398:1994 and IS 3824:2002 (texts), BIS lists of committees PGD 13 and MTD 16 (1 January 2027): IS 3823:2014, IS 3824:2014 and IS 5669:2019 in force. The contact stress of 6308 at its static rating was computed again: 4,190 MPa against the definition of 4,200 MPa.
+- Stays unconfirmed: all bearing data from one maker's catalogue (ratings, factors f0, X, Y, e, Y0, speed limits, static safety and load factors), which the network refuses; fits, normal clearance of 6308 and the hoop stress limit of 100 MPa; ISO 281, ISO 76 and its amendment were seen in search results only; the new editions named above were not opened.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
