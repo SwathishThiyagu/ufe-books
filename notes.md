@@ -1186,7 +1186,7 @@
 
 ## mm-ceramic-u5 (Properties of Ceramics) new book, 1 Jan 2027
 
-- Written on Opus 5.6. 6 chapters, 35 figures, 3 models to turn, 51 chapter examples, 87 exercises, mixed set 5 + 11, 13 bank questions. No chapter on hold.
+- Written on Opus 5.6. 6 chapters, 33 figures (the checker counts 35 drawings), 3 models to turn, 51 chapter examples, 85 exercises, mixed set 5 + 11, 13 bank questions. No chapter on hold.
 - Every number recomputed in Python; figures are drawn from the same numbers.
 - Fixed while checking: the thermal stress factor for very fast cooling (1/ψ falls to 1, so ΔT_c falls to R, not 1.5R); two captions named the wrong example; multiple-choice answers were nearly all (b) and are now spread; labels touching lines in the polarization, expansion and Biot figures.
 - Not confirmed against an opened source: alumina k(T) fit 5.85 + 15360 e^(−0.002T)/(T + 516) (gives 33 W/(m·K) at 20 °C, which agrees with an opened source); BaTiO₃ ion shifts and Curie–Weiss constants; coefficient 0.22 of the transformation toughening formula; indentation constant 0.016; mirror constant 8 MPa√m; slow crack growth exponents; band gaps; typical property tables. The book marks property values as typical.
