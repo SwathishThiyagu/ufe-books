@@ -1191,3 +1191,11 @@
 - Syllabus gaps: FMEA, TPM and OEE, supplier partnership and rating, cost of quality and 5S are common in TQM papers but have no subtopic; they are covered briefly inside the nine chapters. ISO 13485 is unusual in a mechanical TQM unit.
 - Editions used: ISO 9000:2026, ISO 9001:2026 (IS/ISO 9001:2026), ISO 13485:2016, IS/ISO 10002:2018, Medical Devices Rules 2017.
 - Not confirmed at an official source: the ISO 13485 clause details in the comparison table, the text of the Fifth Schedule of the Medical Devices Rules, and 30 September 2029 as the end of certificates to ISO 9001:2015 (taken from certifiers' pages). No example depends on them.
+
+## me-metro-u7: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 60 worked examples and 166 questions, with the networks, houses of quality, loss functions and sigma table. No wrong final result.
+- Fixed: the normal table gives z = 2.93 for 0.99833, not 2.94, so the sigma level after the change is 4.43 (rounded answer 4.4 is the same); "Two theories are asked most often" had no source; the link to the Medical Devices Rules now goes to the copy of CDSCO that was read.
+- Confirmed: clause titles of ISO 13485:2016 used in the comparison (contents pages) and its review in 2025; definitions in ISO 9000:2026; 31 March 2028 and 30 September 2029 (LRQA and an auditor training body); risk classes, licensing authorities and the Fifth Schedule as quality system in rules 3, 4 and 8 of the Medical Devices Rules; IA9100:2026 (December 2026); IS/ISO 9001:2026 on the BIS list; BHEL Hyderabad and QCFI 1982.
+- Stays unconfirmed: the text of the Fifth Schedule itself was not read; the sites with the PDSA history, the 14 points and the 85 % OEE figure could not be opened again from this session.
+- Checker with --ncert --render: OK.
