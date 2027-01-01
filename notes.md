@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-metro-u3 (Limits, Fits, Tolerances and Gauges), new book, 1 Jan 2027
+
+- Packet: one syllabus's topic list for this unit is a broad modern-manufacturing unit, and most of its topics belong to other subjects. "Filler gauge" should be "feeler gauge". Process capability is listed here by one syllabus, but it belongs to Statistical Quality Control (used here only to choose a grade). Tolerance charting is covered in the advanced stack-up chapter.
+- Standards read: IS 919 Parts 1 and 2:1993, IS 3455:1971, IS 7859:1975, IS 7876:1975, IS 7018 (Part 1):1983, IS 3179:1990, IS 2102 (Part 1):1993 (archive.org copies), and an open copy of ISO 286-1:2010 for the newer terms.
+- Not confirmed: the textbook rule of gauge tolerance = 10 % of work tolerance and wear allowance = 10 % of gauge tolerance (left out below about 0.09 mm); the values in IS 3455:2026 and IS 3179:2024, which could not be opened; the text of IS 919:2014; whether IS 7018 (Part 1):1983 is still in force.
+- 8 chapters, 21 figures, 5 3D models (three.js r170, MIT notice kept), 52 examples, 107 exercises, 12 long questions with full answers. Checker: OK with --ncert --render.
