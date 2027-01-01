@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-char-u3 · Scanning Electron Microscopy and Microanalysis
+- Packet data: one topic list writes "Field ion microscopy (FIB)". FIB is the focused ion beam; field ion microscopy is another method (FIM). The book uses FIB in the correct sense.
+- Packet data: several course lists for this unit mix in topics of other units (XRF, optical emission spectroscopy, Raman, DSC, TEM, electrical measurements). XRF and OES are compared with the electron microprobe in one question bank answer; the rest is left to its own unit.
+- Packet data: fractography is listed by one university only, so the chapter says that few universities teach it here.
+- Not confirmed from an opened primary source: gun brightness, source size and energy spread (given as typical values), the water vapour cross section, the gas gain and the sputter coater speed (stated as assumed for the examples). ISO standards were read only as free previews and in the publisher's list: ISO 22493:2014, 16700:2016, 22309:2011, 15632:2021, 22489:2016, 24173:2024 and ISO/TS 24597:2011.
+- Shell: no unit or chapter numbers are shown to the reader. The printed book opens all answers and sets each 3D model back to its first view.
