@@ -1193,3 +1193,11 @@
 - Checked at source: ISO 1:2022, IS 2984:2003, IS 2967:1983, IS 7014:1973, the Legal Metrology (National Standards) Rules 2011, ISO 10012:2026, ISO/IEC Guide 98-3:2008, NIST SP 330, NASA's 1990 Hubble report, and the BIS programme of work for editions (IS 19839:2026 micrometers stands beside IS 2967:1983).
 - Not confirmed at a source: laser wavelength 0.632991 um ("assume" in the book); prototype metre 1020 mm long with a 20 mm section; the 10 % and 30 % gauge R&R limits; ISO/IEC 17025:2017 as the current edition; exam papers could not be opened.
 - The page title keeps "Unit 1" because the checker demands it.
+
+## me-metro-u1: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed from the question's own numbers: all 56 worked examples and 162 questions (exercises, check-yourself and long answers). No wrong answer found.
+- Fixed: the LVDT chain no longer calls an externally powered transducer "active" (many textbooks call it passive); the unconfirmed 20 mm section of the prototype metre was taken out.
+- Confirmed: bar of about 102 cm with X section and 571 mm supports (UK Weights and Measures Act, Schedule 2, on the British copy); the 10 % and 30 % limits for gauge R&R (Minitab, quoting AIAG); ISO 10012:2026; IS 15371 (Part 1):2023 and IS 19839:2026 (BIS list PGD 25, 1 January 2027).
+- Stays unconfirmed: ISO/IEC 17025:2017 as current edition rests on a page of the Swiss standards body updated in April 2026; the laser wavelength 0.632991 um is an assumed value in the book.
+- Checker with --ncert --render: OK.
