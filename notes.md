@@ -1183,3 +1183,14 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-vd-u4 (Vibrations and Vertical Ride Dynamics), new book, 1 Jan 2027
+
+- Nine chapters as in the packet; 11 drawings with a 3D model beside each, 26 computed graphs and diagrams, one unit map. Nothing on hold.
+- Packet data: the SRM row is a mixed unit ("Longitudinal Dynamics and Vertical Dynamics"); the NITK row is a description of the whole course; the NITT row has no unit title; Manipal is named in main_course_at but has no `where` row; the packet's `out` is an old 03_Books path (queue.json was followed).
+- Dunkerley, Rayleigh and Holzer are credited to NITT, but its topic list does not name them.
+- Roll centre and roll axis are listed here by one syllabus but belong to the lateral dynamics unit: only the basics are given, with a cross-reference.
+- Asked by one syllabus without a subtopic of their own: random vibration and road roughness, rms acceleration, suspension bushes, suspension travel and road holding. They are covered in the human response, car model and suspension chapters.
+- Standards checked: IS 13276 (Part 1):2000 = ISO 2631-1:1997 (weightings, comfort scale, crest factor 9); a new ISO 2631-1 was in final ballot in December 2026, not published; IS/ISO 8608:2016; Directive 2002/44/EC Article 3 (0.5 and 1.15 m/s²).
+- Typical values without a single source: isolator frequency ranges, rebound to bump ratio of 2 to 3, monotube gas at 20 to 30 bar, some tens of watts for a semi-active damper.
+- The `<title>` holds "Unit 4" only because the checker asks for it.
