@@ -1194,3 +1194,11 @@
 - The packet's `out` still has the old 03_Books path; the book is at the path in queue.json.
 - Standards read: IS 7906 (Part 1):1997, IS 7906 (Part 2):1975, IS 7906 (Part 5):2004 (since revised), IS 4454 (Part 1):2001, IS 3431:1982, IS 1135:1995. The smallest-gap formula of IS 7906 (Part 1) prints 0.015 in the archive text; only 0.0015 fits the worked example of the standard, so the book uses 0.0015 and says so in Sources.
 - Not confirmed: the rule that endurance and yield strength in shear are 0.21 and 0.42 of the tensile strength (the book calls it a rough rule); the 15 to 20 times rule for surge and the 15 % clash allowance (usual textbook rules); the text of IS 1135:2018 (not opened).
+
+## au-design-u1 (Design of Helical and Leaf Springs) Fact check, 1 Jan 2027
+
+- Recomputed in Python: 171 numerical answers (61 worked examples, 110 exercises and long answers). Every chapter was read in full, with figures against text, and the six books of the subject were compared with each other.
+- Fixed: the long question on a concentric valve spring for 5 kN allowed 450 MPa, but the chosen 12 mm wire gave 460 MPa. The question now allows 470 MPa: d1 = 11.87 mm, take 12 mm, 460 MPa, safe.
+- Checked at source: IS 4454 (Part 1):2001 (all strengths in the table), IS 7906 (Part 1):1997 (elastic constants, 0.56 rule, inactive coils, smallest gap, buckling, impact), IS 7906 (Part 5):2004 (alternate hands in nests), IS 3431:1982 (50Cr4V2), IS 1135:1995 (scragging, endurance test). BIS pages: IS 4454-1:2001, IS 7906-1:1997, IS 3431:1982 and IS 1135:2018 are in force; IS 1135:1995 is withdrawn, as the book says.
+- Stays unconfirmed: 0.21 and 0.42 of the tensile strength, the 15 to 20 times surge rule and the 15 % clash allowance (usual textbook rules, marked as such); the text of IS 1135:2018 and the three amendments of IS 3431 were not opened.
+- Checker with `--ncert --render`: OK. Figures and the changed places looked at in a 390 px window.
