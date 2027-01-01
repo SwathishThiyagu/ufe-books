@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u5 (Belt, Rope and Chain Drives), new book, 1 Jan 2027
+
+- 8 chapters, 30 figures, 9 of them with a 3D model; 59 worked examples, 117 exercises, 11 long exam questions. Checker with --ncert --render: OK. No chapter on hold.
+- Packet: one syllabus list for this unit ends with an unfinished entry, "Design of". No other error found.
+- Editions: values come from IS 2266:2002, IS 3973:1984 and IS 2403:1991. Newer editions are in force (IS 2266:2024, IS 3973:2022, IS 2403:2024) and could not be opened; the book says so. Not checked: whether IS/ISO 10823:2004 is still the current edition.
+- Not confirmed: the V-belt rating tables of IS 2494 (Part 1):1994 could not be read, so the book uses its own rating formula with stated constants and says so. The V-flat arc factors and the added pitch diameters of V-flat wheels are marked in the book as assumed textbook values (the makers' pages are blocked by the network settings). The arc factors for two grooved pulleys are from IS 2494 (Part 1):1994, Table 8.
+- Not confirmed (usual textbook values): power ranges of the belt sections A to D, mass of chain per metre, sag factor k, chain factor of safety 8 to 15, rope modulus 83 kN/mm2, wire diameter 0.063d and 0.045d, metal area 0.359d2 and 0.356d2.
+- The Factories Act, 1948 (sections 21 and 29) is quoted in the past tense: the labour codes replaced it from 21 November 2025 (PIB, PRID 2192463).
