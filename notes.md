@@ -1191,3 +1191,11 @@
 - Statistical factors (take-off 0.2387, landing 0.3455) are from D. Scholz, Preliminary Sizing, which quotes Loftin, NASA RP-1060. The PDF of RP-1060 itself could not be read.
 - Not confirmed at a source: Gagg and Ferrar power formula (1.132 sigma - 0.132), the propeller diameter rule 0.56/0.52/0.49 P^(1/4) (it gives 1.91 m for the 1.93 m propeller of the Cessna 172S), tip Mach limit 0.8 to 0.85, airliner bank 25 to 30 degrees, usual centre of gravity range 20 to 30% of the chord, year of Raymer's 7th edition and of Gudmundsson's book (left out in the list).
 - Invented or assumed: the trainer, the turboprop and the airliner; the thrust lapse fit of the turbofan (0.212 at Mach 0.78 and 11 km; the published statistics give 0.213); fuel consumption 0.28 kg/(kW h) and 0.070 kg/(N h); inputs of the balanced field calculation. Propeller curves: own blade element momentum calculation.
+
+## Fact check: ae-design-u3, 1 Jan 2027
+
+- Recomputed 440 values in Python. The balanced field lengths (1842 m and 1759 m, step-by-step simulation) and the propeller curves were only judged for plausibility.
+- Fixed: data table W/P of the Hansa-NG 98.6 and Cessna 172S 84.6 N/kW; engine thrust for two engines 102.6 kN; the trainer example now uses the climb efficiency 0.70 of the data table (3033 N, T/W 0.281; was 0.62). "Span efficiency" renamed Oswald factor, as in the other books. One line added: some books call P/W the power loading.
+- Confirmed on opened pages: 14 CFR 25.107, 25.113, 25.121, 25.125, 25.149, 25.925, 121.195; Gagg and Ferrar formula (same as (sigma - 0.117)/0.883); tip Mach 0.85 (Scholz after Dubs) and about 0.8 for wood (Kitplanes); Hansa-NG brochure, ATR 72-600 factsheet, A320-200 and 737-800 data.
+- Still unconfirmed: propeller diameter rule 0.56/0.52/0.49 P^(1/4) (called a textbook statistic; fits the Cessna 172S); airliner bank 25 to 30 degrees and centre of gravity 20 to 30 % of the chord (given as usual values).
+- Checker with --ncert --render: OK. No figure is cut off at 390 px.
