@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u4 (Interplanetary and Ballistic Trajectories), new book, 1 Jan 2027
+
+- All 9 subtopics written, in packet order; no chapter on hold. 23 figures, 9 turning models.
+- Packet: the topic "Ballistic missile trajectory and free-flight range equation" has a weapon name. The chapter title is kept because the packet fixes it; the teaching uses sounding rockets, suborbital capsules and spent stages only. Suggested new title: "Ballistic trajectory and free-flight range equation".
+- Packet: "Mission analysis using open-source tools" stands in a topic list but is no subtopic. It is covered at the end of "Non-Hohmann interplanetary trajectories" (GMAT, Orekit, a Python Lambert program).
+- Data: NASA planetary fact sheet, JPL GM values and approximate orbits, circular coplanar orbits unless stated. The Mars 2028-29 launch chart is our own Lambert run.
+- Not confirmed, left out: velocity change of the Mars Orbiter Mission's capture burn; the present state of the poliastro library.
