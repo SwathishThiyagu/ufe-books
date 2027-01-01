@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-phys-u2 (Crystal Defects and Diffusion), 1 Jan 2027
+
+- Packet: the `out` path starts with 03_Books (old layout); the book is in books/nano/mm-phys. The Anna `where` entry is the case hardening unit, so only its use of Fick's laws fits here. The SRM entry mixes in solidification topics. The IIT Delhi and IIT Bombay entries are whole-course lists.
+- Chapters: all 9 subtopics, none held. Kroger-Vink notation (point defects) and uphill diffusion (Kirkendall chapter) were added inside chapters because the lists ask for them.
+- Checked at a source: the Kirkendall experiment in Shewmon, Diffusion in Solids (1963, archive.org); Darken's weld experiments at 1050 C (AIME Transactions 180, 1949, archive.org); stacking fault energies in three arXiv papers.
+- Not confirmed at a source, given as typical textbook values: the critical resolved shear stresses, the D0 and Q table, the stacking fault energies of brass and austenitic steel. ASTM E112 (2025 edition) was seen only in search results; IS 4748:2021 and ISO 643:2024 come from the batch brief.
+- Left out because no source could be opened: temperature and total time of the 1947 Kirkendall run, and the vacancy energy measured by Simmons and Balluffi.
