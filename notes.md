@@ -1183,3 +1183,18 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-char-u1 (Optical Microscopy and Metallography) new book, 1 Jan 2027; packet audit for Materials Characterization
+
+- 9 chapters, all from the packet. Checker with `--ncert --render`: OK. No chapter on hold.
+- Packet errors, whole subject:
+  - IITM is in `taught_at` and `main_course_at` but has no `where` row and is not in `syllabi_compared`.
+  - The `where` rows of IITD, IITB and NITC are whole-course lists placed under unit 1 with empty titles, so they look like unit lists.
+  - NITK: its unit 2 mixes X-ray diffraction and microscopy and lists no specimen preparation, though the specimen-preparation subtopic is marked for it.
+  - NITC: its list says only "Different modes of operation" and "Sample preparation for SEM and TEM", which is weak support for the phase-contrast and optical specimen-preparation subtopics.
+  - `course_names` holds courses of other subjects: SRM "Geosynthetic Behaviour…", NITT "Pavement Material Characterisation", NITC "Characterisation of Construction Materials", NITK "Surface Modification…".
+  - `aka` "Electron Microscopy" is too broad; it names only part of this subject.
+  - Anna list: "Field ion microscopy (FIB)" is a slip; FIB is focused ion beam, field ion microscopy is FIM.
+  - SRM: LEED and RHEED sit in its TEM unit, and the `where` row of unit 5 does not show this.
+- Syllabus gaps (listed by Anna or SRM, no subtopic of their own): macro examination, high temperature microscopy, light and matter with Rayleigh scattering, light sources, shape analysis, modulation contrast, breaking the diffraction limit. The book covers them inside the nearest chapter.
+- Not confirmed: the 2026 editions of the IS 7739 parts and ISO 643:2024 were not opened (etchant recipes are quoted from the 1975 and 1976 editions, and the book gives the year); the Nobel Prize pages were not opened; no photographs, because Wikimedia Commons refused the downloads (HTTP 429).
