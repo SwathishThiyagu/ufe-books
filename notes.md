@@ -1186,7 +1186,7 @@
 
 ## mm-poly-u6 (Plastics Compounding, Processing and Recycling), new book, 1 Jan 2027
 
-- Written on Opus 5.6. 9 chapters in packet order, 62 worked examples and 151 exercises in the chapters, 5 mixed examples and 12 mixed exercises, 13 bank questions with full answers, 33 drawings, 7 of them with a 3D model beside them (internal mixer, extruder, injection machine, transfer mould, blow mould, calender, spinning line).
+- Written on Opus 5.6. 9 chapters in packet order, 63 worked examples and 151 exercises in the chapters, 5 mixed examples and 12 mixed exercises, 13 bank questions with full answers, 33 drawings, 7 of them with a 3D model beside them (internal mixer, extruder, injection machine, transfer mould, blow mould, calender, spinning line).
 - Textbooks for the fact check (existence and edition confirmed on publisher or shop pages; the texts themselves were not opened): Crawford and Martin, Plastics Engineering, 4th ed.; Tadmor and Gogos, Principles of Polymer Processing, 2nd ed.; Billmeyer, Textbook of Polymer Science, 3rd ed.; Gowariker, Viswanathan and Sreedhar, Polymer Science.
 - Sources opened: PIB releases 2083801 and 1943210; the consolidated Plastic Waste Management Rules; the 2026 amendment, G.S.R. 237(E) of 31 March 2026 (shares of recycled plastic); ISO 17088 (2012 text); LOI table (SpecialChem); UL 94 classes (PMC11280874); heat of decomposition of Al(OH)3 (PMC7077728); PET drying to 50 ppm (Plastics Technology); calender exit thickness (S. Abbott); rotomoulding design guide (ARM); sulphur systems (PMC9608841).
 - Calculation: every number was computed in Python; the calender constants (1.226, 1.52, 2.446) come from a numerical integration of the Newtonian nip equation, with h0 as the full nip.
