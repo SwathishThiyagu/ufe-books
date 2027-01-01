@@ -1186,6 +1186,6 @@
 
 ## ae-space-u3 (Orbital Maneuvers), 1 Jan 2027
 
-- New book: 7 chapters, 21 drawings, 7 models to turn. Example numbers were recomputed and the main transfers, phasing and rendezvous cases were also flown with a numerical integrator.
+- New book: 7 chapters, 22 drawings, 7 models to turn. Example numbers were recomputed and the main transfers, phasing and rendezvous cases were also flown with a numerical integrator.
 - Packet data: several subtopics (in-plane changes, Hohmann, bi-elliptic, plane changes) are marked as covered by Anna Univ, but `where` lists only the SRM course for this unit. The packet's `out` still holds the old 03_Books path.
 - General knowledge in "Beyond the syllabus" boxes, not checked at a source: flights that reach a space station within hours, supersynchronous transfer orbits, electric thrusters above 1000 s of specific impulse. Chandrayaan-3 orbit heights come from newspaper reports of ISRO's announcements, not from an ISRO page.
