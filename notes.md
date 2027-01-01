@@ -1183,3 +1183,19 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-char-u5 (Scanning Probe and Surface Analysis), 1 Jan 2027
+
+Packet data:
+- Anna list for this unit: "X-ray emission spectroscopy", "Energy Dispersive Spectroscopy" and "Wave Dispersive Spectroscopy" are not surface methods; they belong to the unit on scanning electron microscopy. Here EDS appears only in the comparison with AES.
+- Anna: "Ultraviolet Photo Electron Spectroscopy (UPS)" and "Electron Energy Analysers" have no subtopic of their own. Both are taught in "X-ray photoelectron spectroscopy" and in "Auger electron spectroscopy and depth profiling".
+- SRM: scanning capacitance, scanning thermal and piezoelectric force microscopy are taught in the chapter on advanced SPM, and atom manipulation in the STM chapter, although the titles do not name them.
+- NIT Calicut: the `where` entry (its unit 1) is a list for the whole subject (optical microscope, SEM, TEM and more); only its scanning probe and XPS parts belong here.
+- NIT Trichy: "Field ion microscopy" is listed, atom probe is not.
+- Packet `out` is the old 03_Books path; the book follows queue.json.
+
+Choices:
+- All drawings, graphs and 3D models are original; no photographs are used. Graphs are computed from the formulas or data printed beside them, unless the caption says that they are drawn for teaching.
+- No exam papers were counted for the question kinds; they were taken from the syllabus lists and standard exercises.
+
+Not confirmed at a source: XPS sensitivity factors (O 1s 2.93, N 1s 1.80, Al 2p 0.537, Ti 2p 7.81); Auger line energies (C 272, O 510, Fe 598/651/703 eV); detection efficiency of atom probes; evaporation field of aluminium (19 V/nm); the Davisson-Germer pair 54 V and 50 degrees (textbook value). ISO 15472, ISO 14606, ISO 21920-2:2021, ISO 25178-2 and ISO 18115 were seen in search results only; the standards were not opened.
