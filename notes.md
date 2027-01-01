@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-thermo-u3 (Reaction Equilibria and Ellingham Diagrams), 1 Jan 2027
+
+- Packet: no errors found in the unit's topics; only its old output path (03_Books/...) differs from queue.json.
+- Data: the lines, heat contents and free energy functions are fits to or values from the NASA polynomials (NASA TM-4513, read through Cantera). FeO and Fe3O4 use assessed wüstite values, because the NASA entry for stoichiometric FeO gives wrong Fe-O-C equilibria. Flame temperatures of methane (2326 and 2224 K in air, 5166 and 3050 K in oxygen) agree with a published calculation (arXiv 2503.11826).
+- Not confirmed at a source: the year of Le Chatelier's rule (left out of the book); the wüstite and magnetite line coefficients against the original assessment; the ZnO heat capacity equation. The Gibbs energy of Ca2SiO4 formation in the Pidgeon example is marked "assume".
