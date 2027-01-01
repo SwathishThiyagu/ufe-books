@@ -1192,4 +1192,4 @@
 - SRM and IIT Madras are in `taught_at` but have no comparable course listed; SRM's "Thermodynamics of Nanoscale Systems" is a different course.
 - "Adiabatic flame temperature" sits in unit 3 although it needs only Hess's and Kirchhoff's laws of unit 1.
 - Spelling in the packet: "Auxillary" (Auxiliary), "Clayperon" (Clapeyron), "Kirchoff" (Kirchhoff).
-- Not confirmed at an opened source, so given in the book as data ("Take ..."): heat capacity equations of Cu and O2; expansion coefficient and compressibility of Cu and Al; densities of Al at melting; Pt100 constants; heat of combustion of benzoic acid; some fusion and vaporisation heats in exercises; electronic heat capacity constants of Al and Ag.
+- Not confirmed at an opened source, so given in the book as data ("Take ..."): heat capacity equations of Cu and O2; expansion coefficient and compressibility of Cu and Al; densities of Al at melting; Pt100 constants; heat of combustion of benzoic acid; mean heat capacities and some fusion and vaporisation heats in exercises; electronic heat capacity constants of Al and Ag.
