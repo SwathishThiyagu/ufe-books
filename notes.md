@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-mech-u2 (Dislocations and Plastic Deformation), 1 Jan 2027
+
+- Packet: all 8 subtopics written in order; no error found in the chapter list. `where` entries of the IIT type are whole-course descriptions, and the Manipal and NITK "course_used" entries are fatigue courses that do not cover this unit.
+- Values: one table of G, nu and lattice parameters is used in every chapter. Elastic constants are rounded handbook values; lattice parameters agree with WebElements to about 0.02 %. Stacking fault energies: Cu 45, Ag 16, Ni 125 mJ/m2 (Hirth and Lothe values), Al 166 (Murr); other books give other values.
+- CRSS values from Schmid and Boas, Plasticity of Crystals, table of pure metals (kg/mm2 converted to MPa).
+- Computed figures: stress maps, edge-edge force, pile-up spacings, and the Frank-Read shapes (stages 4 and 5 by front tracking at 5 times the critical stress, equal speed in all directions; said in the caption).
+- Not confirmed on an opened page: the sizes quoted in "Beyond the syllabus" (TWIP steels about 20 to 40 mJ/m2, size effect below about 1 micrometre) and the grain size of 10 to 20 nm at which Hall-Petch fails.
