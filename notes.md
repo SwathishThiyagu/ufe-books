@@ -1190,3 +1190,11 @@
 - Packet data: `out` still holds an old 03_Books path. The `where` row of a modern manufacturing course lists mostly manufacturing topics; only surface roughness belongs here. One unit title is cut off ("Measurement Of Linear, Angular Dimensions, Assembly And") and "TRANSMISSION ELEMENTS" is fused into its first topic. One university marked as covering 5 subtopics has no `where` row, and one in `taught_at` is missing from `syllabi_compared`. `course_names` holds an unrelated course (Software Quality Assurance). Some two-wire and three-wire lists also name 3D coordinate measuring machines, which belong to unit 5. Some gear and thread topics stand under other units.
 - Standards read on the Bureau of Indian Standards lists on 1 Jan 2027: IS 4218 (Part 1):2025, IS 4211:2026, IS 7504:1995, IS 3681:1995, IS 4071:1986, IS 6311:1978, IS 6150:1971, IS 5440:1969, IS 18432 (Part 1):2024, (Part 2):2023 and (Part 3):2023. IS 15263:2002 and IS 10719:1983 are no longer listed and the book says so or uses them as older editions.
 - Not confirmed: the websites of NPL (UK), ISO and NIST were refused by the network, so no fact is credited to them. The edition and year of Galyer and Shotbolt are not given. R. K. Jain's book was left out of the sources because it could not be confirmed.
+
+## me-metro-u4: Fact check, 1 Jan 2027 (Opus 5.6)
+
+- Recomputed: all 57 worked examples and 198 questions, the nine flatness heights and the roundness circles. No wrong answer found.
+- Fixed: the caption of the gear pitch figure pointed to Example 7; its data are those of Example 6. Tables that scroll sideways on a phone now show a hint.
+- Confirmed on the BIS lists of 1 January 2027: IS 4211:2026, IS 6311:1978, IS 6150:1971, IS 5440:1969, IS 12937:1990, IS 10275:1982, IS 2334:2001, IS 3073:1967, IS 7504:1995, IS 3681:1995, IS 4071:1986, IS 18432 (Parts 2 and 3):2023.
+- Stays unconfirmed: edition and year of Galyer and Shotbolt (not given in the book).
+- Checker with --ncert --render: OK.
