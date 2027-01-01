@@ -1183,3 +1183,13 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-space-u1 (Two-Body Orbital Mechanics), 1 Jan 2027
+
+- Written new: 6 chapters, 19 figures (8 of them a drawing beside a 3D model), 52 worked examples, 91 exercises, 12 long bank questions with full answers. All numbers computed in Python. Convention: a is negative for a hyperbola; the flight path angle is measured from the local horizontal.
+- Packet audit, first unit of the subject: `out` still has the old 03_Books path; the path in queue.json is right.
+- Gap: Kepler's equation (position as a function of time) is in no unit of the subject. It is added as a short section of the Kepler chapter. The N-body problem is in the syllabus unit's list but in no subtopic; it is covered in the first chapter.
+- `where` lists only one course for this unit, although another university is tagged on most subtopics; the Anna "course_used" is a launch vehicle course.
+- "Spacecraft attitude dynamics basics" stands in the unit on launch vehicle systems and testing and fits poorly there.
+- Units 4 and 5 hold ballistic missile topics (trajectory and free-flight range, missile classification, range errors) that conflict with the civil-only rule for this series.
+- Not checked on an opened source (well known): Mercury's 43 seconds of arc a century, the mass of Sagittarius A*, Aditya-L1 at L1, the 21 km difference of Earth's radii, comet Borisov 2019, SpaDeX docking January 2025, 3I/ATLAS 2025 (the last two seen in search results only).
