@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-vd-u6 (Vehicle Aerodynamics and Dynamic Control), 1 Jan 2027
+
+- New book: 8 chapters, 31 figures (8 with a 3D model beside the drawing), 47 worked examples and 5 mixed, 107 exercises and 11 mixed, 13 bank questions with full answers. Checker with --ncert --render: OK. No chapter on hold.
+- Packet errors: `out` says 03_Books/… while queue.json says books/…; one syllabus list mixes lab practices and case study items with the theory; "origin offered and moments" is a garble of "origin of forces and moments"; one list puts rolling resistance factors and central tyre inflation here, though they belong to Tyre Mechanics (both are covered briefly in this book).
+- Question kinds come from the packet's topic lists and standard exercises: no open exam papers for this unit were found.
+- Not confirmed at the original source: the blockage correction of a quarter of the area ratio (seen only in a search title of the wind tunnel handbook; the book calls it a simple estimate); SAE 840300 (Ahmed body), abstract seen in search results only; SAE J1594 on where the axes start, text not seen; ISO 20270, ISO 21448 and ISO 26262 named from knowledge in "Beyond the syllabus" boxes; the Indian rules for trucks, vehicle sound alerts (AVAS) and the Level 2 driver assistance draft read on news and compliance sites, not in the Gazette.
