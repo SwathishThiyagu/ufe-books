@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-fuels-u5 (Emission Formation and Control) new book, 1 Jan 2027
+
+- Packet unchanged; all 6 subtopics written in packet order. The packet's `out` still shows the old 03_Books path; queue.json's path was used. No topic looked wrong.
+- Syllabus gaps (not added as chapters): evaporative and crankcase emissions, and two-wheeler emission limits, have no subtopic of their own; the first two are covered briefly in the legislation chapter and the HC section.
+- Checked against sources: humidity correction k_H (ARAI CMVR manual, Part 3), modified Indian driving cycle 1180 s, 10.65 km, 90 km/h (ARAI, Part 14), Indian fuel sulphur limits (DieselNet, TransportPolicy.net), filter smoke number relation (Christian 1993, quoted in a 2020 paper), Nagle and Strickland-Constable soot oxidation constants (sootlib).
+- Not confirmed: the Gazette texts of G.S.R. 889(E) and G.S.R. 112(E) could not be opened and were read only in reports. The BS VI diesel PUC smoke value and the BS VI two-wheeler limits were not confirmed and are left out. Values marked "typical" are general engineering knowledge.
+- Drawn for illustration and said so in the captions: the HC curve against mixture, the catalyst window curves and the soot region of the soot and NO map. All other graphs are computed.
