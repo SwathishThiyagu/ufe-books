@@ -1191,3 +1191,11 @@
 - Gear teeth of the spiral bevel, hypoid, worm and differential models are computed as meshing surfaces (10/41 teeth, hypoid offset, 4-start worm with 31 teeth).
 - Checked at a source: balance grades G 16 and G 40 (ISO 21940-11), ISO 23509:2016, IS 1118:2019, ball and tripod joint angles and plunge, Spicer angle rules for truck shafts, torque bias ratio 2.5 to 6, two-speed axle locking, history of the Hotchkiss drive (1905) and of the differential (Pecqueur, 1827).
 - Not checked at a source: backlash of 0.1 to 0.2 mm as typical for cars; final ratios below 2.5 in some new highway trucks; usual ranges of final drive ratios (3 to 5 in cars, about 7 as the limit of one pair).
+
+## au-chassis-u3 (Driveline, Final Drive and Differential): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 291 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- No wrong number or definition found. Changed: edition of Kirpal Singh Volume 1 (14th) added.
+- Confirmed: the Hotchkiss drive of 1905.
+- Still not confirmed: backlash of 0.1 to 0.2 mm, final ratios below 2.5 in some new trucks and the usual ranges of ratios; all stand as typical values.
+- Checker with --ncert --render: OK. No chapter on hold.
