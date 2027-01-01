@@ -1183,3 +1183,12 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-phys-u1 (Crystal Structure and Crystallography), 1 Jan 2027, first unit of the subject: packet audit
+
+- Packet: the Anna `where` lists of this subject come from "Heat Treatment of Metals and Alloys" (steel transformations for unit 1, case hardening for unit 2), although Bravais lattices, voids, Miller indices and the stereographic projection are credited to it. Its Physical Metallurgy course is the one to compare. Unit 4 has Anna credits but no Anna `where` entry.
+- NIT Trichy is credited with all nine subtopics of this unit but has no `where` entry here. The IIT Bombay and IIT Delhi entries are whole-course descriptions repeated in several units. The NIT Surathkal unit 1 list mixes topics of units 1, 3 and 4.
+- SRM typing errors: "Leaver rule", "face diagram", "green structure", "cooling car", "Diffusion n in solid".
+- Topics that syllabi list but no subtopic names, covered inside the chapters: zone axes, ordered structures and Strukturbericht symbols, silicates and Pauling's rules, quasicrystals, liquid crystals and 2D materials, angles between planes, non-cubic spacings. Unit 5 "Strengthening mechanisms" overlaps mm-mech unit 3. The packet's `out` path is the old 03_Books path.
+- Facts checked at a source: change temperatures of Fe, Ti, Zr, Co, Sn, ZrO2, SiO2; lattice constants at 20 C; crystal definition (IUCr); quasicrystal date (Nobel press release); 230 and 73 space groups; 32 point groups.
+- Not confirmed at a source: a = 0.2904 nm for alpha iron at 912 C (estimated from mean expansion, given as question data); Shannon radii of Cs+ (CN 8), Si4+ (CN 4); the Wikipedia infobox was used for lattice constants because crystallography.net and janaf.nist.gov are refused by the network settings.
