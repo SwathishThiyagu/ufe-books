@@ -1183,3 +1183,18 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## au-design-u4 (Selection of Rolling Contact Bearings), 1 Jan 2027
+
+- Packet: no errors found. No chapter on hold. Six chapters, 46 worked examples, 92 exercises, 10 full answers in the question bank, 21 figures (28 by the checker's count), 7 of them with a 3D model.
+- Not rechecked: every number taken from the maker's catalogue NSK E1103c. It was read through a web reader before it was noticed that the network settings refuse www.nsk.com, and it was not opened again. The book calls these "typical values from one maker's catalogue" and gives no link. They are:
+  - the table of 19 deep groove bearings from 6204 to 6310: sizes, C, C0, f0 and grease speed limit;
+  - roller bearing NU208: C 68.5 kN, C0 55.5 kN, grease limit 7500 rev/min;
+  - taper roller bearings: 30205 (C 39.5, C0 35.0 kN), 30207 (C 66.5, C0 59.5 kN, Y0 0.88), e 0.38 and Y 1.6 for 30205 to 30208, and for 30208 a 16.6 mm and T 19.75 mm;
+  - angular contact bearing 7208 with 40 degrees (C 35.5 kN), with X 0.35, Y 0.57 and e 1.14;
+  - minimum static safety factors (ball 2.0, 1.5, 1.0; roller 3.0, 2.0, 1.5) and load factors f_d (1.0 to 1.2, 1.2 to 1.5, 1.5 to 3.0);
+  - size 6005 in the question bank (C 11.1 kN, 25 x 47 x 12 mm).
+- Also not rechecked, because they too follow makers' data: the recommended shaft and housing fits, the normal clearance of 6 to 20 um for 6308, and the hoop stress limit of about 100 MPa.
+- iso.org is refused as well. The links for ISO 281:2007 and ISO 76:2006 were confirmed in search results only. The amendments to IS 4398 and ISO 76 were not read.
+- The chromium range in the scan of IS 4398:1994 is unreadable; the book says "about 1.5 %".
+- Left out: the usual table of recommended bearing life in hours, because its sources are makers' sites that the network refuses.
