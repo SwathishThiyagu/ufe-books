@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-thermo-u5 (Electrochemical Cells, Surfaces and Slags), 1 Jan 2027
+- 7 chapters, 27 figures, 5 of them with a 3D model (oxygen probe, surface atoms, fcc cell with defects, silicate network, ladle). Every example computed in Python.
+- Packet: `out` still has the old 03_Books path. Two `where` lists are whole-course lists, so they also name topics of other units. Sieverts' law and residual gases belong to the Thermodynamics of Solutions unit; this book only points to it.
+- Given as question data, not confirmed at a source: oxygen in iron under pure FeO (log = -6320/T + 2.734), the Mn constant (6440/T - 2.95), the Si constant at 1873 K, the phosphorus ratios 90 and 45, the surface tension fit of iron with oxygen, the interaction terms of Cu-Ni.
+- Sulphur: the constant in log L_S depends on the data set; the book uses -408/T + 1.117 and says so.
+- AlO2(-) is used as the alumina anion in the Temkin example. Some textbooks use AlO3(3-), which changes the answer a little.
