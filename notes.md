@@ -1191,3 +1191,11 @@
 - Not confirmed: the two amendments each of IS 11948 and IS 12222 and the text of IS 12159:2018 were not read, and the book says so. Left out for want of a source: a formula for parking torque and the fuel saved by EPS.
 - Packet: no wrong entry found. `out` in the packet names an old 03_Books path. Rule 98(2) of the CMVR names IS 12222 in the rule on steering gears, although that standard is about the turning circle.
 - No chapter on hold.
+
+## au-chassis-u4 (Steering Systems and Wheel Geometry): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 356 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the bus rule of IS 12222:2011 (a single-deck bus for more than 22 passengers and wider than 2.3 m must stay inside a ring 7.2 m wide, 12.5 m and 5.3 m radius, in place of the general rule). Author order of The Motor Vehicle as on the 13th edition.
+- Confirmed: IS 12222:2011, IS 11948:2010, IS 12159:2018, IS 14269:2024, IS 9435:2004 and CMVR rule 98.
+- Still not confirmed: the amendments of IS 11948 and IS 12222 and the text of IS 12159:2018, as the book says.
+- Checker with --ncert --render: OK. No chapter on hold.
