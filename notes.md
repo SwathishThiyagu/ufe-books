@@ -1186,7 +1186,7 @@
 
 ## mm-char-u6 (Spectroscopic and Thermal Techniques), new book, 1 Jan 2027
 
-- 8 chapters, about 32,500 words, 40 figures, 14 3D models (each beside a drawing made from the same geometry), 63 worked examples, 115 exercises with answers. Checker with `--ncert --render`: OK. No chapter on hold.
+- 8 chapters, about 32,500 words, 40 figures, 14 3D models (each beside a drawing made from the same geometry), 63 worked examples, 116 exercises with answers. Checker with `--ncert --render`: OK. No chapter on hold.
 - Packet data: the `where` entries of IIT Bombay and NIT Calicut are whole-course lists filed as unit 1; the NIT Karnataka entry is its scanning electron microscopy unit, which also lists XRF, OES and bond spectroscopy. Anna University is named in a subtopic's `unis` but has no `where` entry. `course_names` holds courses that do not belong to this subject (geosynthetics, pavement materials, construction materials). `out` still gives the old 03_Books path.
 - Impedance spectroscopy, contact resistance and laser flash are listed by syllabi but have no subtopic; they are taught inside the electrical and thermal chapters.
 - Checked at a source: IUPAC 2015 physisorption report, IS 17144 (Part 1):2019 (ISO 14577-1:2015), IS 11578:1986 (reviewed 2021), IS 8811:1998, IS 9879:1998, Kα energies, infrared band table, NMR data, calcium oxalate and PET curves, indium melting point and heat.
