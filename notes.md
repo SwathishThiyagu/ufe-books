@@ -1183,3 +1183,10 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## me-power-u5 (Renewable Power and Plant Economics), 1 Jan 2027
+
+- 4 chapters, 24 figures (5 of them 3D models: trough, tower, four wind rotors, nacelle, PEM cell and stack), 41 worked examples, 79 exercises, 14 question bank answers written in full. Every kind of question marked often has an example.
+- Packet: one `where` entry is a thermal plant instrumentation course; its topics mostly belong to other books of the subject. Neither `where` list names fuel cells, although the packet has a chapter on them. The packet's `out` still has the old 03_Books path; the book is at the queue.json path.
+- Not confirmed, so left out: the 85 % availability norm and the heat rate norms of the 2024 tariff regulations (the regulator's site was blocked). Collector ranges such as the concentration ratio of a dish are typical textbook values. Prices in the economics examples are made up, and the book says so.
+- Source links not reopened in the last check: solarpaces.nrel.gov, energy.gov and osti.gov (blocked by the network) and the Wikipedia page on Betz's law (rate limit).
