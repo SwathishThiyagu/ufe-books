@@ -1183,3 +1183,9 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## mm-phys-u4 · Nucleation, Growth and Solidification (checker OK)
+- Packet: no errors found. It has no `where` lists, so depth and wording follow the standard textbooks and common Indian exam question kinds.
+- Books and standards checked: Porter/Easterling/Sherif 4th ed. 2021; Raghavan 3rd ed. 2015; Dantzig/Rappaz 2nd ed. 2017; IS 2763:1999 (reaffirmed 2024) and IS 12938:1990 opened; IS 4748:2021 rests on ISO 643:2019; silicon partition coefficients from a 1978 NASA report.
+- Not confirmed at the original source: Turnbull's 1950 interface energies and largest undercoolings (given as textbooks quote them); Ransley and Neufeld's 1948 hydrogen solubility equations (widely quoted); the dates of Ehrenfest 1933 and Buerger 1951 and the name of the Dash neck.
+- Chosen example values, said so in the text: diffusion data, interface constants, arm spacing law, eutectic spacing constant, chosen nucleation and growth rates of the TTT example.
