@@ -1190,3 +1190,11 @@
 - 37 figures, 10 of them with a 3D model beside the drawing. The checker counts every drawing (74): each of the 27 wide figures has a second, 340 px drawing for phones.
 - Not confirmed: editions of Kirpal Singh Vol. 1 and Bhandari (listed without edition); text of IS 3649:2018 (seen only in the BIS listing); "stage" and "phase" against SAE J641 (only its title is open).
 - Powerglide tooth numbers are assumed to give the published low ratio of 1.82; the book says so.
+
+## au-chassis-u2 (Clutch, Gearbox and Automatic Transmission): Fact check, 1 Jan 2027
+
+- Checked: every worked example, exercise answer and long answer, 353 printed calculation steps, computed again in Python or by hand; numbers in the figures against the text; definitions, formulas and standards; symbols and values against the other five books of the subject.
+- Fixed: the brake band example (e^0.6702 = 1.9546, T₂ = 4310 N, T₁ = 8424 N); the CVT loss in the comparison table (belt slip, high-pressure oil pump). Editions added: Kirpal Singh Volume 1, 14th; Bhandari, 5th. Author order of The Motor Vehicle as on the 13th edition.
+- Confirmed: title of IS 3649:2018 on the BIS TED 2 list.
+- Still not confirmed: the text of IS 3649:2018, and "stage" and "phase" against the text of SAE J641. The Powerglide tooth numbers are assumed, and the book says so.
+- Checker with --ncert --render: OK. No chapter on hold.
