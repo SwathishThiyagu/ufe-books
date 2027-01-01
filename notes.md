@@ -1183,3 +1183,11 @@
 - Facts corrected from the draft: effective width 1.9 t√(E/σ) is the total width per stringer, not each side; compression with shear follows R_c + R_s² = 1 (the draft's circle overestimated the allowable shear by about 20%); M_xy had a factor-2 error; flange k = 0.425 not 4; Q_11 corresponds to ε₂ = 0; narrow-beam EI = b(D₁₁ − D₁₂²/D₂₂); divergence written with the aerodynamic centre offset e; damping cases; free-edge conditions.
 - Constants checked against NASA TM-108399 (Needham C_e 0.316/0.342/0.366, Gerard 0.56 and 0.85, g = flanges + cuts, the compression–shear margin formula). Gerard's two-corner (Z, channel) constants differ between sources, so the book gives no numbers for them.
 - Packet note: as for every ae-struct unit, the IIT Bombay `where` entry is the whole-course description.
+
+## ae-design-u5 (Landing Gear, Balance and Control Surfaces), 1 Jan 2027
+
+- Packet: all 6 subtopics written in order, no tags. The IIT Bombay `where` entry is a whole-course description listed as unit 1, not this unit, as for the other ae-design units.
+- Civil aircraft only. Military topics that design textbooks put under special layout considerations (radar and infrared detectability, vulnerability, fighter weight factors) are left out.
+- 6 chapters, 22 figures, 7 of them with a 3D model beside the drawing; 53 worked examples, 107 exercises and 14 bank questions with full answers. Every number comes from Python scripts.
+- Checked on an opened source: 14 CFR 25.149, 25.237, 25.473, 25.479, 25.485, 25.493, 25.499, 25.561, 25.723, 25.733, 25.803 and others in a Part 25 reprint (amendments to 25-129); NASA landing gear integration report (1997); FAA-H-8083-1A (2007).
+- Not confirmed on an opened source: the approximate group weight factors, tyre statistics and shock absorber efficiency table (standard textbook values); gear load factor 4.5 in the statistical equation; the older 14 CFR 23.473 sink rate formula; 5° rotor burst angle; the 60 % landing factor; about 250 km/h as the border between fixed and retractable gear. The current eCFR text could not be opened.
