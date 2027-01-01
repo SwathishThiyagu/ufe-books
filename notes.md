@@ -1238,3 +1238,16 @@
 - Fixed: the unsourced remark that steels may hold only 40 to 80 ppm N is now an assumed order limit of 60 ppm; year of Upadhyaya and Dube.
 - Still given as data: K = 500 for [C] + [O] = CO. The subregular alloy is a model alloy.
 - Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
+
+## mm-thermo-u5 (Electrochemical Cells, Surfaces and Slags), 1 Jan 2027
+- 7 chapters, 27 figures, 5 of them with a 3D model (oxygen probe, surface atoms, fcc cell with defects, silicate network, ladle). Every example computed in Python.
+- Packet: `out` still has the old 03_Books path. Two `where` lists are whole-course lists, so they also name topics of other units. Sieverts' law and residual gases belong to the Thermodynamics of Solutions unit; this book only points to it.
+- Given as question data, not confirmed at a source: oxygen in iron under pure FeO (log = -6320/T + 2.734), the Mn constant (6440/T - 2.95), the Si constant at 1873 K, the phosphorus ratios 90 and 45, the surface tension fit of iron with oxygen, the interaction terms of Cu-Ni.
+- Sulphur: the constant in log L_S depends on the data set; the book uses -408/T + 1.117 and says so.
+- AlO2(-) is used as the alumina anion in the Temkin example. Some textbooks use AlO3(3-), which changes the answer a little.
+
+### Fact check of mm-thermo-u5, 1 Jan 2027
+- All worked examples, exercises and long answers were read and worked again in Python from the numbers in the question (135 answers with numbers); units, rounding and figure numbers compared with the text.
+- Fixed: aluminium vacancy example: data changed to 2.2e-4 and 6.6e-4, so that it gives 9.0e-4 at the melting point like the next example on aluminium (it gave 3.3e-4); silver bar exercise: realistic practice values, answer 1.8e-4 (was 5.4e-4); notes that heats of fusion of Cu and Ni, the C + CO2 line and the standard potentials of the Pourbaix chapter differ slightly from the values in other units or chapters; note on AlO3(3-) in the Temkin example (0.137 instead of 0.140); slag constants are now called data; year of Upadhyaya and Dube.
+- Confirmed: IS 16714 is the Indian standard for GGBS, E0 of Cu 0.337 and Fe -0.440 V. Still given as data: oxygen in iron under FeO (-6320/T + 2.734), Mn constant (6440/T - 2.95), Si constant at 1873 K, phosphorus ratios, surface tension curve of iron, Cu-Ni interaction terms, dates of Thermo-Calc and FactSage.
+- Source pages on sites that this network refuses could not be opened again. Print view: arrowheads are complete beside the 3D models. Checker with --ncert --render: OK.
