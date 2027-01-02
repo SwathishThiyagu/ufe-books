@@ -1147,6 +1147,606 @@
 - Added: constant-rate prediction R_c = h(T − T_w)/λ_w with h = 0.0204 G^0.8 and an example (2.15 kg/(m²·h)); graphical integration of a curved falling-rate stage (4.09 h); through-circulation bed relation (T2 − T_as)/(T1 − T_as) = exp(−h a z/(G c_s)); rotary-dryer heat-transfer units N_t (economic 1.5 to 2.5); nine figures drawn from the worked examples on real IAPWS-IF97 curves; 13 full model answers with numbers.
 - Not verified this session: the parallel-flow coefficient h = 0.0204 G^0.8 and its range, the N_t economic range 1.5 to 2.5, and the toluene–air psychrometric ratio near 1.8 (standard textbook values, from memory; the last also follows from (Sc/Pr)^(2/3)); the Wikipedia further-reading links could not be fetched from this container.
 
+## nm-solid, all units, 2 Jan 2027
+
+- Second check: about 2,300 printed values recomputed from the questions as printed; the corrections stand under each unit.
+- The packets give the old 03_Books path in `out`; the path in queue.json was used. This holds for all eight subjects of batch 5.
+- No comparison with real exam papers exists for these subjects; the question kinds come from the syllabus lists, textbook exercises and usual exam patterns.
+- Which model wrote each book is set and reported as Opus 5.6 but not proven: no record of it was kept. This holds for all of batch 5.
+
+## nm-solid-u1 (Crystal Structure and Bonding), new book, 2 Jan 2027
+
+- 6 chapters, 26 figures, 6 3D models, 50 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections: two question-bank headings hidden in an answer box, two last digits, BaTiO₃ cell made equal to u5 (4.04 Å, 6.02 g/cm³), a crossed label.
+- Packet: Spelling in the syllabus lists: "Bravias lattice" (Bravais), "Born- Heber Cycle" (Born–Haber), "Wigner-Sitz cell" (Wigner–Seitz), "Block theorem" (Bloch).
+- Packet: One list puts reciprocal lattice, Brillouin zones and X-ray identification of planes in its unit 1; the universal syllabus has them in Unit 2, so they are only linked here.
+- Packet: The third course list in `where` (16 topics from diffraction to effective mass) is a whole course, not its unit 1. Only "Crystal structures" belongs to this unit.
+- Packet: "Isotropy, anisotropy and interfacial angles" has match words for these three only. Miller and Miller–Bravais indices, which two lists ask for, have no subtopic of their own; they are in that chapter.
+- Packet: "Packing Fraction Calculation" and point defects are in the lists but in no match list; they are in chapters 5 and 1.
+- Packet: "Overview of different experiments, Error Analysis" fits no subtopic: a short part with an example and two exercises is in chapter 5.
+- Not confirmed: Opened pages agree with: NaCl Schottky 2.3 eV, NaCl F centre 2.69 eV / 460 nm, Madelung NaCl 1.7476, lattice energy of NaCl 786 to 787 kJ/mol, copper C11, C12, C44. Madelung sums (Ewald method) computed here give 1.7476, 1.7627, 1.6381.
+- Not confirmed: Books differ: Frenkel energy AgCl 1.4 (used as a given) or 1.6 eV; AgBr 1.1 (given) or 1.2 eV; aluminium C11 106.8 (used in Figure 1.6.5) or 107.3 GPa.
+- Not confirmed: From standard tables in memory, not opened on the web: Born–Haber data of KCl, LiF, MgO; KCl F centre 2.2 eV; elastic constants of W and Fe; bulk modulus of NaCl 24 GPa; ionic radii; cell data of ZrO2, calcite, zircon, In, wüstite, NiO. All are printed as givens of the question.
+- Not confirmed: Ni0.98O density 6.70 g/cm³ (bank), the density 2.159 g/cm³ of the damaged NaCl (mixed) and the glass volumes (chapter 1) are invented givens, chosen to make the worked case.
+
+## nm-solid-u2 (Diffraction and the Reciprocal Lattice), new book, 2 Jan 2027
+
+- 5 chapters, 26 figures, 7 3D models, 40 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 7 corrections: a wrong count of Cu Kα lines, strained silicon 0.1 % → about 1 %, three last digits, missing "Beyond the syllabus" headings, a label.
+- Packet: One syllabus lists Lennard-Jones potential, attractive and repulsive interaction and the Madelung constant under this unit. They belong to Unit 1 (Bonding in solids) and are only linked from chapter 5.
+- Packet: The same syllabus lists elastic stress and strain, stiffness, compliance (Unit 1) and elastic waves along [100], [110], [111] and their quantization (Unit 3) here. Linked only.
+- Packet: Another syllabus puts TGA, DTA and DSC beside powder XRD: Unit 6 owns them; not taught here.
+- Packet: The third syllabus's list for this unit is its whole course (Drude, Bloch, phonons...); only the diffraction and reciprocal lattice items were used.
+- Not confirmed: Form factor coefficients (Cromer-Mann, International Tables vol. C) were written from memory. The rows for C and Na+ could be compared with a published file and agree; for the others only the check f(0) = electron number was possible (Cu, Fe, Si, Al, Cl-, K+, Cs+, W, Au: within 0.1). They set the heights in the computed patterns and the f values given in questions.
+- Not confirmed: D = 2.15 Å for the nickel surface rows is the textbook value; a = 3.524 Å gives 2.158 Å.
+- Not confirmed: LiI a = 6.00 Å, NaI 6.473 Å and iron at 912 °C (2.904 and 3.646 Å) are textbook values given in the questions.
+
+## nm-solid-u3 (Lattice Vibrations and Thermal Properties), new book, 2 Jan 2027
+
+- 6 chapters, 19 figures, 6 3D models, 51 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections: no wrong number; a wrong reason in a check line, umklapp wording, a ratio true at one wavelength only, a claim with no source, captions.
+- Packet: "Thermal conductivity of bad conductor using" is cut off: it must be Lee's disc method (treated in the last chapter).
+- Packet: "Weidemann-" is cut off and misspelt: Wiedemann-Franz law. "Electrical conductivity", the Wiedemann-Franz law and "I-V Characteristics of LDR" belong to Unit 4; here the law is only used.
+- Packet: "Block theorem" should be Bloch theorem (Unit 4). "Monoatomic" is kept in the title; the usual word is monatomic.
+- Packet: One of the three syllabi compared for the subject lists no topic for this unit (its course is solid state chemistry).
+- Not confirmed: kappa(T) of silicon: tables could not be opened, so Figure 3.6.2 is a model curve (Callaway formula, fitted to 148 at 300 K) and says so.
+- Not confirmed: Graphite T2 range, heavy-fermion gamma "a thousand times copper", BAs about 1000 W/(m K), history dates (1819, 1907, 1912): from general knowledge.
+
+## nm-solid-u4 (Free Electrons and Band Theory), new book, 2 Jan 2027
+
+- 7 chapters, 27 figures, 6 3D models, 60 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections: two answers broken into tables, symbol of the mean free path, three last digits, a caption, a label and a model.
+- Packet: One list for this unit also holds dielectrics (dipole moment, macroscopic field, susceptibility, Clausius–Mossotti, ferroelectricity); another holds dielectric, ferro-, pyro-, piezoelectric, multiferroic and superconductivity topics. They belong to Unit 5. Here: one pointer in the about section and one in chapter 6.
+- Packet: One whole-course list begins with crystal structures, reciprocal lattice, diffraction, lattice vibrations, Einstein and Debye, phonons: these are Units 1 to 3.
+- Packet: Spelling in the packet: "Kronig-Penny", "Block theorem" (should be Kronig–Penney, Bloch). The subtopic title keeps "Kronig-Penney" with a hyphen.
+- Packet: Hall effect has no subtopic of its own. It is in chapter 7, Effective mass of electrons and holes, because its sign needs holes. Band gap of a diode, temperature coefficient, LDR, two- and four-probe are in chapter 6.
+- Not confirmed: Copper Fermi surface: belly area about 27 times the neck area, neck radius about 0.19 k_F (a standard textbook gives the ratio; the 1962 paper could not be opened).
+- Not confirmed: Zinc and cadmium have a positive Hall coefficient (beryllium was confirmed on a university page).
+- Not confirmed: Measured γ of potassium 2.08 mJ/(mol K²) and of copper 0.69; κ of aluminium about 237 W/(m K).
+- Not confirmed: Values given in questions (mobilities of Si and Ge, N_c, N_v): text books differ. The NSM archive has N_c 3.2e25 and N_v 1.8e25 per m³ for silicon; the questions give 2.86e25 and 2.66e25, which lead to n_i = 1.08e16, close to the shared 1.0e16.
+- Not confirmed: Copper's 3D surface is a two-constant model surface (one electron per atom, neck size fitted). Its belly is 0.97 k_F along [100]; the real one is a little larger there. The caption says so.
+
+## nm-solid-u5 (Dielectric, Magnetic and Superconducting Properties), new book, 2 Jan 2027
+
+- 6 chapters, 30 figures, 8 3D models, 50 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections: no wrong number; a university name in the sources, two phrases, spinel model, a label, minus signs.
+- Packet: The packet's `where` lists (two courses) hold no dielectric, ferroelectric, pyroelectric or multiferroic topic, although subtopic 1 names both of them as covering it. The chapter follows the subtopic title.
+- Packet: "Two probe and four probe resistance measurement" is listed in this unit but belongs to Unit 4; here it is used only for R(T) of a superconductor.
+- Packet: "Repeat/revision of experiments" is not a topic; skipped.
+- Packet: Topics without a chapter title of their own: Landau diamagnetism (in 5.2), anisotropy (5.3), VSM and lanthanide-transition metal magnets (5.4), hexaferrites (5.5), free energy and gap (5.6). Each has an example and an exercise.
+- Not confirmed: Ion shifts of tetragonal BaTiO3 (Ti +0.054, O -0.100 and -0.060 Å from Ba): remembered from the standard neutron data; cell edges 3.99 and 4.04 Å checked in the Crystallography Open Database (entry 1513252). The example states them as givens and says that the measured P_s (0.26 C/m2) is larger.
+- Not confirmed: Anisotropy constant of BaFe12O19: 3.3e5 J/m3 in the example (textbook value); a 2002 table gives 2.5e5. Given in the question, so the answer stands.
+- Not confirmed: Measured ionic moments (Cr 3.8, Cu 1.9, Nd 3.5, Gd 8.0, Dy 10.6), gamma of tin (1.78 mJ/mol K2), exchange stiffness A of Fe and Co, moments in SmCo5 and GdCo5: textbook values from memory.
+
+## nm-solid-u6 (Synthesis and Thermal Analysis of Solids), new book, 2 Jan 2027
+
+- 6 chapters, 28 figures, 7 3D models, 47 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections: no wrong number; grid lines behind labels in nine plots, two drawings, two models, a caption.
+- Packet: No wrong college list found. The titles leave out topics that the one syllabus lists: combustion synthesis, intercalation, Czochralski, flame and plasma fusion, high-pressure methods, molecular beam epitaxy. They are covered in short parts (chapters 1, 2, 4) and in the bank.
+- Packet: That list puts Czochralski under "high pressure methods"; it is a normal-pressure pulling method. The book treats the two apart.
+- Packet: "MBE" and thin films belong together; "DSC" is not listed but completes TGA and DTA.
+- Not confirmed: k = 0.35 (P) and 0.8 (B) in silicon; conductivities and latent heats of Ge and Si (printed as givens); layer spacing 6.20 A of LiTiS2 (TiS2 5.695 A was opened); KC8 spacing 5.35 A; decomposition temperatures of the precursors; typical process temperatures and pressures.
+- Not confirmed: Kinetic constants behind the computed TG curve were chosen so that the DTG peaks fall at 170, 495 and 730 C; an opened instrument-maker page gives about 170, 500 and 750 C at 10 K/min.
+- Not confirmed: The DTA curve of a glass and the furnace programme are labelled as model or typical.
+
+## nm-elec-u1 (Foundations: Scaling and Quantum Basics), new book, 2 Jan 2027
+
+- 6 chapters, 26 figures, 6 3D models, 54 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 2 corrections: reason for the small gap in Davisson–Germer; two labels of Figure 1.6.5 (488 and 619 nm).
+- Packet: "ITRC" in one list is a slip for ITRS (roadmap); the notes say ITRS and its follower IRDS.
+- Packet: "Moore's law" is marked as covered by the list that only says "Limitations of conventional MOSFETS at Nano scales"; that list has no Moore, scaling or roadmap item.
+- Packet: "Gate oxide tunnelling and quantum effects" is marked for one list, which has no such item.
+- Packet: "Short channel effects" is marked for one list, which only has "Scaling to Nano".
+- Packet: "Wave-particle duality" is marked for one list, which has no such item.
+- Packet: "Quantum confinement" should also be marked for one list ("Quantum dots, wires and well").
+- Packet: One list under this unit is all spintronics (Unit 6). It was matched by the words "Quantum Mechanics of Spin". Here only a few lines on spin.
+- Packet: One list is the whole course, not one unit: bulk electrostatics, velocity saturation, ballistic, Landauer, virtual source and transmission models, resonant tunnelling belong to Unit 2; heterostructure and single-electron transistors to Unit 3; nanoparticles, wires, tubes to Unit 4.
+- Packet: Items of one list "Length scales of charge scattering" (Unit 2) and "carbon forms 0D to 3D" (Unit 4) are only pointed to. Its three laboratory items (carrier density against temperature, mobility against doping) are no subtopic; one worked example in the first chapter covers them.
+- Not confirmed: Direct tunnelling of about 1 A/cm2 at 1 V for 1.5 nm SiO2: order of size from memory of the literature; used as a given and as the anchor of Figure 1.3.2 ("about", "estimate").
+- Not confirmed: GIDL field (V_DG - 1.2 V)/(3 t_ox) and B near 21 MV/cm: standard textbook form, no open page with the constant could be opened.
+- Not confirmed: HfO2 tunnelling mass 0.20 m0: fits in the literature run from about 0.1 to 0.2; given in each question.
+- Not confirmed: Valley splitting 0.13 eV at 20 % Ge (0.67x eV): textbook value, not opened.
+- Not confirmed: Production years of strained silicon (2003), high-k (2007), FinFET (2011) and the order of uses: general knowledge, written with "about".
+- Not confirmed: IRDS gate and metal pitches (51/30, 48/24, 45/20 nm) come from the Wikipedia page on the 2 nm process, which cites the roadmap; the table itself could not be read in the IRDS file. The 12 nm gate length and the GxxMxx notation were read in the IRDS 2022 text.
+- Not confirmed: The mobility fit in Example 8 (68.5, 1414, 9.2e16, 0.711) is the known phosphorus fit without its last term; given in the question.
+- From the second check: Opened sources: GIDL constant B = 21.3 MV/cm (a published paper). HfO2 tunnelling mass 0.11 +- 0.03 m0 in one careful measurement ; the questions give 0.20 m0, the upper end of the fits. 1.5 nm SiO2 at 1 V: one source has below 2 nA/um2 = 0.2 A/cm2 (p-channel), another 1 A/cm2 at 1.3 to 1.4 nm, so "about 1 A/cm2" is right in order of size only.
+
+## nm-elec-u2 (Electron Transport and Tunnelling Devices), new book, 2 Jan 2027
+
+- 8 chapters, 33 figures, 6 3D models, 64 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections: source "in thermal equilibrium"; note φ_B = φ_F of Unit 1; masses in Figure 2.6.3; slope label in Figure 2.7.2 (/2.303); 0.705; "below a microampere".
+- Packet: Several lists in "where" mix the topics of other units: one list given for this unit is mostly Unit 1 (MOSFET limits, double-gate, FinFET), another mixes Units 1 to 4.
+- Packet: "Tunnelling in MOS transistors", "Hot electron effects in MOSFETs" and "Gate-oxide tunnelling" belong to Unit 1; here they are only pointed to.
+- Packet: "QCA" stands in the superconducting list but is Unit 3; a pointer is in the last chapter.
+- Packet: Laboratory experiments (Fermi function, four-probe resistivity and others) are glued to the STM topic. They are no subtopic of this unit and were not written.
+- Packet: A stray digit in the title "...Super Conducting Devices9".
+- Packet: "LC- Magnetic Flux Quantum" is unclear; it was read as the LC circuit and the flux qubit.
+- Not confirmed: Mean free path for backscattering in a silicon channel about 10 nm; gate length of leading logic about 16 nm; phase length about 1 um in metal films at 1 K.
+- Not confirmed: Contact resistivity near 1e-9 ohm cm2 for the best contacts.
+- Not confirmed: Source to drain tunnelling matters below about 5 to 8 nm.
+- Not confirmed: Energy spread of a cold field emitter about 0.3 eV.
+- Not confirmed: RHET working as a one-transistor exclusive-NOR gate.
+- Not confirmed: Tantalum critical field 83 mT at 0 K (usual table value) and cryotron switching time of microseconds or more.
+- Not confirmed: CMOS switching energy 1e-16 to 1e-15 J and gate delay 5 to 20 ps, used to compare with RSFQ.
+- Not confirmed: Superconducting circuits with 1e5 to 1e6 junctions; small RSFQ circuits at several hundred GHz.
+- Not confirmed: About 300 SQUIDs in an MEG helmet; 300 to 1000 W of cooling power per watt at 4.2 K.
+- From the second check: Opened source: tantalum 830 gauss = 83 mT and 4.483 K (HyperPhysics table).
+
+## nm-elec-u3 (Single-Electron and Quantum Transistors), new book, 2 Jan 2027
+
+- 9 chapters, 35 figures, 6 3D models, 69 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 2 corrections: turning direction of the spin in the Datta–Das transistor (two figures, 3D model, derivation); 21.6 T.
+- Packet: The "where" list of one syllabus for this unit also holds topics of other units (GMR, TMR, Landauer, quantum wires) and laboratory lines ("Hall effect of semiconductors", "Repeat/Revision of the experiments", "Simulation of Zener diode and its I-V characteristics"). They are not topics of this unit.
+- Packet: One list has "Electron wave transistor" twice. Another splits "Electron spin transistor" into "Electron" and "spin transistor".
+- Packet: The list "Spintronic VLSI, unit 1" is matched here only by the spin transistor; the rest belongs to Unit 6.
+- Packet: Match phrase "nanowire fets" stands under the subtopic "Nanowire and molecular SETs": a short passage FET against SET is in that chapter.
+- Not confirmed: Coherence times and error rates of qubits (order of magnitude only), phase coherence length 1 to 20 µm below 1 K, charge sensitivity about 1e-5 e/sqrt(Hz): textbook orders of magnitude, no single source opened.
+- Not confirmed: "A typical gate can change the Rashba coefficient by about 6e-12 eV m in InGaAs or InAs": order of magnitude.
+- Not confirmed: Size and temperature row of the four kinds of QCA cell: orders of magnitude (70 mK for a metal QCA latch confirmed in arXiv 1711.08153).
+
+## nm-elec-u4 (Carbon Nanotube and Nanowire Devices), new book, 2 Jan 2027
+
+- 7 chapters, 32 figures, 10 3D models, 60 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 12 corrections: four slips in values (3.3 × 10⁻¹⁶ g, 2267 nm, 672 mV, 10.6 nm), GaAs hole mass made equal to Unit 1 (exciton radius 11.7 nm), a missing given and a missing size in two mixed questions, five wordings; also 56 subscripts that had swallowed the next symbol, 15 captions "left/right".
+- Packet: "where" for one syllabus (unit 3) lists Coulomb blockade, SET, pump, QCA, GMR/TMR, spintronics: these belong to our units 2, 3 and 6; only "Quantum dot" belongs here. Its last topic ends with lab items ("7. Hall effect of semiconductors, 8. Repeat/Revision of the experiments, 9. Simulation of Zener diode...").
+- Packet: The same list: "Coulomb blockade in a nano-capacitor Ballistic transport and the Landauer formula" is two topics joined; "an overview" is a fragment.
+- Packet: "Applications of ZnOnanostructures": missing space. "Carbon" and "Nano tube theory" are one topic cut in two.
+- Packet: No subtopic names CNT characterization, optical properties, ZnO and TiO2 tubes, logic gates, fullerene switches, though syllabi list them. They are covered in chapters 3, 4, 7, 7, 5, 6.
+- Not confirmed: Mean free path of a tube 300 nm to 1 um at low bias, 15 nm at high bias; on-current 20 to 25 uA; mobility above 1e4.
+- Not confirmed: Gauge factor of single tubes (some hundred, large scatter); NRAM speed, cycles and resistance are reported values, no standard.
+- Not confirmed: Au-Si liquidus between the fixed points is drawn approximately (28 atom % Si at 600 C is read from our curve and given in the question).
+- Not confirmed: GaN spontaneous polarization 0.029 C/m2 (0.034 also in use).
+- Not confirmed: RBM constant 248 (tube on SiO2); 215/d + 18 for tubes in liquid.
+- From the second check: Opened sources: 300 nm and 15 nm mean free paths, about 20 to 25 uA per tube (arXiv cond-mat/0309242, 0804.3997); GaN 0.029 C/m2 (arXiv cond-mat/9705105, Table II); 248 for a tube on SiO2 and 215/d + 18 (arXiv cond-mat/0510427); the firm Nantero closed in 2024 (Wikipedia, Nano-RAM). Still open: Au-Si liquidus at 600 C.
+
+## nm-elec-u5 (Molecular and Polymer Electronics), new book, 2 Jan 2027
+
+- 8 chapters, 36 figures, 6 3D models, 66 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 8 corrections: reverse threshold of the Aviram–Ratner diode (3.0 V crossing and 7.2 V, in four places), easy direction against a p–n diode, arrows of Figure 5.4.2, 588 nm, OLED levels, benzene labels, figure numbers, one wrong pointer.
+- Packet: One syllabus list for this unit holds topics of other units (quantum devices, split gate, QCA, spin transistor; tunnel devices, quantum dots and wires): left to units 2, 3, 4, with pointers.
+- Packet: One list ends with laboratory items (simulation of diode and BJT, smoke analysis): a short passage and one exercise in the last chapter.
+- Packet: "self" and "assembling circuits" stand as two topics in one list: it is one topic, self-assembling circuits.
+- Not confirmed: cycle numbers of diarylethene and bacteriorhodopsin, activation barrier about 1 eV of rotaxanes, Au-S about 2 eV and amine-Au about 0.5 to 0.6 eV, rectification above 1e5 in layers, Teramac 3 % faulty parts, organic cells about 20 %. Written from standard knowledge.
+- Not confirmed: The branched photocycle patent gives no peak for K, L, M, N, O in its text; the values used (590, 550, 412, 560, 640 nm) are the usual textbook ones.
+- Not confirmed: A nanoelectronics textbook is listed as reading; its text was not opened.
+
+## nm-elec-u6 (Spintronics and Spin Devices), new book, 2 Jan 2027
+
+- 6 chapters, 30 figures, 7 3D models, 62 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 2 corrections: reference current 18 µA, size of the vacuum Rashba constant; also 28 captions "left/right".
+- Packet: `where`, Unit 3 list "Electron Transport in Nanodevices": the last topic has laboratory items stuck to it ("7. Hall effect of semiconductors, 8. Repeat/Revision of the experiments, 9. Simulation of Zener diode..."). Not topics of this unit. The ordinary Hall effect is recapped shortly in the last chapter.
+- Packet: "Ferroelectric tunnel junctio (FTJ)": a letter is missing.
+- Packet: GMR, TMR, spin valve, MTJ, MRAM, all-spin logic, in-memory computing and domain walls are in the syllabus lists but have no subtopic of their own. GMR is taught in "Spin-polarized transport", the devices in "Spin filters, spin diodes and spintronic devices", MRAM and domain walls in "Spin transfer torque".
+- Packet: "spin transistors" is listed with this unit by one syllabus, but the universal syllabus has it in Unit 3. Here: types and the silicon spin MOSFET only, with a pointer.
+- Not confirmed: Spin Hall angles Pt 0.05 to 0.15, β-Ta −0.12 to −0.15, β-W about −0.3; λ_s of Cu, Co, permalloy, Pt, Si, GaAs; τ_s about 10 ns in Si at 300 K; α_R ranges.
+- Not confirmed: TMR records (about 200 % in 2004, 604 % in 2008), Al2O3 limit 70 to 80 %, read heads with MTJ from about 2005; embedded MRAM at 22 nm.
+- Not confirmed: EuS 0.36 eV and 17 K, EuO 0.54 eV and 69 K; N↑ = 0.17, N↓ = 1.50 states/eV atom (nickel-like, given as "a band calculation").
+- Not confirmed: SOT threshold for a perpendicular layer (2e/ħ)(M_s t/θ)(B_k/2 − B_x/√2): standard macrospin result, given in the question itself.
+- From the second check: Opened sources: TMR 70 % with Al2O3, over 200 % in 2004, 604 % in 2008 (Wikipedia, Tunnel magnetoresistance); beta-W -0.30, beta-Ta -0.15, Pt +0.07 (arXiv 1208.1711); EuS 0.36 eV and 16.6 K (Phys. Rev. Lett. 102, 076601); EuO 0.54 eV and 69 K (arXiv 1002.4912). Not opened: spin diffusion lengths, tau_s, ranges of alpha_R, nickel densities of states, year of the first MTJ read heads.
+
+## nm-fab, all units, 2 Jan 2027
+
+- Sources that differ from the books: LIGA top dose in PMMA (books below about 20 kJ/cm³, one laboratory report under 9.6); sputter yields at 500 eV (a maker gives Au 2.0 and Al 0.95, the books about 2.4 and 1.05); PZT d33 (a maker lists 390 and 650 pC/N, the books 374 and 593); SAW velocity of 128° LiNbO₃ (3992 m/s on a web page, 3980 in the book).
+- Not confirmed on an opened page, subject as a whole: AMR, GMR and TMR percentages, PIN and FET switch figures, plasma densities, adhesive bonding temperatures, package material data, inductance per wire and ball. Most web links in the source lists were not opened by the second checker.
+
+## nm-fab-u1 (Foundations: MEMS, Microsystems and Scaling), new book, 2 Jan 2027
+
+- 6 chapters, 21 figures, 6 3D models, 49 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections. Main ones: capacitive diaphragm, change of capacitance 0.039 → 0.049 pF; accelerometer spring stress 6.4 → 3.2 MPa; the step-angle formula now says when it holds.
+- Packet: course_used of one syllabus is "Ceramic Technology": a ceramics course, not MEMS. It is still marked as covering "Scaling laws in miniaturization", and has no row in `where`. "Micro Electro Mechanical Systems" from its own course_names would be the right course.
+- Packet: One syllabus is marked for "Micro gears, micro motors and micro turbines" and for "Scaling laws", but has no row in `where` for this unit, so depth could not be checked. Its course_used is a nanofabrication course.
+- Packet: "MEMS products, markets and applications" is marked for two syllabi only, but the lists of two others ("Applications of MEMS", "MEMS and Microsystems applications") also name it.
+- Packet: One list for this unit also holds materials (silicon, compounds, polymers: that is Unit 2) and "classification of nano structured materials", "applications of nanomaterials" (no subtopic of this subject owns them; placed short in chapter 1).
+- Packet: Another list for this unit holds microsensors, actuators and microfluidics, which are Unit 6 here. Only an overview is given.
+- Packet: Two rows are whole-course lists put on unit 1 (fabrication, packaging, CAD included); they say nothing about the depth of this unit.
+- Packet: usual_sem 3 looks early: the course codes used point to later semesters or electives. The chip "Usually Sem 3" follows the packet.
+- Not confirmed: Paschen minimum of air: one source gives about 327 V at 7.5 um at 1 atm. The formula with its own constants (A 112.5, B 2737.5, gamma 0.01) gives 305 V at 11 um. The text says "about 330 V near 7 to 10 um", the figure is labelled as calculated from the formula.
+- Not confirmed: The early micromotor paper gives different gaps in text and captions (2 or 4 um, 4 or 6 um). The micromotor sizes in the examples are chosen values of the same order, not a named device.
+- Not confirmed: Market figures (15.4 and 19.2 billion dollars, 31 billion units) are one analyst's press release (Yole, 2025).
+- Not confirmed: Textbooks listed under Sources were not opened here; only the six web pages were.
+- Not confirmed: Prices in rupees in the cost sums are made-up givens.
+
+## nm-fab-u2 (Materials and Silicon Wafer Technology), new book, 2 Jan 2027
+
+- 6 chapters, 31 figures, 7 3D models, 49 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 3 corrections. Main ones: resistivity range of Cr, Ti, W and Pt.
+- Packet: "Ceramic Technology" is not a MEMS course: its list (crushing, glazes, tape casting, hot pressing...) belongs to ceramics. Only CVD, PECVD and vapour phase epitaxy touch this subject. Its "match" words pull this list into the unit.
+- Packet: The Micro and Nanofabrication unit list also holds thermal oxidation (furnace, Deal-Grove, thin oxide, oxidising polysilicon). Left to Unit 3, as shared notes say; the about section points there.
+- Packet: One list says "Gallium" alone; gallium arsenide is meant.
+- Packet: "grades of silicon", crystal growth and EGS come from one syllabus only: tagged advanced, kept.
+- Not confirmed: Second flat of 150 mm n-type (100) wafers: printed as "some 150 mm... at 135°, read the maker's sheet" (from the SEMI M1 convention as remembered; the web page could not be opened, hourly limit). The 45/90/180 code was read at a university clean-room page.
+- Not confirmed: Curie points "about 350 °C" (PZT-5A) and "near 195 °C" (PZT-5H): usual textbook values, not on the maker page opened (that maker's d33 is 390 and 650 pC/N; the shared values 374 and 593 are kept).
+- Not confirmed: Parameters of the silicon VPE example (h_G 5 cm/s, k_S 10^7 exp(-1.6 eV/kT)) are givens of the question.
+- Not confirmed: Critical thickness a_f²/(2|a_f - a_s|) is the simple textbook estimate; the text says that real values for Ge on Si are smaller.
+
+## nm-fab-u3 (Oxidation, Doping and Film Deposition), new book, 2 Jan 2027
+
+- 8 chapters, 32 figures, 7 3D models, 56 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 2 corrections. Main ones: the summary said that drive-in sets the dose; predeposition does.
+- Packet: One list is a Ceramic Technology course (size reduction, tape casting, glazes). Only CVD, VPE, PECVD, CVI and SHS belong here; they are covered in the CVD chapter (VPE by a pointer to Unit 2).
+- Packet: Two syllabi cover some subtopics according to "unis", but have no entry in "where", so their wording could not be used.
+- Not confirmed: Projected range and straggle (B, P, As at 50, 100, 200 keV) are the classic LSS table values, from knowledge. P at 200 keV (0.254 / 0.078 um) was confirmed by a published exam solution. An own Monte Carlo run (py/mc.py, ZBL collisions) gave B 50 and 100 keV within 4 %, P at 30 to 100 keV up to about 20 % and As at 50 to 100 keV about 20 % deeper. The book says that SRIM differs by up to 15 or 20 %.
+- Not confirmed: Sputter yields at 500 eV: the book uses the Laegreid–Wehner set (Cu 2.35, Au 2.4, Al 1.05...), marked "about". A maker's note gives Al 0.95, Au 2.0, Ag 3.0, Ti 0.55, W 0.6, Si 0.55. Copper was not in it.
+- Not confirmed: Solid solubility of boron at 950 °C, 2.5e20 /cm3: one course note; given as data in the question.
+- Not confirmed: ALD exposure formula (1 + 19a/4 + 3a2/2): derived again from Knudsen flow, source page could not be opened (hourly limit).
+- Not confirmed: Process windows (typical rates, temperatures, pressures) are textbook ranges.
+
+## nm-fab-u4 (Lithography and Etching), new book, 2 Jan 2027
+
+- 6 chapters, 27 figures, 8 3D models, 52 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections. Main ones: KOH rate of oxide 7.5 → 7.7 nm/min, with its sums.
+- Packet: One list for this unit is a whole-course list (implantation, diffusion, oxidation, deposition, LPCVD, micromachining): those belong to Units 3 and 5.
+- Packet: Another list (Unit 1, no title) covers the whole course (sensors, scaling, packaging, CAD): only photolithography, deposition/etching and LIGA belong here.
+- Packet: One list: "bosh process" is a typing error for Bosch process. "Lab 6: Si NW array via wet lithography" is taken as nanosphere/photolithographic patterning with metal-assisted wet etching; the packet does not say which method is meant.
+- Packet: Two syllabi are listed as covering subtopics, but `where` has no entry for them; a third is listed for LIGA without one as well.
+- Not confirmed: PMMA dose limits in LIGA (about 4 kJ/cm³ at the bottom, about 20 kJ/cm³ at the top): usual textbook values; the pages opened only name the limits without numbers, and the fetch limit was reached.
+- Not confirmed: Plasma densities of CCP, ICP; HNA, Al, Au, Cr, hot H3PO4 rates; EDP rate: usual textbook ranges, written with "about" (the tables of a 2003 paper did not come through as text).
+- Not confirmed: DRIE rate, selectivity and aspect-ratio ranges: general values; one page opened supports "several to tens of µm/min".
+- Not confirmed: Deep X-ray lithography at Indus-2 (Beyond box) and about 260 000 beams in multi-beam mask writers (Beyond box).
+
+## nm-fab-u5 (Micromachining, Integration and Packaging), new book, 2 Jan 2027
+
+- 9 chapters, 41 figures, 9 3D models, 77 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 12 corrections. Main ones: two drawings (AFM writing arrow, filled gravure cells), captions renumbered, some ranges matched to the other units.
+- Packet: Packet lists for one syllabus (unit 4 of Micro and Nanofabrication) hold lab items (ZnO nanowires on ITO for UV detection) that belong to no subtopic of this unit; not taught. MOS capacitor and local anodic oxidation labs are covered (CMOS chapter; Characterization chapter).
+- Packet: CMOS history, latch-up, design rules, MOSIS rules, SOI and on-chip passives have no subtopic of their own; all sit in "CMOS process flow and the integrated inverter".
+- Packet: Several lists are whole-course lists (scaling, lithography, LIGA, thin films): owned by Units 1 to 4, only pointed to.
+- Not confirmed: Values stated as "about" and not confirmed on an opened page (from standard textbooks' usual ranges): KOH rate of thermal oxide about 8 nm/min; press speeds and film ranges of gravure and flexo; adhesive bond temperatures; Kovar, AlN, mould compound data; inductance per wire and per ball. Opened pages: SCMOS rules rev 7.2, PolyMUMPs handbook v11, MDPI printed electronics review.
+
+## nm-fab-u6 (Microsensors, Microactuators and RF MEMS), new book, 2 Jan 2027
+
+- 9 chapters, 24 figures, 8 3D models, 69 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections. Main ones: two voltages by 0.1 V, sign of x in the accelerometer, a caption.
+- Packet: One syllabus lists "MEMS Thermovessels": not a standard term. Treated as a heat-insulated micro reaction chamber with film heater and thermometer. Nobody could confirm what the syllabus means.
+- Packet: The subtopic "RF MEMS switches and relays" is matched to a unit list that does not name it in the unit 6 `where` topics (it comes from a separate RF MEMS course of the same syllabus). Coplanar waveguide, S21 and relays were added at textbook depth.
+- Packet: `where` of three syllabi are whole-course lists (materials, LIGA, packaging, scaling), which belong to Units 1 to 5; only their sensor, actuator, BioMEMS and CAD items were used. MOEMS, displacement, chemical and fluorescence sensors (listed, no subtopic of their own) are in chapter 1, 4 and 8.
+- Not confirmed: SAW velocities 3158 m/s (ST quartz) and 3980 m/s (128° LiNbO₃): standard values, not looked up again. AMR, GMR, TMR, PIN and FET figures are common textbook values.
+
+## nm-comp, all units, 2 Jan 2027
+
+- nm-comp-u3 (Interatomic Potentials and Molecular Mechanics) is on hold: a safety block stopped it before anything was written. It stays `pending` in queue.json.
+- The 13 Octave programs of unit 1 were run in real GNU Octave and print what the notes print; for the two plotting programs the drawn plots were not looked at.
+- Not run: the LAMMPS, GROMACS, Quantum ESPRESSO, Gaussian and Abaqus input files (read line by line against the manuals).
+- Not run a second time: the long simulations behind some figures (argon, water and copper MD; Ising, kinetic Monte Carlo, dendrite, Frank–Read source, crystal plasticity; silicon density; casting).
+
+## nm-comp-u1 (Foundations: Modelling Across Length Scales), new book, 2 Jan 2027
+
+- 6 chapters, 21 figures, 6 3D models, 50 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 9 points corrected.
+- Packet: Spelling in the match list and topics: "avagedro" (Avogadro). One syllabus lists the whole course (DFT, MD, CALPHAD, phase field, FEM) under unit 1, another the topics of a complete molecular simulation course. Only a pointer to Units 2 to 6 is given here.
+- Packet: One syllabus puts governing equations of deformation, flow and heat and the basic steps of FEM in its unit 1. They belong to Unit 6 here; only the finite difference idea is taught in this unit.
+- Not confirmed: ICME case: development time shorter by 15 to 25 %, return over 7 to 1. Source: the 2008 report, chapter with case studies; the figures are self-reported by the company, and the text says so.
+- Not confirmed: "10 to 20 years" and "2 to 3 years" for a new material: summary of the same report.
+- Not confirmed: C11, C12, C44 (Al 107/61/28, Cu 168/121/75, W 523/203/160 GPa), ionic radii 1.02 and 1.81 Å, lattice data of Mg, Ti, CsCl and graphene: usual handbook values from memory, given in the questions as data.
+- Not confirmed: Measured values in the cooling and hardness examples are made-up data of the exercise, not literature.
+- Not confirmed: OVITO Basic being free: the page opened shows only that Pro is paid.
+
+## nm-comp-u2 (Quantum Mechanics and Density Functional Theory), new book, 2 Jan 2027
+
+- 8 chapters, 28 figures, 8 3D models, 65 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 points corrected.
+- Packet: One syllabus entry for this unit is a mixed-up lab list: title "Pseudopotentials, XC functionals, plane-wave basis", topics "Lab 7", "GROMAC", "convergence Lab 8", "DFT". GROMACS belongs to Unit 4.
+- Packet: "Hartee-Fock", "ban gap", "uncertainity", "Schrodinger" are misspelt in the source lists. Chapter titles keep the packet's spelling (Schrodinger, Kohn-Sham with hyphen); the text uses the right forms.
+- Packet: Two syllabi give one list for the whole course (no unit depth). One syllabus is marked as covering "Quantum basics" and "Molecular orbital theory" but has no entry under "where", so its depth is not known.
+- Packet: The chapter "Many-body problem" is tagged advanced, but one syllabus asks the Slater determinant, the variational principle and Born-Oppenheimer by name. They are written in full.
+- Not confirmed: Absorption of hexatriene (258 nm), butadiene (217 nm), ethylene (near 170 nm).
+- Not confirmed: Exact energies: He −2.9037, HF limit −2.8617, H⁻ −0.528, Li⁺ −7.280 Ha; H₂⁺ binding 2.8 eV at 2 bohr; H₂ bond energy 4.75 eV, about 3.6 (HF), 4.9 (LDA), 4.5 eV (GGA).
+- Not confirmed: NiO gap about 4 eV, LSDA a few tenths of an eV; HSE gap of silicon 1.1 to 1.2 eV; typical U of 3 to 6 eV.
+- Not confirmed: Version in which Quantum ESPRESSO introduced the HUBBARD card (7.1): seen only in search results (release notes title and user list), the page itself was not opened.
+- Not confirmed: Typical errors of LDA and PBE (1 to 2 %, about 1 %), cost of hybrids (10 to 100 times).
+
+## nm-comp-u4 (Molecular Dynamics Simulation), new book, 2 Jan 2027
+
+- 7 chapters, 26 figures, 6 3D models, 61 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 points corrected.
+- Packet: One syllabus list is mixed up: "Lab 1" stands as the unit title and lab numbers run into topics; "ROMACS", "GROMAC", "Avagedro" are misspelt; "Lab 3" appears twice; it also holds Kohn-Sham DFT, docking and potentials, which belong to Units 2 and 3.
+- Packet: One syllabus list is broken inside a topic: "Predictor" / "Corrector algorithm- Discussions on" / "Corrector algorithm".
+- Packet: The one-unit lists of two syllabi (the one with CALPHAD and FEM, and the one from potential energy surfaces to rare events) are repeated under every unit of the subject, so they do not show the depth of this unit.
+- Packet: "Phase equilibria calculations" and "interfacial properties" are in one list but have no subtopic; they are covered in the chapter on free energy. "Temperature variation effects" and "limitations of MD" have none either; they are in the chapters on ensembles and on classical and tight-binding MD. "Mechanical properties" is in the chapter on MD output.
+- Packet: The chapter on RDF, MSD and diffusion is tagged advanced; it is written shorter in its teaching part, but with the full set of examples.
+- Not confirmed: Experimental values used for comparison: heat of fusion of argon 1.18 kJ/mol, water D 2.3e-9 m2/s and O-O peak 2.80 A, E[100] of copper 67 GPa, yield of soft copper about 0.05 GPa, vacancy migration in copper about 0.70 eV, copper melting point 1358 K, Lennard-Jones critical point T* 1.31 and rho* 0.32, hard-sphere freezing 0.494 and melting 0.545.
+- Not confirmed: The argon value of the first simulation 2.43e-9 m2/s at 94.4 K.
+- Not confirmed: "Ab initio MD costs about 1000 times tight binding" is an order of magnitude only.
+- Not confirmed: The LAMMPS and GROMACS scripts were checked line by line against the manuals, but not run: neither program is on this machine.
+
+## nm-comp-u5 (Monte Carlo and Mesoscale Methods), new book, 2 Jan 2027
+
+- 6 chapters, 29 figures, 6 3D models, 49 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 7 points corrected.
+- Packet: Two syllabi give one list for the whole course and the packet repeats it under this unit as "unit 1", so it does not show the depth of this unit.
+- Packet: One syllabus's unit 5 is about phase diagrams by computer, expert systems and crystallography only. The last two have no subtopic; they are short sections in the CALPHAD chapter (as the shared notes say).
+- Packet: Quantum Monte Carlo is in one syllabus but in no subtopic title; it is a section of the Monte Carlo chapter, and its merits are compared in the kinetic Monte Carlo chapter.
+- Not confirmed: Ag-Cu eutectic: the agcu.TDB file gives 1056.1 K (783.0 C), 41.5 at.% Cu in our calculation (checked by a convex hull). NIST's adapted version gives 779.1 C and 28.41 mass % (40.2 at.%). Both are printed.
+- Not confirmed: MICRESS: its own page says development began in 1995, the Thermo-Calc page says 1996. No year is printed.
+- Not confirmed: OpenPhase: its page could not be opened (fetch limit); only that it is a multiphase-field library from Bochum is printed, from the search result.
+- Not confirmed: ParaDiS, DAMASK, SPPARKS, kmos, SHELX, FullProf, GSAS-II, VESTA, Pandat, FactSage, pycalphad: named from general knowledge, pages not opened.
+- Not confirmed: Measured Bi-Cd eutectic "about 10 K higher" than the ideal value (408 K) and the measured activation energy of copper self-diffusion (2.0 to 2.2 eV): from general knowledge, not looked up.
+- Not confirmed: Vacancy migration energies (Cu 0.70 eV, Al 0.61 eV), boundary mobilities, drag coefficient and crystal plasticity constants are givens in the questions, of the usual size; they are not claimed as measured values.
+
+## nm-comp-u6 (Continuum Modelling: Finite Element Method), new book, 2 Jan 2027
+
+- 8 chapters, 37 figures, 6 3D models, 70 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 points corrected.
+- Packet: The topic list of one syllabus spells Galerkin "Galarkin"; the subtopic match list repeats it. The notes use Galerkin.
+- Packet: That syllabus' unit in the packet is called "One Dimensional Problems" and holds only bars, trusses, beams, steady heat flow. The subtopics on 2D elements, packages and process simulation have no topic list in the packet, so their depth was set from standard textbooks.
+- Packet: The second list in "where" is a one-unit list of the whole subject (density functional theory to finite elements). Only two of its lines belong here: finite element methods, and modelling of stress and temperature distribution during manufacturing processes. The question bank has a 16-mark answer on the second one.
+- Packet: Subtopics 4, 5 and 8 are tagged advanced, but the one syllabus that lists them lists them in full. Their teaching text is short, and the examples are complete.
+- Not confirmed: The short Abaqus input file in the last chapter was not run in Abaqus or CalculiX (neither is on this machine). Its expected result is the hand solution.
+
+## me-composite-u1 (Foundations: Classification and Constituents), new book, 2 Jan 2027
+
+- 8 chapters, 25 figures, 8 3D models, 67 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 8 corrections (2 of numbers, 6 of facts or wording).
+- Packet: course_names: "Steel Concrete Composite Structures" (two universities) is a civil engineering course and does not belong to this subject.
+- Packet: One syllabus is matched with its Unit 3 (nanofillers, nanocomposite synthesis, PTFE/CNT metal matrix nanocomposites, lab lines "7. Fabrication of polymer thin film composites... 8. Repeat/Revision of experiments, 9...."): those lab lines are practical titles, not theory topics, and the mixing methods belong to Units 2 and 3. Here only the classes are named.
+- Packet: Two syllabi give their whole course as one topic list under "unit 1" (processing, creep, cutting tools, XD, Osprey, Lanxide, micromechanics), so the lists do not show the depth of this unit.
+- Packet: One syllabus lists micromechanics, mass and volume fraction, voids, temperature and moisture in its unit 1; here they are Units 4 and 5.
+- Packet: "Foam composites", "silica fibres", "metal fibres", "alumina fibres" are listed by one syllabus and have no subtopic: covered in the classification and fibre chapters.
+- Packet: The chapter-4 subtopic is matched to two universities only, but nearly all syllabi name fibre kinds; the match phrases ("glass fibers",...) miss spellings such as "Types of fiber".
+- Not confirmed: E-glass density: maker 2.58, shared value 2.54 g/cm3 kept. S-glass: maker 2.46 / 86.9 GPa / 4890 MPa, shared textbook value kept.
+- Not confirmed: Not checked on the web: oxide percentages of C, D glass; water bath of about 1 C and 1 cm air gap in aramid spinning; strength loss of E-glass near 500 C; pitch against PAN table (bank); service-temperature bars (marked as a rough guide); effective gamma = 1.0 J/m2 for glass is a given of the questions.
+- Not confirmed: Prices, fuel saved per kilogram and the surface tensions of Al on SiC are givens of questions, marked as assumed or "take".
+- Not confirmed: The Boeing 787 page (opened) gives 50 % composite by mass; its other percentages do not add up to 100 %, so they are not used.
+
+## me-composite-u2 (Polymer Matrix Composites and Processing), new book, 2 Jan 2027
+
+- 7 chapters, 21 figures, 6 3D models, 58 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 3 corrections (1 of numbers, 2 of facts or wording).
+- Packet: Laminate classes (balanced, symmetric, angle-ply, cross-ply) stand in one syllabus's PMC unit: pointed to Unit 5, not taught here.
+- Packet: Injection moulding is listed but has no subtopic: taught in the chapter on reinforced thermoplastics. Applications in aerospace and cars, and the terms FRP and GRP, have no subtopic: in the question bank and the about section.
+- Packet: Fibre kinds, rovings, woven fabrics and mats in the same list belong to Unit 1.
+- Packet: In one syllabus's nanocomposite list laboratory-experiment titles are mixed in ("Fabrication of polymer thin film composites using phase inversion", "Repeat/Revision of experiments"); metal matrix nanocomposites are Unit 3's. Super-hard, self-cleaning and phase inversion got a short paragraph.
+- Not confirmed: Typical ranges: shrinkage (polyester 5 to 8 %, epoxy 1 to 5 %), SMC, RTM and RIM pressures, pultrusion speed and die temperature, void contents by process, 5 to 10 % loss of interlaminar shear strength per 1 % voids, phenolic char 50 to 60 %, hardness above 40 GPa of TiN/Si3N4 coatings.
+- Not confirmed: PA 6-clay: modulus about doubled and heat distortion temperature 65 to about 150 °C at 4 to 5 % clay; first use in a timing-belt cover around 1990.
+- Not confirmed: Clay layer modulus 178 GPa and layer thickness 0.96 nm are the usual literature values; they are printed as givens.
+- Not confirmed: Void rule p = RH × 4.962e5 exp(−4892/T) atm: checked against steam-table values at 120, 150 and 177 °C only.
+- Not confirmed: Confirmed at a source: EEW 185 to 192, TETA 13 phr, DDS 25 phr (maker's sheet); vacuum-bag order, prepreg making, −18 °C and 12 months (maker's guide).
+
+## me-composite-u3 (Metal and Ceramic Matrix Composites), new book, 2 Jan 2027
+
+- 7 chapters, 30 figures, 11 3D models, 62 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 7 corrections (2 of numbers, 5 of facts or wording).
+- Packet: match "carbon fiber perform" should read "preform".
+- Packet: One syllabus's list for this unit is about polymer nanocomposites (polyamide, rubber matrices, phase inversion); only its metal matrix nanocomposite line belongs here. The rest is Unit 2's.
+- Packet: Diffusion bonding, metal matrix nanocomposites, electronic-grade MMC, Lanxide, cutting inserts and ceramic filters have no subtopic of their own. They are taught in MMCs (nanocomposites, electronic grade), stir/squeeze/powder (diffusion bonding), infiltration (Lanxide, XD) and CMCs need (inserts, filters).
+- Not confirmed: threshold data for Al on SiC (gamma 0.86 N/m, angle 150 degrees), permeabilities, tau, Gamma_m, CVI rate 0.02 to 0.03 um/h, growth of directed oxidation "one to a few centimetres a day", rate constants for SiC and C/C oxidation, carbon yields, AlSiC stiffness "near 200 GPa" and K_IC "about 10".
+- Not confirmed: named uses (Shuttle boron-aluminium struts, telescope boom, fighter fin, diesel piston) are written without makers' names and were not looked up.
+- Not confirmed: Curves of stress-strain, quench strength and strength-temperature are drawn for shape only and say so.
+- Not confirmed: Wikipedia's AlSiC page gives no number for expansion; the text says "near 8" for the 63 % grade, against 7.1 by Turner's formula.
+
+## me-composite-u4 (Micromechanics of a Lamina), new book, 2 Jan 2027
+
+- 7 chapters, 31 figures, 7 3D models, 56 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 7 corrections (3 of numbers, 4 of facts or wording).
+- Packet: One syllabus's metal-matrix unit is mapped to this unit because it lists "volume fraction" and "rule of mixtures"; the rest of its list belongs to Unit 3.
+- Packet: One broad syllabus unit (types, processing and applications of all composites) is mapped here too; only "composite modulus", "strength and fracture behaviour" and "strengthening mechanisms" belong here.
+- Packet: One syllabus's unit mapped here (stress-strain relations of a lamina) is Unit 5 content.
+- Packet: "effective modulii" in match should read "moduli".
+- Packet: "Load transfer, critical fibre length and fibre content": minimum and critical fibre content for continuous fibres are taught in the rule-of-mixtures chapter, short fibres in the load-transfer chapter.
+- Not confirmed: "Interlaminar shear strength falls about 7 % for each 1 % of voids up to about 4 %" was read on an open teaching page that quotes a review ; the review itself was not opened. The book calls it "an often-quoted rule" and does not name the page, because it belongs to a university.
+- Not confirmed: The void limits (about 1 % for aircraft parts, 3 to 5 % for hand lay-up) come from an encyclopaedia page and common textbook statements.
+- Not confirmed: Interface fracture energy 100 J/m2 and the epoxy's 0.1 to 0.3 kJ/m2, sigma_m' of the metal example, Hall-Petch k and the yield stress 276 MPa are given data of questions, not material data to quote.
+- Not confirmed: Years and names of the classic papers are from knowledge; the papers were not opened.
+- Not confirmed: The furnace temperature of about 565 C (ASTM D2584) and the titles of ASTM D2584, D3171 and D2734 are from knowledge; the standards were not opened.
+
+## me-composite-u5 (Macromechanics and Laminate Theory), new book, 2 Jan 2027
+
+- 9 chapters, 24 figures, 9 3D models, 67 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 8 corrections (4 of numbers, 4 of facts or wording).
+- Packet: No error in the nine subtopics. One syllabus lists for this unit only topics of Units 1, 2 and 4 (classification, fibres and resins, mass and volume fractions, voids) plus "Effect of temperature and moisture"; only the last belongs here.
+- Packet: The match phrase "thermally quasi" stands for thermally quasi-isotropic laminates; taught in the hygrothermal chapter.
+- Packet: "Strain displacement relations", "Laminate structural moduli" and "Single general orthotropic layer" have no subtopic of their own; they sit in the chapters on laminate theory and on coupling.
+- Not confirmed: "About 20 K lower T_g for each per cent of water in the resin": written as a rule of thumb; the opened report says only that water lowers T_g.
+- Not confirmed: sigma_z = 3M/(2Rt) for a curved corner, written with "about": standard thin-curved-beam result, from memory of the textbooks.
+- Not confirmed: Textbook titles in the reading list are from knowledge; no page or chapter numbers are given.
+
+## me-composite-u6 (Failure, Testing and Design), new book, 2 Jan 2027
+
+- 9 chapters, 31 figures, 10 3D models, 79 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections (3 of numbers, 3 of facts or wording).
+- Packet: "Steel Concrete Composite Structures" stands in course_names: a civil engineering course, not this subject.
+- Packet: where[] for two syllabi (units 1 of broad courses) lists general topics (reinforcements, MMC, CMC processes) that belong to Units 1 to 4; only "mechanical properties", "fatigue and creep" and "fracture behaviour" touch this unit.
+- Packet: No syllabus topic in where[] names impact, sandwich failure modes, testing standards, quality control, design values or factor of safety, although match phrases do: the depth there was set from textbooks.
+- Packet: All nine subtopics list one university in unis[] that has no entry at all in where[], so its own topic list (the only source for impact, testing, design values) is not in the packet.
+- Not confirmed: Impact energy of 6.7 J per mm of thickness: printed only as a given of the question.
+- Not confirmed: Typical coupon sizes of the tension test (15 x 1 x 250 mm for 0 degrees, 25 x 2 mm for 90 degrees), the 5 % shear strain limit of the +/-45 test and the 1000 to 3000 microstrain chord: said as typical.
+- Not confirmed: The DCB formula with |delta| (section 12 of D5528 was not in the preview).
+- Not confirmed: S-N slopes of 4 to 5 % (carbon) and about 10 % (glass) per decade; 1 % void limit for aircraft parts; AE sensors near 150 kHz; G_Ic of about 0.1 kJ/m2 for brittle epoxy: textbook values, given as "about".
+- Not confirmed: Prices per kg are assumed, and the text says so.
+- Not confirmed: k_A and k_B factors were computed (non-central t, 95 % confidence), not copied.
+
+## ae-maint, all units: what nobody could confirm after the second check, 2 Jan 2027
+
+- How the DGCA's CARs are to be read under the Bharatiya Vayuyan Niyam, 2026 (in force 1 Jan 2027): no DGCA notice was found. The books rest on section 43(2) of the Bharatiya Vayuyan Adhiniyam, 2024. Niyam rules 202 and 220 were read only in law firms' summaries; the gazette copies stop near rule 75.
+- CAR-145 Issue 3 after 145.A.30 (the EU text it follows was used for 145.A.47, 48, 50, 55) and CAR-M Issue 3 Rev 1 after M.A.305.
+- Later revisions of: CAR Series M after Rev 2 (24 July 2008), Series X Part II after Rev 7 (a Rev 9 of January 2023 exists), Series L Part XIV, Series C, D, H, I, S and X Part IV; AAC 1 of 2017.
+- Colour table of IS 447:2026 (hose colours rest on makers' lists); IS 4379:2021 (cylinder colours are those of the 1981 edition, and the book says so); IS 617:2024; IS 10915. Newer editions of the other Indian Standards cited were not searched for, except IS 2763.
+- No Indian limit for cleaning with compressed air was found: the US 30 psi stays, marked as US.
+- FAA-H-8083-30B and -31B would not open at the FAA; older or repeated copies were used. Values from two standard manufacturing textbooks come from books not open. One Machinery's Handbook table was hard to read.
+- MIL-S-13165B limits of 475 F and 200 F were read from poor scans. IS 4432 Table 5 is printed as whole ranges.
+- Unit 5, general knowledge with no opened source: red dye of hydraulic oils, horn silence button, tail rotor speed ratio, compass coefficients A, B, C.
+- Unit 1: Boeing 787 material shares from a trade magazine; seal storage lives from a supplier's table.
+
+## ae-maint-u1 (Aerospace Materials and Applications), new book, 2 Jan 2027
+
+- 7 chapters, 25 figures, 8 3D models, 58 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 points corrected.
+- Packet: The packet says both syllabi cover the composites chapter, but the list given for the "Airframe Maintenance and Repair" course has no composites topic in it.
+- Packet: That whole list (welding shop, soldering, sheet metal repair, riveted repair, sealants, reverse engineering) belongs to Unit 4, Welding and Structural Repair; only "Selection of materials" in it touches this unit, and there it means choice of material for a repair.
+- Packet: Topics listed with no chapter of their own: space shuttle structures (put in Advanced ceramics), plastics and rubber (put in Classification), emerging trends (put in Selection of materials).
+- Packet: "Equipments used in welding shop" should be "Equipment".
+
+## ae-maint-u2 (Heat Treatment and Surface Protection), new book, 2 Jan 2027
+
+- 6 chapters, 22 figures, 7 3D models, 50 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 10 points corrected.
+- Packet: "Stress reliving" should read stress relieving.
+- Packet: Titanium heat treatment and "types of heat treatment" are listed topics without a chapter: titanium has a short section in the aluminium and magnesium chapter, types are a table in the first chapter.
+- Packet: One listed unit is a repair unit; only "Peening" from it belongs here.
+
+## ae-maint-u3 (Casting, Mechanical Working and Machining), new book, 2 Jan 2027
+
+- 8 chapters, 30 figures, 7 3D models, 60 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 8 points corrected.
+- Packet: "where" lists only the mechanical working unit of one syllabus and the sheet metal topics of another. No list for casting, lathe, drilling, shaper, slotter or grinding, so these chapters follow standard textbooks.
+- Packet: "Forming Operations" stands twice in the list. "Types of shearing dies", "cutting tools" and "striking tools" have no chapter of their own; they are in Sheet metal forming operations.
+- Packet: Several topics under the first syllabus (welding shop, peening, riveted repair, reverse engineering) belong to Units 2 and 4, not here.
+
+## ae-maint-u4 (Welding and Structural Repair), new book, 2 Jan 2027
+
+- 9 chapters, 37 figures, 7 3D models, 68 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 9 points corrected.
+- Packet: One list for this unit is "Casting and Welding": its casting topics (and "Expandable Mold Casting", should be expendable mould) belong to Unit 3; only its welding half is here.
+- Packet: Gas, arc, resistance and electron beam welding and weld defects are listed but have no chapter title of their own: chapters 1 and 2 carry them. Riveted repair design, damage investigation and reverse engineering: chapters 4 and 5. Peening: two lines in chapter 4 and a bank answer, rest in Unit 2.
+
+## ae-maint-u5 (Rigging and Aircraft Systems Maintenance), new book, 2 Jan 2027
+
+- 8 chapters, 24 figures, 6 3D models, 68 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 12 points corrected.
+- Packet: Only one syllabus entry under "where": the list "Review of hydraulic and pneumatic system" covers chapters 4 to 8. Jacking, weighing, rigging, balancing and helicopter topics (chapters 1 to 3) have no syllabus list in the packet.
+- Packet: "Trouble shooting" and "troubleshooting" both occur in the packet; the notes use troubleshooting.
+
+## ae-maint-u6 (Safety Practices and Aviation Regulations), new book, 2 Jan 2027
+
+- 6 chapters, 15 figures, 3 3D models, 51 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 10 points corrected.
+- Packet: Only one list is given (Hazardous materials, furnishing, Equipments, Trouble shooting, Theory and practices). "Equipments" and "Trouble shooting" have no chapter; they are in the workshop chapter. The last three chapters have no syllabus list in the packet, and "Series M" is the only series that has a chapter of its own (defects, Series C, and approvals, Series E, are in the CAR chapter).
+
+## au-maint, all units: what nobody could confirm after the second check, 2 Jan 2027
+
+- Official text of sections 190 and 196 of the Motor Vehicles Act after Act 8 of 2026: only web pages that agree.
+- A notification that starts the 4- and 6-year first third-party cover the Supreme Court directed.
+- How the new rule 115(7) treats a BS-VI vehicle in its first year; G.S.R. 991(E) itself was not opened in the Gazette.
+- Whether BS-VI two-wheelers have a row of their own in rule 115(2): three copies show none.
+- Which row of rule 96(8), 1 or 5, goes first.
+- Full texts of IS 1135:2018, IS 14257:2019 and the limits of IS 8654:2019.
+- An Indian pass figure for side slip, suspension, brake imbalance and parking brake efficiency: none found, none printed.
+- An Indian text that forbids venting R-134a: none found, and the book says so.
+- SX4 and Ignis engine limits: not readable, not printed.
+- All pages were read through a reader that paraphrases.
+
+## au-maint-u1 (Maintenance Planning, Records and Workshop Practice), new book, 2 Jan 2027
+
+- 7 chapters, 27 figures, 4 3D models, 60 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 7 corrections. Main ones: 180 days to end-of-life run from the first "unfit" or the end of the certificate, whichever is later; fire rules now IS 2190:2024 instead of the 2010 edition (Example 7 reworked); an interval without a source taken out; section 190(1) penalty printed.
+- Packet: The seven subtopics do not name workshop safety, fire, first aid, stores, staff, seals and gaskets, towing, VIN, warranty or replacement policy, which the topic lists contain. Placed: warranty and replacement in chapter 1; VIN, manual, stores, staff, safety, fire, first aid, waste in chapter 6; seals, torque and towing in chapter 7. A subtopic "Workshop safety, fire and first aid" would be a better fit.
+- Packet: One syllabus's course is listed for the subject but has no unit list (only an EV testing course), so it gives no topics here.
+- Packet: "match" phrases contain no word for safety, first aid, stores, towing or gaskets.
+- Packet: No topic in the wrong unit was found in Unit 1.
+
+## au-maint-u2 (Engine and Engine Subsystem Maintenance), new book, 2 Jan 2027
+
+- 8 chapters, 22 figures, 7 3D models, 62 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 corrections. Main ones: boiling point 118.8 C; IS 13656 revisions of 2014 and 2019 named; "remove the battery" for the diesel filter.
+- Packet: One list for this unit also holds clutch, gearbox, propeller shaft, differential and their charts: they belong to Unit 3 (only pointed to).
+- Packet: "Special tools used for maintenance and overhauling" is in that list but not in the 8 subtopics: written as a long exercise in the mixed section; tool use stays in Unit 1.
+- Packet: "Electrical system" in the other list is left to Unit 5.
+
+## au-maint-u3 (Transmission and Driveline Maintenance), new book, 2 Jan 2027
+
+- 6 chapters, 18 figures, 7 3D models, 45 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections. Main ones: clutch slip 13 %, not 11.5 %; Figure 3.2.3 redrawn as a push rod; Indian speedometer standard IS 11827:2008 used.
+- Packet: One syllabus's list joins engine and powertrain in one unit: engine dismantling, reconditioning, tune-up and the engine checklist stand in this packet's `where`; they belong to Unit 2 and are only pointed to.
+- Packet: "Layout", "Differential" are covered by one list only, but the other list needs them for its driveline topics: kept as normal chapters.
+
+## au-maint-u4 (Steering, Brake, Suspension and Wheel Maintenance), new book, 2 Jan 2027
+
+- 8 chapters, 26 figures, 8 3D models, 62 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 6 corrections. Main ones: IS 1135 revision of 2018 and IS 15986 / AIS-151 named; petrol energy 32 MJ/L as in u2 and u5; page numbers.
+- Packet: One list holds rear axle, body panel, tinkering and painting tools: rear axle belongs to Unit 3, body work to Unit 5. The book only points there.
+- Packet: "Mc person strut" is a misspelling of MacPherson strut.
+- Packet: Air brakes are not in the list and are only named in passing.
+
+## au-maint-u5 (Electrical and Air Conditioning Maintenance), new book, 2 Jan 2027
+
+- 9 chapters, 24 figures, 7 3D models, 71 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 13 corrections. Main ones: superheat 25 K; discharge lamp warning now says several thousand volts at the start; IS 14257 revision of 2019 named; Figures 5.2.1, 5.3.1, 5.9.3 redrawn.
+- Packet: Body panel, tinkering and painting tools stand in the list of Unit 4; placed here in chapter 9.
+- Packet: Entries cut short: "checking of"; title misspelt "Conditioing".
+- Packet: "Trouble shooting on engine management system" belongs to Unit 2; only pointed to.
+- Packet: In no subtopic but in the list: dashboard instruments (placed in chapter 1), painting and polishing (9), hose replacement (7), electric vehicle insulation (6).
+
+## me-ndt-u1 (Foundations: NDT and Visual Inspection), new book, 2 Jan 2027
+
+- 7 chapters, 20 figures, 6 3D models, 56 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 corrections: no wrong result; a claim about the sample size formula (149 against the exact 129), a caption, prism and mirrors drawn the wrong way in two figures.
+- Packet: One topic list is the whole course (PT, MT, ET, UT I and II, radiography), not unit 1. Only need, defect types, comparison, overview, visual inspection, defect characterisation, acceptance criteria and case studies belong here; the rest belongs to Units 2 to 5.
+- Packet: Another topic list is also a whole course on concrete (distress, corrosion, AAR, freeze-thaw, NDT of concrete, SHM, IoT). Only visual inspection and general methods fit here; the rest belongs to Unit 6. SHM has no subtopic of its own in any unit (Unit 6 titles do not name it).
+- Packet: Holography, optical sensors and replication are listed by one syllabus, but no subtopic title names them, and the match phrases miss "holography", "optical sensor", "fibrescope" and "microscope". They are taught in the aided visual inspection chapter.
+- Packet: One university is in taught_at and main_course_at but has no course name, no course_used and no topics; it is not in syllabi_compared.
+- Packet: Unit titles are blank for two syllabi.
+- Packet: Two subtopics tagged advanced (defect types; acceptance criteria) rest on one syllabus only, but the flaw words and critical crack size are basic to the other chapters.
+- Not confirmed: ASME Section V Article 9: 600 mm (24 in) and 30 degrees are from an ASNT article (Materials Evaluation, July 2024) that quotes it; 1000 lx (100 fc) only from a study guide page. The book says "usually quoted". The code text was not opened.
+- Not confirmed: ISO 5817:2023 limits: from an excerpt hosted by CERN. ISO 17637:2016: full text seen on a third-party site (SSAB); the book links the catalogue page.
+- Not confirmed: ISO 9712:2021 was not opened (only its preview); levels, training hours and vision test are from the CSWIP scheme document of 2018 (ISO 9712:2012) and a BINDT document.
+- Not confirmed: IS 13805: title seen on a standards shop page (2004 edition); the BIS page for it was not found. No year is printed in the book.
+- Not confirmed: IS 822:1970: text opened; BIS page says reaffirmed 2019.
+- Not confirmed: Rupee costs, POD constants, Paris constants and toughness values are given data made up for the sums; the book says so or gives them in the question.
+
+## me-ndt-u2 (Liquid Penetrant and Magnetic Particle Testing), new book, 2 Jan 2027
+
+- 6 chapters, 27 figures, 5 3D models, 51 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 4 corrections: no wrong result; lipophilic emulsifier time (3 min is for fluorescent, 30 s for red; Figure 2.2.2 was put right too), speed of demagnetising reversals, a label, a figure number.
+- Packet: No error found. One syllabus puts visual inspection and another eddy current and ultrasonics in the same unit; they belong to Units 1, 3 and 4.
+- Not confirmed: Magnetic printing (white plastic coat, pulsing coil, fixed pattern): from textbook knowledge only; the pages opened treat the rubber and slurry methods, not printing.
+- Not confirmed: Offset central conductor "bar diameter + 2 x wall" and the yoke weight 4.5 kg: printed as data of the question; the arc of 4 bar diameters and 10 % overlap were read in ASTM E709.
+- Not confirmed: Particle sizes (dry about 50 to 150 um, wet about 1 to 20 um), contrast of about 6 to 1 for red on white, the migration "about 10 minutes" is from ASTM E709; the first two are usual textbook values.
+- Not confirmed: Penetrant values (surface tension 24 to 32 mN/m, viscosity 2.5 to 12 mPa s, diffusion constant) are given as data of the questions.
+- Not confirmed: Editions opened: ASTM E165-09, E1417-99, E1444-94a, E709-01 (older ones); the book says so. IS numbers from the BIS list page; no clause of an Indian standard was opened. IS 3703 (named in the shared notes) is not in that list, so the book does not name it.
+- From the second check: Lipophilic emulsifier time: 3 min holds for fluorescent, 30 s for red penetrant (ASTM E1417-99, opened); book corrected.
+
+## me-ndt-u3 (Thermography and Eddy Current Testing), new book, 2 Jan 2027
+
+- 6 chapters, 25 figures, 6 3D models, 47 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections: no wrong result; direction of the crack signal explained, blue starting at 40 °C in a figure, field direction in a model caption, left/right captions, a figure number.
+- Packet: One syllabus's Unit 3 list ("Volumetric methods, electro-magnetic, acoustical, radiographic, thermal, optical methods") is a list of method families over several units. It is matched to all of this unit. Here it is covered by a sorting table with pointers to Units 1, 4 and 5. Optical methods are mostly surface methods, not volumetric.
+- Packet: Another syllabus is matched with its Unit 1 list, which also holds penetrant, magnetic particle, ultrasonic and radiography topics (Units 2, 4, 5); only the eddy current part belongs here.
+- Packet: A concrete course is matched with its Unit 1 (distress, SHM, IoT): only thermography and electromagnetic methods belong here; the rest is Unit 6.
+- Packet: "contact-and-non-contact" has the match phrase "contact inspection", which would also catch contact ultrasonics.
+- Not confirmed: Tube rule f = 3 rho/t^2 kHz (t = 1.1 delta) and the 40 degree through-hole setting: textbook and code practice; the opened pages did not show them.
+- Not confirmed: InSb gap 0.23 eV at 77 K, microbolometer time constant "several ms", f/f_g of 10 to 50 for bars, wide-band liquid crystal uncertainty 2 to 5 % of the band, vibrothermography 15 to 40 kHz, GPR 0.5 to 3 GHz on concrete, microwave 0.3 to 300 GHz: textbook values, not opened.
+- Not confirmed: Densities, dielectric constants, saturation 1.9 T, pressures of flash energy are givens of questions.
+- Not confirmed: ASTM D4788 itself was not opened; the 0.5 C and 25 mph come from a state manual that quotes an older edition; named so in the text.
+- From the second check: Direction of the crack signal: recomputed with separate code for 2024-T3 at 50 kHz and 304 steel. X rises always; R falls before the turn of the curve and rises slightly past it. The text now says this; no opened page states the sign of the change of R for a benchmark crack.
+
+## me-ndt-u4 (Ultrasonic and Acoustic Emission Testing), new book, 2 Jan 2027
+
+- 9 chapters, 34 figures, 8 3D models, 72 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 5 corrections: one depth 19.3 → 19.4 mm, a beam width without a basis, one letter for two quantities, steel/air 99.997 → 99.996 %, a caption.
+- Not confirmed: V1 block: length of the 91 mm step and place of the small hole along the block (drawn as a sketch, caption says so); distances 70/30 mm and 5/10 mm of the 50 mm hole.
+- Not confirmed: V2 block: outline between the two radii and place of the 5 mm hole are simplified.
+- Not confirmed: Temperature coefficient of acrylic (2.5 m/s per °C) is given as data in the question.
+- Not confirmed: Limits used as data ("given here as data"): 50 % DAC record level, 1 % C-scan area, Felicity 0.95, 5 % over-pressure for AE (ASNT article gives at least 5 % above the highest load of the last six months).
+- Not confirmed: Standard numbers named only as pointers, not opened: ASTM E127, E428, E1065, E2580, ISO 10863, ISO 13588.
+- From the second check: Steel/air reflection is now 99.996 % (Z of air 0.00041 x 10^6) as in Unit 1.
+
+## me-ndt-u5 (Radiography and Computed Tomography), new book, 2 Jan 2027
+
+- 7 chapters, 25 figures, 8 3D models, 55 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 10 corrections: 6.9 → 6.7 %, 0.95 → 0.96 min, ISO wire sets have seven wires, a standard named without support, five figures (labels, lead letter, CT picture), a caption.
+- Packet: The film-related list of one syllabus has "tubing materials" and "X-ray tubing characteristics"; read as tube materials and tube characteristics.
+- Packet: One syllabus entry for this unit is a list of all NDT methods, and another is the whole introductory unit of the course; only their radiography items belong here.
+- Not confirmed: Radiation law, to look at again: the SHANTI Act, 2025 came into force on 24 Dec 2026 and its rules were not yet notified on 2 Jan 2027. The unit gives the limits still on the AERB page (20 mSv a year averaged over 5 years, 30 mSv in any year, public 1 mSv) and sends the reader there.
+- Not confirmed: Whether the Act's savings clause keeps the old rules and directives in force: the text that could be opened stops before that section. The book only says that the rules are changing and sends the reader to the AERB site.
+- Not confirmed: ASME Section V Article 2 itself was not opened; its Ug limits, density window and double-wall rules come from the shared notes and a maker's procedure that quotes the code (Sulzer tp-0008).
+- Not confirmed: Typical values given as typical: processing times, screen thickness and gain, CR and DR reading times and pixel sizes, inherent unsharpness (used only as question data).
+- From the second check: SHANTI Act in force 24 Dec 2026: read again on two news pages (one quotes the notification). Cube form of total unsharpness: not found in the opened sample of ASTM E2007-08, so the standard is no longer named for it.
+
+## me-ndt-u6 (Industrial and Structural Applications of NDT), new book, 2 Jan 2027
+
+- 5 chapters, 18 figures, 6 3D models, 45 worked examples with the mixed set. Checker with --ncert --render: OK.
+- Second check: 3 corrections: 13.6 → 13.7 years, wording of the ASME limits and of the IS 456 crack widths (they rest on summaries).
+- Packet: The concrete syllabus topics (earthquake, fire, abrasion, shrinkage, creep, cracks, hammer, probe, SHM, IoT) have no subtopic of their own; placed in chapters 3, 4 and 5.
+- Packet: Chapter 5 id is cut: "...-freeze-thaw-sulph". Kept as given.
+- Packet: One concrete course is counted for chapter 4, but "where" holds no topic list for it.
+- Not confirmed: IS 516 (Part 5) Sections 1 to 4: titles and years read on the BIS list; the texts could not be opened. Sums use the 1992 grading (opened). The note on the amended 2018 table (good from 3.5 km/s up to M25, 3.75 above M25, below that doubtful) rests on a testing firm's page; another page still prints the first 2018 table (4.40 / 3.75 / 3.00). Book says "according to published summaries".
+- Not confirmed: ASME VIII-1 UG-99, UG-100, UW-12, UW-51: read in published summaries, not in the code. 46 CFR 54.10-10 (opened) agrees with 1.3 x stress ratio.
+- Not confirmed: IS 2825:1969 clause 8.4 (test pressure): text cut off in the copy; no number printed.
+- Not confirmed: IS 456 clause 35.3.2 crack widths 0.3 / 0.2 / 0.1 mm: seen on a second-hand page; the clause itself was outside the part that could be read.
+- Not confirmed: Drift limit 0.4 % of height is given as data in the questions, no code named.
+- Not confirmed: General textbook figures without an opened page: rust volume 2 to 6 times, 92 % critical saturation, testing wait of 24 to 48 h, probe depth 25 to 75 mm.
+- From the second check: IS 456 cl. 35.3.2: still not readable in the standard itself; two exam-site summaries agree (0.3 / 0.2 / 0.1 mm); the sentence says 'published summaries'. UW-12 values read on one more summary page.
+
 ## ch-thermo-u4 (Thermodynamic Property Relations) correction pass, 21 Nov 2026
 
 - Packet: all 8 subtopics were in the draft, so no chapter was added; CH25301 unit 4 topics (U, H, A, G; Maxwell relations; partial derivatives and the Jacobian method; residual properties; property tables and diagrams) are all covered.
